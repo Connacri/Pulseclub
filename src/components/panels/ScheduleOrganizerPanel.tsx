@@ -40,7 +40,7 @@ import { ProfileHomeAds } from '../shared/AdSlotBanner';
 import { WeeklyClubTimetable } from './WeeklyClubTimetable';
 
 import { useDisciplineCatalog, registerCustomDiscipline } from '../../hooks/useDisciplineCatalog';
-import { useSyncClubId } from '../../hooks/useSyncClubId';
+import { useMergedClubs, useMergedCoaches, useSyncClubId } from '../../hooks/useSyncClubId';
 import { MediaGalleryPicker } from '../shared/MediaGalleryPicker';
 export interface SaveEventPayload {
   id?: string;
@@ -108,20 +108,22 @@ export function ScheduleOrganizerPanel({
   onOpenAdsSpace?: () => void;
 }) {
   const disciplineOptions = useDisciplineCatalog();
-  const coaches: CoachProfile[] = db.settings.isClearedEmpty
+  const { clubs: mergedClubs } = useMergedClubs(db.clubs);
+  const baseCoaches: CoachProfile[] = db.settings.isClearedEmpty
     ? db.coaches || []
     : Array.isArray(db.coaches)
     ? db.coaches
     : DEFAULT_COACHES;
+  const { coaches } = useMergedCoaches(baseCoaches);
 
   const selectableClubs = useMemo(() => {
-    if (scopeRole !== 'club') return db.clubs;
+    if (scopeRole !== 'club') return mergedClubs;
     if (allowedClubIds) {
       const set = new Set(allowedClubIds);
-      return db.clubs.filter((c) => set.has(c.id));
+      return mergedClubs.filter((c) => set.has(c.id));
     }
-    return scopedClubId ? db.clubs.filter((c) => c.id === scopedClubId) : [];
-  }, [db.clubs, scopeRole, allowedClubIds, scopedClubId]);
+    return scopedClubId ? mergedClubs.filter((c) => c.id === scopedClubId) : [];
+  }, [mergedClubs, scopeRole, allowedClubIds, scopedClubId]);
 
   const selectableCoaches = useMemo(() => {
     if (scopeRole !== 'coach') return coaches;
@@ -135,7 +137,7 @@ export function ScheduleOrganizerPanel({
   const activeClub =
     scopeRole === 'club'
       ? selectableClubs.find((c) => c.id === scopedClubId) || selectableClubs[0]
-      : selectableClubs.find((c) => c.id === scopedClubId) || selectableClubs[0] || db.clubs[0];
+      : selectableClubs.find((c) => c.id === scopedClubId) || selectableClubs[0] || mergedClubs[0];
   const activeCoach =
     scopeRole === 'coach'
       ? selectableCoaches.find((c) => c.id === scopedCoachId) || selectableCoaches[0]
@@ -151,8 +153,8 @@ export function ScheduleOrganizerPanel({
 
   // Form fields
   const [title, setTitle] = useState('');
-  const [clubId, setClubId] = useState(activeClub?.id || db.clubs[0]?.id || '');
-  useSyncClubId(db.clubs, clubId, setClubId, activeClub?.id);
+  const [clubId, setClubId] = useState(activeClub?.id || mergedClubs[0]?.id || '');
+  useSyncClubId(mergedClubs, clubId, setClubId, activeClub?.id);
   const [discipline, setDiscipline] = useState<Discipline>('');
   const [kind, setKind] = useState<SessionKind>('cours');
   const [coachName, setCoachName] = useState(activeCoach?.name || coaches[0]?.name || '');
@@ -167,13 +169,13 @@ export function ScheduleOrganizerPanel({
   const [level, setLevel] = useState<ScheduleEvent['level']>('Tous niveaux');
   const [imageUrls, setImageUrls] = useState<string[]>([]);
   const [galleryUploading, setGalleryUploading] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [addingField, setAddingField] = useState<'coach' | 'room' | 'discipline' | 'kind' | null>(null);
   const [newFieldValue, setNewFieldValue] = useState('');
-  const [submitError, setSubmitError] = useState('');
 
   const clubMap = useMemo(
-    () => Object.fromEntries(db.clubs.map((c) => [c.id, c.name])),
-    [db.clubs]
+    () => Object.fromEntries(mergedClubs.map((c) => [c.id, c.name])),
+    [mergedClubs]
   );
 
   const coachByName = useMemo(() => {
@@ -1038,7 +1040,7 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
                   }}
                   className="field-select w-full min-w-0"
                 >
-                  {db.clubs.map((c) => (
+                  {mergedClubs.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name}
                     </option>

@@ -103,20 +103,7 @@ export default defineConfig(() => {
       },
     ],
     optimizeDeps: {
-      include: [
-        'react',
-        'react-dom',
-        'react-dom/client',
-        'lucide-react',
-        'framer-motion',
-        'recharts',
-        'leaflet',
-        'qrcode',
-        '@supabase/supabase-js',
-        'firebase/app',
-        'firebase/auth',
-        'firebase/firestore',
-      ],
+      include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
     },
     resolve: {
       dedupe: ['react', 'react-dom'],

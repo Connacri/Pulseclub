@@ -54,6 +54,16 @@
     overflow-x: clip;
   }
 
+  @media (max-width: 639px) {
+    main,
+    section,
+    article,
+    [role="dialog"] {
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
     text-wrap: balance;
@@ -662,8 +672,8 @@ html[data-animated-bg="on"] .card-petrol::before {
   z-index: 0;
 }
 
-html[data-animated-bg="on"] .bento-dark-card > *,
-html[data-animated-bg="on"] .card-petrol > * {
+html[data-animated-bg="on"] .bento-dark-card > :not(.absolute):not([aria-hidden="true"]),
+html[data-animated-bg="on"] .card-petrol > :not(.absolute):not([aria-hidden="true"]) {
   position: relative;
   z-index: 1;
 }

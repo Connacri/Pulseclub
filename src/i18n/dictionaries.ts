@@ -1087,6 +1087,39 @@ export function translatePattern(raw: string, locale: Locale): string | null {
     return `≤ ${m[1]} km`;
   }
 
+  // "Reprendre mon inscription (X)"
+  if ((m = raw.match(/^Reprendre mon inscription\s*\((.+)\)$/i))) {
+    if (locale === 'ar') return `متابعة تسجيلي (${m[1]})`;
+    if (locale === 'zh') return `继续我的注册（${m[1]}）`;
+    if (locale === 'en') return `Resume my registration (${m[1]})`;
+    return `Retomar mi registro (${m[1]})`;
+  }
+
+  // "Parcours : X"
+  if ((m = raw.match(/^Parcours\s*:\s*(.+)$/i))) {
+    const val = lookupExact(m[1].trim(), locale) || m[1].trim();
+    if (locale === 'ar') return `المسار: ${val}`;
+    if (locale === 'zh') return `路径：${val}`;
+    if (locale === 'en') return `Track: ${val}`;
+    return `Recorrido: ${val}`;
+  }
+
+  // "Actif sur GitHub depuis N"
+  if ((m = raw.match(/^Actif sur GitHub depuis\s+(\d{4})$/i))) {
+    if (locale === 'ar') return `نشط على GitHub منذ ${m[1]}`;
+    if (locale === 'zh') return `自 ${m[1]} 年起活跃于 GitHub`;
+    if (locale === 'en') return `Active on GitHub since ${m[1]}`;
+    return `Activo en GitHub desde ${m[1]}`;
+  }
+
+  // "Découvrir les N applications Forslog"
+  if ((m = raw.match(/^Découvrir les\s+(\d+)\s+applications?\s+Forslog$/i))) {
+    if (locale === 'ar') return `اكتشف تطبيقات Forslog الـ ${m[1]}`;
+    if (locale === 'zh') return `探索 Forslog 的 ${m[1]} 款应用`;
+    if (locale === 'en') return `Discover ${m[1]} Forslog apps`;
+    return `Descubre las ${m[1]} apps de Forslog`;
+  }
+
   // Generic "<Label> (N)" fallback using dictionary lookup on <Label>
   if ((m = raw.match(/^([^()]{2,60}?)\s*\((\d+)\)$/))) {
     const base = m[1].trim();

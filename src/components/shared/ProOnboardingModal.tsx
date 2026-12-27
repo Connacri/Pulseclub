@@ -605,11 +605,12 @@ export function ProOnboardingModal({
               </div>
               <button
                 type="button"
+                data-keep-label="true"
                 onClick={() => handleSelectTrack(resumable.track)}
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-apricot-500 px-4 text-xs font-extrabold text-petrol-950 hover:bg-apricot-400 transition cursor-pointer shrink-0"
+                className="w-full sm:w-auto max-w-full min-w-0 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-apricot-500 px-4 py-2 text-xs font-extrabold text-petrol-950 hover:bg-apricot-400 transition cursor-pointer"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>Reprendre mon inscription</span>
+                <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">Reprendre mon inscription</span>
               </button>
             </div>
           )}

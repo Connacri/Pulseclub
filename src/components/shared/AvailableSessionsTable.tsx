@@ -19,6 +19,7 @@ import { getCoachAvatar } from '../../utils/seasons';
 import { EASE_SMOOTH } from './UiPrimitives';
 
 import { useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
+import { useMergedClubs } from '../../hooks/useSyncClubId';
 interface AvailableSessionsTableProps {
   db: PulseClubDatabase;
   mode: 'admin' | 'client' | 'readonly';
@@ -40,10 +41,11 @@ export function AvailableSessionsTable({
   const [discFilter, setDiscFilter] = useState<'all' | Discipline>('all');
   const [onlyAvailable, setOnlyAvailable] = useState(false);
 
+  const { clubs: availableClubs } = useMergedClubs(db.clubs);
   const currency = db.settings.currency;
   const clubMap = useMemo(
-    () => Object.fromEntries(db.clubs.map((c) => [c.id, c.name])),
-    [db.clubs]
+    () => Object.fromEntries(availableClubs.map((c) => [c.id, c.name])),
+    [availableClubs]
   );
 
   const rows = useMemo(() => {
@@ -137,7 +139,7 @@ export function AvailableSessionsTable({
               className="field-select"
             >
               <option value="all">Tous les clubs</option>
-              {db.clubs.map((c) => (
+              {availableClubs.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}
                 </option>

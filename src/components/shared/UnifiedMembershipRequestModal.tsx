@@ -23,7 +23,7 @@ import type {
   PulseClubDatabase,
 } from '../../types/pulseclub';
 import { useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
-import { useMergedClubs, useSyncClubId } from '../../hooks/useSyncClubId';
+import { useMergedClubs, useMergedCoaches, useSyncClubId } from '../../hooks/useSyncClubId';
 import { formatCurrency, formatDateShort } from '../../utils/logic';
 import {
   getCoachAffiliationLabel,
@@ -92,7 +92,7 @@ export function UnifiedMembershipRequestModal({
 }: UnifiedMembershipRequestModalProps) {
   const disciplineOptions = useDisciplineCatalog();
   const { clubs: availableClubs } = useMergedClubs(db.clubs, { enabled: open, refreshKey: open });
-  const coaches = db.coaches || [];
+  const { coaches } = useMergedCoaches(db.coaches || [], { enabled: open, refreshKey: open });
   const [selectedKind, setSelectedKind] = useState<MembershipCoachingRequestKind | null>(
     initialKind
   );
@@ -233,8 +233,8 @@ export function UnifiedMembershipRequestModal({
   };
 
   const clubMap = useMemo(
-    () => Object.fromEntries(db.clubs.map((c) => [c.id, c.name])),
-    [db.clubs]
+    () => Object.fromEntries(availableClubs.map((c) => [c.id, c.name])),
+    [availableClubs]
   );
   const coachMap = useMemo(
     () => Object.fromEntries(coaches.map((c) => [c.id, c.name])),

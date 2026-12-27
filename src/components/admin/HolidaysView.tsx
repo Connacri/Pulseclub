@@ -25,6 +25,7 @@ import { EASE_SMOOTH, Modal } from '../shared/UiPrimitives';
 import { DatePickerField } from '../shared/FormWidgets';
 import { MonthlyScheduleCalendar } from '../shared/MonthlyScheduleCalendar';
 import { THEME_ASSETS } from '../../data/themeAssets';
+import { useMergedClubs, useMergedCoaches } from '../../hooks/useSyncClubId';
 
 interface HolidaysViewProps {
   db: PulseClubDatabase;
@@ -57,12 +58,13 @@ export function HolidaysView({
   );
   const [newNotes, setNewNotes] = useState('');
 
+  const { clubs: availableClubs } = useMergedClubs(db.clubs);
+  const { coaches } = useMergedCoaches(db.coaches || []);
   const canManage = role === 'admin' || role === 'club';
   const holidays = db.holidays || [];
-  const coaches = db.coaches || [];
   const clubMap = useMemo(
-    () => Object.fromEntries(db.clubs.map((c) => [c.id, c])),
-    [db.clubs]
+    () => Object.fromEntries(availableClubs.map((c) => [c.id, c])),
+    [availableClubs]
   );
 
   const selectedHoliday = getHolidayForDate(
@@ -474,7 +476,7 @@ export function HolidaysView({
               className="field-select disabled:opacity-75 disabled:cursor-not-allowed"
             >
               {role === 'admin' && <option value="all">Tous les clubs du réseau</option>}
-              {db.clubs
+              {availableClubs
                 .filter((c) => role === 'admin' || c.id === activeClubId)
                 .map((c) => (
                   <option key={c.id} value={c.id}>

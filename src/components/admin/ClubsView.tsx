@@ -509,30 +509,30 @@ export function ClubsView({
                           <button
                             type="button"
                             onClick={() => openEditWizard(club, 'identity')}
-                            className="flex-1 min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#073E46] px-4 text-xs font-bold text-white hover:bg-[#2a3054] cursor-pointer dark:bg-apricot-500 dark:text-[#073E46] whitespace-nowrap"
+                            className="flex-1 min-w-0 max-w-full min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#073E46] px-4 text-xs font-bold text-white hover:bg-[#2a3054] cursor-pointer dark:bg-apricot-500 dark:text-[#073E46]"
                           >
                             <Wand2 className="h-3.5 w-3.5 shrink-0" />
-                            <span>Modifier facilement</span>
+                            <span className="truncate">Modifier facilement</span>
                           </button>
                         )}
                         {onUpdateClub && (
                           <button
                             type="button"
                             onClick={() => openEditWizard(club, 'programs')}
-                            className="min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 hover:border-apricot-500 cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 whitespace-nowrap"
+                            className="max-w-full min-w-0 min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 hover:border-apricot-500 cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                           >
                             <CalendarClock className="h-3.5 w-3.5 text-apricot-600 shrink-0" />
-                            <span>+ Programmes</span>
+                            <span className="truncate">+ Programmes</span>
                           </button>
                         )}
                         {onOpenSchedule && isSingle && (
                           <button
                             type="button"
                             onClick={onOpenSchedule}
-                            className="min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 hover:border-apricot-500 cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 whitespace-nowrap"
+                            className="max-w-full min-w-0 min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 text-xs font-bold text-slate-800 hover:border-apricot-500 cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                           >
                             <Clock className="h-3.5 w-3.5 shrink-0" />
-                            <span>Voir planning</span>
+                            <span className="truncate">Voir planning</span>
                           </button>
                         )}
                         {onUpdateClubLocation && (
@@ -545,10 +545,10 @@ export function ClubsView({
                               setRelocatePlaceId(club.googlePlaceId);
                             }}
                             aria-label={`Localiser ${club.name}`}
-                            className="min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-slate-50 px-3.5 text-xs font-bold text-slate-800 hover:border-apricot-500 cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 whitespace-nowrap"
+                            className="max-w-full min-w-0 min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-slate-50 px-3.5 text-xs font-bold text-slate-800 hover:border-apricot-500 cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                           >
                             <MapPin className="h-3.5 w-3.5 text-apricot-600 shrink-0" />
-                            <span>Localiser</span>
+                            <span className="truncate">Localiser</span>
                           </button>
                         )}
                         {canDelete && (

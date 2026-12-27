@@ -52,10 +52,10 @@ export function CoCreationBanner({
           </p>
         </div>
 
-        <span className="self-start md:self-center inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full bg-apricot-500 px-5 py-2 text-xs sm:text-sm font-extrabold text-petrol-950 shadow-sm transition-colors group-hover:bg-apricot-400">
-          <span className="whitespace-nowrap">{copy.cta}</span>
+        <span className="self-start md:self-center max-w-full min-w-0 inline-flex min-h-[40px] items-center gap-2 rounded-full bg-apricot-500 px-4 sm:px-5 py-2 text-xs sm:text-sm font-extrabold text-petrol-950 shadow-sm transition-colors group-hover:bg-apricot-400">
+          <span className="min-w-0 leading-snug break-words">{copy.cta}</span>
           <ArrowRight
-            className={`h-4 w-4 transition-transform group-hover:translate-x-0.5 ${
+            className={`h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 ${
               isRtl ? 'rotate-180 group-hover:-translate-x-0.5' : ''
             }`}
           />

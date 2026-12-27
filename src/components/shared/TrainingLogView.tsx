@@ -23,6 +23,7 @@ import { formatDateShort } from '../../utils/logic';
 import { THEME_ASSETS } from '../../data/themeAssets';
 
 import { useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
+import { useMergedMembers } from '../../hooks/useSyncClubId';
 interface TrainingLogViewProps {
   db: PulseClubDatabase;
   role: AppRole;
@@ -51,15 +52,16 @@ export function TrainingLogView({
   const disciplineOptions = useDisciplineCatalog();
   const isStaff = role === 'admin' || role === 'club' || role === 'coach';
   const showRecords = role !== 'club';
+  const { members: availableMembers } = useMergedMembers(db.members, { enabled: isStaff });
   const [selectedMemberId, setSelectedMemberId] = useState<string>(
-    activeMember?.id || db.members[0]?.id || ''
+    activeMember?.id || availableMembers[0]?.id || ''
   );
 
   const effectiveMemberId = isStaff
-    ? selectedMemberId || db.members[0]?.id || ''
-    : activeMember?.id || db.members[0]?.id || '';
+    ? selectedMemberId || availableMembers[0]?.id || ''
+    : activeMember?.id || availableMembers[0]?.id || '';
 
-  const currentMember = db.members.find((m) => m.id === effectiveMemberId) || activeMember;
+  const currentMember = availableMembers.find((m) => m.id === effectiveMemberId) || activeMember;
 
   // Plan form
   const [planTitle, setPlanTitle] = useState('');
@@ -180,7 +182,7 @@ export function TrainingLogView({
           </div>
         </div>
 
-        {isStaff && db.members.length > 0 && (
+        {isStaff && availableMembers.length > 0 && (
           <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-white/15 pt-4">
             <label className="text-xs font-medium text-white/80">Adhérent suivi :</label>
             <select
@@ -188,7 +190,7 @@ export function TrainingLogView({
               onChange={(e) => setSelectedMemberId(e.target.value)}
               className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white outline-none focus:border-[#F88324]"
             >
-              {db.members.map((m) => (
+              {availableMembers.map((m) => (
                 <option key={m.id} value={m.id} className="text-[#073E46]">
                   {m.fullName} ({m.memberCode})
                 </option>

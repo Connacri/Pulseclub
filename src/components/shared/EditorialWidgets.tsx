@@ -324,7 +324,7 @@ export function SilhouetteProgressWidgetCard({
           <div className="h-5 flex-1 overflow-hidden rounded-full pc-hatch-surface">
             <motion.div
               initial={{ scaleX: 0 }}
-              animate={{ scaleX: Math.max(0.06, clamped / 100) }}
+              animate={{ scaleX: clamped === 0 ? 0 : Math.max(0.04, clamped / 100) }}
               transition={{ duration: 0.65, ease: EASE_SMOOTH }}
               style={{ transformOrigin: 'left center' }}
               className="h-full w-full rounded-full bg-[#F88324]"
@@ -419,8 +419,8 @@ export function HatchedRadialSplitCard({
   onClick?: () => void;
 }) {
   const hatchId = useId();
-  const p1 = Math.max(8, Math.min(80, Math.round(primaryPercent)));
-  const p2 = Math.max(8, Math.min(80 - p1 + 18, Math.round(secondaryPercent)));
+  const p1 = Math.max(0, Math.min(100, Math.round(Number.isFinite(primaryPercent) ? primaryPercent : 0)));
+  const p2 = Math.max(0, Math.min(100 - p1, Math.round(Number.isFinite(secondaryPercent) ? secondaryPercent : 0)));
   const r = 42;
   const c = 2 * Math.PI * r;
   const Tag = onClick ? 'button' : 'div';
@@ -450,26 +450,30 @@ export function HatchedRadialSplitCard({
               </pattern>
             </defs>
             <circle cx="56" cy="56" r={r} fill="none" stroke={`url(#${hatchId})`} strokeWidth="14" />
-            <circle
-              cx="56"
-              cy="56"
-              r={r}
-              fill="none"
-              stroke="#E6D5B7"
-              strokeWidth="16"
-              strokeDasharray={`${(p2 / 100) * c} ${c}`}
-              strokeDashoffset="0"
-            />
-            <circle
-              cx="56"
-              cy="56"
-              r={r}
-              fill="none"
-              stroke="#F88324"
-              strokeWidth="18"
-              strokeDasharray={`${(p1 / 100) * c} ${c}`}
-              strokeDashoffset={`${-((p2 + 8) / 100) * c}`}
-            />
+            {p2 > 0 && (
+              <circle
+                cx="56"
+                cy="56"
+                r={r}
+                fill="none"
+                stroke="#E6D5B7"
+                strokeWidth="16"
+                strokeDasharray={`${(p2 / 100) * c} ${c}`}
+                strokeDashoffset="0"
+              />
+            )}
+            {p1 > 0 && (
+              <circle
+                cx="56"
+                cy="56"
+                r={r}
+                fill="none"
+                stroke="#F88324"
+                strokeWidth="18"
+                strokeDasharray={`${(p1 / 100) * c} ${c}`}
+                strokeDashoffset={`${-((p2 > 0 ? p2 + 4 : 0) / 100) * c}`}
+              />
+            )}
           </svg>
           <span className="absolute inset-0 flex items-center justify-center font-display text-sm font-extrabold text-[#073E46] dark:text-white tabular-nums">
             {p1}%
@@ -513,7 +517,7 @@ export function AnimatedWaveFillCard({
   onClick?: () => void;
 }) {
   const { prefs } = useAppearance();
-  const clamped = Math.max(8, Math.min(100, Math.round(percent)));
+  const clamped = Math.max(0, Math.min(100, Math.round(Number.isFinite(percent) ? percent : 0)));
   const waveColor =
     tone === 'gargoyle' ? '#E6D5B7' : tone === 'indigo' ? '#39BFBF' : '#F88324';
   const waveBack =
@@ -527,39 +531,41 @@ export function AnimatedWaveFillCard({
         onClick ? 'cursor-pointer hover:-translate-y-0.5 transition-transform' : ''
       }`}
     >
-      {/* Rising liquid wave fill */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 transition-all duration-700"
-        style={{ height: `${Math.min(82, Math.max(22, clamped * 0.8))}%` }}
-      >
+      {/* Rising liquid wave fill (hidden when 0% so empty data looks empty) */}
+      {clamped > 0 && (
         <div
-          className={`absolute inset-x-0 -top-4 h-8 w-[200%] ${
-            prefs.animatedBg ? 'pc-wave-animate-slow' : ''
-          }`}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 transition-all duration-700"
+          style={{ height: `${Math.min(82, Math.max(16, clamped * 0.8))}%` }}
         >
-          <svg viewBox="0 0 800 40" preserveAspectRatio="none" className="h-full w-full">
-            <path
-              d="M0 22 Q100 4 200 22 T400 22 T600 22 T800 22 L800 40 L0 40 Z"
-              fill={waveBack}
-              fillOpacity="0.65"
-            />
-          </svg>
+          <div
+            className={`absolute inset-x-0 -top-4 h-8 w-[200%] ${
+              prefs.animatedBg ? 'pc-wave-animate-slow' : ''
+            }`}
+          >
+            <svg viewBox="0 0 800 40" preserveAspectRatio="none" className="h-full w-full">
+              <path
+                d="M0 22 Q100 4 200 22 T400 22 T600 22 T800 22 L800 40 L0 40 Z"
+                fill={waveBack}
+                fillOpacity="0.65"
+              />
+            </svg>
+          </div>
+          <div
+            className={`absolute inset-x-0 -top-3 h-7 w-[200%] ${
+              prefs.animatedBg ? 'pc-wave-animate' : ''
+            }`}
+          >
+            <svg viewBox="0 0 800 40" preserveAspectRatio="none" className="h-full w-full">
+              <path
+                d="M0 18 Q100 34 200 18 T400 18 T600 18 T800 18 L800 40 L0 40 Z"
+                fill={waveColor}
+              />
+            </svg>
+          </div>
+          <div className="absolute inset-x-0 top-3 bottom-0" style={{ backgroundColor: waveColor }} />
         </div>
-        <div
-          className={`absolute inset-x-0 -top-3 h-7 w-[200%] ${
-            prefs.animatedBg ? 'pc-wave-animate' : ''
-          }`}
-        >
-          <svg viewBox="0 0 800 40" preserveAspectRatio="none" className="h-full w-full">
-            <path
-              d="M0 18 Q100 34 200 18 T400 18 T600 18 T800 18 L800 40 L0 40 Z"
-              fill={waveColor}
-            />
-          </svg>
-        </div>
-        <div className="absolute inset-x-0 top-3 bottom-0" style={{ backgroundColor: waveColor }} />
-      </div>
+      )}
 
       <p className="relative z-10 text-xs font-semibold text-[#E6D5B7] truncate">{label}</p>
 
@@ -844,8 +850,8 @@ export function StyledEntityProfileCard({
             </h3>
             <p className="mt-0.5 text-xs text-[#6A6D85] dark:text-[#E6D5B7]/80 line-clamp-2">{subtitle}</p>
           </div>
-          <div className="flex items-center justify-between gap-3 pt-1">
-            <div className="flex items-center gap-3 text-xs text-[#6A6D85] dark:text-[#E6D5B7]/75 tabular-nums min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[#6A6D85] dark:text-[#E6D5B7]/75 tabular-nums min-w-0">
               {stats.slice(0, 2).map((s) => (
                 <span key={s.label} className="truncate">
                   <strong className="text-[#073E46] dark:text-white">{s.value}</strong> {s.label}
@@ -855,7 +861,7 @@ export function StyledEntityProfileCard({
             <button
               type="button"
               onClick={onCta}
-              className="shrink-0 rounded-full bg-[#073E46] px-4 py-2 text-xs font-bold text-[#E6D5B7] hover:bg-[#0D0F11] dark:bg-[#F88324] dark:text-[#0D0F11] transition-colors whitespace-nowrap cursor-pointer"
+              className="max-w-full min-w-0 rounded-full bg-[#073E46] px-4 py-2 text-xs font-bold text-[#E6D5B7] hover:bg-[#0D0F11] dark:bg-[#F88324] dark:text-[#0D0F11] transition-colors truncate cursor-pointer"
             >
               {ctaLabel}
             </button>
@@ -883,8 +889,8 @@ export function StyledEntityProfileCard({
             </h3>
             <p className="mt-1 text-xs text-[#E6D5B7]/90 line-clamp-2">{subtitle}</p>
           </div>
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 text-xs text-[#E6D5B7]/85 tabular-nums min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[#E6D5B7]/85 tabular-nums min-w-0">
               {stats.slice(0, 2).map((s) => (
                 <span key={s.label} className="truncate">
                   <strong className="text-white">{s.value}</strong> {s.label}
@@ -894,7 +900,7 @@ export function StyledEntityProfileCard({
             <button
               type="button"
               onClick={onCta}
-              className="shrink-0 rounded-full bg-[#E6D5B7] px-4 py-2 text-xs font-extrabold text-[#073E46] hover:bg-white transition-colors whitespace-nowrap cursor-pointer shadow-sm"
+              className="max-w-full min-w-0 rounded-full bg-[#E6D5B7] px-4 py-2 text-xs font-extrabold text-[#073E46] hover:bg-white transition-colors truncate cursor-pointer shadow-sm"
             >
               {ctaLabel}
             </button>
@@ -934,8 +940,8 @@ export function StyledEntityProfileCard({
           <p className="mt-0.5 text-xs text-[#6A6D85] dark:text-[#E6D5B7]/80 line-clamp-2">{subtitle}</p>
           {metaLine && <p className="mt-1 text-[11px] font-medium text-[#6A6D85] dark:text-[#E6D5B7]/65 truncate">{metaLine}</p>}
         </div>
-        <div className="flex items-center justify-between gap-3 pt-2 border-t border-[#073E46]/8 dark:border-[#E6D5B7]/10">
-          <div className="flex items-center gap-3.5 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#073E46]/8 dark:border-[#E6D5B7]/10">
+          <div className="flex flex-wrap items-center gap-3.5 min-w-0">
             {stats.slice(0, 3).map((s) => (
               <div key={s.label}>
                 <p className="font-display text-xs sm:text-sm font-extrabold text-[#073E46] dark:text-white tabular-nums">{s.value}</p>
@@ -946,7 +952,7 @@ export function StyledEntityProfileCard({
           <button
             type="button"
             onClick={onCta}
-            className="shrink-0 rounded-full bg-[#073E46] px-4 py-2 text-xs font-bold text-[#E6D5B7] hover:bg-[#0D0F11] dark:bg-[#F88324] dark:text-[#0D0F11] transition-colors whitespace-nowrap cursor-pointer"
+            className="max-w-full min-w-0 rounded-full bg-[#073E46] px-4 py-2 text-xs font-bold text-[#E6D5B7] hover:bg-[#0D0F11] dark:bg-[#F88324] dark:text-[#0D0F11] transition-colors truncate cursor-pointer"
           >
             {ctaLabel}
           </button>
@@ -1016,10 +1022,10 @@ export function StyledAdCard({
           <button
             type="button"
             onClick={onClick}
-            className="shrink-0 inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#E6D5B7] px-4 text-xs font-extrabold text-[#073E46] hover:bg-white cursor-pointer whitespace-nowrap"
+            className="self-start sm:self-auto max-w-full min-w-0 inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#E6D5B7] px-4 text-xs font-extrabold text-[#073E46] hover:bg-white cursor-pointer"
           >
-            <span>{ctaLabel}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <span className="truncate">{ctaLabel}</span>
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
           </button>
         </div>
       </article>
@@ -1047,10 +1053,10 @@ export function StyledAdCard({
         <button
           type="button"
           onClick={onClick}
-          className="shrink-0 inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#073E46] px-5 text-xs font-extrabold text-[#E6D5B7] hover:bg-[#0D0F11] cursor-pointer whitespace-nowrap"
+          className="self-start sm:self-auto max-w-full min-w-0 inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#073E46] px-5 text-xs font-extrabold text-[#E6D5B7] hover:bg-[#0D0F11] cursor-pointer"
         >
-          <span>{ctaLabel}</span>
-          <ArrowUpRight className="h-3.5 w-3.5" />
+          <span className="truncate">{ctaLabel}</span>
+          <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
         </button>
       </article>
     );
@@ -1071,10 +1077,10 @@ export function StyledAdCard({
           <button
             type="button"
             onClick={onClick}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#F88324] px-4 text-xs font-extrabold text-[#0D0F11] hover:brightness-105 cursor-pointer whitespace-nowrap"
+            className="max-w-full min-w-0 inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#F88324] px-4 text-xs font-extrabold text-[#0D0F11] hover:brightness-105 cursor-pointer"
           >
-            <span>{ctaLabel}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <span className="truncate">{ctaLabel}</span>
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
           </button>
           {promoCode && (
             <span className="font-mono text-xs font-bold text-[#073E46] dark:text-[#E6D5B7]">

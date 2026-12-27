@@ -107,9 +107,17 @@ export function DashboardView({
     metrics.totalMembers > 0
       ? Math.round((metrics.activeMembers / metrics.totalMembers) * 100)
       : 0;
-  const pendingEnrollmentsCount = (db.enrollments || []).filter(
-    (e) => e.status === 'en_attente' && (selectedClubId === 'all' || e.clubId === selectedClubId)
+  const scopedEnrollments = (db.enrollments || []).filter(
+    (e) => selectedClubId === 'all' || e.clubId === selectedClubId
+  );
+  const totalEnrollmentsCount = scopedEnrollments.length;
+  const pendingEnrollmentsCount = scopedEnrollments.filter(
+    (e) => e.status === 'en_attente'
   ).length;
+  const processedEnrollmentsPct =
+    totalEnrollmentsCount === 0
+      ? 0
+      : Math.round(((totalEnrollmentsCount - pendingEnrollmentsCount) / totalEnrollmentsCount) * 100);
 
   const revenueSum = Math.max(1, metrics.cashRevenue + metrics.prepaidRevenue + metrics.extrasRevenue);
   const cashPct = Math.round((metrics.cashRevenue / revenueSum) * 100);
@@ -127,7 +135,7 @@ export function DashboardView({
 
   const sparklinePoints = useMemo(() => {
     const vals = (metrics.monthlyTrend || []).map((p) => Number(p.revenus || 0));
-    return vals.length >= 2 ? vals : [12, 24, 20, 38, 32, 46];
+    return vals.length >= 2 ? vals : [0, 0, 0, 0, 0, 0];
   }, [metrics.monthlyTrend]);
 
   const peakRevenue = useMemo(
@@ -160,7 +168,7 @@ export function DashboardView({
         {
           id: 'default-3',
           label: 'Validation dossiers',
-          percent: Math.max(15, 100 - pendingEnrollmentsCount * 10),
+          percent: processedEnrollmentsPct,
           offsetPct: 6,
           widthPct: 64,
           tone: 'apricot' as const,
@@ -185,7 +193,7 @@ export function DashboardView({
         onClick: () => onNavigate('schedule'),
       };
     });
-  }, [activeMembersPct, db.clubs, db.events, metrics.attendanceRate, onNavigate, pendingEnrollmentsCount, tournaments]);
+  }, [activeMembersPct, db.clubs, db.events, metrics.attendanceRate, onNavigate, processedEnrollmentsPct, tournaments]);
 
   const axisDates = useMemo(() => {
     const base = new Date();
@@ -319,24 +327,30 @@ export function DashboardView({
                 label: '7J',
                 value: formatCurrency(Math.round(metrics.totalRevenue * 0.28), currency),
                 delta: `${metrics.activeMembers} actifs`,
-                trend: `▲ ${metrics.attendanceRate}%`,
-                points: [18, 24, 21, 35, 39, 48, 54],
+                trend: metrics.attendanceRate > 0 ? `▲ ${metrics.attendanceRate}%` : '0%',
+                points: metrics.totalRevenue > 0 ? [18, 24, 21, 35, 39, 48, 54] : [0, 0, 0, 0, 0, 0, 0],
               },
               {
                 id: '30d',
                 label: '30J',
                 value: formatCurrency(metrics.totalRevenue, currency),
                 delta: `${metrics.activeMembers}/${metrics.totalMembers} en règle`,
-                trend: `▲ ${activeMembersPct}%`,
-                points: [14, 26, 22, 42, 49, 63, 74],
+                trend: activeMembersPct > 0 ? `▲ ${activeMembersPct}%` : '0%',
+                points: metrics.totalRevenue > 0 ? [14, 26, 22, 42, 49, 63, 74] : [0, 0, 0, 0, 0, 0, 0],
               },
               {
                 id: '90d',
                 label: '90J',
                 value: formatCurrency(Math.round(metrics.totalRevenue + metrics.totalPrepaidFloat), currency),
                 delta: `Prépayé ${formatCurrency(metrics.totalPrepaidFloat, currency)}`,
-                trend: `▲ ${Math.min(99, activeMembersPct + 6)}%`,
-                points: [12, 22, 31, 44, 58, 72, 86],
+                trend:
+                  metrics.totalRevenue + metrics.totalPrepaidFloat > 0
+                    ? `▲ ${Math.min(99, activeMembersPct + 6)}%`
+                    : '0%',
+                points:
+                  metrics.totalRevenue + metrics.totalPrepaidFloat > 0
+                    ? [12, 22, 31, 44, 58, 72, 86]
+                    : [0, 0, 0, 0, 0, 0, 0],
               },
             ]}
           />
@@ -346,7 +360,11 @@ export function DashboardView({
           <HatchedSparkWidgetCard
             title="Présence live"
             value={`${metrics.attendanceRate}% taux moyen`}
-            points={[38, 52, 44, 68, 62, 84, Math.max(20, metrics.attendanceRate)]}
+            points={
+              db.attendance.length > 0
+                ? [38, 52, 44, 68, 62, 84, Math.max(0, metrics.attendanceRate)]
+                : [0, 0, 0, 0, 0, 0, 0]
+            }
             icon={Activity}
             tone="dark"
             onClick={() => onNavigate('tracking')}
@@ -366,8 +384,8 @@ export function DashboardView({
           />
           <HatchedRadialSplitCard
             title="Répartition flux"
-            primaryPercent={Math.max(10, cashPct)}
-            secondaryPercent={Math.max(10, prepaidPct)}
+            primaryPercent={cashPct}
+            secondaryPercent={prepaidPct}
             primaryLabel="Espèces"
             secondaryLabel="Prépayé"
             icon={CreditCard}
@@ -411,12 +429,12 @@ export function DashboardView({
         />
         <AnimatedWaveFillCard
           label="Dossiers traités"
-          percent={
-            pendingEnrollmentsCount === 0
-              ? 100
-              : Math.max(15, 100 - pendingEnrollmentsCount * 12)
+          percent={processedEnrollmentsPct}
+          subLabel={
+            totalEnrollmentsCount === 0
+              ? '0 dossier'
+              : `${pendingEnrollmentsCount} en attente`
           }
-          subLabel={`${pendingEnrollmentsCount} en attente`}
           tone="orange"
           onClick={() => onNavigate('enrollments')}
         />

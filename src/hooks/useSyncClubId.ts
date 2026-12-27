@@ -1,11 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { Club } from '../types/pulseclub';
+import type { Club, CoachProfile, Member } from '../types/pulseclub';
 import { useFirebase } from '../contexts/FirebaseContext';
-import { fetchAccessibleClubs } from '../lib/firestoreSync';
+import {
+  fetchAccessibleClubs,
+  fetchAccessibleCoaches,
+  fetchAccessibleMembers,
+  fetchPublicClubs,
+} from '../lib/firestoreSync';
 
 /**
- * Fetches accessible clubs from Firestore and merges them with local `db.clubs`.
- * Guarantees every role and form sees real cloud clubs immediately even on cold load.
+ * Fetches accessible clubs from Firestore (public clubs even for visitors)
+ * and merges them with local `db.clubs`.
+ * Guarantees every role and dropdown sees real persisted clubs even on cold load.
  */
 export function useMergedClubs(
   localClubs: Club[] = [],
@@ -18,10 +24,13 @@ export function useMergedClubs(
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!enabled || !authReady || !user) return;
+    if (!enabled || !authReady) return;
     let active = true;
     setLoading(true);
-    void fetchAccessibleClubs(user, isAdmin, maxCount)
+    const req = user
+      ? fetchAccessibleClubs(user, isAdmin, maxCount)
+      : fetchPublicClubs(maxCount);
+    void req
       .then((list) => {
         if (active && list.length > 0) {
           setCloudClubs(list);
@@ -59,6 +68,118 @@ export function useMergedClubs(
   }, [localClubs, cloudClubs]);
 
   return { clubs, loading };
+}
+
+/**
+ * Fetches persisted coaches (from `coaches` and coach `role_profiles` collections)
+ * and merges them with local `db.coaches` so coach dropdowns are never empty when
+ * persisted coaches exist in Firestore.
+ */
+export function useMergedCoaches(
+  localCoaches: CoachProfile[] = [],
+  options?: { enabled?: boolean; maxCount?: number; refreshKey?: unknown }
+): { coaches: CoachProfile[]; loading: boolean } {
+  const { user, authReady, isAdmin } = useFirebase();
+  const enabled = options?.enabled !== false;
+  const maxCount = options?.maxCount ?? 80;
+  const [cloudCoaches, setCloudCoaches] = useState<CoachProfile[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!enabled || !authReady) return;
+    let active = true;
+    setLoading(true);
+    void fetchAccessibleCoaches(user, isAdmin, maxCount)
+      .then((list) => {
+        if (active && list.length > 0) {
+          setCloudCoaches(list);
+        }
+      })
+      .catch(() => {
+        // Fallback silently to localCoaches when offline or restricted.
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [enabled, authReady, user, isAdmin, maxCount, options?.refreshKey]);
+
+  const coaches = useMemo(() => {
+    const byId = new Map<string, CoachProfile>();
+    const seenNames = new Set<string>();
+    localCoaches.forEach((c) => {
+      byId.set(c.id, c);
+      seenNames.add(c.name.trim().toLowerCase());
+    });
+    cloudCoaches.forEach((c) => {
+      const existing = byId.get(c.id);
+      if (existing) {
+        byId.set(c.id, {
+          ...existing,
+          ...c,
+          email: existing.email || c.email,
+          phone: existing.phone || c.phone,
+          specialties: c.specialties.length > 0 ? c.specialties : existing.specialties,
+        });
+      } else if (!seenNames.has(c.name.trim().toLowerCase())) {
+        byId.set(c.id, c);
+        seenNames.add(c.name.trim().toLowerCase());
+      }
+    });
+    return Array.from(byId.values());
+  }, [localCoaches, cloudCoaches]);
+
+  return { coaches, loading };
+}
+
+/**
+ * Fetches persisted members from Firestore (all for admin, own for signed-in users)
+ * and merges them with local `db.members` so member dropdowns stay populated.
+ */
+export function useMergedMembers(
+  localMembers: Member[] = [],
+  options?: { enabled?: boolean; maxCount?: number; refreshKey?: unknown }
+): { members: Member[]; loading: boolean } {
+  const { user, authReady, isAdmin } = useFirebase();
+  const enabled = options?.enabled !== false;
+  const maxCount = options?.maxCount ?? 120;
+  const [cloudMembers, setCloudMembers] = useState<Member[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!enabled || !authReady || !user) return;
+    let active = true;
+    setLoading(true);
+    void fetchAccessibleMembers(user, isAdmin, maxCount)
+      .then((list) => {
+        if (active && list.length > 0) {
+          setCloudMembers(list);
+        }
+      })
+      .catch(() => {
+        // Fallback silently to localMembers when offline or restricted.
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [enabled, authReady, user, isAdmin, maxCount, options?.refreshKey]);
+
+  const members = useMemo(() => {
+    const byId = new Map<string, Member>();
+    localMembers.forEach((m) => byId.set(m.id, m));
+    cloudMembers.forEach((m) => {
+      const existing = byId.get(m.id);
+      byId.set(m.id, existing ? { ...existing, ...m } : m);
+    });
+    return Array.from(byId.values());
+  }, [localMembers, cloudMembers]);
+
+  return { members, loading };
 }
 
 /**

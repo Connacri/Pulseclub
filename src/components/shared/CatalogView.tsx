@@ -1133,7 +1133,7 @@ export function CatalogView({
               className="field-select"
             >
               <option value="all">Tous les clubs</option>
-              {db.clubs.map((c) => (
+              {availableClubs.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}
                 </option>
@@ -1307,19 +1307,19 @@ export function CatalogView({
                         <button
                           type="button"
                           onClick={() => openCheckoutModal(item)}
-                          className="btn-amber flex-1 min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-full bg-apricot-500 px-3.5 text-xs font-bold text-petrol-950 hover:bg-apricot-400 cursor-pointer whitespace-nowrap"
+                          className="btn-amber flex-1 min-w-0 max-w-full min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-full bg-apricot-500 px-3.5 text-xs font-bold text-petrol-950 hover:bg-apricot-400 cursor-pointer"
                         >
-                          <ShoppingCart className="h-3.5 w-3.5" />
-                          <span>Commander</span>
+                          <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
+                          <span className="truncate">Commander</span>
                         </button>
                       )}
                       <button
                         type="button"
                         onClick={() => setViewingItem(item)}
-                        className="min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-full border border-petrol-200 bg-petrol-50/70 px-3.5 text-xs font-bold text-petrol-900 hover:border-petrol-800 dark:border-white/15 dark:bg-white/5 dark:text-white cursor-pointer whitespace-nowrap"
+                        className="max-w-full min-w-0 min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-full border border-petrol-200 bg-petrol-50/70 px-3.5 text-xs font-bold text-petrol-900 hover:border-petrol-800 dark:border-white/15 dark:bg-white/5 dark:text-white cursor-pointer"
                       >
-                        <Eye className="h-3.5 w-3.5" />
-                        <span>Détails</span>
+                        <Eye className="h-3.5 w-3.5 shrink-0" />
+                        <span className="truncate">Détails</span>
                       </button>
 
                       {canEdit && (
@@ -1328,10 +1328,10 @@ export function CatalogView({
                             type="button"
                             onClick={() => openEditModal(item)}
                             aria-label={`Modifier ${item.title}`}
-                            className="min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-full bg-petrol-800 px-3.5 text-xs font-bold text-white hover:bg-petrol-700 cursor-pointer whitespace-nowrap"
+                            className="max-w-full min-w-0 min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-full bg-petrol-800 px-3.5 text-xs font-bold text-white hover:bg-petrol-700 cursor-pointer"
                           >
-                            <Pencil className="h-3.5 w-3.5 text-apricot-400" />
-                            <span className="hidden sm:inline">Éditer</span>
+                            <Pencil className="h-3.5 w-3.5 text-apricot-400 shrink-0" />
+                            <span className="hidden sm:inline truncate">Éditer</span>
                           </button>
                           <button
                             type="button"

@@ -516,29 +516,29 @@ export function PublicVisitorShell({
                       type="button"
                       data-keep-label="true"
                       onClick={() => openTab('clubs')}
-                      className="btn-amber inline-flex min-h-[46px] min-w-fit items-center justify-center gap-2 rounded-full bg-apricot-500 px-5 sm:px-6 text-sm font-extrabold text-petrol-950 hover:bg-apricot-400 transition cursor-pointer whitespace-nowrap"
+                      className="btn-amber w-full sm:w-auto max-w-full min-w-0 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-apricot-500 px-5 sm:px-6 py-2.5 text-sm font-extrabold text-petrol-950 hover:bg-apricot-400 transition cursor-pointer"
                     >
                       <Compass className="h-4 w-4 shrink-0" />
-                      <span>Découvrir les clubs</span>
+                      <span className="truncate">Découvrir les clubs</span>
                     </button>
                     <button
                       type="button"
                       data-keep-label="true"
                       onClick={onRequestAuth}
-                      className="inline-flex min-h-[46px] min-w-fit items-center justify-center gap-2 rounded-full border border-white/30 bg-white/12 px-5 sm:px-6 text-sm font-bold text-white hover:bg-white/22 transition cursor-pointer whitespace-nowrap"
+                      className="w-full sm:w-auto max-w-full min-w-0 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/30 bg-white/12 px-5 sm:px-6 py-2.5 text-sm font-bold text-white hover:bg-white/22 transition cursor-pointer"
                     >
                       <LogIn className="h-4 w-4 shrink-0" />
-                      <span className="sm:hidden">Se connecter</span>
+                      <span className="sm:hidden truncate">Se connecter</span>
                       <span className="hidden sm:inline">Se connecter / Créer un compte</span>
                     </button>
                     <button
                       type="button"
                       data-keep-label="true"
                       onClick={openAppShareTicket}
-                      className="inline-flex min-h-[46px] min-w-fit items-center justify-center gap-2 rounded-full border border-apricot-300/50 bg-apricot-500/15 px-5 text-sm font-bold text-apricot-300 hover:bg-apricot-500/25 transition cursor-pointer whitespace-nowrap"
+                      className="w-full sm:w-auto max-w-full min-w-0 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-apricot-300/50 bg-apricot-500/15 px-5 py-2.5 text-sm font-bold text-apricot-300 hover:bg-apricot-500/25 transition cursor-pointer"
                     >
                       <Share2 className="h-4 w-4 shrink-0" />
-                      <span>Partager le ticket</span>
+                      <span className="truncate">Partager le ticket</span>
                     </button>
                   </div>
                 </div>
@@ -587,17 +587,17 @@ export function PublicVisitorShell({
               {onOpenProSpace && (
                 <section
                   aria-labelledby="pro-space-title"
-                  className="rounded-3xl border border-petrol-200/80 bg-white p-6 sm:p-8 shadow-sm space-y-5 dark:border-white/10 dark:bg-petrol-950/50"
+                  className="rounded-3xl border border-petrol-200/80 bg-white p-4 sm:p-8 shadow-sm space-y-5 dark:border-white/10 dark:bg-petrol-950/50 min-w-0 max-w-full overflow-hidden"
                 >
-                  <div className="flex flex-wrap items-end justify-between gap-4">
-                    <div className="max-w-2xl space-y-1.5">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4 min-w-0">
+                    <div className="max-w-2xl space-y-1.5 min-w-0">
                       <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-apricot-700 dark:text-apricot-300">
-                        <Sparkles className="h-3.5 w-3.5" />
+                        <Sparkles className="h-3.5 w-3.5 shrink-0" />
                         <span>Inscription unifiée</span>
                       </p>
                       <h2
                         id="pro-space-title"
-                        className="font-display text-2xl sm:text-3xl font-extrabold text-petrol-950 dark:text-white leading-tight [text-wrap:balance]"
+                        className="font-display text-xl sm:text-3xl font-extrabold text-petrol-950 dark:text-white leading-tight [text-wrap:balance]"
                       >
                         Développez votre activité sportive avec PulseClub
                       </h2>
@@ -608,11 +608,14 @@ export function PublicVisitorShell({
                     {resumableProTrack && (
                       <button
                         type="button"
+                        data-keep-label="true"
                         onClick={() => onOpenProSpace(resumableProTrack.track)}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-apricot-500 px-5 text-xs font-extrabold text-petrol-950 hover:bg-apricot-400 transition cursor-pointer whitespace-nowrap"
+                        className="w-full sm:w-auto max-w-full sm:max-w-[340px] min-w-0 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-2xl sm:rounded-full bg-apricot-500 px-4 py-2.5 text-xs font-extrabold text-petrol-950 hover:bg-apricot-400 transition cursor-pointer"
                       >
                         <RotateCcw className="h-4 w-4 shrink-0" />
-                        <span>Reprendre mon inscription ({resumableProTrack.label})</span>
+                        <span className="min-w-0 truncate">
+                          Reprendre mon inscription ({resumableProTrack.label})
+                        </span>
                       </button>
                     )}
                   </div>
@@ -975,10 +978,10 @@ export function PublicVisitorShell({
                   type="button"
                   data-keep-label="true"
                   onClick={onRequestAuth}
-                  className="shrink-0 inline-flex min-h-[46px] min-w-fit items-center justify-center gap-2 rounded-full bg-petrol-800 px-6 text-sm font-bold text-white hover:bg-petrol-700 dark:bg-apricot-500 dark:text-petrol-950 dark:hover:bg-apricot-400 transition cursor-pointer whitespace-nowrap"
+                  className="w-full sm:w-auto max-w-full min-w-0 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-petrol-800 px-6 py-2.5 text-sm font-bold text-white hover:bg-petrol-700 dark:bg-apricot-500 dark:text-petrol-950 dark:hover:bg-apricot-400 transition cursor-pointer"
                 >
                   <LogIn className="h-4 w-4 shrink-0" />
-                  <span>Se connecter</span>
+                  <span className="truncate">Se connecter</span>
                 </button>
               </section>
 
@@ -1058,7 +1061,7 @@ export function PublicVisitorShell({
                   className="field-select"
                 >
                   <option value="all">Tous les clubs du réseau</option>
-                  {db.clubs.map((c) => (
+                  {publicClubs.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name}
                     </option>
@@ -1245,7 +1248,7 @@ export function PublicVisitorShell({
                               type="button"
                               data-keep-label="true"
                               onClick={onRequestAuth}
-                              className="btn-amber rounded-full bg-apricot-500 px-4 py-2 text-xs font-extrabold text-petrol-950 hover:bg-apricot-400 cursor-pointer whitespace-nowrap"
+                              className="btn-amber max-w-full min-w-0 rounded-full bg-apricot-500 px-4 py-2 text-xs font-extrabold text-petrol-950 hover:bg-apricot-400 cursor-pointer truncate"
                             >
                               Se connecter pour participer
                             </button>

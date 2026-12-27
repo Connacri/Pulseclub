@@ -12,6 +12,7 @@ import {
 import type { DailyClosing, PulseClubDatabase } from '../../types/pulseclub';
 import { formatCurrency, formatDateShort } from '../../utils/logic';
 import { THEME_ASSETS } from '../../data/themeAssets';
+import { useMergedClubs } from '../../hooks/useSyncClubId';
 
 interface CashRegisterViewProps {
   db: PulseClubDatabase;
@@ -28,6 +29,7 @@ export function CashRegisterView({
   canSelectAllClubs = true,
   onSaveDailyClosing,
 }: CashRegisterViewProps) {
+  const { clubs: availableClubs } = useMergedClubs(db.clubs);
   const todayIso = new Date().toISOString().slice(0, 10);
   const [selectedDate, setSelectedDate] = useState(todayIso);
   const [selectedClubId, setSelectedClubId] = useState(scopedClubId || 'all');
@@ -197,7 +199,7 @@ export function CashRegisterView({
               <option value="all" className="text-[#073E46]">
                 Tous les clubs
               </option>
-              {db.clubs.map((c) => (
+              {availableClubs.map((c) => (
                 <option key={c.id} value={c.id} className="text-[#073E46]">
                   {c.name}
                 </option>

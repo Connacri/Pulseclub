@@ -20,6 +20,7 @@ import {
   filterRequestsForCoach,
   getSuggestedCoachesForClub,
 } from '../../utils/membershipRequests';
+import { useMergedClubs, useMergedCoaches } from '../../hooks/useSyncClubId';
 
 export interface ClubReviewOptions {
   assignedCoachId?: string;
@@ -52,7 +53,8 @@ export function MembershipRequestsQueue({
   onClubReview,
   onCoachReview,
 }: MembershipRequestsQueueProps) {
-  const coaches = db.coaches || [];
+  const { clubs } = useMergedClubs(db.clubs);
+  const { coaches } = useMergedCoaches(db.coaches || []);
   const [selectedCoachByReq, setSelectedCoachByReq] = useState<Record<string, string>>({});
   const [requireConfirmByReq, setRequireConfirmByReq] = useState<Record<string, boolean>>({});
   const [rejectNoteByReq, setRejectNoteByReq] = useState<Record<string, string>>({});
@@ -65,8 +67,8 @@ export function MembershipRequestsQueue({
   }, [db.membershipCoachingRequests, scope, activeClubId, activeCoachId]);
 
   const clubMap = useMemo(
-    () => Object.fromEntries(db.clubs.map((c) => [c.id, c.name])),
-    [db.clubs]
+    () => Object.fromEntries(clubs.map((c) => [c.id, c.name])),
+    [clubs]
   );
   const coachMap = useMemo(
     () => Object.fromEntries(coaches.map((c) => [c.id, c.name])),

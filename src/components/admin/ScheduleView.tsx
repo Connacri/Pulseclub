@@ -31,7 +31,7 @@ import { AnimatedSessionTimeline } from '../shared/AnimatedSessionTimeline';
 import { MonthlyScheduleCalendar } from '../shared/MonthlyScheduleCalendar';
 
 import { useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
-import { useSyncClubId } from '../../hooks/useSyncClubId';
+import { useMergedClubs, useMergedMembers, useSyncClubId } from '../../hooks/useSyncClubId';
 import { AutocompleteField } from '../shared/AutocompleteField';
 import { MediaImagePicker } from '../shared/MediaImagePicker';
 import { AutoImageCarousel } from '../shared/AutoImageCarousel';
@@ -80,12 +80,14 @@ export function ScheduleView({
   const [showMonthModal, setShowMonthModal] = useState(false);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [manageEventId, setManageEventId] = useState<string | null>(null);
+  const { clubs: availableClubs } = useMergedClubs(db.clubs);
+  const { members: availableMembers } = useMergedMembers(db.members);
   const [selectedMemberToAdd, setSelectedMemberToAdd] = useState(db.members[0]?.id || '');
 
   // Create form
   const [title, setTitle] = useState('');
-  const [clubId, setClubId] = useState(scopedClubId || db.clubs[0]?.id || '');
-  useSyncClubId(db.clubs, clubId, setClubId, scopedClubId);
+  const [clubId, setClubId] = useState(scopedClubId || availableClubs[0]?.id || '');
+  useSyncClubId(availableClubs, clubId, setClubId, scopedClubId);
   const [discipline, setDiscipline] = useState<Discipline>('');
   const [kind, setKind] = useState<SessionKind>('cours');
   const [coach, setCoach] = useState(db.coaches?.[0]?.name || 'Amira Benali');
@@ -104,8 +106,8 @@ export function ScheduleView({
 
   const currency = db.settings.currency;
   const clubMap = useMemo(
-    () => Object.fromEntries(db.clubs.map((c) => [c.id, c.name])),
-    [db.clubs]
+    () => Object.fromEntries(availableClubs.map((c) => [c.id, c.name])),
+    [availableClubs]
   );
 
   const filteredEvents = useMemo(() => {
@@ -302,7 +304,7 @@ export function ScheduleView({
             className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
             <option value="all">Tous les clubs</option>
-            {db.clubs.map((c) => (
+            {availableClubs.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
               </option>
@@ -525,7 +527,7 @@ export function ScheduleView({
                 aria-label="Choisir un adhérent à inscrire"
                 className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               >
-                {db.members.map((m) => (
+                {availableMembers.map((m) => (
                   <option key={m.id} value={m.id}>
                     {m.fullName} ({m.memberCode})
                   </option>
@@ -633,7 +635,7 @@ export function ScheduleView({
                 onChange={(e) => setClubId(e.target.value)}
                 className="field-select disabled:opacity-70"
               >
-                {db.clubs
+                {availableClubs
                   .filter((c) => !scopedClubId || c.id === scopedClubId)
                   .map((c) => (
                     <option key={c.id} value={c.id}>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Calendar, CheckCircle2, MapPin } from 'lucide-react';
 import type { CourtReservation, Member, PulseClubDatabase } from '../../types/pulseclub';
-import { useSyncClubId } from '../../hooks/useSyncClubId';
+import { useMergedClubs, useSyncClubId } from '../../hooks/useSyncClubId';
 
 interface FloorSpace {
   id: string;
@@ -35,8 +35,9 @@ export function CourtMapPanel({
   onToggleReservation,
 }: CourtMapPanelProps) {
   const me = activeMember || db.members[0];
-  const [clubId, setClubId] = useState(me?.clubId || db.clubs[0]?.id || '');
-  useSyncClubId(db.clubs, clubId, setClubId, me?.clubId);
+  const { clubs: availableClubs } = useMergedClubs(db.clubs);
+  const [clubId, setClubId] = useState(me?.clubId || availableClubs[0]?.id || '');
+  useSyncClubId(availableClubs, clubId, setClubId, me?.clubId);
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [hourSlot, setHourSlot] = useState('18:00');
 
@@ -55,7 +56,7 @@ export function CourtMapPanel({
             onChange={(e) => setClubId(e.target.value)}
             className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-[#073E46] outline-none focus:border-[#073E46]"
           >
-            {db.clubs.map((c) => (
+            {availableClubs.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
               </option>

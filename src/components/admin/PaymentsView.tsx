@@ -13,6 +13,7 @@ import { formatCurrency, formatDateTime } from '../../utils/logic';
 import { EASE_SMOOTH, Modal, QrBadge } from '../shared/UiPrimitives';
 import { PulseClubLogo } from '../shared/PulseClubLogo';
 import { THEME_ASSETS } from '../../data/themeAssets';
+import { useMergedClubs, useMergedMembers } from '../../hooks/useSyncClubId';
 
 export function PaymentsView({
   db,
@@ -37,10 +38,12 @@ export function PaymentsView({
   const [initialAmount, setInitialAmount] = useState('10000');
   const [rechargeAmount, setRechargeAmount] = useState('5000');
 
+  const { clubs: availableClubs } = useMergedClubs(db.clubs);
+  const { members: availableMembers } = useMergedMembers(db.members);
   const currency = db.settings.currency;
   const clubMap = useMemo(
-    () => Object.fromEntries(db.clubs.map((c) => [c.id, c.name])),
-    [db.clubs]
+    () => Object.fromEntries(availableClubs.map((c) => [c.id, c.name])),
+    [availableClubs]
   );
 
   const cashTotal = db.payments
@@ -345,13 +348,13 @@ export function PaymentsView({
               value={linkMemberId}
               onChange={(e) => {
                 setLinkMemberId(e.target.value);
-                const m = db.members.find((x) => x.id === e.target.value);
+                const m = availableMembers.find((x) => x.id === e.target.value);
                 if (m) setHolderName(m.fullName);
               }}
               className="field-select"
             >
               <option value="">Porteur libre / visiteur</option>
-              {db.members.map((m) => (
+              {availableMembers.map((m) => (
                 <option key={m.id} value={m.id}>
                   {m.fullName} ({m.memberCode})
                 </option>

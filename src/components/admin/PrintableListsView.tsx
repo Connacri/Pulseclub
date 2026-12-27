@@ -32,6 +32,7 @@ import { fetchRoleProfiles } from '../../lib/firestoreSync';
 import { QrBadge } from '../shared/UiPrimitives';
 
 import { useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
+import { useMergedClubs } from '../../hooks/useSyncClubId';
 type ListKind =
   | 'members'
   | 'attendance'
@@ -140,11 +141,12 @@ export function PrintableListsView({
     );
   };
 
+  const { clubs: availableClubs } = useMergedClubs(db.clubs);
   const clubMap = useMemo(
-    () => Object.fromEntries(db.clubs.map((c) => [c.id, c.name])),
-    [db.clubs]
+    () => Object.fromEntries(availableClubs.map((c) => [c.id, c.name])),
+    [availableClubs]
   );
-  const selectedClub = db.clubs.find((c) => c.id === effectiveClubId);
+  const selectedClub = availableClubs.find((c) => c.id === effectiveClubId);
   const activeDef = LIST_DEFS.find((d) => d.id === kind)!;
   const todayIso = new Date().toISOString().slice(0, 10);
 
@@ -515,7 +517,7 @@ export function PrintableListsView({
             ) : (
               <>
                 <option value="all">Tous les clubs</option>
-                {db.clubs.map((c) => (
+                {availableClubs.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.name}
                   </option>

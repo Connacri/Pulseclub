@@ -7885,54 +7885,44 @@ export default function App() {
 
   const organizedDrawerGroups = groupDrawerNavItems(activeNav);
 
-  const renderFounderRolePreviewCard = (compact = false) => {
+  const renderFounderRolePreviewCard = (_compact = false) => {
     if (!isPrimaryAdmin) return null;
     return (
-      <div
-        className={`rounded-2xl border border-amber-300/80 bg-amber-50/90 dark:border-amber-400/35 dark:bg-amber-950/35 ${
-          compact ? 'p-2.5' : 'p-2.5'
-        } space-y-2`}
-      >
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-950 dark:text-amber-200">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-amber-700 dark:text-amber-300" />
-            <span>Aperçu rôle (Fondateur)</span>
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              closeAdDetail();
-              setMode('admin');
-              setAdminView('feature_visibility');
-              setMobileMenuOpen(false);
-            }}
-            title="Ouvrir le panel Onglets & Features"
-            className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold text-petrol-900 border border-amber-300/70 hover:bg-petrol-900 hover:text-white transition-colors cursor-pointer dark:bg-white/10 dark:text-amber-100 dark:border-amber-400/30"
-          >
-            <SlidersHorizontal className="h-2.5 w-2.5 shrink-0" />
-            <span>Features</span>
-          </button>
-        </div>
-        <div className="grid grid-cols-3 gap-1">
-          {FOUNDER_PREVIEW_ROLES.map((entry) => {
-            const active = mode === entry.role;
-            return (
-              <button
-                key={entry.role}
-                type="button"
-                aria-pressed={active}
-                onClick={() => handleRoleSwitch(entry.role)}
-                className={`min-h-[28px] rounded-lg px-1.5 text-[10px] font-bold transition-colors cursor-pointer truncate ${
-                  active
-                    ? 'bg-petrol-950 text-apricot-300 shadow-xs'
-                    : 'bg-white/85 text-petrol-900 border border-amber-200 hover:bg-petrol-800 hover:text-white dark:bg-white/8 dark:text-slate-100 dark:border-white/10'
-                }`}
-              >
-                {entry.shortLabel}
-              </button>
-            );
-          })}
-        </div>
+      <div className="flex items-center gap-1.5 rounded-xl border border-petrol-900/10 bg-petrol-50/70 px-2 py-1 dark:border-white/10 dark:bg-white/5">
+        <ShieldCheck
+          className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400"
+          aria-hidden="true"
+        />
+        <select
+          aria-label="Aperçu rôle"
+          value={mode}
+          onChange={(e) => handleRoleSwitch(e.target.value as AppRole)}
+          className="min-w-0 flex-1 bg-transparent py-0.5 text-[11px] font-bold text-petrol-950 focus:outline-none cursor-pointer dark:text-white"
+        >
+          {FOUNDER_PREVIEW_ROLES.map((entry) => (
+            <option
+              key={entry.role}
+              value={entry.role}
+              className="bg-white text-petrol-950 dark:bg-[#073e46] dark:text-white"
+            >
+              {entry.shortLabel}
+            </option>
+          ))}
+        </select>
+        <button
+          type="button"
+          onClick={() => {
+            closeAdDetail();
+            setMode('admin');
+            setAdminView('feature_visibility');
+            setMobileMenuOpen(false);
+          }}
+          title="Ouvrir le panel Onglets & Features"
+          aria-label="Ouvrir le panel Onglets & Features"
+          className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-petrol-700 hover:bg-petrol-900/10 hover:text-petrol-950 transition-colors cursor-pointer dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+        >
+          <SlidersHorizontal className="h-3.5 w-3.5" />
+        </button>
       </div>
     );
   };

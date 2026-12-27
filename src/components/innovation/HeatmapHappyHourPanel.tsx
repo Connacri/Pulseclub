@@ -3,7 +3,7 @@ import { Flame, Percent, Sparkles, TrendingUp, Zap } from 'lucide-react';
 import type { HappyHourConfig, PulseClubDatabase } from '../../types/pulseclub';
 import { computeWeeklyHeatmap } from '../../utils/innovationInsights';
 import { formatCurrency } from '../../utils/logic';
-import { useSyncClubId } from '../../hooks/useSyncClubId';
+import { useMergedClubs, useSyncClubId } from '../../hooks/useSyncClubId';
 
 interface HeatmapHappyHourPanelProps {
   db: PulseClubDatabase;
@@ -16,8 +16,9 @@ export function HeatmapHappyHourPanel({
   canEditHappyHour,
   onUpdateHappyHour,
 }: HeatmapHappyHourPanelProps) {
-  const [selectedClubId, setSelectedClubId] = useState(db.clubs[0]?.id || '');
-  useSyncClubId(db.clubs, selectedClubId, setSelectedClubId);
+  const { clubs: availableClubs } = useMergedClubs(db.clubs);
+  const [selectedClubId, setSelectedClubId] = useState(availableClubs[0]?.id || '');
+  useSyncClubId(availableClubs, selectedClubId, setSelectedClubId);
   const currentCfg: HappyHourConfig = db.happyHourConfig || {
     enabled: true,
     discountPercent: 20,
@@ -60,7 +61,7 @@ export function HeatmapHappyHourPanel({
             onChange={(e) => setSelectedClubId(e.target.value)}
             className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-[#073E46] outline-none focus:border-[#073E46]"
           >
-            {db.clubs.map((c) => (
+            {availableClubs.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
               </option>

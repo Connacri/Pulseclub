@@ -4296,3 +4296,198 @@ export function subscribeFeatureVisibility(
     }
   );
 }
+
+/**
+ * Fetches persisted coach profiles accessible to the current user (public coaches,
+ * user-owned coach profiles, and coach entries from role_profiles).
+ * Strictly respects Firestore security rules.
+ */
+export async function fetchAccessibleCoaches(
+  user: User | null,
+  isAdmin: boolean,
+  maxCount = 80
+): Promise<CoachProfile[]> {
+  const safeMax = Math.max(1, Math.min(100, Math.round(maxCount)));
+  const byId = new Map<string, CoachProfile>();
+  const mapCoachDoc = (id: string, data: Record<string, unknown>): CoachProfile => ({
+    id,
+    ownerUid: typeof data.ownerUid === 'string' ? data.ownerUid : undefined,
+    name: clampString(typeof data.name === 'string' ? data.name : 'Coach', 120, 'Coach'),
+    email: typeof data.email === 'string' ? data.email : '',
+    phone: typeof data.phone === 'string' ? data.phone : '',
+    primaryClubId: typeof data.primaryClubId === 'string' ? data.primaryClubId : 'independent',
+    clubIds: Array.isArray(data.clubIds) ? (data.clubIds as string[]) : undefined,
+    specialties: Array.isArray(data.specialties)
+      ? (data.specialties as Discipline[])
+      : [],
+    weeklyHoursTarget:
+      typeof data.weeklyHoursTarget === 'number' && Number.isFinite(data.weeklyHoursTarget)
+        ? data.weeklyHoursTarget
+        : 16,
+    worksOnHolidays: Boolean(data.worksOnHolidays),
+    isPublic: data.isPublic !== false,
+    bio: typeof data.bio === 'string' ? data.bio : undefined,
+    city: typeof data.city === 'string' ? data.city : undefined,
+    address: typeof data.address === 'string' ? data.address : undefined,
+    serviceZone: typeof data.serviceZone === 'string' ? data.serviceZone : undefined,
+    lat: typeof data.lat === 'number' ? data.lat : undefined,
+    lng: typeof data.lng === 'number' ? data.lng : undefined,
+  });
+
+  try {
+    const coachQuery =
+      user && isAdmin
+        ? query(collection(firestoreDb, 'coaches'), limit(safeMax))
+        : query(
+            collection(firestoreDb, 'coaches'),
+            where('isPublic', '==', true),
+            limit(safeMax)
+          );
+    const snap = await getDocs(coachQuery);
+    snap.docs.forEach((d) =>
+      byId.set(d.id, mapCoachDoc(d.id, d.data() as Record<string, unknown>))
+    );
+  } catch {
+    // Keep going to try own coaches and role_profiles fallback.
+  }
+
+  if (user && !isAdmin) {
+    try {
+      const ownSnap = await getDocs(
+        query(
+          collection(firestoreDb, 'coaches'),
+          where('ownerUid', '==', sanitizeId(user.uid)),
+          limit(25)
+        )
+      );
+      ownSnap.docs.forEach((d) =>
+        byId.set(d.id, mapCoachDoc(d.id, d.data() as Record<string, unknown>))
+      );
+    } catch {
+      // ignore
+    }
+  }
+
+  try {
+    const rpQuery =
+      user && isAdmin
+        ? query(collection(firestoreDb, 'role_profiles'), where('role', '==', 'coach'), limit(safeMax))
+        : query(
+            collection(firestoreDb, 'role_profiles'),
+            where('isPublic', '==', true),
+            limit(safeMax)
+          );
+    const rpSnap = await getDocs(rpQuery);
+    rpSnap.docs.forEach((d) => {
+      const data = d.data() as Record<string, unknown>;
+      if (data.role !== 'coach') return;
+      if (!byId.has(d.id)) {
+        const displayName = clampString(
+          typeof data.displayName === 'string' ? data.displayName : 'Coach',
+          120,
+          'Coach'
+        );
+        const alreadyNamed = Array.from(byId.values()).some(
+          (c) => c.name.trim().toLowerCase() === displayName.trim().toLowerCase()
+        );
+        if (!alreadyNamed) {
+          byId.set(d.id, {
+            id: d.id,
+            ownerUid: typeof data.ownerUid === 'string' ? data.ownerUid : undefined,
+            name: displayName,
+            email: '',
+            phone: '',
+            primaryClubId: typeof data.clubId === 'string' ? data.clubId : 'independent',
+            specialties: mergeUniqueDisciplines(data.disciplines, data.specialties),
+            weeklyHoursTarget:
+              typeof data.weeklyHoursTarget === 'number' ? data.weeklyHoursTarget : 16,
+            worksOnHolidays: false,
+            isPublic: data.isPublic !== false,
+            bio: typeof data.bio === 'string' ? data.bio : undefined,
+            city: typeof data.city === 'string' ? data.city : undefined,
+          });
+        }
+      }
+    });
+  } catch {
+    // ignore if unauthenticated or restricted
+  }
+
+  return Array.from(byId.values());
+}
+
+/**
+ * Fetches persisted members accessible to the current user (admin sees all,
+ * signed-in users see their own). Strictly respects Firestore security rules.
+ */
+export async function fetchAccessibleMembers(
+  user: User | null,
+  isAdmin: boolean,
+  maxCount = 120
+): Promise<Member[]> {
+  if (!user) return [];
+  const safeMax = Math.max(1, Math.min(200, Math.round(maxCount)));
+  const mapMemberDoc = (id: string, data: Record<string, unknown>): Member => ({
+    id,
+    ownerUid: typeof data.ownerUid === 'string' ? data.ownerUid : undefined,
+    memberCode: typeof data.memberCode === 'string' ? data.memberCode : id.slice(0, 8).toUpperCase(),
+    fullName: clampString(
+      typeof data.fullName === 'string'
+        ? data.fullName
+        : typeof data.displayName === 'string'
+        ? data.displayName
+        : 'Adhérent',
+      120,
+      'Adhérent'
+    ),
+    email: typeof data.email === 'string' ? data.email : '',
+    phone: typeof data.phone === 'string' ? data.phone : '',
+    emergencyContact: typeof data.emergencyContact === 'string' ? data.emergencyContact : '',
+    clubId: typeof data.clubId === 'string' ? data.clubId : '',
+    clubIds: Array.isArray(data.clubIds) ? (data.clubIds as string[]) : undefined,
+    personalCoachId:
+      typeof data.personalCoachId === 'string' ? data.personalCoachId : undefined,
+    disciplines: mergeUniqueDisciplines(data.disciplines),
+    planType: (data.planType as MembershipPlanType) || 'mensuel',
+    startDate: typeof data.startDate === 'string' ? data.startDate : new Date().toISOString().slice(0, 10),
+    endDate: typeof data.endDate === 'string' ? data.endDate : new Date().toISOString().slice(0, 10),
+    status: (data.status as Member['status']) || 'actif',
+    prepaidCardId: typeof data.prepaidCardId === 'string' ? data.prepaidCardId : undefined,
+    performanceScore:
+      typeof data.performanceScore === 'number' && Number.isFinite(data.performanceScore)
+        ? data.performanceScore
+        : 0,
+    sessionsGoalPerWeek:
+      typeof data.sessionsGoalPerWeek === 'number' && Number.isFinite(data.sessionsGoalPerWeek)
+        ? data.sessionsGoalPerWeek
+        : 2,
+    age: typeof data.age === 'number' ? data.age : undefined,
+    gender: data.gender === 'homme' || data.gender === 'femme' ? data.gender : undefined,
+    createdAt:
+      typeof data.createdAt === 'string'
+        ? data.createdAt
+        : typeof (data.createdAt as { toDate?: () => Date } | undefined)?.toDate === 'function'
+        ? (data.createdAt as { toDate: () => Date }).toDate().toISOString()
+        : new Date().toISOString(),
+  });
+
+  const byId = new Map<string, Member>();
+  try {
+    const q = isAdmin
+      ? query(collection(firestoreDb, 'members'), limit(safeMax))
+      : query(
+          collection(firestoreDb, 'members'),
+          where('ownerUid', '==', sanitizeId(user.uid)),
+          limit(50)
+        );
+    const snap = await getDocs(q);
+    snap.docs.forEach((d) =>
+      byId.set(d.id, mapMemberDoc(d.id, d.data() as Record<string, unknown>))
+    );
+  } catch {
+    // Fallback to local db.members when restricted or offline.
+  }
+
+  return Array.from(byId.values());
+}
+
