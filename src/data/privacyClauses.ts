@@ -75,6 +75,74 @@ export const PRIVACY_CLAUSES: PrivacyClause[] = [
   },
 ];
 
+export interface AlgerianLawReference {
+  id: 'dataProtection' | 'sports' | 'insurance' | 'ecommerce' | 'consumer' | 'cybercrime';
+  code: string;
+  date: string;
+  title: string;
+  summary: string;
+  detail: string;
+  authority?: string;
+}
+
+export const ALGERIAN_LAWS: AlgerianLawReference[] = [
+  {
+    id: 'dataProtection',
+    code: 'Loi n° 18-07 & n° 25-11',
+    date: '10 juin 2018 · modifiée le 24 juillet 2025',
+    title: 'Protection des personnes physiques dans le traitement des données à caractère personnel',
+    summary: 'Consentement exprès, sécurité, DPD/DPO, registre des traitements et droits d’accès, de rectification et d’effacement.',
+    detail:
+      'La loi n° 18-07 du 10 juin 2018, modifiée et complétée par la loi n° 25-11 du 24 juillet 2025, encadre la collecte, le stockage et le transfert des données personnelles en Algérie. Elle impose le consentement exprès de l’utilisateur, la désignation d’un délégué à la protection des données (DPD), la tenue d’un registre et d’un journal automatisé des opérations, ainsi que l’autorisation préalable de l’ANPDP pour tout transfert transfrontalier ou traitement sensible.',
+    authority: 'ANPDP',
+  },
+  {
+    id: 'sports',
+    code: 'Loi n° 13-05 & Ord. n° 23-01',
+    date: '23 juillet 2013 · modifiée en 2023',
+    title: 'Organisation et développement des activités physiques et sportives',
+    summary: 'Cadre légal des clubs sportifs, aptitude médicale, sécurité des infrastructures et lutte contre le dopage.',
+    detail:
+      'Régissant les clubs et structures sportives en Algérie, ce texte fixe les obligations d’encadrement qualifié, de prévention et de lutte contre la violence dans les enceintes sportives, d’exigence du certificat médical d’aptitude sportive ainsi que de respect des règles antidopage.',
+  },
+  {
+    id: 'insurance',
+    code: 'Ordonnance n° 95-07',
+    date: '25 janvier 1995 · modifiée et complétée',
+    title: 'Législation relative aux assurances',
+    summary: 'Couverture responsabilité civile obligatoire et assurances accidents corporels pour la pratique sportive.',
+    detail:
+      'Texte fondamental des assurances en Algérie, encadrant les contrats de responsabilité civile et d’assurances de personnes souscrits pour les adhérents. Seules les informations strictement nécessaires à l’émission de la police et à la gestion d’un sinistre sont transmises à la compagnie d’assurance agréée.',
+  },
+  {
+    id: 'ecommerce',
+    code: 'Loi n° 18-05',
+    date: '10 mai 2018',
+    title: 'Commerce électronique',
+    summary: 'Transparence des offres, facturation électronique, réservations en ligne sécurisées et protection de l’e-consommateur.',
+    detail:
+      'Encadre les transactions et réservations de services en ligne en Algérie. PulseClub respecte les obligations d’information claire sur les prix en DZD, les conditions générales, la preuve de paiement/facturation et la sécurisation des échanges électroniques.',
+  },
+  {
+    id: 'consumer',
+    code: 'Loi n° 09-03',
+    date: '25 février 2009',
+    title: 'Protection du consommateur et répression des fraudes',
+    summary: 'Qualité, hygiène, sécurité des équipements et information loyale sur les tarifs et conditions d’annulation.',
+    detail:
+      'Garantit la conformité des prestations sportives, le respect des normes d’hygiène et de sécurité dans les salles, ainsi qu’une communication transparente et loyale envers les adhérents et visiteurs.',
+  },
+  {
+    id: 'cybercrime',
+    code: 'Loi n° 09-04',
+    date: '5 août 2009',
+    title: 'Prévention et lutte contre les infractions liées aux TIC',
+    summary: 'Protection contre les accès non autorisés, intégrité des données et journalisation de sécurité.',
+    detail:
+      'Fixe les règles particulières de prévention et de répression des atteintes aux systèmes automatisés de traitement de données. Les accès aux dossiers sensibles et aux justificatifs sur PulseClub sont contrôlés par rôle et journalisés.',
+  },
+];
+
 export const DOC_SLOTS = [
   {
     kind: 'identite' as const,

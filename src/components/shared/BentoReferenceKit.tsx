@@ -666,19 +666,21 @@ export function AllocationRingCard({
               strokeWidth="9"
               className="text-petrol-100 dark:text-white/10"
             />
-            <motion.circle
-              cx="56"
-              cy="56"
-              r={radius}
-              fill="none"
-              stroke={`url(#${gradId})`}
-              strokeWidth="9"
-              strokeLinecap="round"
-              strokeDasharray={circumference}
-              initial={{ strokeDashoffset: circumference }}
-              animate={{ strokeDashoffset: dashOffset }}
-              transition={{ duration: 0.75, ease: EASE_SMOOTH }}
-            />
+            {clamped > 0 && (
+              <motion.circle
+                cx="56"
+                cy="56"
+                r={radius}
+                fill="none"
+                stroke={`url(#${gradId})`}
+                strokeWidth="9"
+                strokeLinecap="round"
+                strokeDasharray={circumference}
+                initial={{ strokeDashoffset: circumference }}
+                animate={{ strokeDashoffset: dashOffset }}
+                transition={{ duration: 0.75, ease: EASE_SMOOTH }}
+              />
+            )}
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
             <span className="font-display text-base sm:text-lg font-extrabold text-petrol-950 dark:text-white tabular-nums leading-tight">
@@ -696,7 +698,8 @@ export function AllocationRingCard({
           const AllocIcon = alloc.icon;
           const r = 16;
           const c = 2 * Math.PI * r;
-          const off = c - (Math.max(5, Math.min(100, alloc.percent)) / 100) * c;
+          const allocClamped = Math.max(0, Math.min(100, alloc.percent));
+          const off = c - (allocClamped / 100) * c;
           const Tag = alloc.onClick ? 'button' : 'div';
           return (
             <Tag
@@ -709,17 +712,19 @@ export function AllocationRingCard({
               <span className="relative flex h-9 w-9 items-center justify-center shrink-0">
                 <svg viewBox="0 0 40 40" className="h-full w-full -rotate-90" aria-hidden="true">
                   <circle cx="20" cy="20" r={r} fill="none" stroke="currentColor" strokeWidth="3" className="text-petrol-100 dark:text-white/10" />
-                  <circle
-                    cx="20"
-                    cy="20"
-                    r={r}
-                    fill="none"
-                    stroke="#f88324"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeDasharray={c}
-                    strokeDashoffset={off}
-                  />
+                  {allocClamped > 0 && (
+                    <circle
+                      cx="20"
+                      cy="20"
+                      r={r}
+                      fill="none"
+                      stroke="#f88324"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeDasharray={c}
+                      strokeDashoffset={off}
+                    />
+                  )}
                 </svg>
                 <AllocIcon className="absolute h-3.5 w-3.5 text-petrol-900 dark:text-apricot-300" />
               </span>
@@ -1097,32 +1102,36 @@ export function EfficiencySparklineCard({
   peakLabel: string;
   points: number[];
 }) {
-  const safePts = points.length >= 2 ? points : [20, 45, 38, 72, 60];
-  const max = Math.max(...safePts, 1);
-  const min = Math.min(...safePts, 0);
+  const safePts = points;
+  const hasData = safePts.length >= 2 && safePts.some((v) => Number.isFinite(v) && v > 0);
+  const max = hasData ? Math.max(...safePts, 1) : 1;
+  const min = hasData ? Math.min(...safePts, 0) : 0;
   const span = Math.max(1, max - min);
   const width = 220;
   const height = 100;
-  const coords = safePts.map((val, idx) => {
-    const x = (idx / (safePts.length - 1)) * width;
-    const y = height - 16 - ((val - min) / span) * (height - 38);
-    return { x, y };
-  });
+  const coords = hasData
+    ? safePts.map((val, idx) => {
+        const x = (idx / (safePts.length - 1)) * width;
+        const y = height - 16 - ((val - min) / span) * (height - 38);
+        return { x, y };
+      })
+    : [];
 
-  const linePath = coords
-    .map((pt, idx) => {
-      if (idx === 0) return `M ${pt.x} ${pt.y}`;
-      const prev = coords[idx - 1];
-      const cx = (prev.x + pt.x) / 2;
-      return `C ${cx} ${prev.y}, ${cx} ${pt.y}, ${pt.x} ${pt.y}`;
-    })
-    .join(' ');
-  const areaPath = `${linePath} L ${width} ${height} L 0 ${height} Z`;
-  const peakIdx = safePts.reduce(
-    (best, val, idx) => (val >= safePts[best] ? idx : best),
-    0
-  );
-  const peakCoord = coords[peakIdx];
+  const linePath = hasData
+    ? coords
+        .map((pt, idx) => {
+          if (idx === 0) return `M ${pt.x} ${pt.y}`;
+          const prev = coords[idx - 1];
+          const cx = (prev.x + pt.x) / 2;
+          return `C ${cx} ${prev.y}, ${cx} ${pt.y}, ${pt.x} ${pt.y}`;
+        })
+        .join(' ')
+    : '';
+  const areaPath = hasData ? `${linePath} L ${width} ${height} L 0 ${height} Z` : '';
+  const peakIdx = hasData
+    ? safePts.reduce((best, val, idx) => (val >= safePts[best] ? idx : best), 0)
+    : 0;
+  const peakCoord = hasData ? coords[peakIdx] : null;
   const gradId = useId();
 
   return (
@@ -1137,28 +1146,34 @@ export function EfficiencySparklineCard({
         <p className="text-xs text-white/60 mt-0.5">{subtitle}</p>
       </div>
 
-      <div className="relative w-full">
-        <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-28 overflow-visible" aria-label={`${title} ${peakLabel}`}>
-          <defs>
-            <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#f88324" stopOpacity="0.38" />
-              <stop offset="100%" stopColor="#f88324" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path d={areaPath} fill={`url(#${gradId})`} />
-          <path d={linePath} fill="none" stroke="#f88324" strokeWidth="2.8" strokeLinecap="round" />
-          <circle cx={peakCoord.x} cy={peakCoord.y} r="5" fill="#062328" stroke="#e6d5b7" strokeWidth="2.5" />
-        </svg>
-        <span
-          style={{
-            left: `${Math.max(14, Math.min(86, (peakCoord.x / width) * 100))}%`,
-            top: `${Math.max(0, (peakCoord.y / height) * 100 - 28)}%`,
-          }}
-          className="absolute -translate-x-1/2 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-petrol-950 shadow-md tabular-nums whitespace-nowrap"
-        >
-          {peakLabel}
-        </span>
-      </div>
+      {hasData && peakCoord ? (
+        <div className="relative w-full">
+          <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-28 overflow-visible" aria-label={`${title} ${peakLabel}`}>
+            <defs>
+              <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#f88324" stopOpacity="0.38" />
+                <stop offset="100%" stopColor="#f88324" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path d={areaPath} fill={`url(#${gradId})`} />
+            <path d={linePath} fill="none" stroke="#f88324" strokeWidth="2.8" strokeLinecap="round" />
+            <circle cx={peakCoord.x} cy={peakCoord.y} r="5" fill="#062328" stroke="#e6d5b7" strokeWidth="2.5" />
+          </svg>
+          <span
+            style={{
+              left: `${Math.max(14, Math.min(86, (peakCoord.x / width) * 100))}%`,
+              top: `${Math.max(0, (peakCoord.y / height) * 100 - 28)}%`,
+            }}
+            className="absolute -translate-x-1/2 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-petrol-950 shadow-md tabular-nums whitespace-nowrap"
+          >
+            {peakLabel}
+          </span>
+        </div>
+      ) : (
+        <div className="flex h-20 w-full items-center justify-center rounded-2xl border border-dashed border-white/15">
+          <span className="text-xs font-medium text-white/50">Aucune donnée</span>
+        </div>
+      )}
     </motion.div>
   );
 }

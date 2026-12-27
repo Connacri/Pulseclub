@@ -37,27 +37,32 @@ export function LiquidAreaKpiCard({
   const [hidden, setHidden] = useState(false);
   const gradId = useId();
   const active = series.find((s) => s.id === activeId) || series[0];
-  const pts = active.points.length >= 2 ? active.points : [12, 18, 16, 28, 32, 42, 48];
-  const min = Math.min(...pts);
-  const max = Math.max(...pts);
+  const pts = active.points;
+  const hasData = pts.length >= 2 && pts.some((v) => Number.isFinite(v) && v > 0);
+  const min = hasData ? Math.min(...pts) : 0;
+  const max = hasData ? Math.max(...pts) : 0;
   const span = Math.max(1, max - min);
   const W = 360;
   const H = 128;
 
-  const coords = pts.map((val, idx) => ({
-    x: (idx / (pts.length - 1)) * W,
-    y: H - 22 - ((val - min) / span) * (H - 42),
-  }));
+  const coords = hasData
+    ? pts.map((val, idx) => ({
+        x: (idx / (pts.length - 1)) * W,
+        y: H - 22 - ((val - min) / span) * (H - 42),
+      }))
+    : [];
 
-  const linePath = coords
-    .map((pt, i) => {
-      if (i === 0) return `M ${pt.x} ${pt.y}`;
-      const prev = coords[i - 1];
-      const cx = (prev.x + pt.x) / 2;
-      return `C ${cx} ${prev.y}, ${cx} ${pt.y}, ${pt.x} ${pt.y}`;
-    })
-    .join(' ');
-  const areaPath = `${linePath} L ${W} ${H} L 0 ${H} Z`;
+  const linePath = hasData
+    ? coords
+        .map((pt, i) => {
+          if (i === 0) return `M ${pt.x} ${pt.y}`;
+          const prev = coords[i - 1];
+          const cx = (prev.x + pt.x) / 2;
+          return `C ${cx} ${prev.y}, ${cx} ${pt.y}, ${pt.x} ${pt.y}`;
+        })
+        .join(' ')
+    : '';
+  const areaPath = hasData ? `${linePath} L ${W} ${H} L 0 ${H} Z` : '';
 
   return (
     <motion.div
@@ -106,30 +111,38 @@ export function LiquidAreaKpiCard({
       </div>
 
       <div className="relative mt-4 h-32 w-full">
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-full w-full block">
-          <defs>
-            <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#F88324" stopOpacity="0.52" />
-              <stop offset="65%" stopColor="#F88324" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="#062328" stopOpacity="0.02" />
-            </linearGradient>
-          </defs>
-          <path d={areaPath} fill={`url(#${gradId})`} />
-          <path
-            d={linePath}
-            fill="none"
-            stroke="#FA9D52"
-            strokeWidth="2.8"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-          />
-        </svg>
+        {hasData ? (
+          <>
+            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-full w-full block">
+              <defs>
+                <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#F88324" stopOpacity="0.52" />
+                  <stop offset="65%" stopColor="#F88324" stopOpacity="0.16" />
+                  <stop offset="100%" stopColor="#062328" stopOpacity="0.02" />
+                </linearGradient>
+              </defs>
+              <path d={areaPath} fill={`url(#${gradId})`} />
+              <path
+                d={linePath}
+                fill="none"
+                stroke="#FA9D52"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
 
-        {prefs.animatedBg && (
-          <div
-            aria-hidden="true"
-            className="pc-aura-animate pointer-events-none absolute -bottom-10 left-1/4 h-28 w-1/2 rounded-full bg-[#F88324]/22 blur-2xl"
-          />
+            {prefs.animatedBg && (
+              <div
+                aria-hidden="true"
+                className="pc-aura-animate pointer-events-none absolute -bottom-10 left-1/4 h-28 w-1/2 rounded-full bg-[#F88324]/22 blur-2xl"
+              />
+            )}
+          </>
+        ) : (
+          <div className="flex h-full w-full items-start justify-center pt-5">
+            <span className="text-xs font-medium text-[#E6D5B7]/45">Aucune donnée</span>
+          </div>
         )}
 
         {/* Segmented timeframe controls */}
@@ -178,26 +191,31 @@ export function HatchedSparkWidgetCard({
 }) {
   const hatchId = useId();
   const clipId = useId();
-  const pts = points.length >= 2 ? points : [22, 40, 28, 56, 48, 72, 62];
-  const max = Math.max(...pts, 1);
-  const min = Math.min(...pts, 0);
+  const pts = points;
+  const hasData = pts.length >= 2 && pts.some((v) => Number.isFinite(v) && v > 0);
+  const max = hasData ? Math.max(...pts, 1) : 1;
+  const min = hasData ? Math.min(...pts, 0) : 0;
   const span = Math.max(1, max - min);
   const W = 220;
   const H = 104;
-  const coords = pts.map((val, i) => ({
-    x: (i / (pts.length - 1)) * W,
-    y: H - 14 - ((val - min) / span) * (H - 30),
-  }));
-  const linePath = coords
-    .map((pt, i) => {
-      if (i === 0) return `M ${pt.x} ${pt.y}`;
-      const p = coords[i - 1];
-      const cx = (p.x + pt.x) / 2;
-      return `C ${cx} ${p.y}, ${cx} ${pt.y}, ${pt.x} ${pt.y}`;
-    })
-    .join(' ');
-  const areaPath = `${linePath} L ${W} ${H} L 0 ${H} Z`;
-  const focusPt = coords[Math.floor(coords.length * 0.45)];
+  const coords = hasData
+    ? pts.map((val, i) => ({
+        x: (i / (pts.length - 1)) * W,
+        y: H - 14 - ((val - min) / span) * (H - 30),
+      }))
+    : [];
+  const linePath = hasData
+    ? coords
+        .map((pt, i) => {
+          if (i === 0) return `M ${pt.x} ${pt.y}`;
+          const p = coords[i - 1];
+          const cx = (p.x + pt.x) / 2;
+          return `C ${cx} ${p.y}, ${cx} ${pt.y}, ${pt.x} ${pt.y}`;
+        })
+        .join(' ')
+    : '';
+  const areaPath = hasData ? `${linePath} L ${W} ${H} L 0 ${H} Z` : '';
+  const focusPt = hasData ? coords[Math.floor(coords.length * 0.45)] : null;
   const isDark = tone === 'dark';
   const Tag = onClick ? 'button' : 'div';
 
@@ -234,28 +252,34 @@ export function HatchedSparkWidgetCard({
         </span>
       </div>
 
-      <div className="relative -mx-4 sm:-mx-5 -mb-4 sm:-mb-5 mt-2 h-24 w-[calc(100%+2rem)] sm:w-[calc(100%+2.5rem)]">
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-full w-full block">
-          <defs>
-            <pattern id={hatchId} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
-              <line
-                x1="0"
-                y1="0"
-                x2="0"
-                y2="8"
-                stroke={isDark ? '#E6D5B7' : '#073E46'}
-                strokeOpacity={isDark ? '0.28' : '0.16'}
-                strokeWidth="2.2"
-              />
-            </pattern>
-            <clipPath id={clipId}>
-              <path d={areaPath} />
-            </clipPath>
-          </defs>
-          <rect width={W} height={H} fill={`url(#${hatchId})`} clipPath={`url(#${clipId})`} />
-          <path d={linePath} fill="none" stroke="#F88324" strokeWidth="3.2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-          <circle cx={focusPt.x} cy={focusPt.y} r="5.5" fill="#F88324" stroke="#E6D5B7" strokeWidth="2.5" />
-        </svg>
+      <div className="relative -mx-4 sm:-mx-5 -mb-4 sm:-mb-5 mt-2 h-24 w-[calc(100%+2rem)] sm:w-[calc(100%+2.5rem)] flex items-end justify-center">
+        {hasData && focusPt ? (
+          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-full w-full block">
+            <defs>
+              <pattern id={hatchId} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+                <line
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="8"
+                  stroke={isDark ? '#E6D5B7' : '#073E46'}
+                  strokeOpacity={isDark ? '0.28' : '0.16'}
+                  strokeWidth="2.2"
+                />
+              </pattern>
+              <clipPath id={clipId}>
+                <path d={areaPath} />
+              </clipPath>
+            </defs>
+            <rect width={W} height={H} fill={`url(#${hatchId})`} clipPath={`url(#${clipId})`} />
+            <path d={linePath} fill="none" stroke="#F88324" strokeWidth="3.2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            <circle cx={focusPt.x} cy={focusPt.y} r="5.5" fill="#F88324" stroke="#E6D5B7" strokeWidth="2.5" />
+          </svg>
+        ) : (
+          <span className={`pb-5 text-[11px] font-medium ${isDark ? 'text-[#E6D5B7]/45' : 'text-[#6A6D85]/70 dark:text-[#E6D5B7]/45'}`}>
+            Aucune donnée
+          </span>
+        )}
       </div>
     </Tag>
   );
@@ -673,22 +697,27 @@ export function PulseWaveMicroCard({
   onClick?: () => void;
 }) {
   const gradId = useId();
-  const pts = points && points.length >= 2 ? points : [30, 62, 36, 78, 42, 88, 52, 72];
+  const pts = points || [];
+  const hasData = pts.length >= 2 && pts.some((v) => Number.isFinite(v) && v > 0);
   const W = 180;
   const H = 64;
-  const coords = pts.map((val, i) => ({
-    x: (i / (pts.length - 1)) * W,
-    y: H - 10 - (Math.max(0, Math.min(100, val)) / 100) * (H - 18),
-  }));
-  const line = coords
-    .map((pt, i) => {
-      if (i === 0) return `M ${pt.x} ${pt.y}`;
-      const p = coords[i - 1];
-      const cx = (p.x + pt.x) / 2;
-      return `C ${cx} ${p.y}, ${cx} ${pt.y}, ${pt.x} ${pt.y}`;
-    })
-    .join(' ');
-  const area = `${line} L ${W} ${H} L 0 ${H} Z`;
+  const coords = hasData
+    ? pts.map((val, i) => ({
+        x: (i / (pts.length - 1)) * W,
+        y: H - 10 - (Math.max(0, Math.min(100, val)) / 100) * (H - 18),
+      }))
+    : [];
+  const line = hasData
+    ? coords
+        .map((pt, i) => {
+          if (i === 0) return `M ${pt.x} ${pt.y}`;
+          const p = coords[i - 1];
+          const cx = (p.x + pt.x) / 2;
+          return `C ${cx} ${p.y}, ${cx} ${pt.y}, ${pt.x} ${pt.y}`;
+        })
+        .join(' ')
+    : '';
+  const area = hasData ? `${line} L ${W} ${H} L 0 ${H} Z` : '';
   const Tag = onClick ? 'button' : 'div';
   return (
     <Tag
@@ -705,16 +734,24 @@ export function PulseWaveMicroCard({
           {unit}
         </p>
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="mt-2 h-16 w-full block">
-        <defs>
-          <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#F88324" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#F88324" stopOpacity="0.02" />
-          </linearGradient>
-        </defs>
-        <path d={area} fill={`url(#${gradId})`} />
-        <path d={line} fill="none" stroke="#F88324" strokeWidth="2.4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-      </svg>
+      {hasData ? (
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="mt-2 h-16 w-full block">
+          <defs>
+            <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#F88324" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#F88324" stopOpacity="0.02" />
+            </linearGradient>
+          </defs>
+          <path d={area} fill={`url(#${gradId})`} />
+          <path d={line} fill="none" stroke="#F88324" strokeWidth="2.4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        </svg>
+      ) : (
+        <div className="mt-2 flex h-12 w-full items-center justify-center px-4 pb-2">
+          <span className="text-[11px] font-medium text-[#6A6D85]/70 dark:text-[#E6D5B7]/45">
+            Aucune donnée
+          </span>
+        </div>
+      )}
     </Tag>
   );
 }

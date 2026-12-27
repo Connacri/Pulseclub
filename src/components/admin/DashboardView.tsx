@@ -135,8 +135,21 @@ export function DashboardView({
 
   const sparklinePoints = useMemo(() => {
     const vals = (metrics.monthlyTrend || []).map((p) => Number(p.revenus || 0));
-    return vals.length >= 2 ? vals : [0, 0, 0, 0, 0, 0];
+    return vals.length >= 2 && vals.some((v) => v > 0) ? vals : [];
   }, [metrics.monthlyTrend]);
+
+  const hasRevenueTrend = useMemo(
+    () => (metrics.monthlyTrend || []).some((p) => Number(p.revenus || 0) > 0),
+    [metrics.monthlyTrend]
+  );
+
+  const hasClubRevenue = useMemo(
+    () =>
+      (metrics.revenueByClub || []).some(
+        (c) => Number(c.cash || 0) > 0 || Number(c.prepaid || 0) > 0
+      ),
+    [metrics.revenueByClub]
+  );
 
   const peakRevenue = useMemo(
     () => Math.max(...sparklinePoints, 0),
@@ -534,7 +547,7 @@ export function DashboardView({
             value={formatCurrency(metrics.totalPrepaidFloat, currency)}
             subValue={`${db.prepaidCards.filter((c) => c.status === 'active').length} cartes actives`}
             trendLabel={`${metrics.attendanceRate}% présence`}
-            ringPercent={prepaidPct || 50}
+            ringPercent={prepaidPct}
             ringValue={formatCurrency(metrics.totalRevenue, currency).replace(/\s*DZD|\s*EUR/, '')}
             ringCaption="Total"
             allocations={[
@@ -702,42 +715,50 @@ export function DashboardView({
             </span>
           </div>
           <div className="h-64 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={metrics.monthlyTrend} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="pulseTealGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#F88324" stopOpacity={0.32} />
-                    <stop offset="95%" stopColor="#F88324" stopOpacity={0.02} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                <XAxis dataKey="month" stroke={axisColor} fontSize={12} tickLine={false} axisLine={false} />
-                <YAxis
-                  width={48}
-                  stroke={axisColor}
-                  fontSize={12}
-                  tickLine={false}
-                  axisLine={false}
-                  tickFormatter={(v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : `${v}`)}
-                />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: tooltipBg,
-                    borderColor: tooltipBorder,
-                    borderRadius: '16px',
-                    fontSize: '12px',
-                  }}
-                  formatter={(value: unknown) => [formatCurrency(Number(value), currency), 'Revenus']}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="revenus"
-                  stroke="#F88324"
-                  strokeWidth={2.5}
-                  fill="url(#pulseTealGrad)"
-                />
-              </AreaChart>
-            </ResponsiveContainer>
+            {hasRevenueTrend ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={metrics.monthlyTrend} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="pulseTealGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#F88324" stopOpacity={0.32} />
+                      <stop offset="95%" stopColor="#F88324" stopOpacity={0.02} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                  <XAxis dataKey="month" stroke={axisColor} fontSize={12} tickLine={false} axisLine={false} />
+                  <YAxis
+                    width={48}
+                    stroke={axisColor}
+                    fontSize={12}
+                    tickLine={false}
+                    axisLine={false}
+                    tickFormatter={(v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : `${v}`)}
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: tooltipBg,
+                      borderColor: tooltipBorder,
+                      borderRadius: '16px',
+                      fontSize: '12px',
+                    }}
+                    formatter={(value: unknown) => [formatCurrency(Number(value), currency), 'Revenus']}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="revenus"
+                    stroke="#F88324"
+                    strokeWidth={2.5}
+                    fill="url(#pulseTealGrad)"
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="flex h-full w-full items-center justify-center rounded-2xl border border-dashed border-petrol-900/12 dark:border-white/12 px-4 text-center">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  Aucune donnée pour le moment
+                </p>
+              </div>
+            )}
           </div>
         </motion.div>
 
@@ -755,46 +776,56 @@ export function DashboardView({
               Comparaison espèces et cartes prépayées
             </p>
           </div>
-          <div className="h-64 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={metrics.revenueByClub} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                <XAxis dataKey="name" stroke={axisColor} fontSize={12} tickLine={false} axisLine={false} />
-                <YAxis
-                  width={48}
-                  stroke={axisColor}
-                  fontSize={12}
-                  tickLine={false}
-                  axisLine={false}
-                  tickFormatter={(v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : `${v}`)}
-                />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: tooltipBg,
-                    borderColor: tooltipBorder,
-                    borderRadius: '16px',
-                    fontSize: '12px',
-                  }}
-                  formatter={(value: unknown, name: unknown) => [
-                    formatCurrency(Number(value), currency),
-                    name === 'cash' ? 'Espèces' : 'Carte prépayée',
-                  ]}
-                />
-                <Bar dataKey="cash" name="cash" fill={dark ? '#8ed4d4' : '#073e46'} radius={[10, 10, 0, 0]} maxBarSize={32} />
-                <Bar dataKey="prepaid" name="prepaid" fill="#F88324" radius={[10, 10, 0, 0]} maxBarSize={32} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-          <div className="mt-3 flex items-center justify-center gap-6 text-xs text-slate-500 dark:text-slate-400">
-            <span className="inline-flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-petrol-800 dark:bg-petrol-300" />
-              Espèces
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-apricot-500" />
-              Carte prépayée
-            </span>
-          </div>
+          {hasClubRevenue ? (
+            <>
+              <div className="h-64 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={metrics.revenueByClub} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                    <XAxis dataKey="name" stroke={axisColor} fontSize={12} tickLine={false} axisLine={false} />
+                    <YAxis
+                      width={48}
+                      stroke={axisColor}
+                      fontSize={12}
+                      tickLine={false}
+                      axisLine={false}
+                      tickFormatter={(v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : `${v}`)}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: tooltipBg,
+                        borderColor: tooltipBorder,
+                        borderRadius: '16px',
+                        fontSize: '12px',
+                      }}
+                      formatter={(value: unknown, name: unknown) => [
+                        formatCurrency(Number(value), currency),
+                        name === 'cash' ? 'Espèces' : 'Carte prépayée',
+                      ]}
+                    />
+                    <Bar dataKey="cash" name="cash" fill={dark ? '#8ed4d4' : '#073e46'} radius={[10, 10, 0, 0]} maxBarSize={32} />
+                    <Bar dataKey="prepaid" name="prepaid" fill="#F88324" radius={[10, 10, 0, 0]} maxBarSize={32} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="mt-3 flex items-center justify-center gap-6 text-xs text-slate-500 dark:text-slate-400">
+                <span className="inline-flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-petrol-800 dark:bg-petrol-300" />
+                  Espèces
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-apricot-500" />
+                  Carte prépayée
+                </span>
+              </div>
+            </>
+          ) : (
+            <div className="flex h-64 w-full items-center justify-center rounded-2xl border border-dashed border-petrol-900/12 dark:border-white/12 px-4 text-center">
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                Aucune donnée pour le moment
+              </p>
+            </div>
+          )}
         </motion.div>
       </div>
 

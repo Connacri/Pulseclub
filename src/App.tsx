@@ -37,6 +37,7 @@ import {
   Printer,
   QrCode,
   RefreshCw,
+  Scale,
   Search,
   Settings,
   ShieldCheck,
@@ -187,7 +188,7 @@ import {
   resolveClubReviewStatus,
 } from './utils/membershipRequests';
 import { PrintableListsView } from './components/admin/PrintableListsView';
-import { PRIVACY_CLAUSES, buildDefaultEnrollments } from './data/privacyClauses';
+import { ALGERIAN_LAWS, PRIVACY_CLAUSES, buildDefaultEnrollments } from './data/privacyClauses';
 import { AD_FORBIDDEN_REASON, buildDefaultAds, canRoleCreateAds } from './data/adsConfig';
 import { getClubLogo, getCoachAvatar } from './utils/seasons';
 import { recordMatchResult } from './utils/tournaments';
@@ -10035,31 +10036,82 @@ export default function App() {
           open={privacyModalOpen}
           onClose={() => setPrivacyModalOpen(false)}
           title="Clauses de confidentialité & protection des données"
-          subtitle="Conformité Loi 18-07 · Accessible sur toute la plateforme PulseClub"
+          subtitle="Conformité lois algériennes · Loi 18-07 / 25-11 & ANPDP"
           maxWidth="max-w-2xl"
         >
-          <div className="space-y-3">
-            {PRIVACY_CLAUSES.map((clause) => (
-              <div
-                key={clause.id}
-                className="rounded-2xl border border-petrol-900/10 bg-petrol-50/50 p-4 dark:border-white/10 dark:bg-white/5 space-y-1"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-sm font-bold text-petrol-900 dark:text-white">
-                    {clause.title}
-                  </h3>
-                  <span className="rounded-full bg-apricot-100 px-2.5 py-0.5 text-[11px] font-bold text-[#B04F07] shrink-0">
-                    Obligatoire
-                  </span>
+          <div className="space-y-5">
+            <div className="space-y-3">
+              {PRIVACY_CLAUSES.map((clause) => (
+                <div
+                  key={clause.id}
+                  className="rounded-2xl border border-petrol-900/10 bg-petrol-50/50 p-4 dark:border-white/10 dark:bg-white/5 space-y-1"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="font-display text-sm font-bold text-petrol-900 dark:text-white leading-snug">
+                      {clause.title}
+                    </h3>
+                    <span className="rounded-full bg-apricot-100 px-2.5 py-0.5 text-[11px] font-bold text-[#B04F07] shrink-0">
+                      Obligatoire
+                    </span>
+                  </div>
+                  <p className="text-xs font-semibold text-petrol-700 dark:text-apricot-300">
+                    {clause.summary}
+                  </p>
+                  <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                    {clause.detail}
+                  </p>
                 </div>
-                <p className="text-xs font-semibold text-petrol-700 dark:text-apricot-300">
-                  {clause.summary}
-                </p>
-                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                  {clause.detail}
-                </p>
+              ))}
+            </div>
+
+            <div className="border-t border-petrol-900/10 pt-4 dark:border-white/10 space-y-3">
+              <div className="flex items-start gap-2.5">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-petrol-950/8 text-petrol-900 dark:bg-white/10 dark:text-apricot-300">
+                  <Scale className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="font-display text-sm font-extrabold text-petrol-950 dark:text-white">
+                    Cadre légal algérien applicable
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                    Textes officiels régissant les données personnelles, le sport, les assurances, le commerce en ligne et la cybersécurité en Algérie.
+                  </p>
+                </div>
               </div>
-            ))}
+
+              <div className="divide-y divide-petrol-900/10 rounded-2xl border border-petrol-900/10 bg-white/70 dark:divide-white/10 dark:border-white/10 dark:bg-white/4 overflow-hidden">
+                {ALGERIAN_LAWS.map((law) => (
+                  <details key={law.id} className="group p-3.5 sm:p-4">
+                    <summary className="flex items-start justify-between gap-3 cursor-pointer list-none">
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                          <span className="font-mono text-[11px] font-bold text-[#B04F07] dark:text-apricot-300">
+                            {law.code}
+                          </span>
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                            {law.date}
+                          </span>
+                        </div>
+                        <p className="text-xs sm:text-sm font-bold text-petrol-950 dark:text-white leading-snug">
+                          {law.title}
+                        </p>
+                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                          {law.summary}
+                        </p>
+                      </div>
+                      <ChevronDown className="mt-1 h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true" />
+                    </summary>
+                    <p className="mt-2.5 border-t border-petrol-900/8 pt-2.5 text-xs leading-relaxed text-slate-600 dark:border-white/8 dark:text-slate-300">
+                      {law.detail}
+                    </p>
+                  </details>
+                ))}
+              </div>
+
+              <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                Pour exercer vos droits d’accès, de rectification ou d’effacement, adressez une demande à la direction du club ou au délégué à la protection des données (DPD), sous le contrôle de l’Autorité Nationale de Protection des Données à Caractère Personnel (ANPDP).
+              </p>
+            </div>
           </div>
         </Modal>
 
