@@ -536,8 +536,8 @@ export function AuthModal({
                 )}
               </div>
               <p className="text-[11px] leading-relaxed opacity-90">
-                Votre brouillon est sauvegardé. Connectez-vous ou créez votre compte : vous reprendrez automatiquement votre parcours{' '}
-                {pendingProTrack === 'adherent' ? 'Adhérent' : pendingProTrack === 'club' ? 'Club' : 'Coach'}.
+                Connectez-vous ou créez votre compte : vous démarrerez (ou reprendrez) automatiquement votre parcours{' '}
+                {pendingProTrack === 'adherent' ? 'Adhérent' : pendingProTrack === 'club' ? 'Club' : 'Coach'}, puis votre demande sera envoyée aux personnes concernées sans mélanger vos rôles.
               </p>
             </div>
           )}

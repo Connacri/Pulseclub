@@ -189,38 +189,45 @@ export function ProOnboardingModal({
   useEffect(() => {
     if (!open) return;
     const store = loadProOnboardingStore();
-    const loadedAdherent: AdherentOnboardingDraft = store.adherent
+    const isDraftForCurrentUser = (draft?: { ownerUid?: string }) =>
+      Boolean(draft && (!draft.ownerUid || (user?.uid && draft.ownerUid === user.uid)));
+
+    const storedAdherent = isDraftForCurrentUser(store.adherent) ? store.adherent : undefined;
+    const storedClub = isDraftForCurrentUser(store.club) ? store.club : undefined;
+    const storedCoach = isDraftForCurrentUser(store.coach) ? store.coach : undefined;
+
+    const loadedAdherent: AdherentOnboardingDraft = storedAdherent
       ? {
           ...createEmptyAdherentDraft(user?.uid, {
             fullName: user?.displayName,
             photoUrl: user?.photoURL,
           }),
-          ...store.adherent,
-          ownerUid: store.adherent.ownerUid || user?.uid,
-          fullName: store.adherent.fullName || (user?.displayName || '').trim(),
-          photoUrl: store.adherent.photoUrl || (user?.photoURL || '').trim(),
+          ...storedAdherent,
+          ownerUid: storedAdherent.ownerUid || user?.uid,
+          fullName: storedAdherent.fullName || (user?.displayName || '').trim(),
+          photoUrl: storedAdherent.photoUrl || (user?.photoURL || '').trim(),
         }
       : createEmptyAdherentDraft(user?.uid, {
           fullName: user?.displayName,
           photoUrl: user?.photoURL,
         });
-    const loadedClub: ClubOnboardingDraft = store.club
+    const loadedClub: ClubOnboardingDraft = storedClub
       ? {
           ...createEmptyClubDraft(user?.uid),
-          ...store.club,
-          ownerUid: store.club.ownerUid || user?.uid,
+          ...storedClub,
+          ownerUid: storedClub.ownerUid || user?.uid,
         }
       : createEmptyClubDraft(user?.uid);
-    const loadedCoach: CoachOnboardingDraft = store.coach
+    const loadedCoach: CoachOnboardingDraft = storedCoach
       ? {
           ...createEmptyCoachDraft(user?.uid, {
             fullName: user?.displayName,
             photoUrl: user?.photoURL,
           }),
-          ...store.coach,
-          ownerUid: store.coach.ownerUid || user?.uid,
-          fullName: store.coach.fullName || (user?.displayName || '').trim(),
-          photoUrl: store.coach.photoUrl || (user?.photoURL || '').trim(),
+          ...storedCoach,
+          ownerUid: storedCoach.ownerUid || user?.uid,
+          fullName: storedCoach.fullName || (user?.displayName || '').trim(),
+          photoUrl: storedCoach.photoUrl || (user?.photoURL || '').trim(),
         }
       : createEmptyCoachDraft(user?.uid, {
           fullName: user?.displayName,
@@ -358,6 +365,11 @@ export function ProOnboardingModal({
   };
 
   const handleSelectTrack = (track: ProTrack) => {
+    if (!user) {
+      trackProOnboardingEvent('professional_type_selected', { track });
+      onRequireAuthForTrack(track);
+      return;
+    }
     setErrors({});
     setCustomDiscipline('');
     setActiveTrack(track);

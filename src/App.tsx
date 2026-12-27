@@ -526,6 +526,17 @@ export default function App() {
   const [membershipModalOpen, setMembershipModalOpen] = useState(false);
 
   const openProOnboarding = (track?: ProTrack | null) => {
+    if (!user) {
+      if (track) {
+        setPendingProTrackAfterAuth(track);
+        setPendingProTrackAfterAuthState(track);
+      } else {
+        setPendingProTrackAfterAuth(null);
+        setPendingProTrackAfterAuthState(null);
+      }
+      setAccountModalOpen(true);
+      return;
+    }
     setProOnboardingTrack(track ?? null);
     setProOnboardingOpen(true);
   };
@@ -7526,7 +7537,10 @@ export default function App() {
             onCloseAdDetail={closeAdDetail}
             onClickAd={handleClickAd}
             onReportAd={handleReportAd}
-            onRequestAuth={() => setAccountModalOpen(true)}
+            onRequestAuth={() => {
+              handleCancelPendingProTrack();
+              setAccountModalOpen(true);
+            }}
             onSaveLocalCatalogItem={handleSaveCatalogItem}
             onDeleteLocalCatalogItem={handleDeleteCatalogItem}
             onToast={pushToast}
