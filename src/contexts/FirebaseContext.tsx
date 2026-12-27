@@ -156,10 +156,19 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
     setAuthError(null);
     try {
       const cred = await signInWithPopup(auth, googleProvider);
+      const primary = isBootstrappedAdmin(cred.user);
+      if (primary) {
+        setIsPrimaryAdmin(true);
+        setIsAdmin(true);
+        setAdminResolved(true);
+        resolvedRoleUidRef.current = cred.user.uid;
+        setUserPreferredRole('admin');
+        setUserPreferredRoleResolved(true);
+      }
       const safeRole: AppRole = preferredRole === 'admin' ? 'visiteur' : preferredRole;
       const syncedRole = await syncUserProfileOnLogin(cred.user, safeRole);
-      const adminFlag = await checkIsAdmin(cred.user);
-      setIsPrimaryAdmin(isBootstrappedAdmin(cred.user));
+      const adminFlag = primary ? true : await checkIsAdmin(cred.user);
+      setIsPrimaryAdmin(primary);
       setIsAdmin(adminFlag);
       setAdminResolved(true);
       resolvedRoleUidRef.current = cred.user.uid;
@@ -182,10 +191,19 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
       setAuthError(null);
       try {
         const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+        const primary = isBootstrappedAdmin(cred.user);
+        if (primary) {
+          setIsPrimaryAdmin(true);
+          setIsAdmin(true);
+          setAdminResolved(true);
+          resolvedRoleUidRef.current = cred.user.uid;
+          setUserPreferredRole('admin');
+          setUserPreferredRoleResolved(true);
+        }
         const safeRole: AppRole = preferredRole === 'admin' ? 'visiteur' : preferredRole;
         const syncedRole = await syncUserProfileOnLogin(cred.user, safeRole);
-        const adminFlag = await checkIsAdmin(cred.user);
-        setIsPrimaryAdmin(isBootstrappedAdmin(cred.user));
+        const adminFlag = primary ? true : await checkIsAdmin(cred.user);
+        setIsPrimaryAdmin(primary);
         setIsAdmin(adminFlag);
         setAdminResolved(true);
         resolvedRoleUidRef.current = cred.user.uid;

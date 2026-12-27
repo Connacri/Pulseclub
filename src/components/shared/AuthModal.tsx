@@ -136,6 +136,7 @@ export function AuthModal({
     }
     const signed = await signInWithEmail(email, password, 'visiteur');
     if (signed) {
+      onClose();
       onToast(`Connecté en tant que ${signed.displayName || signed.email}.`, 'success');
       setPassword('');
     }
@@ -184,6 +185,7 @@ export function AuthModal({
           'success'
         );
       }
+      onClose();
       setPassword('');
       setConfirmPassword('');
     }

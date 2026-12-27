@@ -221,6 +221,7 @@ import {
   subscribeMembershipRequests,
   subscribePublicAds,
   fetchAccessibleClubs,
+  isBootstrappedAdmin,
   subscribePublicClubs,
   subscribePublicScheduleEvents,
   subscribePublicTournaments,
@@ -497,11 +498,13 @@ export default function App() {
   const { locale, setLocale, isRtl } = useI18n();
   const [accountModalOpen, setAccountModalOpen] = useState(false);
   const [db, setDb] = useState<PulseClubDatabase | null>(null);
+  const [dbScopeKey, setDbScopeKey] = useState<string | null>(null);
   const [mode, setMode] = useState<AppRole>('visiteur');
   const [adminView, setAdminView] = useState<WorkspaceView>('schedule');
   const lastPrivateViewRef = useRef<WorkspaceView>('schedule');
   const [clientView, setClientView] = useState<ClientView>('home');
   const autoRoleAppliedUidRef = useRef<string | null>(null);
+  const prevUserUidRef = useRef<string | null>(null);
   const recentlyCreatedClubIdsRef = useRef<Set<string>>(new Set());
   const [selectedClubId, setSelectedClubId] = useState<string>('all');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -546,7 +549,15 @@ export default function App() {
   }, [proDraftVersion, user?.uid]);
 
   useEffect(() => {
+    const nextUid = user?.uid ?? null;
+    const transitionedToSignedIn = prevUserUidRef.current === null && nextUid !== null;
+    prevUserUidRef.current = nextUid;
     if (!user) return;
+    if (transitionedToSignedIn) {
+      // Close auth bottom sheet immediately on login so the authenticated "Mon compte Cloud" sheet never flashes.
+      setAccountModalOpen(false);
+      setRoleAssistantOpen(false);
+    }
     const pending = consumePendingProTrackAfterAuth();
     if (pending) {
       setPendingProTrackAfterAuthState(null);
@@ -653,6 +664,7 @@ export default function App() {
       setPendingRequestCoachId(null);
       setSelectedClubId('all');
       setShowNewMemberModal(false);
+      setDbScopeKey(null);
       setDb(null);
     }
 
@@ -679,8 +691,14 @@ export default function App() {
         void saveLocalDatabase(hydrated, scopeKey);
       }
       setDb(hydrated);
-      // Never restore the hidden 'admin' role from local storage before Firebase confirms admin claims.
-      const initialRole = resolveEffectiveRole(hydrated.settings.activeRole, false);
+      setDbScopeKey(scopeKey);
+      // Respect confirmed Firebase/founder admin identity during hydration; never restore 'admin' from localStorage for non-admins.
+      const verifiedAdminForHydration = Boolean(
+        user && (isBootstrappedAdmin(user) || isPrimaryAdmin || isAdmin)
+      );
+      const initialRole = verifiedAdminForHydration
+        ? 'admin'
+        : resolveEffectiveRole(hydrated.settings.activeRole, false);
       setMode(initialRole);
       if (initialRole !== 'client') {
         setAdminView(ROLE_DEFAULT_VIEW[initialRole]);
@@ -701,17 +719,27 @@ export default function App() {
       }
       return;
     }
-    if (!authReady || !adminResolved || !userPreferredRoleResolved || !db) return;
-    if (isAdmin) {
-      if (autoRoleAppliedUidRef.current !== user.uid) {
-        autoRoleAppliedUidRef.current = user.uid;
+    if (
+      !authReady ||
+      !adminResolved ||
+      !userPreferredRoleResolved ||
+      !db ||
+      dbScopeKey !== currentScopeKey
+    ) {
+      return;
+    }
+    const effectiveIsAdmin = Boolean(isAdmin || isBootstrappedAdmin(user));
+    const appliedKey = `${user.uid}:${effectiveIsAdmin ? 'admin' : 'user'}`;
+    if (effectiveIsAdmin) {
+      if (autoRoleAppliedUidRef.current !== appliedKey) {
+        autoRoleAppliedUidRef.current = appliedKey;
         setMode('admin');
         setAdminView('dashboard');
       }
       return;
     }
-    if (autoRoleAppliedUidRef.current !== user.uid) {
-      autoRoleAppliedUidRef.current = user.uid;
+    if (autoRoleAppliedUidRef.current !== appliedKey) {
+      autoRoleAppliedUidRef.current = appliedKey;
       const approvedFromRequests = resolveApprovedRoleForUser(
         db.roleRequests || [],
         db.clubRoleRequests || [],
@@ -740,7 +768,18 @@ export default function App() {
       setMode('visiteur');
       setAdminView(ROLE_DEFAULT_VIEW.visiteur);
     }
-  }, [user, authReady, adminResolved, isAdmin, userPreferredRole, userPreferredRoleResolved, mode, db]);
+  }, [
+    user,
+    authReady,
+    adminResolved,
+    isAdmin,
+    userPreferredRole,
+    userPreferredRoleResolved,
+    mode,
+    db,
+    dbScopeKey,
+    currentScopeKey,
+  ]);
 
   // Enforce per-role workspace view allowlists and retire legacy 'extra' workspace mode.
   useEffect(() => {
@@ -10021,7 +10060,7 @@ export default function App() {
         </Modal>
 
         <AuthModal
-          open={accountModalOpen}
+          open={accountModalOpen && prevUserUidRef.current === user.uid}
           onClose={() => setAccountModalOpen(false)}
           currentRole={mode}
           db={viewDb}
