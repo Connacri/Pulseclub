@@ -3,9 +3,11 @@ import { THEME_ASSETS } from '../../data/themeAssets';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
+  Building2,
   CalendarDays,
   Clock,
   Compass,
+  Dumbbell,
   ExternalLink,
   Home,
   Info,
@@ -13,6 +15,7 @@ import {
   MapPin,
   Megaphone,
   Phone,
+  RotateCcw,
   Share2,
   ShieldCheck,
   Sparkles,
@@ -20,6 +23,7 @@ import {
   Store,
   Tag,
   Trophy,
+  UserPlus,
   Users,
 } from 'lucide-react';
 import type {
@@ -73,6 +77,8 @@ interface PublicVisitorShellProps {
   onDeleteLocalCatalogItem: (itemId: string) => void;
   onToast: (message: string, tone?: 'success' | 'info' | 'error') => void;
   onOpenCoCreation?: () => void;
+  onOpenProSpace?: (track?: 'adherent' | 'club' | 'coach') => void;
+  resumableProTrack?: { track: 'adherent' | 'club' | 'coach'; label: string } | null;
 }
 
 const TAB_TO_HASH: Record<VisitorTab, string> = {
@@ -122,6 +128,8 @@ export function PublicVisitorShell({
   onDeleteLocalCatalogItem,
   onToast,
   onOpenCoCreation,
+  onOpenProSpace,
+  resumableProTrack,
 }: PublicVisitorShellProps) {
   const { isRtl } = useI18n();
   const { getClubStyle } = useAppearance();
@@ -416,17 +424,19 @@ export function PublicVisitorShell({
             })}
           </nav>
 
-          {/* Public Controls: Language + Sign In */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Minimalist Public Controls: Language + Sign In */}
+          <div className="flex items-center gap-1 shrink-0">
             <LanguageSwitcher compact />
             <button
               type="button"
               data-keep-label="true"
               onClick={onRequestAuth}
-              className="btn-amber inline-flex h-9 min-w-fit items-center gap-1.5 rounded-xl bg-apricot-500 px-3 sm:px-4 text-xs font-extrabold text-petrol-950 hover:bg-apricot-400 transition-colors cursor-pointer shadow-sm whitespace-nowrap"
+              aria-label="Connexion"
+              title="Connexion"
+              className="inline-flex h-8 w-8 sm:w-auto items-center justify-center gap-1.5 rounded-full border border-petrol-900/12 bg-transparent sm:px-3 text-xs font-bold text-petrol-900 hover:border-apricot-500 hover:bg-apricot-50/70 hover:text-petrol-950 dark:border-white/15 dark:text-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer whitespace-nowrap"
             >
               <LogIn className="h-3.5 w-3.5 shrink-0" />
-              <span>Connexion</span>
+              <span className="hidden sm:inline">Connexion</span>
             </button>
           </div>
         </div>
@@ -434,11 +444,6 @@ export function PublicVisitorShell({
 
       {/* Main Public Content */}
       <main className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-28 lg:pb-14 min-w-0">
-        {onOpenCoCreation && (
-          <div className="mb-5">
-            <CoCreationBanner onOpen={onOpenCoCreation} />
-          </div>
-        )}
         <AnimatePresence mode="wait">
           {selectedAd ? (
             <AdDetailPage
@@ -577,6 +582,121 @@ export function PublicVisitorShell({
                 })()}
                 </div>
               </section>
+
+              {/* Espace unifié PulseClub — Adhérent, Coach & Club */}
+              {onOpenProSpace && (
+                <section
+                  aria-labelledby="pro-space-title"
+                  className="rounded-3xl border border-petrol-200/80 bg-white p-6 sm:p-8 shadow-sm space-y-5 dark:border-white/10 dark:bg-petrol-950/50"
+                >
+                  <div className="flex flex-wrap items-end justify-between gap-4">
+                    <div className="max-w-2xl space-y-1.5">
+                      <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-apricot-700 dark:text-apricot-300">
+                        <Sparkles className="h-3.5 w-3.5" />
+                        <span>Inscription unifiée</span>
+                      </p>
+                      <h2
+                        id="pro-space-title"
+                        className="font-display text-2xl sm:text-3xl font-extrabold text-petrol-950 dark:text-white leading-tight [text-wrap:balance]"
+                      >
+                        Développez votre activité sportive avec PulseClub
+                      </h2>
+                      <p className="text-sm leading-relaxed text-petrol-700/85 dark:text-slate-300">
+                        Créez votre profil Adhérent, Coach ou Club dans un seul parcours simple et progressif.
+                      </p>
+                    </div>
+                    {resumableProTrack && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenProSpace(resumableProTrack.track)}
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-apricot-500 px-5 text-xs font-extrabold text-petrol-950 hover:bg-apricot-400 transition cursor-pointer whitespace-nowrap"
+                      >
+                        <RotateCcw className="h-4 w-4 shrink-0" />
+                        <span>Reprendre mon inscription ({resumableProTrack.label})</span>
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button
+                      type="button"
+                      onClick={() => onOpenProSpace('adherent')}
+                      className="group flex flex-col justify-between gap-3 rounded-3xl border-2 border-petrol-200/80 bg-petrol-50/40 p-5 text-start transition hover:border-apricot-500 hover:bg-white hover:shadow-md dark:border-white/10 dark:bg-white/5 dark:hover:border-apricot-400 cursor-pointer"
+                    >
+                      <div className="flex items-start gap-3.5">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-apricot-500 text-petrol-950 transition group-hover:scale-105">
+                          <UserPlus className="h-5 w-5" />
+                        </div>
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <h3 className="font-display text-base sm:text-lg font-extrabold text-petrol-950 dark:text-white leading-snug">
+                            Créer mon profil Adhérent
+                          </h3>
+                          <p className="text-xs sm:text-sm leading-relaxed text-petrol-700/85 dark:text-slate-300">
+                            Rejoindre des clubs, réserver mes séances et suivre mes objectifs sportifs.
+                          </p>
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-petrol-800 group-hover:text-apricot-600 dark:text-apricot-300">
+                        <span>Commencer</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => onOpenProSpace('coach')}
+                      className="group flex flex-col justify-between gap-3 rounded-3xl border-2 border-petrol-200/80 bg-petrol-50/40 p-5 text-start transition hover:border-apricot-500 hover:bg-white hover:shadow-md dark:border-white/10 dark:bg-white/5 dark:hover:border-apricot-400 cursor-pointer"
+                    >
+                      <div className="flex items-start gap-3.5">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-petrol-700 text-white transition group-hover:bg-apricot-500 group-hover:text-petrol-950">
+                          <Dumbbell className="h-5 w-5" />
+                        </div>
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <h3 className="font-display text-base sm:text-lg font-extrabold text-petrol-950 dark:text-white leading-snug">
+                            Créer mon profil Coach
+                          </h3>
+                          <p className="text-xs sm:text-sm leading-relaxed text-petrol-700/85 dark:text-slate-300">
+                            Présenter mes compétences, mes services et mes disponibilités.
+                          </p>
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-petrol-800 group-hover:text-apricot-600 dark:text-apricot-300">
+                        <span>Commencer</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => onOpenProSpace('club')}
+                      className="group flex flex-col justify-between gap-3 rounded-3xl border-2 border-petrol-200/80 bg-petrol-50/40 p-5 text-start transition hover:border-apricot-500 hover:bg-white hover:shadow-md dark:border-white/10 dark:bg-white/5 dark:hover:border-apricot-400 cursor-pointer"
+                    >
+                      <div className="flex items-start gap-3.5">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-petrol-900 text-apricot-400 transition group-hover:bg-apricot-500 group-hover:text-petrol-950">
+                          <Building2 className="h-5 w-5" />
+                        </div>
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <h3 className="font-display text-base sm:text-lg font-extrabold text-petrol-950 dark:text-white leading-snug">
+                            Inscrire mon club
+                          </h3>
+                          <p className="text-xs sm:text-sm leading-relaxed text-petrol-700/85 dark:text-slate-300">
+                            Créer la page de mon établissement, présenter ses disciplines et ses séances.
+                          </p>
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-petrol-800 group-hover:text-apricot-600 dark:text-apricot-300">
+                        <span>Commencer</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                      </span>
+                    </button>
+                  </div>
+
+                  <p className="text-xs font-medium text-petrol-700/80 dark:text-slate-300 flex items-center gap-2">
+                    <ShieldCheck className="h-4 w-4 shrink-0 text-apricot-600 dark:text-apricot-300" />
+                    <span>Vous pourrez compléter votre profil plus tard. Votre progression sera sauvegardée.</span>
+                  </p>
+                </section>
+              )}
 
               {isLocalEmptyPreview && (
                 <div
@@ -861,6 +981,12 @@ export function PublicVisitorShell({
                   <span>Se connecter</span>
                 </button>
               </section>
+
+              {onOpenCoCreation && (
+                <div className="pt-1">
+                  <CoCreationBanner onOpen={onOpenCoCreation} />
+                </div>
+              )}
             </motion.div>
           ) : tab === 'clubs' ? (
             <motion.div

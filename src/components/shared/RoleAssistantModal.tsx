@@ -95,6 +95,7 @@ export interface RoleAssistantModalProps {
   ) => void;
   onOpenAds?: () => void;
   onOpenMembershipRequest?: () => void;
+  onOpenProOnboarding?: (track?: 'adherent' | 'club' | 'coach') => void;
 }
 
 interface RoleCardInfo {
@@ -174,6 +175,7 @@ export function RoleAssistantModal({
   onReviewRoleRequest,
   onOpenAds,
   onOpenMembershipRequest,
+  onOpenProOnboarding,
 }: RoleAssistantModalProps) {
   const {
     user,
@@ -784,6 +786,52 @@ export function RoleAssistantModal({
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Ouvrir la demande guidée</span>
                 </button>
+              </div>
+            )}
+
+            {onOpenProOnboarding && (
+              <div className="rounded-2xl border border-petrol-200/80 bg-petrol-50/70 p-3.5 flex flex-col gap-2.5 dark:border-white/10 dark:bg-white/5">
+                <div className="text-xs text-petrol-950 dark:text-slate-100">
+                  <p className="font-bold">Créez votre espace PulseClub</p>
+                  <p className="text-petrol-700/85 dark:text-slate-300">
+                    Parcours guidé unifié avec brouillon sauvegardé et aperçu public immédiat.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenProOnboarding('adherent');
+                    }}
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-apricot-500 px-3.5 text-xs font-bold text-petrol-950 hover:bg-apricot-400 cursor-pointer"
+                  >
+                    <Users className="h-3.5 w-3.5" />
+                    <span>Profil Adhérent</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenProOnboarding('coach');
+                    }}
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-petrol-700 px-3.5 text-xs font-bold text-white hover:bg-petrol-600 cursor-pointer"
+                  >
+                    <Dumbbell className="h-3.5 w-3.5" />
+                    <span>Profil Coach</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenProOnboarding('club');
+                    }}
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-petrol-900 px-3.5 text-xs font-bold text-white hover:bg-petrol-800 cursor-pointer dark:bg-white dark:text-petrol-950"
+                  >
+                    <Building2 className="h-3.5 w-3.5" />
+                    <span>Inscrire mon club</span>
+                  </button>
+                </div>
               </div>
             )}
 

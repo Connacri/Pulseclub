@@ -166,6 +166,15 @@ import { AdDetailPage } from './components/shared/AdDetailPage';
 import { ProfileHomeAds } from './components/shared/AdSlotBanner';
 import { TimedAdOverlay } from './components/shared/TimedAdOverlay';
 import { RoleAssistantModal, type RoleRequestPayload } from './components/shared/RoleAssistantModal';
+import { ProOnboardingModal } from './components/shared/ProOnboardingModal';
+import {
+  consumePendingProTrackAfterAuth,
+  getResumableProTrack,
+  loadProOnboardingStore,
+  readPendingProTrackAfterAuth,
+  setPendingProTrackAfterAuth,
+  type ProTrack,
+} from './utils/proOnboarding';
 import {
   UnifiedMembershipRequestModal,
   type UnifiedMembershipRequestPayload,
@@ -505,7 +514,47 @@ export default function App() {
   const [appearanceModalOpen, setAppearanceModalOpen] = useState(false);
   const [fullscreenQrOpen, setFullscreenQrOpen] = useState(false);
   const [roleAssistantOpen, setRoleAssistantOpen] = useState(false);
+  const [proOnboardingOpen, setProOnboardingOpen] = useState(false);
+  const [proOnboardingTrack, setProOnboardingTrack] = useState<ProTrack | null>(null);
+  const [pendingProTrackAfterAuth, setPendingProTrackAfterAuthState] = useState<ProTrack | null>(() =>
+    readPendingProTrackAfterAuth()
+  );
+  const [proDraftVersion, setProDraftVersion] = useState(0);
   const [membershipModalOpen, setMembershipModalOpen] = useState(false);
+
+  const openProOnboarding = (track?: ProTrack | null) => {
+    setProOnboardingTrack(track ?? null);
+    setProOnboardingOpen(true);
+  };
+
+  const handleRequestAuthForProTrack = (track: ProTrack) => {
+    setPendingProTrackAfterAuth(track);
+    setPendingProTrackAfterAuthState(track);
+    setProOnboardingOpen(false);
+    setAccountModalOpen(true);
+  };
+
+  const handleCancelPendingProTrack = () => {
+    setPendingProTrackAfterAuth(null);
+    setPendingProTrackAfterAuthState(null);
+  };
+
+  const resumableProTrack = useMemo(() => {
+    void proDraftVersion;
+    const found = getResumableProTrack(loadProOnboardingStore(), user?.uid);
+    return found ? { track: found.track, label: found.label } : null;
+  }, [proDraftVersion, user?.uid]);
+
+  useEffect(() => {
+    if (!user) return;
+    const pending = consumePendingProTrackAfterAuth();
+    if (pending) {
+      setPendingProTrackAfterAuthState(null);
+      setAccountModalOpen(false);
+      setProOnboardingTrack(pending);
+      setProOnboardingOpen(true);
+    }
+  }, [user]);
   const [pendingPublicCoachId, setPendingPublicCoachId] = useState<string | null>(null);
   const [pendingRequestCoachId, setPendingRequestCoachId] = useState<string | null>(null);
   const [governanceInitialTab, setGovernanceInitialTab] = useState<GovernanceTab | null>(null);
@@ -7443,17 +7492,36 @@ export default function App() {
             onDeleteLocalCatalogItem={handleDeleteCatalogItem}
             onToast={pushToast}
             onOpenCoCreation={openCoCreationPage}
+            onOpenProSpace={(track) => openProOnboarding(track ?? null)}
+            resumableProTrack={resumableProTrack}
           />
           <AuthModal
             open={accountModalOpen}
             onClose={() => setAccountModalOpen(false)}
             currentRole="visiteur"
             db={db}
+            pendingProTrack={pendingProTrackAfterAuth}
+            onCancelProTrack={handleCancelPendingProTrack}
             onOpenProfileView={() => setAccountModalOpen(false)}
+            onOpenProOnboarding={() => {
+              setAccountModalOpen(false);
+              openProOnboarding(null);
+            }}
             onOpenRoleAssistant={() => {
               setAccountModalOpen(false);
               setRoleAssistantOpen(true);
             }}
+            onToast={pushToast}
+          />
+          <ProOnboardingModal
+            open={proOnboardingOpen}
+            initialTrack={proOnboardingTrack}
+            onClose={() => setProOnboardingOpen(false)}
+            db={db}
+            user={null}
+            onRequireAuthForTrack={handleRequestAuthForProTrack}
+            onSubmitRoleRequest={handleSubmitRoleRequest}
+            onDraftChange={() => setProDraftVersion((v) => v + 1)}
             onToast={pushToast}
           />
           <OfflineBanner />
@@ -8602,11 +8670,6 @@ export default function App() {
 
           {/* Main Content Viewport */}
           <main className="flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-[calc(8rem+env(safe-area-inset-bottom))] md:pb-12 min-w-0 overflow-x-clip">
-            {isHome && (
-              <div className="mb-4 sm:mb-5">
-                <CoCreationBanner onOpen={openCoCreationPage} />
-              </div>
-            )}
             {mode === 'visiteur' && (() => {
               const normalizedEmail = (user?.email || '').trim().toLowerCase();
               const pendingCount = (db.roleRequests || []).filter((r) => {
@@ -9980,10 +10043,29 @@ export default function App() {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }
           }}
+          onOpenProOnboarding={() => {
+            setAccountModalOpen(false);
+            openProOnboarding(null);
+          }}
           onOpenRoleAssistant={() => {
             setAccountModalOpen(false);
             setRoleAssistantOpen(true);
           }}
+          pendingProTrack={pendingProTrackAfterAuth}
+          onCancelProTrack={handleCancelPendingProTrack}
+          onToast={pushToast}
+        />
+
+        <ProOnboardingModal
+          open={proOnboardingOpen}
+          initialTrack={proOnboardingTrack}
+          onClose={() => setProOnboardingOpen(false)}
+          db={viewDb}
+          user={user}
+          onRequireAuthForTrack={handleRequestAuthForProTrack}
+          onSubmitRoleRequest={handleSubmitRoleRequest}
+          onOpenAdminDossier={() => setRoleAssistantOpen(true)}
+          onDraftChange={() => setProDraftVersion((v) => v + 1)}
           onToast={pushToast}
         />
 
@@ -10005,6 +10087,10 @@ export default function App() {
             else setAdminView('ads');
           }}
           onOpenMembershipRequest={() => setMembershipModalOpen(true)}
+          onOpenProOnboarding={(track) => {
+            setRoleAssistantOpen(false);
+            openProOnboarding(track ?? null);
+          }}
         />
 
         <UnifiedMembershipRequestModal

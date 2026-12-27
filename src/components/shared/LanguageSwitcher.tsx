@@ -139,15 +139,12 @@ export function LanguageSwitcher({
         title={current.nativeLabel}
         className={
           compact
-            ? 'flex h-9 items-center gap-1.5 rounded-xl border border-petrol-200 bg-white px-2 text-xs font-extrabold text-petrol-900 hover:bg-petrol-50 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 transition cursor-pointer'
+            ? 'flex h-8 items-center gap-1 rounded-full bg-transparent px-2 text-xs font-bold text-petrol-900 hover:bg-petrol-900/5 dark:text-slate-200 dark:hover:bg-white/10 transition cursor-pointer'
             : 'flex w-full min-h-[42px] items-center justify-between gap-2 rounded-xl border border-petrol-200 bg-white px-3 py-2 text-xs font-extrabold text-petrol-900 hover:bg-petrol-50 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 transition cursor-pointer'
         }
       >
         {compact ? (
-          <>
-            <LocaleFlag code={current.code} />
-            <span className="hidden sm:inline">{current.shortLabel}</span>
-          </>
+          <LocaleFlag code={current.code} />
         ) : (
           <span className="flex items-center gap-2.5 min-w-0">
             <LocaleFlag code={current.code} />
@@ -158,7 +155,7 @@ export function LanguageSwitcher({
           </span>
         )}
         <ChevronDown
-          className={`h-3.5 w-3.5 opacity-60 shrink-0 transition-transform ${
+          className={`${compact ? 'h-3 w-3 opacity-50' : 'h-3.5 w-3.5 opacity-60'} shrink-0 transition-transform ${
             open ? (openUpward ? '' : 'rotate-180') : openUpward ? 'rotate-180' : ''
           }`}
         />

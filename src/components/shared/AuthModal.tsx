@@ -27,6 +27,7 @@ import {
 import { ROLE_LABELS } from '../../utils/roleAccess';
 import { MediaImagePicker } from './MediaImagePicker';
 import { Modal } from './UiPrimitives';
+import { trackProOnboardingEvent, type ProTrack } from '../../utils/proOnboarding';
 
 type AuthTab = 'signin' | 'signup' | 'forgot';
 
@@ -37,6 +38,9 @@ export interface AuthModalProps {
   db: PulseClubDatabase;
   onOpenProfileView: () => void;
   onOpenRoleAssistant?: () => void;
+  onOpenProOnboarding?: () => void;
+  pendingProTrack?: ProTrack | null;
+  onCancelProTrack?: () => void;
   onToast: (message: string, tone?: 'success' | 'info' | 'error') => void;
 }
 
@@ -47,6 +51,9 @@ export function AuthModal({
   db,
   onOpenProfileView,
   onOpenRoleAssistant,
+  onOpenProOnboarding,
+  pendingProTrack = null,
+  onCancelProTrack,
   onToast,
 }: AuthModalProps) {
   const {
@@ -92,9 +99,12 @@ export function AuthModal({
       setResetSent(false);
       setEditingPhoto(false);
       setPhotoDraft(user?.photoURL || '');
+      if (pendingProTrack && !user) {
+        setTab('signup');
+      }
       clearAuthError();
     }
-  }, [open, user?.photoURL, clearAuthError]);
+  }, [open, user?.photoURL, clearAuthError, pendingProTrack, user]);
 
   const switchTab = (next: AuthTab) => {
     setTab(next);
@@ -158,10 +168,22 @@ export function AuthModal({
     }
     const created = await signUpWithEmail(fullName, email, password, 'visiteur');
     if (created) {
-      onToast(
-        'Compte créé en mode Visiteur ! Vérifiez votre e-mail et demandez un rôle si besoin.',
-        'success'
-      );
+      if (pendingProTrack) {
+        trackProOnboardingEvent('account_created', { track: pendingProTrack });
+        onToast(
+          pendingProTrack === 'adherent'
+            ? 'Compte créé ! Reprise de votre profil Adhérent…'
+            : pendingProTrack === 'club'
+            ? 'Compte créé ! Reprise de l’inscription de votre club…'
+            : 'Compte créé ! Reprise de votre profil Coach…',
+          'success'
+        );
+      } else {
+        onToast(
+          'Compte créé ! Vérifiez votre e-mail puis configurez votre espace si besoin.',
+          'success'
+        );
+      }
       setPassword('');
       setConfirmPassword('');
     }
@@ -428,6 +450,20 @@ export function AuthModal({
             <span>Ouvrir mon Profil &amp; Rôles (CRUD)</span>
           </button>
 
+          {!isAdmin && onOpenProOnboarding && (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenProOnboarding();
+              }}
+              className="btn-amber w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-apricot-500 px-5 text-sm font-bold text-petrol-950 hover:bg-apricot-400 cursor-pointer"
+            >
+              <ShieldCheck className="h-4 w-4" />
+              <span>Créer mon profil (Adhérent / Coach / Club)</span>
+            </button>
+          )}
+
           {!isAdmin && onOpenRoleAssistant && (
             <button
               type="button"
@@ -435,10 +471,14 @@ export function AuthModal({
                 onClose();
                 onOpenRoleAssistant();
               }}
-              className="btn-amber w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-apricot-500 px-5 text-sm font-bold text-petrol-950 hover:bg-apricot-400 cursor-pointer"
+              className={`w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full px-5 text-sm font-bold cursor-pointer ${
+                onOpenProOnboarding
+                  ? 'border border-petrol-200 bg-white text-petrol-900 hover:bg-petrol-50 dark:border-white/15 dark:bg-white/5 dark:text-white'
+                  : 'btn-amber bg-apricot-500 text-petrol-950 hover:bg-apricot-400'
+              }`}
             >
               <ShieldCheck className="h-4 w-4" />
-              <span>Demander un rôle</span>
+              <span>Gérer mes accès &amp; demandes</span>
             </button>
           )}
 
@@ -473,6 +513,33 @@ export function AuthModal({
         </div>
       ) : (
         <div className="space-y-4">
+          {pendingProTrack && (
+            <div className="rounded-2xl border border-apricot-300 bg-apricot-50 px-3.5 py-3 text-xs text-petrol-950 dark:border-apricot-400/35 dark:bg-apricot-500/10 dark:text-apricot-100 space-y-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-extrabold">
+                  {pendingProTrack === 'adherent'
+                    ? 'Parcours : Créer mon profil Adhérent'
+                    : pendingProTrack === 'club'
+                    ? 'Parcours : Inscrire mon club'
+                    : 'Parcours : Créer mon profil Coach'}
+                </span>
+                {onCancelProTrack && (
+                  <button
+                    type="button"
+                    onClick={onCancelProTrack}
+                    className="text-[11px] font-bold underline opacity-80 hover:opacity-100 cursor-pointer"
+                  >
+                    Annuler
+                  </button>
+                )}
+              </div>
+              <p className="text-[11px] leading-relaxed opacity-90">
+                Votre brouillon est sauvegardé. Connectez-vous ou créez votre compte : vous reprendrez automatiquement votre parcours{' '}
+                {pendingProTrack === 'adherent' ? 'Adhérent' : pendingProTrack === 'club' ? 'Club' : 'Coach'}.
+              </p>
+            </div>
+          )}
+
           {/* Tabs */}
           <div className="grid grid-cols-3 gap-1 rounded-2xl bg-petrol-50 p-1 dark:bg-white/5">
             {(
@@ -641,13 +708,23 @@ export function AuthModal({
               </div>
               <div className="rounded-2xl border border-petrol-200/80 bg-petrol-50/80 p-3 text-xs text-petrol-900 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-bold">Rôle de départ : Visiteur</span>
+                  <span className="font-bold">
+                    {pendingProTrack
+                      ? pendingProTrack === 'adherent'
+                        ? 'Suite automatique : Créer mon profil Adhérent'
+                        : pendingProTrack === 'club'
+                        ? 'Suite automatique : Inscrire mon club'
+                        : 'Suite automatique : Créer mon profil Coach'
+                      : 'Votre compte PulseClub unique'}
+                  </span>
                   <span className="rounded-full bg-apricot-500 px-2 py-0.5 text-[10px] font-bold text-petrol-950">
-                    Automatique
+                    {pendingProTrack ? 'Conservé' : 'Rapide'}
                   </span>
                 </div>
                 <p className="text-[11px] leading-relaxed text-petrol-700 dark:text-slate-300">
-                  Tout nouveau compte démarre avec l’accès Visiteur (clubs, carte, planning public, catalogue et tournois). Une fois connecté, vous pourrez demander le rôle <strong>Adhérent</strong>, <strong>Coach</strong>, <strong>Club</strong> ou <strong>Extra</strong>.
+                  {pendingProTrack
+                    ? 'Un seul compte suffit pour gérer votre activité professionnelle et vos futures affiliations. Vous reprenez votre brouillon juste après.'
+                    : 'Un seul compte vous permet d’explorer les clubs, ou de créer votre profil Club ou Coach à tout moment sans recréer de compte.'}
                 </p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
