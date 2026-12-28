@@ -171,6 +171,7 @@ export function PublicVisitorShell({
       const mapped = HASH_TO_TAB[hash];
       if (mapped) {
         setTab(mapped);
+        window.scrollTo({ top: 0, behavior: 'auto' });
       }
     };
     window.addEventListener('hashchange', onHashChange);
@@ -1075,7 +1076,7 @@ export function PublicVisitorShell({
                     alt="Espace membres PulseClub lumineux et accueillant"
                     className="h-full w-full object-cover object-center"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#f8e1c8]/30 via-transparent to-transparent dark:from-[#062328]/50 rtl:bg-gradient-to-l" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#f4ead7]/55 via-transparent to-transparent dark:from-[#073E46]/55 rtl:bg-gradient-to-l" />
                 </div>
               </section>
 

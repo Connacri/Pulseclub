@@ -634,23 +634,15 @@ html.dark[data-card-style="liquid_wave"] .bento-surface {
 }
 
 html[data-card-style="editorial_hatch"] .card-peach {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(7, 62, 70, 0.025),
-    rgba(7, 62, 70, 0.025) 2px,
-    transparent 2px,
-    transparent 12px
-  );
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(248, 131, 36, 0.12), transparent 52%),
+    radial-gradient(circle at 88% 82%, rgba(7, 62, 70, 0.06), transparent 54%);
 }
 
 html.dark[data-card-style="editorial_hatch"] .card-peach {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(230, 213, 183, 0.035),
-    rgba(230, 213, 183, 0.035) 2px,
-    transparent 2px,
-    transparent 12px
-  );
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(248, 131, 36, 0.14), transparent 52%),
+    radial-gradient(circle at 88% 82%, rgba(230, 213, 183, 0.08), transparent 54%);
 }
 
 /* Soft animated ambient sheen on dark hero cards when animatedBg is enabled */
