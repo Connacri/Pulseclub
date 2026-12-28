@@ -40,6 +40,7 @@ interface CatalogDetailPageProps {
   canEdit: boolean;
   activeCardBalance?: number;
   hasActiveCard: boolean;
+  hasBottomDock?: boolean;
   onBack: () => void;
   onSelectRelated: (item: CatalogItem) => void;
   onOrder: (item: CatalogItem, qty: number, method: PaymentMethod) => void;
@@ -59,6 +60,7 @@ export function CatalogDetailPage({
   canEdit,
   activeCardBalance = 0,
   hasActiveCard,
+  hasBottomDock = true,
   onBack,
   onSelectRelated,
   onOrder,
@@ -413,9 +415,13 @@ export function CatalogDetailPage({
         </div>
       )}
 
-      {/* Mobile Sticky Bottom CTA above Dock */}
+      {/* Mobile Sticky Bottom CTA */}
       {inStock && (
-        <div className="lg:hidden fixed bottom-[84px] left-3 right-3 z-30 pointer-events-none">
+        <div
+          className={`lg:hidden fixed left-3 right-3 z-30 pointer-events-none ${
+            hasBottomDock ? 'bottom-[84px]' : 'bottom-[max(0.75rem,env(safe-area-inset-bottom))]'
+          }`}
+        >
           <div className="pointer-events-auto mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-petrol-900/10 bg-white/95 px-4 py-2.5 shadow-[0_12px_30px_-10px_rgba(13, 15, 17,0.3)] backdrop-blur-xl dark:border-white/12 dark:bg-[#072C32]/95">
             <div className="min-w-0">
               <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-none">

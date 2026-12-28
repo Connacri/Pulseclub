@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Building2,
   CalendarDays,
+  ChevronRight,
   Clock,
   Compass,
   Dumbbell,
@@ -17,6 +18,7 @@ import {
   Mail,
   MapPin,
   Megaphone,
+  Menu,
   MessageCircle,
   Phone,
   RotateCcw,
@@ -29,6 +31,7 @@ import {
   Trophy,
   UserPlus,
   Users,
+  X,
 } from 'lucide-react';
 import type {
   AdCampaign,
@@ -222,7 +225,28 @@ export function PublicVisitorShell({
 
   const [aboutOpen, setAboutOpen] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const currency = db.settings.currency;
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onMediaChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    mq.addEventListener('change', onMediaChange);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+      mq.removeEventListener('change', onMediaChange);
+    };
+  }, [mobileMenuOpen]);
 
   const publicClubs = useMemo(
     () => db.clubs.filter((c) => isClubPubliclyVisible(c)),
@@ -284,6 +308,7 @@ export function PublicVisitorShell({
   );
 
   const openTab = (next: VisitorTab) => {
+    setMobileMenuOpen(false);
     onCloseAdDetail();
     setTab(next);
     try {
@@ -435,27 +460,181 @@ export function PublicVisitorShell({
             })}
           </nav>
 
-          {/* Minimalist Public Controls: Audio + Language + High-Craft Sign In CTA */}
+          {/* Minimalist Public Controls: Audio + Language (sm+) + Sign In CTA + Mobile Menu */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <AmbientAudioToggle />
-            <LanguageSwitcher compact />
+            <div className="hidden sm:flex items-center gap-2">
+              <AmbientAudioToggle />
+              <LanguageSwitcher compact />
+            </div>
             <button
               type="button"
               data-keep-label="true"
               onClick={onRequestAuth}
               aria-label="Connexion"
               title="Connexion"
-              className="group inline-flex h-9 w-9 sm:h-10 sm:w-auto items-center justify-center gap-2 rounded-xl bg-apricot-500 sm:px-4 text-xs font-extrabold tracking-wide text-petrol-950 shadow-[0_8px_18px_-8px_rgba(248,131,36,0.75)] ring-1 ring-inset ring-white/25 hover:bg-apricot-400 hover:-translate-y-[1px] hover:shadow-[0_10px_22px_-8px_rgba(248,131,36,0.85)] active:translate-y-0 transition-all cursor-pointer whitespace-nowrap"
+              className="group inline-flex h-9 sm:h-10 items-center justify-center gap-2 rounded-xl bg-apricot-500 px-3 sm:px-4 text-xs font-extrabold tracking-wide text-petrol-950 shadow-[0_8px_18px_-8px_rgba(248,131,36,0.75)] ring-1 ring-inset ring-white/25 hover:bg-apricot-400 hover:-translate-y-[1px] hover:shadow-[0_10px_22px_-8px_rgba(248,131,36,0.85)] active:translate-y-0 transition-all cursor-pointer whitespace-nowrap shrink-0"
             >
               <LogIn className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
-              <span className="hidden sm:inline">Connexion</span>
+              <span className="hidden min-[360px]:inline">Connexion</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="visitor-mobile-menu"
+              className="lg:hidden inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-petrol-900/12 bg-white/85 text-petrol-900 hover:bg-petrol-50 hover:border-petrol-900/25 dark:border-white/15 dark:bg-white/8 dark:text-slate-100 dark:hover:bg-white/15 transition cursor-pointer shrink-0"
+            >
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5 shrink-0" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5 shrink-0" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
       </header>
 
+      {/* Mobile & Tablet Slide-Over Navigation Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <div className="lg:hidden fixed inset-0 z-50">
+            <motion.button
+              type="button"
+              aria-label="Fermer le menu"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="fixed inset-0 bg-petrol-950/45 backdrop-blur-xs cursor-pointer"
+            />
+            <motion.aside
+              id="visitor-mobile-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Navigation principale"
+              initial={{ x: isRtl ? '-100%' : '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: isRtl ? '-100%' : '100%' }}
+              transition={{ type: 'spring', stiffness: 420, damping: 38 }}
+              className="fixed inset-y-0 end-0 flex w-[min(100vw-2.25rem,340px)] flex-col bg-[#FFFDF9] dark:bg-[#072C32] border-s border-petrol-900/10 dark:border-white/10 shadow-2xl"
+            >
+              {/* Drawer Header */}
+              <div className="flex h-14 sm:h-16 items-center justify-between gap-3 border-b border-petrol-900/10 dark:border-white/10 px-4 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => openTab('home')}
+                  className="flex items-center min-w-0 cursor-pointer"
+                  aria-label="PulseClub — Accueil"
+                >
+                  <PulseClubLogo className="h-[22px] w-auto max-w-full" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Fermer le menu"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-petrol-900/10 bg-petrol-50/70 text-petrol-900 hover:bg-petrol-100 dark:border-white/12 dark:bg-white/8 dark:text-slate-100 dark:hover:bg-white/15 transition cursor-pointer shrink-0"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+
+              {/* Drawer Scrollable Links */}
+              <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-6">
+                <nav aria-label="Navigation principale" className="space-y-1">
+                  {visibleVisitorTabs.map((item) => {
+                    const Icon = item.icon;
+                    const active = !selectedAd && tab === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        data-keep-label="true"
+                        onClick={() => openTab(item.id)}
+                        aria-current={active ? 'page' : undefined}
+                        className={`w-full flex min-h-[48px] items-center justify-between gap-3 rounded-2xl px-3.5 text-sm font-bold transition cursor-pointer ${
+                          active
+                            ? 'bg-petrol-900 text-white shadow-sm dark:bg-apricot-500/20 dark:text-apricot-200'
+                            : 'text-petrol-900 hover:bg-petrol-50 dark:text-slate-100 dark:hover:bg-white/8'
+                        }`}
+                      >
+                        <span className="flex items-center gap-3 min-w-0">
+                          <Icon
+                            className={`h-5 w-5 shrink-0 ${
+                              active ? 'text-apricot-300' : 'text-petrol-600 dark:text-slate-300'
+                            }`}
+                          />
+                          <span className="truncate">{item.label}</span>
+                        </span>
+                        <ChevronRight
+                          className={`h-4 w-4 shrink-0 rtl:rotate-180 ${
+                            active ? 'text-apricot-300' : 'text-petrol-400 dark:text-slate-500'
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    );
+                  })}
+                </nav>
+
+                <div className="border-t border-petrol-900/10 dark:border-white/10 pt-4 space-y-2.5">
+                  <div className="flex items-center justify-between gap-3 rounded-2xl bg-petrol-50/70 dark:bg-white/5 px-3.5 py-2">
+                    <span className="text-xs font-bold text-petrol-900 dark:text-slate-200">
+                      Ambiance sonore
+                    </span>
+                    <AmbientAudioToggle />
+                  </div>
+                  <div className="space-y-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setAboutOpen(true);
+                      }}
+                      className="w-full flex min-h-[44px] items-center gap-2.5 rounded-xl px-3.5 text-xs font-semibold text-petrol-800 hover:bg-petrol-50 dark:text-slate-300 dark:hover:bg-white/8 transition cursor-pointer"
+                    >
+                      <Info className="h-4 w-4 text-petrol-500 dark:text-apricot-300 shrink-0" />
+                      <span>À propos &amp; Contact</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setPrivacyOpen(true);
+                      }}
+                      className="w-full flex min-h-[44px] items-center gap-2.5 rounded-xl px-3.5 text-xs font-semibold text-petrol-800 hover:bg-petrol-50 dark:text-slate-300 dark:hover:bg-white/8 transition cursor-pointer"
+                    >
+                      <Lock className="h-4 w-4 text-petrol-500 dark:text-apricot-300 shrink-0" />
+                      <span>Confidentialité (Loi 18-07)</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Drawer Footer: Language & Primary Auth CTA */}
+              <div className="border-t border-petrol-900/10 dark:border-white/10 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] space-y-3 shrink-0 bg-petrol-50/40 dark:bg-[#052328]/70">
+                <LanguageSwitcher placement="top" />
+                <button
+                  type="button"
+                  data-keep-label="true"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onRequestAuth();
+                  }}
+                  className="btn-amber w-full inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-apricot-500 px-4 text-sm font-extrabold text-petrol-950 shadow-sm hover:bg-apricot-400 transition cursor-pointer"
+                >
+                  <LogIn className="h-4 w-4 shrink-0" />
+                  <span>Se connecter / Créer un compte</span>
+                </button>
+              </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
+
       {/* Main Public Content */}
-      <main className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-28 lg:pb-14 min-w-0">
+      <main className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-12 lg:pb-14 min-w-0">
         <AnimatePresence mode="wait">
           {selectedAd ? (
             <AdDetailPage
@@ -1376,55 +1555,8 @@ export function PublicVisitorShell({
         </AnimatePresence>
       </main>
 
-      {/* Mobile Floating Dock (5 aligned public tabs — sign-in stays in sticky header) */}
-      <nav
-        aria-label="Navigation mobile visiteur"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 px-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] pointer-events-none"
-      >
-        <div
-          className={`pointer-events-auto mx-auto max-w-md rounded-[26px] border border-petrol-900/10 bg-white/92 backdrop-blur-xl shadow-[0_14px_38px_-14px_rgba(7,62,70,0.4)] dark:border-white/12 dark:bg-[#1A1E36]/92 p-1.5 grid gap-0.5 ${
-            visibleVisitorTabs.length <= 1
-              ? 'grid-cols-1'
-              : visibleVisitorTabs.length === 2
-              ? 'grid-cols-2'
-              : visibleVisitorTabs.length === 3
-              ? 'grid-cols-3'
-              : visibleVisitorTabs.length === 4
-              ? 'grid-cols-4'
-              : 'grid-cols-5'
-          }`}
-        >
-          {visibleVisitorTabs.map((item) => {
-            const Icon = item.icon;
-            const active = !selectedAd && tab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                data-keep-label="true"
-                onClick={() => openTab(item.id)}
-                aria-current={active ? 'page' : undefined}
-                className={`relative flex flex-col items-center justify-center gap-0.5 rounded-2xl py-2 px-0.5 text-[10px] min-[390px]:text-[11px] font-bold transition cursor-pointer ${
-                  active ? 'text-white' : 'text-petrol-800/85 dark:text-slate-200'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="visitorDockPill"
-                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-2xl bg-petrol-800 dark:bg-apricot-500/25 shadow-sm"
-                  />
-                )}
-                <Icon className={`relative z-10 h-4 w-4 ${active ? 'text-apricot-300' : ''}`} />
-                <span className="relative z-10 truncate max-w-full leading-tight">{item.shortLabel}</span>
-              </button>
-            );
-          })}
-        </div>
-      </nav>
-
       {/* Signature Public Footer — editorial horizon illustration + Lottie glow */}
-      <footer className="relative z-10 mt-auto overflow-hidden border-t border-white/10 bg-[#05292F] text-white pb-24 lg:pb-0">
+      <footer className="relative z-10 mt-auto overflow-hidden border-t border-white/10 bg-[#05292F] text-white">
         <BackdropMedia
           imageSrc={THEME_ASSETS.illusHeroHorizon}
           opacityClass="opacity-42"

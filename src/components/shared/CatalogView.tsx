@@ -774,6 +774,7 @@ export function CatalogView({
           canEdit={canManageItem(viewingItem)}
           activeCardBalance={activeCard?.balance || 0}
           hasActiveCard={Boolean(activeCard && activeCard.status === 'active')}
+          hasBottomDock={!visitorMode}
           onBack={() => setViewingItem(null)}
           onSelectRelated={(rel) => {
             setViewingItem(rel);
