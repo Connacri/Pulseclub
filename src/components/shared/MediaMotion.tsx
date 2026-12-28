@@ -5,6 +5,7 @@ import pulseRingsAnim from '../../assets/lottie/pulseRings.json';
 import sparkOrbitAnim from '../../assets/lottie/sparkOrbit.json';
 import energyWaveAnim from '../../assets/lottie/energyWave.json';
 import horizonMotionAnim from '../../assets/lottie/horizonMotion.json';
+import { useCachedImage } from '../../utils/imageCache';
 
 export const LOTTIE_ANIMATIONS = {
   pulseRings: pulseRingsAnim,
@@ -69,21 +70,24 @@ export function BackdropMedia({
   objectPositionClass = 'object-center',
   eager = false,
 }: BackdropMediaProps) {
-  const [failed, setFailed] = useState(false);
+  const { src: cachedSrc, isMemoryHit } = useCachedImage(imageSrc);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const failed = Boolean(cachedSrc && failedSrc === cachedSrc);
 
   return (
     <div
       className="pointer-events-none absolute inset-0 overflow-hidden bg-gradient-to-br from-[#062328] via-[#073E46] to-[#0D4F58]"
       aria-hidden="true"
     >
-      {!failed && (
+      {cachedSrc && !failed && (
         <img
-          src={imageSrc}
+          src={cachedSrc}
           alt={alt}
           referrerPolicy="no-referrer"
-          loading={eager ? 'eager' : 'lazy'}
+          loading={eager || isMemoryHit ? 'eager' : 'lazy'}
           decoding="async"
-          onError={() => setFailed(true)}
+          fetchPriority={eager ? 'high' : undefined}
+          onError={() => setFailedSrc(cachedSrc)}
           className={`h-full w-full object-cover ${objectPositionClass} ${opacityClass}`}
         />
       )}
@@ -110,9 +114,11 @@ export function IllustratedCardMedia({
   objectPositionClass = 'object-center',
   eager = false,
 }: IllustratedCardMediaProps) {
-  const [failed, setFailed] = useState(false);
+  const { src: cachedSrc, isMemoryHit } = useCachedImage(imageSrc);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const failed = Boolean(cachedSrc && failedSrc === cachedSrc);
 
-  if (failed) {
+  if (!cachedSrc || failed) {
     return (
       <div
         role="img"
@@ -124,12 +130,13 @@ export function IllustratedCardMedia({
 
   return (
     <img
-      src={imageSrc}
+      src={cachedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
-      loading={eager ? 'eager' : 'lazy'}
+      loading={eager || isMemoryHit ? 'eager' : 'lazy'}
       decoding="async"
-      onError={() => setFailed(true)}
+      fetchPriority={eager ? 'high' : undefined}
+      onError={() => setFailedSrc(cachedSrc)}
       className={`${className} ${objectPositionClass}`}
     />
   );

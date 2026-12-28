@@ -43,10 +43,10 @@ export interface PrivacyClause {
 export const PRIVACY_CLAUSES: PrivacyClause[] = [
   {
     id: 'dataProcessing',
-    title: 'Traitement des données personnelles (Loi 18-07)',
-    summary: 'Confidentialité stricte des données d’identité et de contact.',
+    title: 'Traitement des données personnelles (Loi 18-07 / 25-11 & RGPD)',
+    summary: 'Confidentialité stricte des données d’identité, de contact et d’activité sportive.',
     detail:
-      'Vos données nominatives, coordonnées et historiques sportifs sont chiffrés et stockés uniquement pour la gestion de votre adhésion, de vos réservations et de la relation club. Aucune donnée n’est vendue ni cédée à des tiers non autorisés. Vous disposez d’un droit d’accès, de rectification et d’effacement auprès de la direction du club.',
+      'Vos données nominatives, coordonnées et historiques sportifs sont chiffrés et stockés uniquement pour la gestion de votre adhésion, de vos réservations et de la relation club. Aucune donnée n’est vendue ni cédée à des tiers non autorisés. Conformément à la loi algérienne n° 18-07 modifiée par la loi n° 25-11 et au RGPD européen (Règlement UE 2016/679), vous disposez des droits d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition.',
     required: true,
   },
   {
@@ -75,10 +75,20 @@ export const PRIVACY_CLAUSES: PrivacyClause[] = [
   },
 ];
 
+export type LawJurisdiction = 'dz' | 'eu';
+export type LawKind = 'constitution' | 'loi' | 'ordonnance' | 'decret' | 'deliberation' | 'rgpd';
+
 export interface AlgerianLawReference {
   id:
     | 'constitution'
     | 'dataProtection'
+    | 'anpdpDpo'
+    | 'anpdpVideo'
+    | 'decree2607'
+    | 'decree2373'
+    | 'decree23147'
+    | 'decree2005'
+    | 'decree09410'
     | 'health'
     | 'childProtection'
     | 'electronicSignature'
@@ -87,7 +97,15 @@ export interface AlgerianLawReference {
     | 'ecommerce'
     | 'consumer'
     | 'cybercrime'
-    | 'associations';
+    | 'associations'
+    | 'gdprCore'
+    | 'gdprRights'
+    | 'gdprSensitive'
+    | 'gdprSecurity'
+    | 'gdprGovernance'
+    | 'gdprTransfers';
+  jurisdiction?: LawJurisdiction;
+  kind?: LawKind;
   code: string;
   date: string;
   title: string;
@@ -99,6 +117,8 @@ export interface AlgerianLawReference {
 export const ALGERIAN_LAWS: AlgerianLawReference[] = [
   {
     id: 'constitution',
+    jurisdiction: 'dz',
+    kind: 'constitution',
     code: 'Constitution 2020 (Art. 46 & 47)',
     date: 'Décret présidentiel du 30 décembre 2020 (JO n° 82)',
     title: 'Inviolabilité de la vie privée et protection constitutionnelle des données personnelles',
@@ -115,9 +135,97 @@ export const ALGERIAN_LAWS: AlgerianLawReference[] = [
     detail:
       'La loi n° 18-07 du 10 juin 2018, modifiée et complétée par la loi n° 25-11 du 24 juillet 2025, encadre la collecte, le stockage et le transfert des données personnelles en Algérie. Elle impose le consentement exprès de l’utilisateur, la désignation d’un délégué à la protection des données (DPD), la tenue d’un registre et d’un journal automatisé des opérations, ainsi que l’autorisation préalable de l’ANPDP pour tout transfert transfrontalier ou traitement sensible.',
     authority: 'ANPDP',
+    jurisdiction: 'dz',
+    kind: 'loi',
+  },
+  {
+    id: 'anpdpDpo',
+    jurisdiction: 'dz',
+    kind: 'deliberation',
+    code: 'Délibération ANPDP n° 01',
+    date: '24 décembre 2025',
+    title: 'Désignation, missions et exercice du Délégué à la protection des données (DPD/DPO)',
+    summary: 'Conditions officielles d’application de la loi n° 25-11 pour la désignation et l’indépendance du DPD.',
+    detail:
+      'Prise en application directe des articles 41 bis et 41 bis 1 introduits par la loi n° 25-11, la délibération n° 01 du 24 décembre 2025 précise les qualifications juridiques et techniques requises pour le DPD, son indépendance fonctionnelle, ses missions de contrôle interne ainsi que l’obligation de notifier ses coordonnées à l’ANPDP.',
+    authority: 'ANPDP',
+  },
+  {
+    id: 'anpdpVideo',
+    jurisdiction: 'dz',
+    kind: 'deliberation',
+    code: 'Délibération ANPDP n° 02',
+    date: '4 mars 2026',
+    title: 'Règles de conformité et d’éthique pour les systèmes de vidéosurveillance',
+    summary: 'Déclaration préalable, information des personnes filmées, durée maximale de 1 an et accès restreint.',
+    detail:
+      'La délibération n° 02 du 4 mars 2026 encadre la vidéosurveillance dans les lieux de travail, commerces et structures recevant du public (y compris les clubs sportifs). Elle exige une déclaration préalable à l’ANPDP, une autorisation du wali compétent, un affichage clair informant les usagers, une conservation plafonnée à un an et un accès strictement limité aux personnes habilitées.',
+    authority: 'ANPDP',
+  },
+  {
+    id: 'decree2607',
+    jurisdiction: 'dz',
+    kind: 'decret',
+    code: 'Décret présidentiel n° 26-07',
+    date: '7 janvier 2026',
+    title: 'Structure dédiée à la sécurité des systèmes d’information et à la protection des données',
+    summary: 'Gouvernance indépendante SSI & protection des données au sein des institutions et organismes publics.',
+    detail:
+      'Publié en janvier 2026, le décret présidentiel n° 26-07 institue une structure autonome chargée de la sécurité des systèmes d’information (SSI) et de la conformité données personnelles, distincte de la direction informatique et directement rattachée au premier responsable. Il définit un standard de référence pour les prestataires et partenaires travaillant avec le secteur public.',
+    authority: 'SSI / ANPDP',
+  },
+  {
+    id: 'decree2373',
+    jurisdiction: 'dz',
+    kind: 'decret',
+    code: 'Décret présidentiel n° 23-73',
+    date: '14 février 2023',
+    title: 'Organisation et fonctionnement du secrétariat exécutif de l’ANPDP',
+    summary: 'Mise en place opérationnelle des missions administratives et de contrôle de l’autorité.',
+    detail:
+      'Le décret présidentiel n° 23-73 fixe les missions, les modalités d’organisation et le fonctionnement du secrétariat exécutif de l’Autorité nationale de protection des données à caractère personnel, permettant l’instruction effective des déclarations, autorisations et plaintes des citoyens.',
+    authority: 'ANPDP',
+  },
+  {
+    id: 'decree23147',
+    jurisdiction: 'dz',
+    kind: 'decret',
+    code: 'Décret présidentiel n° 23-147',
+    date: '5 avril 2023',
+    title: 'Statut des personnels de l’ANPDP',
+    summary: 'Cadre statutaire des agents et équipes habilités au contrôle et à l’audit des traitements.',
+    detail:
+      'Ce décret présidentiel définit le régime statutaire et les garanties d’indépendance applicables aux personnels et enquêteurs de l’ANPDP chargés d’inspecter les traitements de données et de veiller au respect de la vie privée.',
+    authority: 'ANPDP',
+  },
+  {
+    id: 'decree2005',
+    jurisdiction: 'dz',
+    kind: 'decret',
+    code: 'Décret présidentiel n° 20-05',
+    date: '20 janvier 2020',
+    title: 'Dispositif national de la sécurité des systèmes d’information',
+    summary: 'Cadre national de cybersécurité protégeant les infrastructures numériques et bases de données.',
+    detail:
+      'Le décret présidentiel n° 20-05 met en place le dispositif national de sécurité des systèmes d’information, comprenant le Conseil national et l’Agence dédiée à la cybersécurité, afin de prévenir les cyberincidents et sécuriser les plateformes hébergeant des données sensibles.',
+    authority: 'ANSSI',
+  },
+  {
+    id: 'decree09410',
+    jurisdiction: 'dz',
+    kind: 'decret',
+    code: 'Décret exécutif n° 09-410 (mod. 16-61)',
+    date: '10 décembre 2009 · modifié en 2016',
+    title: 'Règles de sécurité applicables aux équipements sensibles et dispositifs de surveillance',
+    summary: 'Autorisation préalable et sécurisation matérielle des équipements de captation et vidéosurveillance.',
+    detail:
+      'Complété par le décret exécutif n° 16-61, ce texte encadre la détention, l’installation et l’exploitation des équipements sensibles, y compris les caméras de surveillance utilisées dans les installations sportives, en articulation avec la délibération ANPDP n° 02.',
+    authority: 'Wilaya',
   },
   {
     id: 'health',
+    jurisdiction: 'dz',
+    kind: 'loi',
     code: 'Loi n° 18-11',
     date: '2 juillet 2018 (JO n° 46)',
     title: 'Loi relative à la santé et au secret médical',
@@ -127,6 +235,8 @@ export const ALGERIAN_LAWS: AlgerianLawReference[] = [
   },
   {
     id: 'childProtection',
+    jurisdiction: 'dz',
+    kind: 'loi',
     code: 'Loi n° 15-12',
     date: '15 juillet 2015 (JO n° 39)',
     title: 'Protection de l’enfant',
@@ -136,6 +246,8 @@ export const ALGERIAN_LAWS: AlgerianLawReference[] = [
   },
   {
     id: 'electronicSignature',
+    jurisdiction: 'dz',
+    kind: 'loi',
     code: 'Loi n° 15-04 & n° 26-02',
     date: '1er février 2015 · remplacée le 17 février 2026',
     title: 'Signature, certification et services de confiance pour les transactions électroniques',
@@ -145,6 +257,8 @@ export const ALGERIAN_LAWS: AlgerianLawReference[] = [
   },
   {
     id: 'sports',
+    jurisdiction: 'dz',
+    kind: 'loi',
     code: 'Loi n° 13-05 & Ord. n° 23-01',
     date: '23 juillet 2013 · modifiée en 2023',
     title: 'Organisation et développement des activités physiques et sportives',
@@ -154,6 +268,8 @@ export const ALGERIAN_LAWS: AlgerianLawReference[] = [
   },
   {
     id: 'insurance',
+    jurisdiction: 'dz',
+    kind: 'ordonnance',
     code: 'Ordonnance n° 95-07',
     date: '25 janvier 1995 · modifiée et complétée',
     title: 'Législation relative aux assurances',
@@ -163,6 +279,8 @@ export const ALGERIAN_LAWS: AlgerianLawReference[] = [
   },
   {
     id: 'ecommerce',
+    jurisdiction: 'dz',
+    kind: 'loi',
     code: 'Loi n° 18-05',
     date: '10 mai 2018',
     title: 'Commerce électronique',
@@ -172,6 +290,8 @@ export const ALGERIAN_LAWS: AlgerianLawReference[] = [
   },
   {
     id: 'consumer',
+    jurisdiction: 'dz',
+    kind: 'loi',
     code: 'Loi n° 09-03',
     date: '25 février 2009',
     title: 'Protection du consommateur et répression des fraudes',
@@ -181,6 +301,8 @@ export const ALGERIAN_LAWS: AlgerianLawReference[] = [
   },
   {
     id: 'cybercrime',
+    jurisdiction: 'dz',
+    kind: 'loi',
     code: 'Loi n° 09-04',
     date: '5 août 2009',
     title: 'Prévention et lutte contre les infractions liées aux TIC',
@@ -196,7 +318,89 @@ export const ALGERIAN_LAWS: AlgerianLawReference[] = [
     summary: 'Gouvernance transparente des associations et clubs sportifs amateurs et protection du registre des membres.',
     detail:
       'Définit les conditions de création, d’organisation et de fonctionnement des associations en Algérie, y compris les clubs sportifs amateurs, en garantissant la transparence administrative et la confidentialité des registres d’adhérents.',
+    jurisdiction: 'dz',
+    kind: 'loi',
   },
+];
+
+export const RGPD_ARTICLES: AlgerianLawReference[] = [
+  {
+    id: 'gdprCore',
+    jurisdiction: 'eu',
+    kind: 'rgpd',
+    code: 'RGPD — Art. 5, 6 & 7',
+    date: 'Règlement (UE) 2016/679 · applicable le 25 mai 2018',
+    title: 'Principes fondamentaux, licéité du traitement et consentement',
+    summary: 'Minimisation des données, finalité explicite, exactitude, limitation de conservation et consentement libre.',
+    detail:
+      'Le Règlement général sur la protection des données (UE 2016/679) impose que chaque donnée personnelle soit collectée de manière licite, loyale et transparente, pour une finalité déterminée et proportionnée. Lorsque le traitement repose sur le consentement (art. 7), celui-ci doit être libre, spécifique, éclairé, univoque et révocable à tout moment.',
+    authority: 'CEPD / CNIL',
+  },
+  {
+    id: 'gdprRights',
+    jurisdiction: 'eu',
+    kind: 'rgpd',
+    code: 'RGPD — Art. 15 à 21',
+    date: 'Chapitre III · Droits des personnes concernées',
+    title: 'Droits d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition',
+    summary: 'Maîtrise complète de vos informations personnelles, incluant le « droit à l’oubli » et l’export portable.',
+    detail:
+      'Toute personne concernée peut obtenir l’accès à ses données (art. 15), demander leur correction (art. 16), leur effacement dans les meilleurs délais (art. 17), la limitation temporaire du traitement (art. 18), recevoir ses données dans un format structuré lisible par machine (art. 20) ou s’opposer au traitement, notamment à des fins de prospection commerciale (art. 21).',
+    authority: 'CEPD / CNIL',
+  },
+  {
+    id: 'gdprSensitive',
+    jurisdiction: 'eu',
+    kind: 'rgpd',
+    code: 'RGPD — Art. 9',
+    date: 'Catégories particulières de données',
+    title: 'Protection renforcée des données biométriques et de santé',
+    summary: 'Interdiction par principe sauf consentement explicite et garanties renforcées pour certificats médicaux et selfies.',
+    detail:
+      'Les certificats médicaux d’aptitude sportive et les vérifications d’identité biométriques entrent dans les catégories particulières de données protégées par l’article 9 du RGPD. Leur traitement sur PulseClub est strictement limité à la finalité déclarée, soumis au consentement explicite et réservé au personnel habilité.',
+    authority: 'CEPD / CNIL',
+  },
+  {
+    id: 'gdprSecurity',
+    jurisdiction: 'eu',
+    kind: 'rgpd',
+    code: 'RGPD — Art. 32 & 33',
+    date: 'Chapitre IV · Sécurité & violations',
+    title: 'Sécurité technique, chiffrement et notification de violation sous 72 h',
+    summary: 'Mesures techniques/organisationnelles adaptées au risque et signalement rapide de tout incident.',
+    detail:
+      'L’article 32 exige la mise en œuvre de mesures de sécurité appropriées (chiffrement, pseudonymisation, contrôle d’accès par rôle, résilience et sauvegardes). En cas de violation de données présentant un risque pour les droits et libertés, l’article 33 impose sa notification à l’autorité de contrôle compétente dans les 72 heures suivant la découverte.',
+    authority: 'CEPD / CNIL',
+  },
+  {
+    id: 'gdprGovernance',
+    jurisdiction: 'eu',
+    kind: 'rgpd',
+    code: 'RGPD — Art. 30, 35 & 37',
+    date: 'Chapitre IV · Gouvernance & responsabilité',
+    title: 'Registre des traitements, analyse d’impact (AIPD/DPIA) et désignation du DPO',
+    summary: 'Documentation continue, évaluation préalable des risques et accompagnement indépendant par un DPD/DPO.',
+    detail:
+      'Les responsables de traitement tiennent un registre détaillé des activités de traitement (art. 30), réalisent une analyse d’impact relative à la protection des données pour les opérations à risque élevé (art. 35) et désignent un délégué à la protection des données (DPO, art. 37) lorsque requis par la nature ou l’échelle des traitements.',
+    authority: 'CEPD / CNIL',
+  },
+  {
+    id: 'gdprTransfers',
+    jurisdiction: 'eu',
+    kind: 'rgpd',
+    code: 'RGPD — Art. 44 à 49',
+    date: 'Chapitre V · Transferts internationaux',
+    title: 'Encadrement des transferts hors Espace économique européen',
+    summary: 'Décision d’adéquation, clauses contractuelles types (CCT) et garanties équivalentes de protection.',
+    detail:
+      'Tout transfert de données personnelles hors de l’UE/EEE doit être encadré par une décision d’adéquation de la Commission européenne, des clauses contractuelles types (CCT) ou d’autres garanties appropriées assurant un niveau de protection substantiellement équivalent, en complément des règles algériennes d’autorisation préalable de l’ANPDP.',
+    authority: 'CEPD / CNIL',
+  },
+];
+
+export const ALL_PRIVACY_LAWS: AlgerianLawReference[] = [
+  ...ALGERIAN_LAWS,
+  ...RGPD_ARTICLES,
 ];
 
 export const DOC_SLOTS = [

@@ -1,5 +1,38 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, ImageOff } from 'lucide-react';
+import { buildPrefetchPlan, preloadImages, useCachedImage } from '../../utils/imageCache';
+
+function CachedCarouselImage({
+  url,
+  alt,
+  isActive,
+  shouldPreload,
+  imgClassName,
+  onError,
+}: {
+  url: string;
+  alt: string;
+  isActive: boolean;
+  shouldPreload: boolean;
+  imgClassName: string;
+  onError: () => void;
+}) {
+  const { src, isMemoryHit } = useCachedImage(url, isActive || shouldPreload);
+  return (
+    <img
+      src={src || url}
+      alt={alt}
+      referrerPolicy="no-referrer"
+      decoding="async"
+      loading={isActive || shouldPreload || isMemoryHit ? 'eager' : 'lazy'}
+      fetchPriority={isActive ? 'high' : undefined}
+      onError={onError}
+      className={`${imgClassName} absolute inset-0 max-h-full max-w-full transition-opacity duration-500 ease-in-out ${
+        isActive ? 'opacity-100' : 'opacity-0 pointer-events-none'
+      }`}
+    />
+  );
+}
 
 export interface AutoImageCarouselProps {
   images: Array<string | undefined | null>;
@@ -34,6 +67,12 @@ export function AutoImageCarousel({
   const [failedUrls, setFailedUrls] = useState<Record<string, true>>({});
 
   const safeIndex = slides.length > 0 ? index % slides.length : 0;
+
+  useEffect(() => {
+    if (slides.length <= 1) return;
+    const plan = buildPrefetchPlan(slides, safeIndex, 2, 1);
+    void preloadImages(plan, 'low');
+  }, [slides, safeIndex]);
 
   useEffect(() => {
     if (slides.length <= 1 || paused) return;
@@ -73,20 +112,18 @@ export function AutoImageCarousel({
             </div>
           );
         }
+        const nextIndex = (safeIndex + 1) % slides.length;
         return (
-          <img
+          <CachedCarouselImage
             key={`${i}-${src.length}-${src.slice(-20)}`}
-            src={src}
+            url={src}
             alt={slides.length > 1 ? `${alt} (${i + 1}/${slides.length})` : alt}
-            referrerPolicy="no-referrer"
-            decoding="async"
-            loading="eager"
+            isActive={isActive}
+            shouldPreload={i === nextIndex}
+            imgClassName={imgClassName}
             onError={() => {
               setFailedUrls((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
             }}
-            className={`${imgClassName} absolute inset-0 max-h-full max-w-full transition-opacity duration-500 ease-in-out ${
-              isActive ? 'opacity-100' : 'opacity-0 pointer-events-none'
-            }`}
           />
         );
       })}

@@ -73,6 +73,7 @@ import {
   LottieMotion,
 } from '../shared/MediaMotion';
 import { AmbientAudioToggle } from '../shared/AmbientAudioToggle';
+import { preloadImages } from '../../utils/imageCache';
 
 type VisitorTab = 'home' | 'clubs' | 'catalog' | 'schedule' | 'tournaments';
 
@@ -179,6 +180,22 @@ export function PublicVisitorShell({
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  // Warm key visitor hero & tab illustrations into memory/Cache API on idle
+  useEffect(() => {
+    void preloadImages(
+      [
+        THEME_ASSETS.illusHeroHorizon,
+        THEME_ASSETS.illusClubsInterior,
+        THEME_ASSETS.illusScheduleSession,
+        THEME_ASSETS.illusTournamentsNight,
+        THEME_ASSETS.themeCardMember,
+        THEME_ASSETS.themeCardCoach,
+        THEME_ASSETS.themeCardCatalog,
+      ],
+      'low'
+    );
   }, []);
 
   const openAppShareTicket = () => {
@@ -606,7 +623,7 @@ export function PublicVisitorShell({
                       className="w-full flex min-h-[44px] items-center gap-2.5 rounded-xl px-3.5 text-xs font-semibold text-petrol-800 hover:bg-petrol-50 dark:text-slate-300 dark:hover:bg-white/8 transition cursor-pointer"
                     >
                       <Lock className="h-4 w-4 text-petrol-500 dark:text-apricot-300 shrink-0" />
-                      <span>Confidentialité (Loi 18-07)</span>
+                      <span>Confidentialité (18-07 / RGPD)</span>
                     </button>
                   </div>
                 </div>
@@ -1718,7 +1735,7 @@ export function PublicVisitorShell({
                     className="inline-flex min-h-[28px] items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-white cursor-pointer"
                   >
                     <Lock className="h-3.5 w-3.5 text-apricot-400 shrink-0" />
-                    <span>Confidentialité (Loi 18-07)</span>
+                    <span>Confidentialité (18-07 / RGPD)</span>
                   </button>
                 </li>
                 <li>
@@ -1769,6 +1786,8 @@ export function PublicVisitorShell({
               <span>Loi 18-07 / 25-11</span>
               <span className="text-white/30" aria-hidden="true">·</span>
               <span>ANPDP</span>
+              <span className="text-white/30" aria-hidden="true">·</span>
+              <span>RGPD (UE)</span>
             </p>
           </div>
         </div>
@@ -1778,7 +1797,7 @@ export function PublicVisitorShell({
         open={privacyOpen}
         onClose={() => setPrivacyOpen(false)}
         title="Clauses de confidentialité & protection des données"
-        subtitle="Conformité lois algériennes · Loi 18-07 / 25-11 & ANPDP"
+        subtitle="Algérie (Loi 18-07 / 25-11, décrets & ANPDP) · Union européenne (RGPD)"
         maxWidth="max-w-2xl"
       >
         <div className="space-y-5">

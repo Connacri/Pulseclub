@@ -1,5 +1,29 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { buildPrefetchPlan, preloadImages, useCachedImage } from '../../utils/imageCache';
+
+function CachedSlideImage({
+  url,
+  alt,
+  eager,
+}: {
+  url: string;
+  alt: string;
+  eager: boolean;
+}) {
+  const { src, isMemoryHit } = useCachedImage(url, eager);
+  return (
+    <img
+      src={src || url}
+      alt={alt}
+      loading={eager || isMemoryHit ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchPriority={eager ? 'high' : undefined}
+      draggable={false}
+      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+    />
+  );
+}
 
 export interface SportsGalleryCarouselProps {
   images: string[];
@@ -28,6 +52,10 @@ export function SportsGalleryCarousel({
   const uniqueImages = useMemo(
     () => Array.from(new Set(images.map((s) => s.trim()).filter(Boolean))),
     [images]
+  );
+  const imageUrls = useMemo(
+    () => uniqueImages.map((image) => `${baseUrl}public/images/sports/${image}`),
+    [uniqueImages, baseUrl]
   );
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -63,6 +91,13 @@ export function SportsGalleryCarousel({
   const total = uniqueImages.length;
   const maxStart = Math.max(0, total - visibleCount);
   const safeIndex = Math.min(activeIndex, maxStart);
+
+  // Smoothly warm & decode visible + upcoming slides into the 2-tier image cache
+  useEffect(() => {
+    if (imageUrls.length === 0) return;
+    const plan = buildPrefetchPlan(imageUrls, safeIndex, visibleCount + 3, 2);
+    void preloadImages(plan, 'low');
+  }, [imageUrls, safeIndex, visibleCount]);
 
   const isPlaying = !paused && !userPaused && !prefersReducedMotion && maxStart > 0;
 
@@ -131,13 +166,10 @@ export function SportsGalleryCarousel({
                 style={{ width: `${slideWidthPct}%` }}
               >
                 <figure className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-petrol-950 shadow-sm">
-                  <img
-                    src={`${baseUrl}public/images/sports/${image}`}
+                  <CachedSlideImage
+                    url={imageUrls[index]}
                     alt={`Illustration sportive PulseClub ${index + 1}`}
-                    loading={index < visibleCount + 2 ? 'eager' : 'lazy'}
-                    decoding="async"
-                    draggable={false}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    eager={index >= Math.max(0, safeIndex - 1) && index < safeIndex + visibleCount + 2}
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#062328]/60 via-transparent to-transparent" />
                 </figure>

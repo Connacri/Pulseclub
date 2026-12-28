@@ -8175,7 +8175,7 @@ export default function App() {
                 className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-petrol-50 px-2.5 py-1.5 text-[11px] font-semibold text-petrol-800 hover:bg-petrol-100 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 cursor-pointer transition-colors"
               >
                 <Lock className="h-3 w-3 shrink-0" />
-                <span>Confidentialité (Loi 18-07)</span>
+                <span>Confidentialité (18-07 / RGPD)</span>
               </button>
             </div>
           </aside>
@@ -8455,7 +8455,7 @@ export default function App() {
                 type="button"
                 onClick={() => setPrivacyModalOpen(true)}
                 aria-label="Clauses de confidentialité"
-                title="Confidentialité & Loi 18-07"
+                title="Confidentialité · Loi 18-07 & RGPD"
                 className="hidden lg:flex h-9 w-9 items-center justify-center rounded-xl border border-petrol-200 text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
               >
                 <Lock className="h-4 w-4" />
@@ -10036,7 +10036,7 @@ export default function App() {
           open={privacyModalOpen}
           onClose={() => setPrivacyModalOpen(false)}
           title="Clauses de confidentialité & protection des données"
-          subtitle="Conformité lois algériennes · Loi 18-07 / 25-11 & ANPDP"
+          subtitle="Algérie (Loi 18-07 / 25-11, décrets & ANPDP) · Union européenne (RGPD)"
           maxWidth="max-w-2xl"
         >
           <div className="space-y-5">

@@ -49,9 +49,43 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,woff,woff2}'],
-          maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
+          // Precache core app shell & icons for fast install; cache images on demand below.
+          globPatterns: ['**/*.{js,css,html,ico,woff,woff2}', 'pwa-*.png', 'favicon.png', 'apple-touch-icon.png', 'icon.svg'],
+          globIgnores: ['**/assets/aistudio/**', '**/public/images/sports/**', '**/assets/videos/**'],
+          maximumFileSizeToCacheInBytes: 14 * 1024 * 1024,
           runtimeCaching: [
+            {
+              urlPattern: ({ url, request, sameOrigin }) =>
+                sameOrigin &&
+                (request.destination === 'image' ||
+                  /\.(?:png|jpg|jpeg|svg|webp|avif|gif|ico)$/i.test(url.pathname)),
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'pulseclub-local-images-v1',
+                expiration: {
+                  maxEntries: 150,
+                  maxAgeSeconds: 60 * 60 * 24 * 30,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
+              urlPattern: ({ request, sameOrigin }) =>
+                !sameOrigin && request.destination === 'image',
+              handler: 'StaleWhileRevalidate',
+              options: {
+                cacheName: 'pulseclub-remote-images-v1',
+                expiration: {
+                  maxEntries: 120,
+                  maxAgeSeconds: 60 * 60 * 24 * 14,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',

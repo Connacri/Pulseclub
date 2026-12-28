@@ -13,6 +13,7 @@ import {
 import QRCode from 'qrcode';
 import type { MemberStatus } from '../../types/pulseclub';
 import { useOnlineStatus, usePWAInstall } from '../../hooks/usePWAInstall';
+import { useCachedImage } from '../../utils/imageCache';
 
 export const SPRING_TRANSITION = {
   type: 'spring' as const,
@@ -332,9 +333,11 @@ export function SafeImage({
   className?: string;
   eager?: boolean;
 }) {
-  const [failed, setFailed] = useState(false);
+  const { src: cachedSrc, isMemoryHit } = useCachedImage(src);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const failed = Boolean(cachedSrc && failedSrc === cachedSrc);
 
-  if (!src || failed) {
+  if (!cachedSrc || failed) {
     return (
       <div
         className={`flex flex-col items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 ${className}`}
@@ -348,13 +351,13 @@ export function SafeImage({
 
   return (
     <img
-      src={src}
+      src={cachedSrc}
       alt={alt}
-      loading={eager ? 'eager' : 'lazy'}
+      loading={eager || isMemoryHit ? 'eager' : 'lazy'}
       decoding="async"
       fetchPriority={eager ? 'high' : undefined}
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={() => setFailedSrc(cachedSrc)}
       className={className}
     />
   );
