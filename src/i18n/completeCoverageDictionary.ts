@@ -85,11 +85,11 @@ export const COMPLETE_COVERAGE_DICT: Record<string, TranslationTriplet> = {
     es: 'Forslog SARL / Ltd · Soluciones de software y movilidad',
     zh: 'Forslog SARL / Ltd · 软件与移动应用解决方案',
   },
-  'Malbey, Aïn El Turk, Oran, Algérie': {
-    ar: 'مالبي، عين الترك، وهران، الجزائر',
-    en: 'Malbey, Ain El Turk, Oran, Algeria',
-    es: 'Malbey, Aïn El Turk, Orán, Argelia',
-    zh: '阿尔及利亚奥兰省艾因图尔克 Malbey',
+  'Aïn El Turk, Oran, Algérie': {
+    ar: 'عين الترك، وهران، الجزائر',
+    en: 'Ain El Turk, Oran, Algeria',
+    es: 'Aïn El Turk, Orán, Argelia',
+    zh: '阿尔及利亚奥兰省艾因图尔克',
   },
   'Oran, Algérie': { ar: 'وهران، الجزائر', en: 'Oran, Algeria', es: 'Orán, Argelia', zh: '阿尔及利亚奥兰' },
   'Dépôts publics': { ar: 'مستودعات عامة', en: 'Public repos', es: 'Repositorios públicos', zh: '公开仓库' },

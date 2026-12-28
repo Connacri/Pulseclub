@@ -34,11 +34,11 @@ import { uploadMediaWithFallback } from '../../lib/supabaseStorage';
 import { useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
 import { useMergedClubs, useSyncClubId } from '../../hooks/useSyncClubId';
 import {
-  ALGERIAN_LAWS,
   DOC_SLOTS,
   INSURANCE_PLANS,
   PRIVACY_CLAUSES,
 } from '../../data/privacyClauses';
+import { AlgerianLawsSection } from './AlgerianLawsSection';
 import { computeMemberRank } from '../../utils/badges';
 import { DEFAULT_PLANS } from '../../data/seedData';
 import { formatCurrency, formatDateShort, getPlanById } from '../../utils/logic';
@@ -1019,25 +1019,8 @@ export function EnrollmentView({
                   </span>
                   <ChevronDown className="h-4 w-4 shrink-0 text-petrol-500 transition-transform group-open:rotate-180 dark:text-slate-400" aria-hidden="true" />
                 </summary>
-                <div className="divide-y divide-petrol-200/70 border-t border-petrol-200/70 dark:divide-white/10 dark:border-white/10">
-                  {ALGERIAN_LAWS.map((law) => (
-                    <div key={law.id} className="px-4 py-3 space-y-0.5">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                        <span className="font-mono text-[11px] font-bold text-[#B04F07] dark:text-apricot-300">
-                          {law.code}
-                        </span>
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                          {law.date}
-                        </span>
-                      </div>
-                      <p className="text-xs font-bold text-petrol-950 dark:text-white leading-snug">
-                        {law.title}
-                      </p>
-                      <p className="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
-                        {law.summary}
-                      </p>
-                    </div>
-                  ))}
+                <div className="border-t border-petrol-200/70 p-3 dark:border-white/10">
+                  <AlgerianLawsSection compact />
                 </div>
               </details>
             </motion.div>

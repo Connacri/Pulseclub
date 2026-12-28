@@ -306,35 +306,37 @@ export function ShadowRelayPanel({
             </div>
           )}
 
-          {/* Split curve chart */}
-          <div className="h-44 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.25)" />
-                <XAxis dataKey="split" tick={{ fontSize: 11 }} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} unit="%" />
-                <Tooltip />
-                <Line
-                  type="monotone"
-                  dataKey="ombre"
-                  name="Ombre"
-                  stroke="#F88324"
-                  strokeWidth={2.5}
-                  strokeDasharray="5 4"
-                  dot={{ r: 3 }}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="moi"
-                  name="Toi"
-                  stroke="#F88324"
-                  strokeWidth={3}
-                  dot={{ r: 4 }}
-                  connectNulls
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
+          {/* Split curve chart (hidden when no shadow run exists) */}
+          {selectedShadow && (
+            <div className="h-44 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={chartData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.25)" />
+                  <XAxis dataKey="split" tick={{ fontSize: 11 }} />
+                  <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} unit="%" />
+                  <Tooltip />
+                  <Line
+                    type="monotone"
+                    dataKey="ombre"
+                    name="Ombre"
+                    stroke="#F88324"
+                    strokeWidth={2.5}
+                    strokeDasharray="5 4"
+                    dot={{ r: 3 }}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="moi"
+                    name="Toi"
+                    stroke="#F88324"
+                    strokeWidth={3}
+                    dot={{ r: 4 }}
+                    connectNulls
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          )}
         </div>
       </div>
     </div>

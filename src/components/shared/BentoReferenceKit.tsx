@@ -1134,6 +1134,8 @@ export function EfficiencySparklineCard({
   const peakCoord = hasData ? coords[peakIdx] : null;
   const gradId = useId();
 
+  if (!hasData || !peakCoord) return null;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -1146,34 +1148,28 @@ export function EfficiencySparklineCard({
         <p className="text-xs text-white/60 mt-0.5">{subtitle}</p>
       </div>
 
-      {hasData && peakCoord ? (
-        <div className="relative w-full">
-          <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-28 overflow-visible" aria-label={`${title} ${peakLabel}`}>
-            <defs>
-              <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#f88324" stopOpacity="0.38" />
-                <stop offset="100%" stopColor="#f88324" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path d={areaPath} fill={`url(#${gradId})`} />
-            <path d={linePath} fill="none" stroke="#f88324" strokeWidth="2.8" strokeLinecap="round" />
-            <circle cx={peakCoord.x} cy={peakCoord.y} r="5" fill="#062328" stroke="#e6d5b7" strokeWidth="2.5" />
-          </svg>
-          <span
-            style={{
-              left: `${Math.max(14, Math.min(86, (peakCoord.x / width) * 100))}%`,
-              top: `${Math.max(0, (peakCoord.y / height) * 100 - 28)}%`,
-            }}
-            className="absolute -translate-x-1/2 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-petrol-950 shadow-md tabular-nums whitespace-nowrap"
-          >
-            {peakLabel}
-          </span>
-        </div>
-      ) : (
-        <div className="flex h-20 w-full items-center justify-center rounded-2xl border border-dashed border-white/15">
-          <span className="text-xs font-medium text-white/50">Aucune donnée</span>
-        </div>
-      )}
+      <div className="relative w-full">
+        <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-28 overflow-visible" aria-label={`${title} ${peakLabel}`}>
+          <defs>
+            <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#f88324" stopOpacity="0.38" />
+              <stop offset="100%" stopColor="#f88324" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d={areaPath} fill={`url(#${gradId})`} />
+          <path d={linePath} fill="none" stroke="#f88324" strokeWidth="2.8" strokeLinecap="round" />
+          <circle cx={peakCoord.x} cy={peakCoord.y} r="5" fill="#062328" stroke="#e6d5b7" strokeWidth="2.5" />
+        </svg>
+        <span
+          style={{
+            left: `${Math.max(14, Math.min(86, (peakCoord.x / width) * 100))}%`,
+            top: `${Math.max(0, (peakCoord.y / height) * 100 - 28)}%`,
+          }}
+          className="absolute -translate-x-1/2 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-petrol-950 shadow-md tabular-nums whitespace-nowrap"
+        >
+          {peakLabel}
+        </span>
+      </div>
     </motion.div>
   );
 }

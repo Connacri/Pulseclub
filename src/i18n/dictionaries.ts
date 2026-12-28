@@ -21,6 +21,9 @@ import { COMPLETE_ALL_ADMIN_DICT } from './completeAllAdminDict';
 import { COMPLETE_ALL_PANELS_DICT } from './completeAllPanelsAndClientDict';
 import { COMPLETE_ALL_SHARED_DICT } from './completeAllSharedDict';
 import { COMPLETE_ALL_TAIL_DICT } from './completeAllTailDict';
+import { AUDIT_CORE_AND_APP_DICT } from './auditCoreAndAppDict';
+import { AUDIT_FLOWS_AND_VIEWS_DICT } from './auditFlowsAndViewsDict';
+import { AUDIT_DEEP_COMPLETION_DICT } from './auditDeepCompletionDict';
 
 /**
  * Exhaustive exact phrase dictionary mapping PulseClub French source copy
@@ -1120,6 +1123,47 @@ export function translatePattern(raw: string, locale: Locale): string | null {
     return `Descubre las ${m[1]} apps de Forslog`;
   }
 
+  // "N dépôts publics"
+  if ((m = raw.match(/^(\d+)\s+dépôts?\s+publics?$/i))) {
+    if (locale === 'ar') return `${m[1]} مستودعاً عاماً`;
+    if (locale === 'zh') return `${m[1]} 个公开仓库`;
+    if (locale === 'en') return `${m[1]} public repos`;
+    return `${m[1]} repos públicos`;
+  }
+
+  // "N apps Play Store"
+  if ((m = raw.match(/^(\d+)\s+apps?\s+Play\s+Store$/i))) {
+    if (locale === 'ar') return `${m[1]} تطبيقات Play Store`;
+    if (locale === 'zh') return `${m[1]} 款 Play 商店应用`;
+    if (locale === 'en') return `${m[1]} Play Store apps`;
+    return `${m[1]} apps Play Store`;
+  }
+
+  // "Google Play (N apps)"
+  if ((m = raw.match(/^Google\s+Play\s*\((\d+)\s+apps?\)$/i))) {
+    if (locale === 'ar') return `Google Play (${m[1]} تطبيقات)`;
+    if (locale === 'zh') return `Google Play（${m[1]} 款应用）`;
+    if (locale === 'en') return `Google Play (${m[1]} apps)`;
+    return `Google Play (${m[1]} apps)`;
+  }
+
+  // "GitHub · N dépôts"
+  if ((m = raw.match(/^GitHub\s*·\s*(\d+)\s+dépôts?$/i))) {
+    if (locale === 'ar') return `${m[1]} مستودعاً · GitHub`;
+    if (locale === 'zh') return `GitHub · ${m[1]} 个仓库`;
+    if (locale === 'en') return `GitHub · ${m[1]} repos`;
+    return `GitHub · ${m[1]} repos`;
+  }
+
+  // "Suite automatique : <Label>"
+  if ((m = raw.match(/^Suite automatique\s*:\s*(.+)$/i))) {
+    const val = lookupExact(m[1].trim(), locale) || m[1].trim();
+    if (locale === 'ar') return `المتابعة التلقائية: ${val}`;
+    if (locale === 'zh') return `自动下一步：${val}`;
+    if (locale === 'en') return `Automatic next step: ${val}`;
+    return `Siguiente paso automático: ${val}`;
+  }
+
   // Generic "<Label> (N)" fallback using dictionary lookup on <Label>
   if ((m = raw.match(/^([^()]{2,60}?)\s*\((\d+)\)$/))) {
     const base = m[1].trim();
@@ -1153,6 +1197,9 @@ function ensureNormalizedCaches() {
   if (normalizedDictCache && normalizedZhCache) return;
   normalizedDictCache = new Map<string, TranslationTriplet>();
   for (const dict of [
+    AUDIT_DEEP_COMPLETION_DICT,
+    AUDIT_CORE_AND_APP_DICT,
+    AUDIT_FLOWS_AND_VIEWS_DICT,
     COMPLETE_ALL_APP_DICT,
     COMPLETE_ALL_ADMIN_DICT,
     COMPLETE_ALL_PANELS_DICT,
@@ -1196,6 +1243,9 @@ function lookupExact(text: string, locale: Locale): string | null {
     if (zh) return zh;
   }
   const hit =
+    AUDIT_DEEP_COMPLETION_DICT[text] ||
+    AUDIT_CORE_AND_APP_DICT[text] ||
+    AUDIT_FLOWS_AND_VIEWS_DICT[text] ||
     COMPLETE_ALL_APP_DICT[text] ||
     COMPLETE_ALL_ADMIN_DICT[text] ||
     COMPLETE_ALL_PANELS_DICT[text] ||

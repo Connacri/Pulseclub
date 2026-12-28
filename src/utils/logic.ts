@@ -312,16 +312,21 @@ export function computeDashboardMetrics(
   }
   const revenueByCategory = Object.entries(categoryTotals).map(([name, value]) => ({ name, value }));
 
-  // Historical baseline scaled smoothly to live totalRevenue so charts react immediately
-  const scale = totalRevenue > 0 ? totalRevenue / 2600 : 1;
-  const monthlyTrend = [
-    { month: 'Juil', revenus: Math.round(1820 * scale), adhesions: Math.max(4, Math.round(members.length * 0.55)) },
-    { month: 'Août', revenus: Math.round(1960 * scale), adhesions: Math.max(5, Math.round(members.length * 0.62)) },
-    { month: 'Sept', revenus: Math.round(2340 * scale), adhesions: Math.max(6, Math.round(members.length * 0.78)) },
-    { month: 'Oct', revenus: Math.round(2480 * scale), adhesions: Math.max(7, Math.round(members.length * 0.86)) },
-    { month: 'Nov', revenus: Math.round(2560 * scale), adhesions: Math.max(8, Math.round(members.length * 0.93)) },
-    { month: 'Déc', revenus: Math.round(totalRevenue), adhesions: members.length },
-  ];
+  // Historical baseline only when real revenue exists; never fabricate chart data when empty
+  const monthlyTrend =
+    totalRevenue > 0
+      ? (() => {
+          const scale = totalRevenue / 2600;
+          return [
+            { month: 'Juil', revenus: Math.round(1820 * scale), adhesions: Math.round(members.length * 0.55) },
+            { month: 'Août', revenus: Math.round(1960 * scale), adhesions: Math.round(members.length * 0.62) },
+            { month: 'Sept', revenus: Math.round(2340 * scale), adhesions: Math.round(members.length * 0.78) },
+            { month: 'Oct', revenus: Math.round(2480 * scale), adhesions: Math.round(members.length * 0.86) },
+            { month: 'Nov', revenus: Math.round(2560 * scale), adhesions: Math.round(members.length * 0.93) },
+            { month: 'Déc', revenus: Math.round(totalRevenue), adhesions: members.length },
+          ];
+        })()
+      : [];
 
   return {
     totalMembers: members.length,

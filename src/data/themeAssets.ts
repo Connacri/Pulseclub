@@ -33,6 +33,15 @@ import clubParcImg from '../assets/images/ghibli_dz_parc_1797672532693.jpg';
 import clubTournamentImg from '../assets/images/ghibli_dz_tournoi_1797672534368.jpg';
 import clubMascotImg from '../assets/images/ghibli_mascot_card_1797671922562.jpg';
 import clubCoachAvatarImg from '../assets/images/ghibli_dz_coach_1797672534489.jpg';
+import themeCardClubsImg from '../assets/images/theme_card_clubs_1798421148072.jpg';
+import themeCardScheduleImg from '../assets/images/theme_card_schedule_1798421148856.jpg';
+import themeCardTournamentsImg from '../assets/images/theme_card_tournaments_1798421148743.jpg';
+import themeCardMemberImg from '../assets/images/theme_card_member_1798421161484.jpg';
+import themeCardCoachImg from '../assets/images/theme_card_coach_1798421162613.jpg';
+import themeCardFooterHorizonImg from '../assets/images/theme_card_footer_horizon_1798421162270.jpg';
+import themeCardCatalogImg from '../assets/images/theme_card_catalog_1798421201645.jpg';
+import themeCardCommunityImg from '../assets/images/theme_card_community_1798421202927.jpg';
+import themeCardWellnessImg from '../assets/images/theme_card_wellness_1798421203255.jpg';
 
 export const THEME_ASSETS = {
   training: trainingImg,
@@ -70,4 +79,13 @@ export const THEME_ASSETS = {
   clubTournament: clubTournamentImg,
   clubMascot: clubMascotImg,
   clubCoachAvatar: clubCoachAvatarImg,
+  themeCardClubs: themeCardClubsImg,
+  themeCardSchedule: themeCardScheduleImg,
+  themeCardTournaments: themeCardTournamentsImg,
+  themeCardMember: themeCardMemberImg,
+  themeCardCoach: themeCardCoachImg,
+  themeCardFooterHorizon: themeCardFooterHorizonImg,
+  themeCardCatalog: themeCardCatalogImg,
+  themeCardCommunity: themeCardCommunityImg,
+  themeCardWellness: themeCardWellnessImg,
 } as const;

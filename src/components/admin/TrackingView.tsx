@@ -318,23 +318,19 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
           </div>
 
           <div className="xl:col-span-8 space-y-6">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
-                    Courbe de progression
-                  </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    {visibleMembers.find((m) => m.id === selectedMemberId)?.fullName}
-                  </p>
+            {memberPerfHistory.length > 0 && (
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+                      Courbe de progression
+                    </h2>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      {visibleMembers.find((m) => m.id === selectedMemberId)?.fullName}
+                    </p>
+                  </div>
+                  <Activity className="h-4 w-4 text-apricot-600" />
                 </div>
-                <Activity className="h-4 w-4 text-apricot-600" />
-              </div>
-              {memberPerfHistory.length === 0 ? (
-                <p className="py-12 text-center text-sm text-slate-500">
-                  Aucune évaluation enregistrée pour cet adhérent.
-                </p>
-              ) : (
                 <div className="h-60 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={memberPerfHistory}>
@@ -353,8 +349,8 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
 
             <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden dark:border-slate-800 dark:bg-slate-900">
               <div className="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800">

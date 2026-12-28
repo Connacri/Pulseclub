@@ -3,6 +3,7 @@ import { THEME_ASSETS } from '../../data/themeAssets';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
+  ArrowUpRight,
   Building2,
   CalendarDays,
   Clock,
@@ -11,9 +12,12 @@ import {
   ExternalLink,
   Home,
   Info,
+  Lock,
   LogIn,
+  Mail,
   MapPin,
   Megaphone,
+  MessageCircle,
   Phone,
   RotateCcw,
   Share2,
@@ -54,14 +58,20 @@ import { ShareTicketModal, type ShareTicketPayload } from '../shared/ShareTicket
 import { TimedAdOverlay } from '../shared/TimedAdOverlay';
 import { CoCreationBanner } from '../shared/CoCreationBanner';
 import { EditorialTicketCard, StyledEntityProfileCard } from '../shared/EditorialWidgets';
+import { SportsGalleryCarousel } from './SportsGalleryCarousel';
+import { AlgerianLawsSection } from '../shared/AlgerianLawsSection';
+import { PRIVACY_CLAUSES } from '../../data/privacyClauses';
+import { FORSLOG_INFO, useForslogGithubStats } from '../../data/forslogInfo';
 import { useAppearance } from '../../contexts/AppearanceContext';
 import { isFeatureVisibleForRole } from '../../utils/featureVisibility';
-import fitnessCommunity from '../../assets/images/family_wellness_club_1797720430041.jpg';
-import sportsDisciplines from '../../assets/images/club_step_disciplines_1798065538141.jpg';
-import outdoorSports from '../../assets/images/season_banner_ete_1797676120437.jpg';
-import tournamentSports from '../../assets/images/season_banner_tournoi_1797676120599.jpg';
-import trainingVisual from '../../assets/images/palette_widget_training_1797949091624.jpg';
-import communityVisual from '../../assets/images/cocreation_hero_1797849923676.jpg';
+import {
+  AmbientVideoCard,
+  BackdropMedia,
+  LottieMotion,
+} from '../shared/MediaMotion';
+import { AmbientAudioToggle } from '../shared/AmbientAudioToggle';
+
+const VIDEO_BASE = `${import.meta.env.BASE_URL}assets/videos/`;
 
 type VisitorTab = 'home' | 'clubs' | 'catalog' | 'schedule' | 'tournaments';
 
@@ -133,6 +143,7 @@ export function PublicVisitorShell({
 }: PublicVisitorShellProps) {
   const { isRtl } = useI18n();
   const { getClubStyle } = useAppearance();
+  const githubStats = useForslogGithubStats();
   const [tab, setTab] = useState<VisitorTab>(() => readInitialVisitorTab());
   const [scheduleClubFilter, setScheduleClubFilter] = useState<string>('all');
   const [scheduleDiscFilter, setScheduleDiscFilter] = useState<string>('all');
@@ -211,6 +222,7 @@ export function PublicVisitorShell({
   };
 
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
   const currency = db.settings.currency;
 
   const publicClubs = useMemo(
@@ -424,8 +436,9 @@ export function PublicVisitorShell({
             })}
           </nav>
 
-          {/* Minimalist Public Controls: Language + Sign In */}
-          <div className="flex items-center gap-1 shrink-0">
+          {/* Minimalist Public Controls: Audio + Language + High-Craft Sign In CTA */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <AmbientAudioToggle />
             <LanguageSwitcher compact />
             <button
               type="button"
@@ -433,9 +446,9 @@ export function PublicVisitorShell({
               onClick={onRequestAuth}
               aria-label="Connexion"
               title="Connexion"
-              className="inline-flex h-8 w-8 sm:w-auto items-center justify-center gap-1.5 rounded-full border border-petrol-900/12 bg-transparent sm:px-3 text-xs font-bold text-petrol-900 hover:border-apricot-500 hover:bg-apricot-50/70 hover:text-petrol-950 dark:border-white/15 dark:text-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer whitespace-nowrap"
+              className="group inline-flex h-9 w-9 sm:h-10 sm:w-auto items-center justify-center gap-2 rounded-xl bg-apricot-500 sm:px-4 text-xs font-extrabold tracking-wide text-petrol-950 shadow-[0_8px_18px_-8px_rgba(248,131,36,0.75)] ring-1 ring-inset ring-white/25 hover:bg-apricot-400 hover:-translate-y-[1px] hover:shadow-[0_10px_22px_-8px_rgba(248,131,36,0.85)] active:translate-y-0 transition-all cursor-pointer whitespace-nowrap"
             >
-              <LogIn className="h-3.5 w-3.5 shrink-0" />
+              <LogIn className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
               <span className="hidden sm:inline">Connexion</span>
             </button>
           </div>
@@ -493,8 +506,15 @@ export function PublicVisitorShell({
                 </section>
               )}
 
-              {/* Public Hero */}
+              {/* Public Hero with Ambient Video + Lottie Pulse Accent */}
               <section className="card-petrol relative overflow-hidden rounded-3xl">
+                <BackdropMedia
+                  videoSrc={`${VIDEO_BASE}hero-ambient.mp4`}
+                  posterSrc={THEME_ASSETS.themeCardFooterHorizon}
+                  opacityClass="opacity-45"
+                  overlayClass="bg-gradient-to-r from-[#052a30]/92 via-[#073E46]/76 to-[#052a30]/55"
+                />
+                <div className="relative z-10">
                 <ProfileBanner
                   tone="visiteur"
                   label="Réseau sportif multi-clubs"
@@ -505,6 +525,12 @@ export function PublicVisitorShell({
                 />
                 <div className="p-6 sm:p-10">
                 <div className="relative z-10 max-w-3xl space-y-4">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 backdrop-blur-sm">
+                    <LottieMotion name="pulseRings" className="h-5 w-5" />
+                    <span className="text-[11px] font-bold tracking-wide text-apricot-200">
+                      {`${publicClubs.length > 0 ? `${publicClubs.length} clubs` : 'Réseau actif'} · ${FORSLOG_INFO.address}`}
+                    </span>
+                  </div>
                   <h1 className="font-display text-[clamp(1.625rem,1.2rem+2vw,2.75rem)] font-extrabold text-white leading-tight [text-wrap:balance]">
                     Découvrez nos clubs, séances publiques, tournois et offres partenaires
                   </h1>
@@ -581,6 +607,7 @@ export function PublicVisitorShell({
                   );
                 })()}
                 </div>
+                </div>
               </section>
 
               {/* Espace unifié PulseClub — Adhérent, Coach & Club */}
@@ -591,8 +618,8 @@ export function PublicVisitorShell({
                 >
                   <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4 min-w-0">
                     <div className="max-w-2xl space-y-1.5 min-w-0">
-                      <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-apricot-700 dark:text-apricot-300">
-                        <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                      <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-apricot-700 dark:text-apricot-300">
+                        <LottieMotion name="sparkOrbit" className="h-6 w-6" />
                         <span>Inscription unifiée</span>
                       </p>
                       <h2
@@ -620,77 +647,104 @@ export function PublicVisitorShell({
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 py-1">
                     <button
                       type="button"
                       onClick={() => onOpenProSpace('adherent')}
-                      className="group flex flex-col justify-between gap-3 rounded-3xl border-2 border-petrol-200/80 bg-petrol-50/40 p-5 text-start transition hover:border-apricot-500 hover:bg-white hover:shadow-md dark:border-white/10 dark:bg-white/5 dark:hover:border-apricot-400 cursor-pointer"
+                      className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-petrol-200/80 bg-petrol-50/40 text-start transition hover:border-apricot-500 hover:bg-white hover:shadow-lg dark:border-white/10 dark:bg-white/5 dark:hover:border-apricot-400 cursor-pointer"
                     >
-                      <div className="flex items-start gap-3.5">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-apricot-500 text-petrol-950 transition group-hover:scale-105">
-                          <UserPlus className="h-5 w-5" />
-                        </div>
-                        <div className="min-w-0 flex-1 space-y-1">
+                      <div className="relative h-32 sm:h-36 w-full overflow-hidden bg-petrol-900">
+                        <img
+                          src={THEME_ASSETS.themeCardMember}
+                          alt="Athlète souriant prêt à courir au lever du soleil en bord de mer"
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#062328]/70 via-[#062328]/15 to-transparent" />
+                      </div>
+                      <div className="relative flex flex-1 flex-col justify-between gap-3 p-5 pt-0">
+                        <div>
+                          <div className="-mt-6 mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-apricot-500 text-petrol-950 shadow-md ring-4 ring-white dark:ring-[#0b2f35] transition group-hover:scale-105">
+                            <UserPlus className="h-5 w-5" />
+                          </div>
                           <h3 className="font-display text-base sm:text-lg font-extrabold text-petrol-950 dark:text-white leading-snug">
                             Créer mon profil Adhérent
                           </h3>
-                          <p className="text-xs sm:text-sm leading-relaxed text-petrol-700/85 dark:text-slate-300">
+                          <p className="mt-1 text-xs sm:text-sm leading-relaxed text-petrol-700/85 dark:text-slate-300">
                             Rejoindre des clubs, réserver mes séances et suivre mes objectifs sportifs.
                           </p>
                         </div>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-petrol-800 group-hover:text-apricot-600 dark:text-apricot-300">
+                          <span>Commencer</span>
+                          <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 rtl:rotate-180" />
+                        </span>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-petrol-800 group-hover:text-apricot-600 dark:text-apricot-300">
-                        <span>Commencer</span>
-                        <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
-                      </span>
                     </button>
-
                     <button
                       type="button"
                       onClick={() => onOpenProSpace('coach')}
-                      className="group flex flex-col justify-between gap-3 rounded-3xl border-2 border-petrol-200/80 bg-petrol-50/40 p-5 text-start transition hover:border-apricot-500 hover:bg-white hover:shadow-md dark:border-white/10 dark:bg-white/5 dark:hover:border-apricot-400 cursor-pointer"
+                      className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-petrol-200/80 bg-petrol-50/40 text-start transition hover:border-apricot-500 hover:bg-white hover:shadow-lg dark:border-white/10 dark:bg-white/5 dark:hover:border-apricot-400 cursor-pointer"
                     >
-                      <div className="flex items-start gap-3.5">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-petrol-700 text-white transition group-hover:bg-apricot-500 group-hover:text-petrol-950">
-                          <Dumbbell className="h-5 w-5" />
-                        </div>
-                        <div className="min-w-0 flex-1 space-y-1">
+                      <div className="relative h-32 sm:h-36 w-full overflow-hidden bg-petrol-900">
+                        <img
+                          src={THEME_ASSETS.themeCardCoach}
+                          alt="Coach guidant ses sportifs sous une pergola ensoleillée"
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#062328]/70 via-[#062328]/15 to-transparent" />
+                      </div>
+                      <div className="relative flex flex-1 flex-col justify-between gap-3 p-5 pt-0">
+                        <div>
+                          <div className="-mt-6 mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-petrol-800 text-white shadow-md ring-4 ring-white dark:ring-[#0b2f35] transition group-hover:bg-apricot-500 group-hover:text-petrol-950">
+                            <Dumbbell className="h-5 w-5" />
+                          </div>
                           <h3 className="font-display text-base sm:text-lg font-extrabold text-petrol-950 dark:text-white leading-snug">
                             Créer mon profil Coach
                           </h3>
-                          <p className="text-xs sm:text-sm leading-relaxed text-petrol-700/85 dark:text-slate-300">
+                          <p className="mt-1 text-xs sm:text-sm leading-relaxed text-petrol-700/85 dark:text-slate-300">
                             Présenter mes compétences, mes services et mes disponibilités.
                           </p>
                         </div>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-petrol-800 group-hover:text-apricot-600 dark:text-apricot-300">
+                          <span>Commencer</span>
+                          <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 rtl:rotate-180" />
+                        </span>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-petrol-800 group-hover:text-apricot-600 dark:text-apricot-300">
-                        <span>Commencer</span>
-                        <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
-                      </span>
                     </button>
-
                     <button
                       type="button"
                       onClick={() => onOpenProSpace('club')}
-                      className="group flex flex-col justify-between gap-3 rounded-3xl border-2 border-petrol-200/80 bg-petrol-50/40 p-5 text-start transition hover:border-apricot-500 hover:bg-white hover:shadow-md dark:border-white/10 dark:bg-white/5 dark:hover:border-apricot-400 cursor-pointer"
+                      className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-petrol-200/80 bg-petrol-50/40 text-start transition hover:border-apricot-500 hover:bg-white hover:shadow-lg dark:border-white/10 dark:bg-white/5 dark:hover:border-apricot-400 cursor-pointer"
                     >
-                      <div className="flex items-start gap-3.5">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-petrol-900 text-apricot-400 transition group-hover:bg-apricot-500 group-hover:text-petrol-950">
-                          <Building2 className="h-5 w-5" />
-                        </div>
-                        <div className="min-w-0 flex-1 space-y-1">
+                      <div className="relative h-32 sm:h-36 w-full overflow-hidden bg-petrol-900">
+                        <AmbientVideoCard
+                          videoSrc={`${VIDEO_BASE}clubs-motion.mp4`}
+                          posterSrc={THEME_ASSETS.themeCardClubs}
+                          alt="Intérieur lumineux d’un club multisports moderne"
+                          className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#062328]/70 via-[#062328]/15 to-transparent" />
+                      </div>
+                      <div className="relative flex flex-1 flex-col justify-between gap-3 p-5 pt-0">
+                        <div>
+                          <div className="-mt-6 mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-petrol-950 text-apricot-400 shadow-md ring-4 ring-white dark:ring-[#0b2f35] transition group-hover:bg-apricot-500 group-hover:text-petrol-950">
+                            <Building2 className="h-5 w-5" />
+                          </div>
                           <h3 className="font-display text-base sm:text-lg font-extrabold text-petrol-950 dark:text-white leading-snug">
                             Inscrire mon club
                           </h3>
-                          <p className="text-xs sm:text-sm leading-relaxed text-petrol-700/85 dark:text-slate-300">
+                          <p className="mt-1 text-xs sm:text-sm leading-relaxed text-petrol-700/85 dark:text-slate-300">
                             Créer la page de mon établissement, présenter ses disciplines et ses séances.
                           </p>
                         </div>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-petrol-800 group-hover:text-apricot-600 dark:text-apricot-300">
+                          <span>Commencer</span>
+                          <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 rtl:rotate-180" />
+                        </span>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-petrol-800 group-hover:text-apricot-600 dark:text-apricot-300">
-                        <span>Commencer</span>
-                        <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
-                      </span>
                     </button>
                   </div>
 
@@ -726,7 +780,8 @@ export function PublicVisitorShell({
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <div className="max-w-2xl space-y-2">
                     <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-apricot-700 dark:text-apricot-300">
-                      <Sparkles className="h-3.5 w-3.5" /> L’esprit PulseClub
+                      <LottieMotion name="energyWave" className="h-5 w-7" />
+                      <span>L’esprit PulseClub</span>
                     </p>
                     <h2 id="sports-discovery-title" className="font-display text-2xl sm:text-3xl font-extrabold text-petrol-950 dark:text-white">
                       Le sport se vit ensemble.
@@ -736,58 +791,59 @@ export function PublicVisitorShell({
                     </p>
                   </div>
                   <button type="button" onClick={() => openTab('clubs')} className="inline-flex items-center gap-2 rounded-full border border-petrol-900/15 px-4 py-2 text-xs font-bold text-petrol-800 transition hover:border-apricot-500 hover:text-apricot-700 dark:border-white/15 dark:text-white dark:hover:text-apricot-300">
-                    Explorer les clubs <ArrowRight className="h-3.5 w-3.5" />
+                    <span>Explorer les clubs</span>
+                    <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                   </button>
                 </div>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                  <article className="group relative min-h-[250px] overflow-hidden rounded-3xl bg-petrol-950 sm:col-span-2">
-                    <img src={fitnessCommunity} alt="Communauté sportive réunie autour du bien-être et de l’activité physique" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#062328]/95 via-[#062328]/25 to-transparent" />
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 py-1">
+                  <article className="group relative min-h-[240px] h-full overflow-hidden rounded-3xl bg-petrol-950 shadow-md sm:col-span-2">
+                    <AmbientVideoCard videoSrc={`${VIDEO_BASE}community-motion.mp4`} posterSrc={THEME_ASSETS.themeCardCommunity} alt="Communauté sportive réunie sur une terrasse méditerranéenne après l’entraînement" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#051e23]/96 via-[#051e23]/42 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                       <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-apricot-300">Communauté</span>
                       <h3 className="mt-1 font-display text-xl font-extrabold text-white">Plus forts ensemble</h3>
-                      <p className="mt-1 max-w-md text-xs leading-relaxed text-white/80">Des clubs, des rencontres et une dynamique collective.</p>
+                      <p className="mt-1 max-w-md text-xs leading-relaxed text-white/90">Des clubs, des rencontres et une dynamique collective.</p>
                     </div>
                   </article>
-                  <article className="group relative min-h-[250px] overflow-hidden rounded-3xl bg-petrol-950">
-                    <img src={sportsDisciplines} alt="Équipements et disciplines sportives" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#062328]/95 via-[#062328]/15 to-transparent" />
+                  <article className="group relative min-h-[240px] h-full overflow-hidden rounded-3xl bg-petrol-950 shadow-md">
+                    <img src={THEME_ASSETS.themeCardCatalog} alt="Équipements et accessoires de sport présentés en boutique de club" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#051e23]/96 via-[#051e23]/38 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-5">
-                      <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-apricot-300">Disciplines</span>
+                      <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-apricot-300">Catalogue</span>
                       <h3 className="mt-1 font-display text-lg font-extrabold text-white">Trouvez votre sport</h3>
                     </div>
                   </article>
-                  <article className="group relative min-h-[250px] overflow-hidden rounded-3xl bg-petrol-950">
-                    <img src={outdoorSports} alt="Activités sportives en plein air" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#062328]/95 via-[#062328]/15 to-transparent" />
+                  <article className="group relative min-h-[240px] h-full overflow-hidden rounded-3xl bg-petrol-950 shadow-md">
+                    <AmbientVideoCard videoSrc={`${VIDEO_BASE}wellness-motion.mp4`} posterSrc={THEME_ASSETS.themeCardWellness} alt="Espace de récupération et de mobilité face à la mer" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#051e23]/96 via-[#051e23]/38 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-5">
-                      <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-apricot-300">Outdoor</span>
+                      <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-apricot-300">Bien-être</span>
                       <h3 className="mt-1 font-display text-lg font-extrabold text-white">Bougez autrement</h3>
                     </div>
                   </article>
-                  <article className="group relative min-h-[220px] overflow-hidden rounded-3xl bg-petrol-950">
-                    <img src={tournamentSports} alt="Compétition sportive et esprit tournoi" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#062328]/95 via-[#062328]/15 to-transparent" />
+                  <article className="group relative min-h-[215px] h-full overflow-hidden rounded-3xl bg-petrol-950 shadow-md">
+                    <AmbientVideoCard videoSrc={`${VIDEO_BASE}tournaments-motion.mp4`} posterSrc={THEME_ASSETS.themeCardTournaments} alt="Tournoi nocturne de padel et tennis en plein air" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#051e23]/96 via-[#051e23]/36 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-5">
                       <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-apricot-300">Compétition</span>
                       <h3 className="mt-1 font-display text-lg font-extrabold text-white">Vivez les tournois</h3>
                     </div>
                   </article>
-                  <article className="group relative min-h-[220px] overflow-hidden rounded-3xl bg-petrol-950 sm:col-span-2">
-                    <img src={trainingVisual} alt="Suivi et organisation des entraînements sportifs" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#062328]/95 via-[#062328]/55 to-transparent" />
+                  <article className="group relative min-h-[215px] h-full overflow-hidden rounded-3xl bg-petrol-950 shadow-md sm:col-span-2">
+                    <AmbientVideoCard videoSrc={`${VIDEO_BASE}schedule-motion.mp4`} posterSrc={THEME_ASSETS.themeCardSchedule} alt="Séance collective en bord de mer à l’heure dorée" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#051e23]/95 via-[#051e23]/65 to-transparent rtl:bg-gradient-to-l" />
                     <div className="absolute inset-y-0 start-0 flex max-w-sm flex-col justify-end p-5 sm:p-6">
                       <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-apricot-300">Progression</span>
                       <h3 className="mt-1 font-display text-xl font-extrabold text-white">Chaque séance compte</h3>
-                      <p className="mt-1 text-xs leading-relaxed text-white/80">Un espace pour organiser, suivre et faire progresser vos activités.</p>
+                      <p className="mt-1 text-xs leading-relaxed text-white/90">Un espace pour organiser, suivre et faire progresser vos activités.</p>
                     </div>
                   </article>
-                  <article className="group relative min-h-[220px] overflow-hidden rounded-3xl bg-petrol-950 sm:col-span-2">
-                    <img src={communityVisual} alt="Communauté PulseClub et collaboration entre sportifs" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#062328]/95 via-[#062328]/20 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                  <article className="group relative min-h-[215px] h-full overflow-hidden rounded-3xl bg-petrol-950 shadow-md">
+                    <AmbientVideoCard videoSrc={`${VIDEO_BASE}clubs-motion.mp4`} posterSrc={THEME_ASSETS.themeCardClubs} alt="Club multisports moderne du réseau PulseClub" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#051e23]/96 via-[#051e23]/38 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-5">
                       <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-apricot-300">Réseau</span>
-                      <h3 className="mt-1 font-display text-xl font-extrabold text-white">Une communauté qui avance</h3>
+                      <h3 className="mt-1 font-display text-lg font-extrabold text-white">Une communauté qui avance</h3>
                     </div>
                   </article>
                 </div>
@@ -799,20 +855,35 @@ export function PublicVisitorShell({
                     </div>
                     <span className="text-xs text-petrol-600/75 dark:text-slate-400">Galerie PulseClub</span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-                    {["0aed3cc2fcb539af360554f28298a2af.jpg","0eccbe104bf70f8f02af4349d153148b.jpg","1375c4f6c6783755f390f55c29aeebc3.jpg","25fa42021db1423064c2f710b2b92a40.jpg","29eb38bcc71b7e02ed8c374305215472.jpg","2f27ebfcade7fe89c2e89e04d420dd30.jpg","31b08f4f1c030075089126748b81d884.jpg","3b1cbb097b37b5a1475c2d2f70737029.jpg","3d1d2609553bfb6daf00f36a6f434059.jpg","446c2b1ab1e0907dd6cdf64f69066be1.jpg","47feb5a65f4eefe55f574fa6585aa424.jpg","4e5d4ecf7db7f9011971c3b508d482f9.jpg","79014635c5ee2c3fdf2594679dc9b968.jpg","81e353468b8abb72d6a919bce64769e4.jpg","8291c3d601b4b90cd6c70f6857514858.jpg","93c575bf600a86c9cfeb180d78b1cd4e.jpg","941f25500505f9b35c6bb97983f8118f.jpg","96d8112a92f819bc82153fb54099eee0.jpg","9c9cb4d1fcc666428fc6d014447b29d5.jpg","a9def18f4e4d7c5726e456588236d483.jpg","c29090961e4cba9373857e430e7e42d1.jpg","e46384dc502feb635a21123765b3f16e.jpg","ec71233f757afe351df7425e92bf574d.jpg","ee020d3bbaaa22049d0d4821ef08ec3f.jpg"].map((image, index) => (
-                      <figure key={image} className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-petrol-950">
-                        <img
-                          src={`${import.meta.env.BASE_URL}public/images/sports/${image}`}
-                          alt={`Illustration sportive PulseClub ${index + 1}`}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#062328]/55 via-transparent to-transparent opacity-70 transition-opacity group-hover:opacity-100" />
-                      </figure>
-                    ))}
-                  </div>
+                  <SportsGalleryCarousel
+                    baseUrl={import.meta.env.BASE_URL}
+                    images={[
+                      '0aed3cc2fcb539af360554f28298a2af.jpg',
+                      '0eccbe104bf70f8f02af4349d153148b.jpg',
+                      '1375c4f6c6783755f390f55c29aeebc3.jpg',
+                      '25fa42021db1423064c2f710b2b92a40.jpg',
+                      '29eb38bcc71b7e02ed8c374305215472.jpg',
+                      '2f27ebfcade7fe89c2e89e04d420dd30.jpg',
+                      '31b08f4f1c030075089126748b81d884.jpg',
+                      '3b1cbb097b37b5a1475c2d2f70737029.jpg',
+                      '3d1d2609553bfb6daf00f36a6f434059.jpg',
+                      '446c2b1ab1e0907dd6cdf64f69066be1.jpg',
+                      '47feb5a65f4eefe55f574fa6585aa424.jpg',
+                      '4e5d4ecf7db7f9011971c3b508d482f9.jpg',
+                      '79014635c5ee2c3fdf2594679dc9b968.jpg',
+                      '81e353468b8abb72d6a919bce64769e4.jpg',
+                      '8291c3d601b4b90cd6c70f6857514858.jpg',
+                      '93c575bf600a86c9cfeb180d78b1cd4e.jpg',
+                      '941f25500505f9b35c6bb97983f8118f.jpg',
+                      '96d8112a92f819bc82153fb54099eee0.jpg',
+                      '9c9cb4d1fcc666428fc6d014447b29d5.jpg',
+                      'a9def18f4e4d7c5726e456588236d483.jpg',
+                      'c29090961e4cba9373857e430e7e42d1.jpg',
+                      'e46384dc502feb635a21123765b3f16e.jpg',
+                      'ec71233f757afe351df7425e92bf574d.jpg',
+                      'ee020d3bbaaa22049d0d4821ef08ec3f.jpg',
+                    ]}
+                  />
                 </div>
               </section>
 
@@ -877,21 +948,29 @@ export function PublicVisitorShell({
                   }`}
                 >
                   {upcomingEvents.length > 0 && (
-                    <section className="card-porcelain rounded-3xl p-5 sm:p-6 space-y-4">
-                      <div className="flex items-center justify-between gap-2">
-                        <h2 className="font-display text-lg font-extrabold text-petrol-950 dark:text-white flex items-center gap-2">
-                          <CalendarDays className="h-5 w-5 text-apricot-600 dark:text-apricot-300" />
-                          <span>Prochaines séances</span>
-                        </h2>
-                        <button
-                          type="button"
-                          onClick={() => openTab('schedule')}
-                          className="text-xs font-bold text-petrol-800 hover:text-apricot-700 dark:text-apricot-300 dark:hover:text-apricot-200 cursor-pointer whitespace-nowrap"
-                        >
-                          Tout voir
-                        </button>
+                    <section className="card-porcelain overflow-hidden rounded-3xl flex flex-col">
+                      <div className="relative h-24 overflow-hidden bg-petrol-950">
+                        <BackdropMedia
+                          videoSrc={`${VIDEO_BASE}schedule-motion.mp4`}
+                          posterSrc={THEME_ASSETS.themeCardSchedule}
+                          opacityClass="opacity-70"
+                          overlayClass="bg-gradient-to-r from-[#062328]/92 via-[#062328]/65 to-[#062328]/35"
+                        />
+                        <div className="absolute inset-0 flex items-center justify-between gap-2 px-5 sm:px-6 z-10">
+                          <h2 className="font-display text-lg font-extrabold text-white flex items-center gap-2">
+                            <CalendarDays className="h-5 w-5 text-apricot-400 shrink-0" />
+                            <span>Prochaines séances</span>
+                          </h2>
+                          <button
+                            type="button"
+                            onClick={() => openTab('schedule')}
+                            className="rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-xs hover:bg-apricot-500 hover:text-petrol-950 transition cursor-pointer whitespace-nowrap"
+                          >
+                            Tout voir
+                          </button>
+                        </div>
                       </div>
-                      <div className="space-y-2.5">
+                      <div className="p-5 sm:p-6 space-y-2.5">
                         {upcomingEvents.slice(0, 4).map((ev) => {
                           const club = clubMap.get(ev.clubId);
                           return (
@@ -918,21 +997,29 @@ export function PublicVisitorShell({
                   )}
 
                   {publicTournaments.length > 0 && (
-                    <section className="card-porcelain rounded-3xl p-5 sm:p-6 space-y-4">
-                      <div className="flex items-center justify-between gap-2">
-                        <h2 className="font-display text-lg font-extrabold text-petrol-950 dark:text-white flex items-center gap-2">
-                          <Trophy className="h-5 w-5 text-apricot-600 dark:text-apricot-300" />
-                          <span>Tournois ouverts</span>
-                        </h2>
-                        <button
-                          type="button"
-                          onClick={() => openTab('tournaments')}
-                          className="text-xs font-bold text-petrol-800 hover:text-apricot-700 dark:text-apricot-300 dark:hover:text-apricot-200 cursor-pointer whitespace-nowrap"
-                        >
-                          Tout voir
-                        </button>
+                    <section className="card-porcelain overflow-hidden rounded-3xl flex flex-col">
+                      <div className="relative h-24 overflow-hidden bg-petrol-950">
+                        <BackdropMedia
+                          videoSrc={`${VIDEO_BASE}tournaments-motion.mp4`}
+                          posterSrc={THEME_ASSETS.themeCardTournaments}
+                          opacityClass="opacity-70"
+                          overlayClass="bg-gradient-to-r from-[#062328]/92 via-[#062328]/65 to-[#062328]/35"
+                        />
+                        <div className="absolute inset-0 flex items-center justify-between gap-2 px-5 sm:px-6 z-10">
+                          <h2 className="font-display text-lg font-extrabold text-white flex items-center gap-2">
+                            <Trophy className="h-5 w-5 text-apricot-400 shrink-0" />
+                            <span>Tournois ouverts</span>
+                          </h2>
+                          <button
+                            type="button"
+                            onClick={() => openTab('tournaments')}
+                            className="rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-xs hover:bg-apricot-500 hover:text-petrol-950 transition cursor-pointer whitespace-nowrap"
+                          >
+                            Tout voir
+                          </button>
+                        </div>
                       </div>
-                      <div className="space-y-2.5">
+                      <div className="p-5 sm:p-6 space-y-2.5">
                         {publicTournaments.slice(0, 4).map((t) => {
                           const club = clubMap.get(t.clubId);
                           return (
@@ -960,29 +1047,42 @@ export function PublicVisitorShell({
                 </div>
               )}
 
-              {/* Clean Call-to-Action to Sign In */}
-              <section className="card-peach rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="space-y-1.5 max-w-2xl">
-                  <p className="inline-flex items-center gap-1.5 text-xs font-bold text-petrol-900 dark:text-apricot-300">
-                    <ShieldCheck className="h-4 w-4 shrink-0 text-apricot-700 dark:text-apricot-300" />
-                    <span>Accès réservé aux membres connectés</span>
-                  </p>
-                  <h2 className="font-display text-lg sm:text-xl font-extrabold text-petrol-950 dark:text-white">
-                    Prêt à réserver vos séances ou gérer votre espace ?
-                  </h2>
-                  <p className="text-xs sm:text-sm text-petrol-800/90 dark:text-slate-100/90">
-                    Les outils d’abonnement, de gestion, de coaching, de caisse et d’annonces apparaissent automatiquement une fois connecté à votre compte.
-                  </p>
+              {/* Illustrated Video + Lottie Call-to-Action to Sign In */}
+              <section className="card-peach relative overflow-hidden rounded-3xl grid grid-cols-1 md:grid-cols-12 items-stretch">
+                <div className="md:col-span-8 p-6 sm:p-8 flex flex-col justify-center gap-4">
+                  <div className="space-y-1.5 max-w-2xl">
+                    <p className="inline-flex items-center gap-2 text-xs font-bold text-petrol-900 dark:text-apricot-300">
+                      <LottieMotion name="pulseRings" className="h-5 w-5" />
+                      <span>Accès réservé aux membres connectés</span>
+                    </p>
+                    <h2 className="font-display text-lg sm:text-xl font-extrabold text-petrol-950 dark:text-white">
+                      Prêt à réserver vos séances ou gérer votre espace ?
+                    </h2>
+                    <p className="text-xs sm:text-sm text-petrol-800/90 dark:text-slate-100/90">
+                      Les outils d’abonnement, de gestion, de coaching, de caisse et d’annonces apparaissent automatiquement une fois connecté à votre compte.
+                    </p>
+                  </div>
+                  <div>
+                    <button
+                      type="button"
+                      data-keep-label="true"
+                      onClick={onRequestAuth}
+                      className="w-full sm:w-auto max-w-full min-w-0 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-petrol-900 px-6 py-2.5 text-sm font-extrabold text-white shadow-md hover:bg-petrol-800 dark:bg-apricot-500 dark:text-petrol-950 dark:hover:bg-apricot-400 transition cursor-pointer"
+                    >
+                      <LogIn className="h-4 w-4 shrink-0" />
+                      <span className="truncate">Se connecter</span>
+                    </button>
+                  </div>
                 </div>
-                <button
-                  type="button"
-                  data-keep-label="true"
-                  onClick={onRequestAuth}
-                  className="w-full sm:w-auto max-w-full min-w-0 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-petrol-800 px-6 py-2.5 text-sm font-bold text-white hover:bg-petrol-700 dark:bg-apricot-500 dark:text-petrol-950 dark:hover:bg-apricot-400 transition cursor-pointer"
-                >
-                  <LogIn className="h-4 w-4 shrink-0" />
-                  <span className="truncate">Se connecter</span>
-                </button>
+                <div className="hidden md:block md:col-span-4 relative min-h-[180px] overflow-hidden bg-petrol-900">
+                  <AmbientVideoCard
+                    videoSrc={`${VIDEO_BASE}wellness-motion.mp4`}
+                    posterSrc={THEME_ASSETS.themeCardWellness}
+                    alt="Espace membres PulseClub lumineux et accueillant"
+                    className="h-full w-full object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#f8e1c8]/30 via-transparent to-transparent dark:from-[#062328]/50 rtl:bg-gradient-to-l" />
+                </div>
               </section>
 
               {onOpenCoCreation && (
@@ -1034,22 +1134,30 @@ export function PublicVisitorShell({
               transition={{ duration: 0.22, ease: EASE_SMOOTH }}
               className="space-y-5"
             >
-              <div className="card-petrol overflow-hidden rounded-3xl">
-                <ProfileBanner
-                  tone="visiteur"
-                  label="Planning public"
-                  affiliation="Créneaux ouverts sans connexion"
-                  visibility="public"
-                  visibilityLabel="Public"
-                  size="strip"
+              <div className="card-petrol relative overflow-hidden rounded-3xl">
+                <BackdropMedia
+                  videoSrc={`${VIDEO_BASE}schedule-motion.mp4`}
+                  posterSrc={THEME_ASSETS.themeCardSchedule}
+                  opacityClass="opacity-35"
+                  overlayClass="bg-gradient-to-r from-[#062328]/92 via-[#073E46]/78 to-[#062328]/60"
                 />
-                <div className="p-6">
-                  <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
-                    Planning public des séances
-                  </h1>
-                  <p className="text-sm text-white/80 mt-1 max-w-2xl">
-                    Consultez les horaires des cours collectifs, séances libres et tournois. Connectez-vous pour réserver votre place.
-                  </p>
+                <div className="relative z-10">
+                  <ProfileBanner
+                    tone="visiteur"
+                    label="Planning public"
+                    affiliation="Créneaux ouverts sans connexion"
+                    visibility="public"
+                    visibilityLabel="Public"
+                    size="strip"
+                  />
+                  <div className="p-6">
+                    <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+                      Planning public des séances
+                    </h1>
+                    <p className="text-sm text-white/85 mt-1 max-w-2xl">
+                      Consultez les horaires des cours collectifs, séances libres et tournois. Connectez-vous pour réserver votre place.
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -1162,22 +1270,30 @@ export function PublicVisitorShell({
               transition={{ duration: 0.22, ease: EASE_SMOOTH }}
               className="space-y-5"
             >
-              <div className="card-petrol overflow-hidden rounded-3xl">
-                <ProfileBanner
-                  tone="visiteur"
-                  label="Tournois & compétitions"
-                  affiliation="Ouverts aux inscriptions"
-                  visibility="public"
-                  visibilityLabel="Public"
-                  size="strip"
+              <div className="card-petrol relative overflow-hidden rounded-3xl">
+                <BackdropMedia
+                  videoSrc={`${VIDEO_BASE}tournaments-motion.mp4`}
+                  posterSrc={THEME_ASSETS.themeCardTournaments}
+                  opacityClass="opacity-35"
+                  overlayClass="bg-gradient-to-r from-[#062328]/92 via-[#073E46]/78 to-[#062328]/60"
                 />
-                <div className="p-6">
-                  <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
-                    Tournois &amp; compétitions publiques
-                  </h1>
-                  <p className="text-sm text-white/80 mt-1 max-w-2xl">
-                    Découvrez les tournois programmés dans nos clubs, les dotations et les formats officiels. Connectez-vous pour vous inscrire.
-                  </p>
+                <div className="relative z-10">
+                  <ProfileBanner
+                    tone="visiteur"
+                    label="Tournois & compétitions"
+                    affiliation="Ouverts aux inscriptions"
+                    visibility="public"
+                    visibilityLabel="Public"
+                    size="strip"
+                  />
+                  <div className="p-6">
+                    <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+                      Tournois &amp; compétitions publiques
+                    </h1>
+                    <p className="text-sm text-white/85 mt-1 max-w-2xl">
+                      Découvrez les tournois programmés dans nos clubs, les dotations et les formats officiels. Connectez-vous pour vous inscrire.
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -1312,53 +1428,269 @@ export function PublicVisitorShell({
         </div>
       </nav>
 
-      {/* Public Footer with Forslog Ltd & Contact */}
-      <footer className="relative z-10 mt-auto border-t border-petrol-900/8 bg-white/75 backdrop-blur-md dark:border-white/8 dark:bg-[#1A1E36]/75 pb-24 lg:pb-0">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8 text-xs text-slate-600 dark:text-slate-300">
-          <div className="flex flex-wrap items-center gap-2">
-            <img
-              src={`${import.meta.env.BASE_URL}assets/logo-pulseclub-p-light.png?v=6`}
-              alt="PulseClub"
-              className="h-6 w-6 object-contain select-none shrink-0 dark:hidden"
-              draggable={false}
-            />
-            <img
-              src={`${import.meta.env.BASE_URL}assets/logo-pulseclub-p-dark.png?v=6`}
-              alt="PulseClub"
-              className="hidden h-6 w-6 object-contain select-none shrink-0 dark:block"
-              draggable={false}
-            />
-            <strong className="font-display font-extrabold text-petrol-900 dark:text-white">
-              {db.settings.organizationName}
-            </strong>
-            <span className="text-slate-400" aria-hidden="true">·</span>
-            <span className="inline-flex flex-wrap items-center gap-1.5">
-              <span>Édité par</span>
-              <img
-                src={`${import.meta.env.BASE_URL}assets/logo-forslog.png`}
-                alt="Forslog Ltd"
-                className="h-6 w-6 rounded-md bg-white object-contain ring-1 ring-black/10 shrink-0"
-              />
-              <strong className="text-petrol-900 dark:text-white">Forslog Ltd</strong>
-              <span>(Oran, Algérie)</span>
-            </span>
+      {/* Signature Public Footer — looping horizon video + Lottie glow */}
+      <footer className="relative z-10 mt-auto overflow-hidden border-t border-white/10 bg-[#05292F] text-white pb-24 lg:pb-0">
+        <BackdropMedia
+          videoSrc={`${VIDEO_BASE}hero-ambient.mp4`}
+          posterSrc={THEME_ASSETS.themeCardFooterHorizon}
+          opacityClass="opacity-38"
+          overlayClass="bg-gradient-to-b from-[#073E46]/70 via-[#05292F]/86 to-[#031A1F]/97"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-apricot-500/80 to-transparent z-10"
+        />
+
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 pt-7 pb-5 sm:px-6 sm:pt-8 sm:pb-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-7">
+            {/* Brand & Publisher Signature */}
+            <div className="space-y-3 md:col-span-5">
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => openTab('home')}
+                  className="inline-flex items-center gap-2.5 text-start group cursor-pointer"
+                >
+                  <img
+                    src={`${import.meta.env.BASE_URL}assets/logo-pulseclub-p-dark.png?v=6`}
+                    alt=""
+                    className="h-8 w-8 object-contain select-none shrink-0"
+                    draggable={false}
+                  />
+                  <span className="font-display text-xl font-extrabold tracking-tight text-white group-hover:text-apricot-300 transition-colors">
+                    {db.settings.organizationName}
+                  </span>
+                </button>
+                <LottieMotion name="horizonMotion" className="h-6 w-12 opacity-90" />
+              </div>
+
+              <p className="max-w-md text-xs sm:text-sm leading-relaxed text-white/80">
+                Plateforme multi-clubs pour découvrir les salles, consulter les plannings publics et suivre les tournois en Algérie.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-white/85">
+                <span className="text-white/65">Édité par</span>
+                <button
+                  type="button"
+                  onClick={() => setAboutOpen(true)}
+                  className="inline-flex items-center gap-1.5 font-bold text-white transition hover:text-apricot-300 cursor-pointer group"
+                >
+                  <img
+                    src={FORSLOG_INFO.avatarSrc}
+                    alt=""
+                    className="h-5 w-5 rounded-md bg-white object-contain p-[1px] ring-1 ring-white/25 shrink-0"
+                    referrerPolicy="no-referrer"
+                  />
+                  <span className="underline-offset-4 group-hover:underline">{FORSLOG_INFO.company}</span>
+                </button>
+                <span className="text-white/35" aria-hidden="true">·</span>
+                <span className="text-white/80">{FORSLOG_INFO.address}</span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium text-apricot-200/90 tabular-nums">
+                <span>{`Actif sur GitHub depuis ${githubStats.sinceYear}`}</span>
+                <span className="text-white/30" aria-hidden="true">·</span>
+                <span>{`${githubStats.publicRepos} dépôts publics`}</span>
+                <span className="text-white/30" aria-hidden="true">·</span>
+                <span>{`${FORSLOG_INFO.playStoreApps} apps Play Store`}</span>
+              </div>
+            </div>
+
+            {/* Platform Navigation */}
+            <div className="space-y-2 md:col-span-2">
+              <h3 className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-apricot-300">
+                Plateforme
+              </h3>
+              <ul className="space-y-0.5">
+                {visibleVisitorTabs.map((item) => {
+                  const isActive = tab === item.id;
+                  return (
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        onClick={() => openTab(item.id)}
+                        className={`inline-flex min-h-[28px] items-center text-sm transition-colors cursor-pointer ${
+                          isActive
+                            ? 'font-bold text-white'
+                            : 'font-medium text-white/75 hover:text-apricot-300'
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            {/* Publisher Ecosystem */}
+            <div className="space-y-2 md:col-span-2">
+              <h3 className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-apricot-300">
+                Écosystème
+              </h3>
+              <ul className="space-y-1">
+                <li>
+                  <a
+                    href={FORSLOG_INFO.playStoreUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[28px] items-center gap-1.5 text-sm font-medium text-white/80 transition-colors hover:text-white"
+                  >
+                    <span>{`Google Play (${FORSLOG_INFO.playStoreApps} apps)`}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-apricot-300 shrink-0" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={FORSLOG_INFO.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[28px] items-center gap-1.5 text-sm font-medium text-white/80 transition-colors hover:text-white"
+                  >
+                    <span>{`GitHub · ${githubStats.publicRepos} dépôts`}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-apricot-300 shrink-0" />
+                  </a>
+                </li>
+                <li className="pt-0.5">
+                  <a
+                    href={FORSLOG_INFO.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/95 px-3 py-1.5 text-xs font-extrabold text-[#03211a] shadow-sm transition hover:bg-emerald-400"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+                    <span>WhatsApp</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                  </a>
+                </li>
+                {FORSLOG_INFO.showWebsite && (
+                  <li>
+                    <a
+                      href={FORSLOG_INFO.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[28px] items-center gap-1.5 text-sm font-medium text-white/80 transition-colors hover:text-white"
+                    >
+                      <span dir="ltr">{FORSLOG_INFO.websiteLabel}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-apricot-300 shrink-0" />
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
+
+            {/* Legal & Direct Contact */}
+            <div className="space-y-2 md:col-span-3">
+              <h3 className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-apricot-300">
+                Conformité &amp; Contact
+              </h3>
+              <ul className="space-y-0.5">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setPrivacyOpen(true)}
+                    className="inline-flex min-h-[28px] items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-white cursor-pointer"
+                  >
+                    <Lock className="h-3.5 w-3.5 text-apricot-400 shrink-0" />
+                    <span>Confidentialité (Loi 18-07)</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setAboutOpen(true)}
+                    className="inline-flex min-h-[28px] items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-white cursor-pointer"
+                  >
+                    <Info className="h-3.5 w-3.5 text-apricot-400 shrink-0" />
+                    <span>À propos &amp; Contact</span>
+                  </button>
+                </li>
+                <li>
+                  <a
+                    href={`tel:${FORSLOG_INFO.phoneHref}`}
+                    className="inline-flex min-h-[28px] items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-white"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-apricot-300 shrink-0" />
+                    <span dir="ltr" className="font-mono tabular-nums">{FORSLOG_INFO.phoneDisplay}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`mailto:${FORSLOG_INFO.email}`}
+                    className="inline-flex min-h-[28px] items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-white"
+                  >
+                    <Mail className="h-3.5 w-3.5 text-apricot-300 shrink-0" />
+                    <span dir="ltr">{FORSLOG_INFO.email}</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <button
-            type="button"
-            onClick={() => setAboutOpen(true)}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-petrol-200 bg-white px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-50 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 cursor-pointer transition-colors"
-          >
-            <Info className="h-3.5 w-3.5 text-apricot-500" />
-            <span>À propos &amp; Contact</span>
-          </button>
+
+          {/* Bottom Legal Hairline Bar */}
+          <div className="mt-6 flex flex-col gap-1.5 border-t border-white/12 pt-4 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              <span>{`© ${new Date().getFullYear()} `}</span>
+              <span className="font-semibold text-white/95">{db.settings.organizationName}</span>
+              <span className="mx-1.5 text-white/35" aria-hidden="true">·</span>
+              <span>{FORSLOG_INFO.company}</span>
+              <span className="mx-1.5 text-white/35" aria-hidden="true">·</span>
+              <span>Tous droits réservés.</span>
+            </p>
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-white/70">
+              <span>Oran, Algérie</span>
+              <span className="text-white/30" aria-hidden="true">·</span>
+              <span>Loi 18-07 / 25-11</span>
+              <span className="text-white/30" aria-hidden="true">·</span>
+              <span>ANPDP</span>
+            </p>
+          </div>
         </div>
       </footer>
 
       <Modal
+        open={privacyOpen}
+        onClose={() => setPrivacyOpen(false)}
+        title="Clauses de confidentialité & protection des données"
+        subtitle="Conformité lois algériennes · Loi 18-07 / 25-11 & ANPDP"
+        maxWidth="max-w-2xl"
+      >
+        <div className="space-y-5">
+          <div className="space-y-3">
+            {PRIVACY_CLAUSES.map((clause) => (
+              <div
+                key={clause.id}
+                className="rounded-2xl border border-petrol-900/10 bg-petrol-50/50 p-4 dark:border-white/10 dark:bg-white/5 space-y-1"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="font-display text-sm font-bold text-petrol-900 dark:text-white leading-snug">
+                    {clause.title}
+                  </h3>
+                  <span className="rounded-full bg-apricot-100 px-2.5 py-0.5 text-[11px] font-bold text-[#B04F07] shrink-0">
+                    Obligatoire
+                  </span>
+                </div>
+                <p className="text-xs font-semibold text-petrol-700 dark:text-apricot-300">
+                  {clause.summary}
+                </p>
+                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  {clause.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="border-t border-petrol-900/10 pt-4 dark:border-white/10">
+            <AlgerianLawsSection />
+          </div>
+        </div>
+      </Modal>
+
+      <Modal
         open={aboutOpen}
         onClose={() => setAboutOpen(false)}
-        title="À propos de Forslog Ltd & Contact"
-        subtitle="Éditeur de la plateforme PulseClub — Oran, Algérie"
+        title="À propos de Forslog Ltd"
+        subtitle="Éditeur de PulseClub · Aïn El Turk, Oran, Algérie"
         maxWidth="max-w-5xl"
       >
         <AboutForslogView onNotify={onToast} />
@@ -1370,7 +1702,7 @@ export function PublicVisitorShell({
         onToast={onToast}
       />
 
-      {!selectedAd && !aboutOpen && (
+      {!selectedAd && !aboutOpen && !privacyOpen && (
         <TimedAdOverlay
           ads={db.ads}
           audience="visiteur"

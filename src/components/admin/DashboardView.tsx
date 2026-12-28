@@ -341,7 +341,7 @@ export function DashboardView({
                 value: formatCurrency(Math.round(metrics.totalRevenue * 0.28), currency),
                 delta: `${metrics.activeMembers} actifs`,
                 trend: metrics.attendanceRate > 0 ? `▲ ${metrics.attendanceRate}%` : '0%',
-                points: metrics.totalRevenue > 0 ? [18, 24, 21, 35, 39, 48, 54] : [0, 0, 0, 0, 0, 0, 0],
+                points: metrics.totalRevenue > 0 ? sparklinePoints.slice(-4) : [],
               },
               {
                 id: '30d',
@@ -349,7 +349,7 @@ export function DashboardView({
                 value: formatCurrency(metrics.totalRevenue, currency),
                 delta: `${metrics.activeMembers}/${metrics.totalMembers} en règle`,
                 trend: activeMembersPct > 0 ? `▲ ${activeMembersPct}%` : '0%',
-                points: metrics.totalRevenue > 0 ? [14, 26, 22, 42, 49, 63, 74] : [0, 0, 0, 0, 0, 0, 0],
+                points: metrics.totalRevenue > 0 ? sparklinePoints : [],
               },
               {
                 id: '90d',
@@ -362,8 +362,8 @@ export function DashboardView({
                     : '0%',
                 points:
                   metrics.totalRevenue + metrics.totalPrepaidFloat > 0
-                    ? [12, 22, 31, 44, 58, 72, 86]
-                    : [0, 0, 0, 0, 0, 0, 0],
+                    ? sparklinePoints
+                    : [],
               },
             ]}
           />
@@ -374,9 +374,11 @@ export function DashboardView({
             title="Présence live"
             value={`${metrics.attendanceRate}% taux moyen`}
             points={
-              db.attendance.length > 0
-                ? [38, 52, 44, 68, 62, 84, Math.max(0, metrics.attendanceRate)]
-                : [0, 0, 0, 0, 0, 0, 0]
+              db.attendance.length >= 2 && metrics.attendanceRate > 0
+                ? db.attendance
+                    .slice(-7)
+                    .map((a) => (a.status === 'present' ? 100 : a.status === 'excuse' ? 50 : 0))
+                : []
             }
             icon={Activity}
             tone="dark"
@@ -692,92 +694,86 @@ export function DashboardView({
         />
       )}
 
-      {/* Charts Grid */}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, ease: EASE_SMOOTH }}
-          className="xl:col-span-7 bento-surface rounded-[30px] p-5 sm:p-6"
-        >
-          <div className="flex items-center justify-between gap-4 mb-5">
-            <div>
-              <h2 className="font-display text-base font-extrabold text-petrol-950 dark:text-slate-100">
-                Évolution des revenus
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Abonnements, extras à la séance, tournois et recharges prépayées
-              </p>
-            </div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-petrol-50 px-3 py-1 text-xs font-mono font-bold tabular-nums text-petrol-900 dark:bg-white/8 dark:text-apricot-300">
-              <TrendingUp className="h-3.5 w-3.5" />
-              {formatCurrency(metrics.totalRevenue, currency)}
-            </span>
-          </div>
-          <div className="h-64 w-full">
-            {hasRevenueTrend ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={metrics.monthlyTrend} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="pulseTealGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#F88324" stopOpacity={0.32} />
-                      <stop offset="95%" stopColor="#F88324" stopOpacity={0.02} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                  <XAxis dataKey="month" stroke={axisColor} fontSize={12} tickLine={false} axisLine={false} />
-                  <YAxis
-                    width={48}
-                    stroke={axisColor}
-                    fontSize={12}
-                    tickLine={false}
-                    axisLine={false}
-                    tickFormatter={(v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : `${v}`)}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: tooltipBg,
-                      borderColor: tooltipBorder,
-                      borderRadius: '16px',
-                      fontSize: '12px',
-                    }}
-                    formatter={(value: unknown) => [formatCurrency(Number(value), currency), 'Revenus']}
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="revenus"
-                    stroke="#F88324"
-                    strokeWidth={2.5}
-                    fill="url(#pulseTealGrad)"
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
-            ) : (
-              <div className="flex h-full w-full items-center justify-center rounded-2xl border border-dashed border-petrol-900/12 dark:border-white/12 px-4 text-center">
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  Aucune donnée pour le moment
+      {/* Charts Grid (hidden completely when there is no data) */}
+      {(hasRevenueTrend || hasClubRevenue) && (
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+          {hasRevenueTrend && (
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, ease: EASE_SMOOTH }}
+              className={`${hasClubRevenue ? 'xl:col-span-7' : 'xl:col-span-12'} bento-surface rounded-[30px] p-5 sm:p-6`}
+            >
+              <div className="flex items-center justify-between gap-4 mb-5">
+                <div>
+                  <h2 className="font-display text-base font-extrabold text-petrol-950 dark:text-slate-100">
+                    Évolution des revenus
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    Abonnements, extras à la séance, tournois et recharges prépayées
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1 rounded-full bg-petrol-50 px-3 py-1 text-xs font-mono font-bold tabular-nums text-petrol-900 dark:bg-white/8 dark:text-apricot-300">
+                  <TrendingUp className="h-3.5 w-3.5" />
+                  {formatCurrency(metrics.totalRevenue, currency)}
+                </span>
+              </div>
+              <div className="h-64 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={metrics.monthlyTrend} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+                    <defs>
+                      <linearGradient id="pulseTealGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#F88324" stopOpacity={0.32} />
+                        <stop offset="95%" stopColor="#F88324" stopOpacity={0.02} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                    <XAxis dataKey="month" stroke={axisColor} fontSize={12} tickLine={false} axisLine={false} />
+                    <YAxis
+                      width={48}
+                      stroke={axisColor}
+                      fontSize={12}
+                      tickLine={false}
+                      axisLine={false}
+                      tickFormatter={(v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : `${v}`)}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: tooltipBg,
+                        borderColor: tooltipBorder,
+                        borderRadius: '16px',
+                        fontSize: '12px',
+                      }}
+                      formatter={(value: unknown) => [formatCurrency(Number(value), currency), 'Revenus']}
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="revenus"
+                      stroke="#F88324"
+                      strokeWidth={2.5}
+                      fill="url(#pulseTealGrad)"
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+            </motion.div>
+          )}
+
+          {hasClubRevenue && (
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.05, ease: EASE_SMOOTH }}
+              className={`${hasRevenueTrend ? 'xl:col-span-5' : 'xl:col-span-12'} bento-surface rounded-[30px] p-5 sm:p-6`}
+            >
+              <div className="mb-5">
+                <h2 className="font-display text-base font-extrabold text-petrol-950 dark:text-slate-100">
+                  Recettes par salle &amp; mode de paiement
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Comparaison espèces et cartes prépayées
                 </p>
               </div>
-            )}
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, delay: 0.05, ease: EASE_SMOOTH }}
-          className="xl:col-span-5 bento-surface rounded-[30px] p-5 sm:p-6"
-        >
-          <div className="mb-5">
-            <h2 className="font-display text-base font-extrabold text-petrol-950 dark:text-slate-100">
-              Recettes par salle &amp; mode de paiement
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Comparaison espèces et cartes prépayées
-            </p>
-          </div>
-          {hasClubRevenue ? (
-            <>
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={metrics.revenueByClub} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
@@ -818,16 +814,10 @@ export function DashboardView({
                   Carte prépayée
                 </span>
               </div>
-            </>
-          ) : (
-            <div className="flex h-64 w-full items-center justify-center rounded-2xl border border-dashed border-petrol-900/12 dark:border-white/12 px-4 text-center">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                Aucune donnée pour le moment
-              </p>
-            </div>
+            </motion.div>
           )}
-        </motion.div>
-      </div>
+        </div>
+      )}
 
       {/* Priority Alerts & Upcoming Competitions */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">

@@ -30,9 +30,17 @@ export function HeatmapHappyHourPanel({
   const [avgTicket, setAvgTicket] = useState(1800);
   const [expectedExtraBookings, setExpectedExtraBookings] = useState(18);
 
+  const hasActivityData = useMemo(() => {
+    if (!selectedClubId) return false;
+    return (
+      db.events.some((e) => e.clubId === selectedClubId) ||
+      db.attendance.some((a) => a.clubId === selectedClubId)
+    );
+  }, [db.attendance, db.events, selectedClubId]);
+
   const heatmap = useMemo(
-    () => computeWeeklyHeatmap(db, selectedClubId),
-    [db, selectedClubId]
+    () => (hasActivityData ? computeWeeklyHeatmap(db, selectedClubId) : null),
+    [db, hasActivityData, selectedClubId]
   );
 
   const projectedMonthlyRevenue = useMemo(() => {
@@ -44,7 +52,8 @@ export function HeatmapHappyHourPanel({
 
   return (
     <div className="space-y-6">
-      {/* Heatmap 7j x 15h */}
+      {/* Heatmap 7j x 15h (hidden when no club activity data exists) */}
+      {heatmap && (
       <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -134,6 +143,7 @@ export function HeatmapHappyHourPanel({
           </span>
         </div>
       </section>
+      )}
 
       {/* Happy Hour Dynamic Pricing + Revenue Simulator */}
       <section className="rounded-3xl bg-[#073E46] p-6 text-white shadow-lg space-y-5">

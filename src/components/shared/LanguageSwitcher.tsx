@@ -139,7 +139,7 @@ export function LanguageSwitcher({
         title={current.nativeLabel}
         className={
           compact
-            ? 'flex h-8 items-center gap-1 rounded-full bg-transparent px-2 text-xs font-bold text-petrol-900 hover:bg-petrol-900/5 dark:text-slate-200 dark:hover:bg-white/10 transition cursor-pointer'
+            ? 'flex h-9 sm:h-10 items-center gap-1.5 rounded-xl border border-petrol-900/12 bg-white/80 px-2.5 text-xs font-bold text-petrol-900 hover:border-petrol-900/25 hover:bg-petrol-50/90 dark:border-white/15 dark:bg-white/8 dark:text-slate-100 dark:hover:bg-white/15 transition cursor-pointer shadow-xs'
             : 'flex w-full min-h-[42px] items-center justify-between gap-2 rounded-xl border border-petrol-200 bg-white px-3 py-2 text-xs font-extrabold text-petrol-900 hover:bg-petrol-50 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 transition cursor-pointer'
         }
       >

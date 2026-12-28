@@ -110,8 +110,8 @@ export function LiquidAreaKpiCard({
         </div>
       </div>
 
-      <div className="relative mt-4 h-32 w-full">
-        {hasData ? (
+      <div className={`relative w-full ${hasData ? 'mt-4 h-32' : 'mt-3 h-12'}`}>
+        {hasData && (
           <>
             <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-full w-full block">
               <defs>
@@ -139,10 +139,6 @@ export function LiquidAreaKpiCard({
               />
             )}
           </>
-        ) : (
-          <div className="flex h-full w-full items-start justify-center pt-5">
-            <span className="text-xs font-medium text-[#E6D5B7]/45">Aucune donnée</span>
-          </div>
         )}
 
         {/* Segmented timeframe controls */}
@@ -252,8 +248,8 @@ export function HatchedSparkWidgetCard({
         </span>
       </div>
 
-      <div className="relative -mx-4 sm:-mx-5 -mb-4 sm:-mb-5 mt-2 h-24 w-[calc(100%+2rem)] sm:w-[calc(100%+2.5rem)] flex items-end justify-center">
-        {hasData && focusPt ? (
+      {hasData && focusPt && (
+        <div className="relative -mx-4 sm:-mx-5 -mb-4 sm:-mb-5 mt-2 h-24 w-[calc(100%+2rem)] sm:w-[calc(100%+2.5rem)] flex items-end justify-center">
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-full w-full block">
             <defs>
               <pattern id={hatchId} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
@@ -275,12 +271,8 @@ export function HatchedSparkWidgetCard({
             <path d={linePath} fill="none" stroke="#F88324" strokeWidth="3.2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
             <circle cx={focusPt.x} cy={focusPt.y} r="5.5" fill="#F88324" stroke="#E6D5B7" strokeWidth="2.5" />
           </svg>
-        ) : (
-          <span className={`pb-5 text-[11px] font-medium ${isDark ? 'text-[#E6D5B7]/45' : 'text-[#6A6D85]/70 dark:text-[#E6D5B7]/45'}`}>
-            Aucune donnée
-          </span>
-        )}
-      </div>
+        </div>
+      )}
     </Tag>
   );
 }
@@ -311,19 +303,21 @@ export function SilhouetteProgressWidgetCard({
         onClick ? 'cursor-pointer hover:-translate-y-0.5' : ''
       }`}
     >
-      {/* Subtle geometric silhouette backdrop */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 220 120"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full opacity-60 dark:opacity-15"
-      >
-        <path
-          d="M0 105 C42 42, 76 92, 118 38 C154 -2, 186 54, 220 28 L220 120 L0 120 Z"
-          fill="#E6D5B7"
-          fillOpacity="0.65"
-        />
-      </svg>
+      {/* Subtle geometric silhouette backdrop (only when data exists) */}
+      {clamped > 0 && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 220 120"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full opacity-60 dark:opacity-15"
+        >
+          <path
+            d="M0 105 C42 42, 76 92, 118 38 C154 -2, 186 54, 220 28 L220 120 L0 120 Z"
+            fill="#E6D5B7"
+            fillOpacity="0.65"
+          />
+        </svg>
+      )}
 
       <div className="relative z-10 flex items-start justify-between gap-2 w-full">
         <p className="font-display text-sm sm:text-base font-extrabold text-[#073E46] dark:text-white leading-tight">
@@ -402,21 +396,23 @@ export function DotMatrixPercentCard({
         </span>
       </div>
 
-      <div className="grid grid-cols-6 gap-1.5 pt-3 w-full" aria-hidden="true">
-        {Array.from({ length: totalDots }).map((_, idx) => {
-          const filled = idx < filledDots;
-          return (
-            <span
-              key={idx}
-              className={`aspect-square w-full rounded-full transition-colors ${
-                filled
-                  ? 'bg-[#F88324]'
-                  : 'pc-hatch-surface border border-[#073E46]/15 dark:border-[#E6D5B7]/20'
-              }`}
-            />
-          );
-        })}
-      </div>
+      {clamped > 0 && (
+        <div className="grid grid-cols-6 gap-1.5 pt-3 w-full" aria-hidden="true">
+          {Array.from({ length: totalDots }).map((_, idx) => {
+            const filled = idx < filledDots;
+            return (
+              <span
+                key={idx}
+                className={`aspect-square w-full rounded-full transition-colors ${
+                  filled
+                    ? 'bg-[#F88324]'
+                    : 'pc-hatch-surface border border-[#073E46]/15 dark:border-[#E6D5B7]/20'
+                }`}
+              />
+            );
+          })}
+        </div>
+      )}
     </Tag>
   );
 }
@@ -465,44 +461,45 @@ export function HatchedRadialSplitCard({
         </span>
       </div>
 
-      <div className="flex items-center gap-3 pt-2 w-full">
-        <div className="relative h-24 w-24 shrink-0">
-          <svg viewBox="0 0 112 112" className="h-full w-full -rotate-90">
-            <defs>
-              <pattern id={hatchId} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
-                <line x1="0" y1="0" x2="0" y2="6" stroke="#073E46" strokeOpacity="0.32" strokeWidth="1.8" />
-              </pattern>
-            </defs>
-            <circle cx="56" cy="56" r={r} fill="none" stroke={`url(#${hatchId})`} strokeWidth="14" />
-            {p2 > 0 && (
-              <circle
-                cx="56"
-                cy="56"
-                r={r}
-                fill="none"
-                stroke="#E6D5B7"
-                strokeWidth="16"
-                strokeDasharray={`${(p2 / 100) * c} ${c}`}
-                strokeDashoffset="0"
-              />
-            )}
-            {p1 > 0 && (
-              <circle
-                cx="56"
-                cy="56"
-                r={r}
-                fill="none"
-                stroke="#F88324"
-                strokeWidth="18"
-                strokeDasharray={`${(p1 / 100) * c} ${c}`}
-                strokeDashoffset={`${-((p2 > 0 ? p2 + 4 : 0) / 100) * c}`}
-              />
-            )}
-          </svg>
-          <span className="absolute inset-0 flex items-center justify-center font-display text-sm font-extrabold text-[#073E46] dark:text-white tabular-nums">
-            {p1}%
-          </span>
-        </div>
+      {(p1 > 0 || p2 > 0) && (
+        <div className="flex items-center gap-3 pt-2 w-full">
+          <div className="relative h-24 w-24 shrink-0">
+            <svg viewBox="0 0 112 112" className="h-full w-full -rotate-90">
+              <defs>
+                <pattern id={hatchId} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="#073E46" strokeOpacity="0.32" strokeWidth="1.8" />
+                </pattern>
+              </defs>
+              <circle cx="56" cy="56" r={r} fill="none" stroke={`url(#${hatchId})`} strokeWidth="14" />
+              {p2 > 0 && (
+                <circle
+                  cx="56"
+                  cy="56"
+                  r={r}
+                  fill="none"
+                  stroke="#E6D5B7"
+                  strokeWidth="16"
+                  strokeDasharray={`${(p2 / 100) * c} ${c}`}
+                  strokeDashoffset="0"
+                />
+              )}
+              {p1 > 0 && (
+                <circle
+                  cx="56"
+                  cy="56"
+                  r={r}
+                  fill="none"
+                  stroke="#F88324"
+                  strokeWidth="18"
+                  strokeDasharray={`${(p1 / 100) * c} ${c}`}
+                  strokeDashoffset={`${-((p2 > 0 ? p2 + 4 : 0) / 100) * c}`}
+                />
+              )}
+            </svg>
+            <span className="absolute inset-0 flex items-center justify-center font-display text-sm font-extrabold text-[#073E46] dark:text-white tabular-nums">
+              {p1}%
+            </span>
+          </div>
 
         <div className="min-w-0 space-y-1.5 text-xs">
           <div>
@@ -517,8 +514,9 @@ export function HatchedRadialSplitCard({
               {secondaryLabel || 'En cours'}
             </p>
           </div>
+          </div>
         </div>
-      </div>
+      )}
     </Tag>
   );
 }
@@ -734,7 +732,7 @@ export function PulseWaveMicroCard({
           {unit}
         </p>
       </div>
-      {hasData ? (
+      {hasData && (
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="mt-2 h-16 w-full block">
           <defs>
             <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
@@ -745,12 +743,6 @@ export function PulseWaveMicroCard({
           <path d={area} fill={`url(#${gradId})`} />
           <path d={line} fill="none" stroke="#F88324" strokeWidth="2.4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
-      ) : (
-        <div className="mt-2 flex h-12 w-full items-center justify-center px-4 pb-2">
-          <span className="text-[11px] font-medium text-[#6A6D85]/70 dark:text-[#E6D5B7]/45">
-            Aucune donnée
-          </span>
-        </div>
       )}
     </Tag>
   );

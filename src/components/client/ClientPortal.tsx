@@ -918,12 +918,12 @@ export function ClientPortal({
                 <PulseWaveMicroCard
                   value={String(member.performanceScore)}
                   unit="Indice forme"
-                  points={[36, 62, 44, 78, 52, 86, 60, Math.min(98, Math.max(25, member.performanceScore))]}
+                  points={myPerf.length >= 2 ? myPerf.map((p) => p.score) : []}
                   onClick={() => onChangeView('training')}
                 />
                 <AnimatedWaveFillCard
                   label="Carte prépayée"
-                  percent={card ? Math.min(100, Math.max(12, Math.round((card.balance / 10000) * 100))) : 12}
+                  percent={card ? Math.min(100, Math.round((card.balance / 10000) * 100)) : 0}
                   subLabel={card ? formatCurrency(card.balance, currency) : 'À activer'}
                   tone="gargoyle"
                   onClick={() => onChangeView('card')}
@@ -1561,15 +1561,11 @@ export function ClientPortal({
                   Objectif : {member.sessionsGoalPerWeek} séances par semaine · Taux de présence : {attendanceRate}%
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
-                <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100 mb-4">
-                  Évolution du score performance
-                </h2>
-                {myPerf.length === 0 ? (
-                  <p className="py-10 text-center text-sm text-slate-500">
-                    Aucune évaluation coach saisie pour le moment.
-                  </p>
-                ) : (
+              {myPerf.length > 0 && (
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+                  <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100 mb-4">
+                    Évolution du score performance
+                  </h2>
                   <div className="h-60 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={myPerf}>
@@ -1587,8 +1583,8 @@ export function ClientPortal({
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           )}
 

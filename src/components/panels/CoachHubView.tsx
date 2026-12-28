@@ -496,7 +496,7 @@ export function CoachHubView({
           label="Candidatures actives"
           percent={
             applications.length === 0
-              ? 18
+              ? 0
               : Math.min(100, Math.round(((applications.length - pendingAppsCount) / Math.max(1, applications.length)) * 100))
           }
           subLabel={`${applications.length} dossier${applications.length > 1 ? 's' : ''}`}
@@ -510,21 +510,27 @@ export function CoachHubView({
               ? activeCoach?.isPublic !== false
                 ? 88
                 : 46
-              : Math.max(15, 100 - pendingCoachingRequestsCount * 15)
+              : applications.length + pendingCoachingRequestsCount === 0
+              ? 0
+              : Math.max(0, 100 - pendingCoachingRequestsCount * 15)
           }
           icon={Users}
         />
         <HatchedSparkWidgetCard
           title="Masterclasses"
           value={`${masterclasses.length} publiée${masterclasses.length > 1 ? 's' : ''}`}
-          points={[24, 38, 34, 52, 60, 74, Math.max(25, masterclasses.length * 18)]}
+          points={
+            masterclasses.length >= 2
+              ? masterclasses.map((_, i) => Math.min(100, Math.round(((i + 1) / masterclasses.length) * 100)))
+              : []
+          }
           icon={Sparkles}
           tone="dark"
         />
         <PulseWaveMicroCard
           value={String(pendingAppsCount + pendingCoachingRequestsCount)}
           unit="À traiter"
-          points={[28, 54, 36, 72, 48, 82, 44, 66]}
+          points={[]}
         />
       </div>
 

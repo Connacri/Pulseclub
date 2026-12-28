@@ -6,6 +6,7 @@ import {
   calculateCashChange,
   calculateExtraTotal,
   canRegisterForEvent,
+  computeDashboardMetrics,
   computeEndTimeAfterStart,
   computeMemberStatus,
   countConsecutiveAbsences,
@@ -18,7 +19,7 @@ import {
   validatePrepaidDebit,
   validateTimeRange,
 } from './logic';
-import type { AttendanceRecord, PrepaidCard, ScheduleEvent } from '../types/pulseclub';
+import type { AttendanceRecord, PrepaidCard, PulseClubDatabase, ScheduleEvent } from '../types/pulseclub';
 
 test('computeMemberStatus detects active, expiring soon, expired, and suspended', () => {
   assert.equal(computeMemberStatus('2026-12-31', 10, false, '2026-12-01'), 'actif');
@@ -289,4 +290,35 @@ test('multi-discipline member selection blocks cross-discipline overlaps cleanly
     plan.skippedConflicts.map((s) => s.event.id),
     ['e2', 'e4']
   );
+});
+
+test('computeDashboardMetrics returns empty monthlyTrend and zeros when DB has no data', () => {
+  const emptyDb = {
+    clubs: [],
+    members: [],
+    payments: [],
+    extras: [],
+    attendance: [],
+    events: [],
+    prepaidCards: [],
+    notifications: [],
+    performances: [],
+    groups: [],
+    coaches: [],
+    coachApplications: [],
+    catalogItems: [],
+    enrollments: [],
+    ads: [],
+    feedbacks: [],
+    tournaments: [],
+    holidays: [],
+    settings: { currency: 'DZD', darkMode: false },
+  } as unknown as PulseClubDatabase;
+
+  const metrics = computeDashboardMetrics(emptyDb, 'all');
+  assert.equal(metrics.totalRevenue, 0);
+  assert.equal(metrics.totalMembers, 0);
+  assert.equal(metrics.attendanceRate, 0);
+  assert.deepEqual(metrics.monthlyTrend, []);
+  assert.deepEqual(metrics.revenueByClub, []);
 });

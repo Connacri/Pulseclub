@@ -28,6 +28,7 @@ import {
   getNotificationPermissionState,
   requestBrowserNotificationPermission,
 } from '../../utils/smartReminders';
+import { AlgerianLawsSection } from '../shared/AlgerianLawsSection';
 import { Modal, PWAInstallButton } from '../shared/UiPrimitives';
 import { ClubVerificationBadge, ModerationStatusPill } from '../shared/FreshnessBadge';
 
@@ -643,11 +644,16 @@ export function SettingsView({
           </button>
         </div>
 
-        <div className="rounded-2xl bg-[#F4EAD7] p-4 text-xs leading-relaxed text-petrol-900 dark:bg-apricot-500/12 dark:text-apricot-100">
-          <p className="font-bold">Protection des données &amp; confidentialité (Loi 18-07)</p>
-          <p className="mt-1">
-            En mode local hors-ligne, aucune donnée personnelle (pièces d’identité, selfies, dossiers médicaux, paiements) n’est transmise vers un serveur externe. Utilisez <strong>Exporter (.json)</strong> pour exercer votre droit à la portabilité, <strong>Tout effacer (base vierge)</strong> pour supprimer définitivement toutes les offres et données affichées, ou <strong>Restaurer la démo</strong> pour recharger des exemples.
-          </p>
+        <div className="rounded-2xl bg-[#F4EAD7] p-4 text-xs leading-relaxed text-petrol-900 dark:bg-apricot-500/12 dark:text-apricot-100 space-y-4">
+          <div>
+            <p className="font-bold">Protection des données &amp; confidentialité (Loi 18-07)</p>
+            <p className="mt-1">
+              En mode local hors-ligne, aucune donnée personnelle (pièces d’identité, selfies, dossiers médicaux, paiements) n’est transmise vers un serveur externe. Utilisez <strong>Exporter (.json)</strong> pour exercer votre droit à la portabilité, <strong>Tout effacer (base vierge)</strong> pour supprimer définitivement toutes les offres et données affichées, ou <strong>Restaurer la démo</strong> pour recharger des exemples.
+            </p>
+          </div>
+          <div className="border-t border-petrol-900/10 pt-3 dark:border-white/10">
+            <AlgerianLawsSection compact />
+          </div>
         </div>
       </section>
 

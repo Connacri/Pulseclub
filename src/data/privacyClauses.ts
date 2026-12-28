@@ -76,7 +76,18 @@ export const PRIVACY_CLAUSES: PrivacyClause[] = [
 ];
 
 export interface AlgerianLawReference {
-  id: 'dataProtection' | 'sports' | 'insurance' | 'ecommerce' | 'consumer' | 'cybercrime';
+  id:
+    | 'constitution'
+    | 'dataProtection'
+    | 'health'
+    | 'childProtection'
+    | 'electronicSignature'
+    | 'sports'
+    | 'insurance'
+    | 'ecommerce'
+    | 'consumer'
+    | 'cybercrime'
+    | 'associations';
   code: string;
   date: string;
   title: string;
@@ -87,6 +98,15 @@ export interface AlgerianLawReference {
 
 export const ALGERIAN_LAWS: AlgerianLawReference[] = [
   {
+    id: 'constitution',
+    code: 'Constitution 2020 (Art. 46 & 47)',
+    date: 'Décret présidentiel du 30 décembre 2020 (JO n° 82)',
+    title: 'Inviolabilité de la vie privée et protection constitutionnelle des données personnelles',
+    summary: 'Garantie suprême du respect de la vie privée, du secret des correspondances et des données à caractère personnel.',
+    detail:
+      'Adoptée par référendum le 1er novembre 2020 et publiée au Journal officiel n° 82 du 30 décembre 2020, la Constitution algérienne consacre aux articles 46 et 47 le droit fondamental de toute personne au respect de sa vie privée, au secret de sa correspondance et à la protection de ses données à caractère personnel lors de tout traitement.',
+  },
+  {
     id: 'dataProtection',
     code: 'Loi n° 18-07 & n° 25-11',
     date: '10 juin 2018 · modifiée le 24 juillet 2025',
@@ -95,6 +115,33 @@ export const ALGERIAN_LAWS: AlgerianLawReference[] = [
     detail:
       'La loi n° 18-07 du 10 juin 2018, modifiée et complétée par la loi n° 25-11 du 24 juillet 2025, encadre la collecte, le stockage et le transfert des données personnelles en Algérie. Elle impose le consentement exprès de l’utilisateur, la désignation d’un délégué à la protection des données (DPD), la tenue d’un registre et d’un journal automatisé des opérations, ainsi que l’autorisation préalable de l’ANPDP pour tout transfert transfrontalier ou traitement sensible.',
     authority: 'ANPDP',
+  },
+  {
+    id: 'health',
+    code: 'Loi n° 18-11',
+    date: '2 juillet 2018 (JO n° 46)',
+    title: 'Loi relative à la santé et au secret médical',
+    summary: 'Confidentialité stricte des certificats médicaux d’aptitude sportive et protection des données de santé.',
+    detail:
+      'La loi n° 18-11 du 2 juillet 2018 garantit le droit au respect du secret médical et la confidentialité des dossiers de santé. Les certificats médicaux d’aptitude sportive déposés sur PulseClub sont strictement réservés au contrôle réglementaire par le personnel habilité du club.',
+  },
+  {
+    id: 'childProtection',
+    code: 'Loi n° 15-12',
+    date: '15 juillet 2015 (JO n° 39)',
+    title: 'Protection de l’enfant',
+    summary: 'Autorisation parentale obligatoire, protection renforcée des données et de l’image des adhérents mineurs.',
+    detail:
+      'Promulguée le 15 juillet 2015 (JO n° 39), la loi n° 15-12 assure la protection juridique et sociale de l’enfant contre toute atteinte à sa vie privée ou à son image. Toute inscription d’un adhérent mineur requiert le consentement exprès de son représentant légal et limite l’accès à ses données.',
+  },
+  {
+    id: 'electronicSignature',
+    code: 'Loi n° 15-04 & n° 26-02',
+    date: '1er février 2015 · remplacée le 17 février 2026',
+    title: 'Signature, certification et services de confiance pour les transactions électroniques',
+    summary: 'Encadrement des consentements horodatés, justificatifs numériques et authenticité des échanges.',
+    detail:
+      'Initialement régis par la loi n° 15-04 du 1er février 2015 (JO n° 06) puis par la loi n° 26-02 du 17 février 2026 relative aux services de confiance pour les transactions électroniques, ces textes encadrent la valeur probante des signatures, consentements et documents numériques horodatés sur la plateforme.',
   },
   {
     id: 'sports',
@@ -140,6 +187,15 @@ export const ALGERIAN_LAWS: AlgerianLawReference[] = [
     summary: 'Protection contre les accès non autorisés, intégrité des données et journalisation de sécurité.',
     detail:
       'Fixe les règles particulières de prévention et de répression des atteintes aux systèmes automatisés de traitement de données. Les accès aux dossiers sensibles et aux justificatifs sur PulseClub sont contrôlés par rôle et journalisés.',
+  },
+  {
+    id: 'associations',
+    code: 'Loi n° 12-06',
+    date: '12 janvier 2012',
+    title: 'Loi relative aux associations',
+    summary: 'Gouvernance transparente des associations et clubs sportifs amateurs et protection du registre des membres.',
+    detail:
+      'Définit les conditions de création, d’organisation et de fonctionnement des associations en Algérie, y compris les clubs sportifs amateurs, en garantissant la transparence administrative et la confidentialité des registres d’adhérents.',
   },
 ];
 

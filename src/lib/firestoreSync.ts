@@ -322,13 +322,25 @@ function mapClubDoc(id: string, data: Record<string, unknown>): Club {
   } as Club;
 }
 
+let publicClubsPermissionDenied = false;
+
 export async function fetchPublicClubs(maxCount = 50): Promise<Club[]> {
+  if (!auth.currentUser && publicClubsPermissionDenied) {
+    return [];
+  }
   const path = 'clubs';
   try {
     const q = query(collection(firestoreDb, path), where('isPublic', '==', true), limit(maxCount));
     const snap = await getDocs(q);
+    publicClubsPermissionDenied = false;
     return snap.docs.map((d) => mapClubDoc(d.id, d.data() as Record<string, unknown>));
   } catch (error) {
+    const msg = error instanceof Error ? error.message : String(error);
+    const code = typeof error === 'object' && error !== null && 'code' in error ? String((error as { code: unknown }).code) : '';
+    if (!auth.currentUser && (code === 'permission-denied' || /insufficient permissions/i.test(msg))) {
+      publicClubsPermissionDenied = true;
+      return [];
+    }
     handleFirestoreError(error, OperationType.LIST, path);
   }
 }
