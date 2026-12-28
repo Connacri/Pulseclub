@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { LottieLight } from 'lottie-react';
 import pulseRingsAnim from '../../assets/lottie/pulseRings.json';
@@ -49,46 +50,40 @@ export function LottieMotion({
 }
 
 interface BackdropMediaProps {
-  videoSrc?: string;
-  posterSrc: string;
+  imageSrc: string;
   alt?: string;
   opacityClass?: string;
   overlayClass?: string;
   objectPositionClass?: string;
+  eager?: boolean;
 }
 
 /**
- * Static backdrop supporting looping muted MP4 ambient video with instant poster fallback.
+ * Static illustrated backdrop with measured gradient scrim and graceful fallback surface.
  */
 export function BackdropMedia({
-  videoSrc,
-  posterSrc,
+  imageSrc,
   alt = '',
-  opacityClass = 'opacity-35',
+  opacityClass = 'opacity-40',
   overlayClass = 'bg-gradient-to-r from-[#062328]/92 via-[#073E46]/76 to-[#062328]/58',
   objectPositionClass = 'object-center',
+  eager = false,
 }: BackdropMediaProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const [failed, setFailed] = useState(false);
 
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      {videoSrc && !prefersReducedMotion ? (
-        <video
-          src={videoSrc}
-          poster={posterSrc}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          className={`h-full w-full object-cover ${objectPositionClass} ${opacityClass}`}
-        />
-      ) : (
+    <div
+      className="pointer-events-none absolute inset-0 overflow-hidden bg-gradient-to-br from-[#062328] via-[#073E46] to-[#0D4F58]"
+      aria-hidden="true"
+    >
+      {!failed && (
         <img
-          src={posterSrc}
+          src={imageSrc}
           alt={alt}
-          loading="lazy"
+          referrerPolicy="no-referrer"
+          loading={eager ? 'eager' : 'lazy'}
           decoding="async"
+          onError={() => setFailed(true)}
           className={`h-full w-full object-cover ${objectPositionClass} ${opacityClass}`}
         />
       )}
@@ -97,46 +92,44 @@ export function BackdropMedia({
   );
 }
 
-interface AmbientVideoCardProps {
-  videoSrc: string;
-  posterSrc: string;
+interface IllustratedCardMediaProps {
+  imageSrc: string;
   alt: string;
   className?: string;
   objectPositionClass?: string;
+  eager?: boolean;
 }
 
 /**
- * Inline looping ambient video frame for bento cards & hero windows with smooth poster fallback.
+ * Editorial illustration frame for bento cards and spotlight banners with resilient fallback.
  */
-export function AmbientVideoCard({
-  videoSrc,
-  posterSrc,
+export function IllustratedCardMedia({
+  imageSrc,
   alt,
   className = 'absolute inset-0 h-full w-full object-cover',
   objectPositionClass = 'object-center',
-}: AmbientVideoCardProps) {
-  const prefersReducedMotion = useReducedMotion();
-  if (prefersReducedMotion) {
+  eager = false,
+}: IllustratedCardMediaProps) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
     return (
-      <img
-        src={posterSrc}
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-        className={`${className} ${objectPositionClass}`}
+      <div
+        role="img"
+        aria-label={alt}
+        className={`${className} bg-gradient-to-br from-[#073E46] via-[#0D525C] to-[#1A6B73]`}
       />
     );
   }
+
   return (
-    <video
-      src={videoSrc}
-      poster={posterSrc}
-      aria-label={alt}
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="metadata"
+    <img
+      src={imageSrc}
+      alt={alt}
+      referrerPolicy="no-referrer"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      onError={() => setFailed(true)}
       className={`${className} ${objectPositionClass}`}
     />
   );

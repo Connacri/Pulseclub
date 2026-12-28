@@ -42,6 +42,12 @@ import themeCardFooterHorizonImg from '../assets/images/theme_card_footer_horizo
 import themeCardCatalogImg from '../assets/images/theme_card_catalog_1798421201645.jpg';
 import themeCardCommunityImg from '../assets/images/theme_card_community_1798421202927.jpg';
 import themeCardWellnessImg from '../assets/images/theme_card_wellness_1798421203255.jpg';
+import illusHeroHorizonImg from '../assets/images/illus_hero_horizon_1798423356453.jpg';
+import illusClubsInteriorImg from '../assets/images/illus_clubs_interior_1798423356492.jpg';
+import illusCommunityTerraceImg from '../assets/images/illus_community_terrace_1798423358260.jpg';
+import illusWellnessRecoveryImg from '../assets/images/illus_wellness_recovery_1798423358573.jpg';
+import illusTournamentsNightImg from '../assets/images/illus_tournaments_night_1798423358523.jpg';
+import illusScheduleSessionImg from '../assets/images/illus_schedule_session_1798423359797.jpg';
 
 export const THEME_ASSETS = {
   training: trainingImg,
@@ -88,4 +94,10 @@ export const THEME_ASSETS = {
   themeCardCatalog: themeCardCatalogImg,
   themeCardCommunity: themeCardCommunityImg,
   themeCardWellness: themeCardWellnessImg,
+  illusHeroHorizon: illusHeroHorizonImg,
+  illusClubsInterior: illusClubsInteriorImg,
+  illusCommunityTerrace: illusCommunityTerraceImg,
+  illusWellnessRecovery: illusWellnessRecoveryImg,
+  illusTournamentsNight: illusTournamentsNightImg,
+  illusScheduleSession: illusScheduleSessionImg,
 } as const;

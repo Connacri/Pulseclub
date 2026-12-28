@@ -65,13 +65,11 @@ import { FORSLOG_INFO, useForslogGithubStats } from '../../data/forslogInfo';
 import { useAppearance } from '../../contexts/AppearanceContext';
 import { isFeatureVisibleForRole } from '../../utils/featureVisibility';
 import {
-  AmbientVideoCard,
   BackdropMedia,
+  IllustratedCardMedia,
   LottieMotion,
 } from '../shared/MediaMotion';
 import { AmbientAudioToggle } from '../shared/AmbientAudioToggle';
-
-const VIDEO_BASE = `${import.meta.env.BASE_URL}assets/videos/`;
 
 type VisitorTab = 'home' | 'clubs' | 'catalog' | 'schedule' | 'tournaments';
 
@@ -506,13 +504,13 @@ export function PublicVisitorShell({
                 </section>
               )}
 
-              {/* Public Hero with Ambient Video + Lottie Pulse Accent */}
+              {/* Public Hero with Editorial Illustration + Lottie Pulse Accent */}
               <section className="card-petrol relative overflow-hidden rounded-3xl">
                 <BackdropMedia
-                  videoSrc={`${VIDEO_BASE}hero-ambient.mp4`}
-                  posterSrc={THEME_ASSETS.themeCardFooterHorizon}
-                  opacityClass="opacity-45"
-                  overlayClass="bg-gradient-to-r from-[#052a30]/92 via-[#073E46]/76 to-[#052a30]/55"
+                  imageSrc={THEME_ASSETS.illusHeroHorizon}
+                  opacityClass="opacity-50"
+                  overlayClass="bg-gradient-to-r from-[#052a30]/92 via-[#073E46]/74 to-[#052a30]/45"
+                  eager
                 />
                 <div className="relative z-10">
                 <ProfileBanner
@@ -720,9 +718,8 @@ export function PublicVisitorShell({
                       className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-petrol-200/80 bg-petrol-50/40 text-start transition hover:border-apricot-500 hover:bg-white hover:shadow-lg dark:border-white/10 dark:bg-white/5 dark:hover:border-apricot-400 cursor-pointer"
                     >
                       <div className="relative h-32 sm:h-36 w-full overflow-hidden bg-petrol-900">
-                        <AmbientVideoCard
-                          videoSrc={`${VIDEO_BASE}clubs-motion.mp4`}
-                          posterSrc={THEME_ASSETS.themeCardClubs}
+                        <IllustratedCardMedia
+                          imageSrc={THEME_ASSETS.illusClubsInterior}
                           alt="Intérieur lumineux d’un club multisports moderne"
                           className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                         />
@@ -797,7 +794,7 @@ export function PublicVisitorShell({
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 py-1">
                   <article className="group relative min-h-[240px] h-full overflow-hidden rounded-3xl bg-petrol-950 shadow-md sm:col-span-2">
-                    <AmbientVideoCard videoSrc={`${VIDEO_BASE}community-motion.mp4`} posterSrc={THEME_ASSETS.themeCardCommunity} alt="Communauté sportive réunie sur une terrasse méditerranéenne après l’entraînement" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <IllustratedCardMedia imageSrc={THEME_ASSETS.illusCommunityTerrace} alt="Communauté sportive réunie sur une terrasse méditerranéenne après l’entraînement" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#051e23]/96 via-[#051e23]/42 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                       <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-apricot-300">Communauté</span>
@@ -806,7 +803,7 @@ export function PublicVisitorShell({
                     </div>
                   </article>
                   <article className="group relative min-h-[240px] h-full overflow-hidden rounded-3xl bg-petrol-950 shadow-md">
-                    <img src={THEME_ASSETS.themeCardCatalog} alt="Équipements et accessoires de sport présentés en boutique de club" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <img src={THEME_ASSETS.themeCardCatalog} alt="Équipements et accessoires de sport présentés en boutique de club" referrerPolicy="no-referrer" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#051e23]/96 via-[#051e23]/38 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-5">
                       <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-apricot-300">Catalogue</span>
@@ -814,7 +811,7 @@ export function PublicVisitorShell({
                     </div>
                   </article>
                   <article className="group relative min-h-[240px] h-full overflow-hidden rounded-3xl bg-petrol-950 shadow-md">
-                    <AmbientVideoCard videoSrc={`${VIDEO_BASE}wellness-motion.mp4`} posterSrc={THEME_ASSETS.themeCardWellness} alt="Espace de récupération et de mobilité face à la mer" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <IllustratedCardMedia imageSrc={THEME_ASSETS.illusWellnessRecovery} alt="Espace de récupération et de mobilité face à la mer" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#051e23]/96 via-[#051e23]/38 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-5">
                       <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-apricot-300">Bien-être</span>
@@ -822,7 +819,7 @@ export function PublicVisitorShell({
                     </div>
                   </article>
                   <article className="group relative min-h-[215px] h-full overflow-hidden rounded-3xl bg-petrol-950 shadow-md">
-                    <AmbientVideoCard videoSrc={`${VIDEO_BASE}tournaments-motion.mp4`} posterSrc={THEME_ASSETS.themeCardTournaments} alt="Tournoi nocturne de padel et tennis en plein air" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <IllustratedCardMedia imageSrc={THEME_ASSETS.illusTournamentsNight} alt="Tournoi nocturne de padel et tennis en plein air" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#051e23]/96 via-[#051e23]/36 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-5">
                       <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-apricot-300">Compétition</span>
@@ -830,7 +827,7 @@ export function PublicVisitorShell({
                     </div>
                   </article>
                   <article className="group relative min-h-[215px] h-full overflow-hidden rounded-3xl bg-petrol-950 shadow-md sm:col-span-2">
-                    <AmbientVideoCard videoSrc={`${VIDEO_BASE}schedule-motion.mp4`} posterSrc={THEME_ASSETS.themeCardSchedule} alt="Séance collective en bord de mer à l’heure dorée" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <IllustratedCardMedia imageSrc={THEME_ASSETS.illusScheduleSession} alt="Séance collective en bord de mer à l’heure dorée" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-r from-[#051e23]/95 via-[#051e23]/65 to-transparent rtl:bg-gradient-to-l" />
                     <div className="absolute inset-y-0 start-0 flex max-w-sm flex-col justify-end p-5 sm:p-6">
                       <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-apricot-300">Progression</span>
@@ -839,7 +836,7 @@ export function PublicVisitorShell({
                     </div>
                   </article>
                   <article className="group relative min-h-[215px] h-full overflow-hidden rounded-3xl bg-petrol-950 shadow-md">
-                    <AmbientVideoCard videoSrc={`${VIDEO_BASE}clubs-motion.mp4`} posterSrc={THEME_ASSETS.themeCardClubs} alt="Club multisports moderne du réseau PulseClub" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <IllustratedCardMedia imageSrc={THEME_ASSETS.illusClubsInterior} alt="Club multisports moderne du réseau PulseClub" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#051e23]/96 via-[#051e23]/38 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-5">
                       <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-apricot-300">Réseau</span>
@@ -951,8 +948,7 @@ export function PublicVisitorShell({
                     <section className="card-porcelain overflow-hidden rounded-3xl flex flex-col">
                       <div className="relative h-24 overflow-hidden bg-petrol-950">
                         <BackdropMedia
-                          videoSrc={`${VIDEO_BASE}schedule-motion.mp4`}
-                          posterSrc={THEME_ASSETS.themeCardSchedule}
+                          imageSrc={THEME_ASSETS.illusScheduleSession}
                           opacityClass="opacity-70"
                           overlayClass="bg-gradient-to-r from-[#062328]/92 via-[#062328]/65 to-[#062328]/35"
                         />
@@ -1000,8 +996,7 @@ export function PublicVisitorShell({
                     <section className="card-porcelain overflow-hidden rounded-3xl flex flex-col">
                       <div className="relative h-24 overflow-hidden bg-petrol-950">
                         <BackdropMedia
-                          videoSrc={`${VIDEO_BASE}tournaments-motion.mp4`}
-                          posterSrc={THEME_ASSETS.themeCardTournaments}
+                          imageSrc={THEME_ASSETS.illusTournamentsNight}
                           opacityClass="opacity-70"
                           overlayClass="bg-gradient-to-r from-[#062328]/92 via-[#062328]/65 to-[#062328]/35"
                         />
@@ -1047,7 +1042,7 @@ export function PublicVisitorShell({
                 </div>
               )}
 
-              {/* Illustrated Video + Lottie Call-to-Action to Sign In */}
+              {/* Illustrated Banner + Lottie Call-to-Action to Sign In */}
               <section className="card-peach relative overflow-hidden rounded-3xl grid grid-cols-1 md:grid-cols-12 items-stretch">
                 <div className="md:col-span-8 p-6 sm:p-8 flex flex-col justify-center gap-4">
                   <div className="space-y-1.5 max-w-2xl">
@@ -1075,9 +1070,8 @@ export function PublicVisitorShell({
                   </div>
                 </div>
                 <div className="hidden md:block md:col-span-4 relative min-h-[180px] overflow-hidden bg-petrol-900">
-                  <AmbientVideoCard
-                    videoSrc={`${VIDEO_BASE}wellness-motion.mp4`}
-                    posterSrc={THEME_ASSETS.themeCardWellness}
+                  <IllustratedCardMedia
+                    imageSrc={THEME_ASSETS.illusWellnessRecovery}
                     alt="Espace membres PulseClub lumineux et accueillant"
                     className="h-full w-full object-cover object-center"
                   />
@@ -1136,10 +1130,10 @@ export function PublicVisitorShell({
             >
               <div className="card-petrol relative overflow-hidden rounded-3xl">
                 <BackdropMedia
-                  videoSrc={`${VIDEO_BASE}schedule-motion.mp4`}
-                  posterSrc={THEME_ASSETS.themeCardSchedule}
-                  opacityClass="opacity-35"
-                  overlayClass="bg-gradient-to-r from-[#062328]/92 via-[#073E46]/78 to-[#062328]/60"
+                  imageSrc={THEME_ASSETS.illusScheduleSession}
+                  opacityClass="opacity-45"
+                  overlayClass="bg-gradient-to-r from-[#062328]/92 via-[#073E46]/76 to-[#062328]/55"
+                  eager
                 />
                 <div className="relative z-10">
                   <ProfileBanner
@@ -1272,10 +1266,10 @@ export function PublicVisitorShell({
             >
               <div className="card-petrol relative overflow-hidden rounded-3xl">
                 <BackdropMedia
-                  videoSrc={`${VIDEO_BASE}tournaments-motion.mp4`}
-                  posterSrc={THEME_ASSETS.themeCardTournaments}
-                  opacityClass="opacity-35"
-                  overlayClass="bg-gradient-to-r from-[#062328]/92 via-[#073E46]/78 to-[#062328]/60"
+                  imageSrc={THEME_ASSETS.illusTournamentsNight}
+                  opacityClass="opacity-45"
+                  overlayClass="bg-gradient-to-r from-[#062328]/92 via-[#073E46]/76 to-[#062328]/55"
+                  eager
                 />
                 <div className="relative z-10">
                   <ProfileBanner
@@ -1428,12 +1422,11 @@ export function PublicVisitorShell({
         </div>
       </nav>
 
-      {/* Signature Public Footer — looping horizon video + Lottie glow */}
+      {/* Signature Public Footer — editorial horizon illustration + Lottie glow */}
       <footer className="relative z-10 mt-auto overflow-hidden border-t border-white/10 bg-[#05292F] text-white pb-24 lg:pb-0">
         <BackdropMedia
-          videoSrc={`${VIDEO_BASE}hero-ambient.mp4`}
-          posterSrc={THEME_ASSETS.themeCardFooterHorizon}
-          opacityClass="opacity-38"
+          imageSrc={THEME_ASSETS.illusHeroHorizon}
+          opacityClass="opacity-42"
           overlayClass="bg-gradient-to-b from-[#073E46]/70 via-[#05292F]/86 to-[#031A1F]/97"
         />
         <div
