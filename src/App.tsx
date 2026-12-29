@@ -5948,6 +5948,7 @@ export default function App() {
         clubName: payload.clubName,
         city: payload.city,
         discipline: payload.discipline,
+        disciplines: payload.disciplines,
         message: payload.message,
         verificationDossier: payload.verificationDossier,
         logoUrl: payload.logoUrl,
@@ -5996,6 +5997,7 @@ export default function App() {
           clubName: payload.clubName,
           city: payload.city,
           discipline: payload.discipline,
+          disciplines: payload.disciplines,
           message: payload.message,
           verificationDossier: payload.verificationDossier,
           logoUrl: payload.logoUrl,
@@ -6058,8 +6060,24 @@ export default function App() {
         });
       }
 
+      const incomingDisciplines = (payload.disciplines || [])
+        .map((d) => d.trim())
+        .filter(Boolean);
+      const existingCustom = prev.settings.customDisciplines || [];
+      const existingKeys = new Set(existingCustom.map((d) => d.trim().toLowerCase()));
+      const addedCustom = incomingDisciplines.filter(
+        (d) => !existingKeys.has(d.toLowerCase())
+      );
+
       return {
         ...prev,
+        settings:
+          addedCustom.length > 0
+            ? {
+                ...prev.settings,
+                customDisciplines: [...existingCustom, ...addedCustom],
+              }
+            : prev.settings,
         roleRequests: alignedRoleReqs,
         clubRoleRequests: alignedClubReqs,
         notifications: [...scopedNotifs, ...prev.notifications],

@@ -1,10 +1,11 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { ImageOff, Images, Loader2, Plus, Trash2 } from 'lucide-react';
+import { Crop, ImageOff, Images, Loader2, Plus, Trash2 } from 'lucide-react';
 import {
   uploadMediaWithFallback,
   type MediaBucketFolder,
 } from '../../lib/supabaseStorage';
 import { AutoImageCarousel } from './AutoImageCarousel';
+import { ImageCropModal } from './ImageCropModal';
 
 export interface MediaGalleryPickerProps {
   label: string;
@@ -63,6 +64,7 @@ export function MediaGalleryPicker({
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
   const [failedThumbs, setFailedThumbs] = useState<Record<string, true>>({});
+  const [cropIndex, setCropIndex] = useState<number | null>(null);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -230,6 +232,17 @@ export function MediaGalleryPicker({
                         className="h-full w-full object-cover"
                       />
                     )}
+                    {!isFailed && (
+                      <button
+                        type="button"
+                        onClick={() => setCropIndex(idx)}
+                        aria-label={`Recadrer l’image ${idx + 1}`}
+                        title="Recadrer, glisser ou zoomer"
+                        className="absolute left-1 top-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-petrol-950/80 text-white hover:bg-apricot-500 hover:text-petrol-950 transition cursor-pointer"
+                      >
+                        <Crop className="h-3 w-3" />
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => removeAt(idx)}
@@ -253,6 +266,45 @@ export function MediaGalleryPicker({
         >
           {error}
         </p>
+      )}
+
+      {cropIndex !== null && safeImages[cropIndex] && (
+        <ImageCropModal
+          open
+          imageSrc={safeImages[cropIndex]}
+          fileName={`${folder}-gallery-${cropIndex + 1}.jpg`}
+          shape="landscape"
+          initialPreset="16:9"
+          title={`Recadrer l’image ${cropIndex + 1}`}
+          onCancel={() => setCropIndex(null)}
+          onConfirm={(croppedFile) => {
+            const targetIdx = cropIndex;
+            setCropIndex(null);
+            setError('');
+            setBusy(true);
+            void uploadMediaWithFallback(croppedFile, folder, {
+              ownerId: ownerId || folder,
+            })
+              .then((res) => {
+                if (!mountedRef.current) return;
+                if (res.url) {
+                  const next = [...safeImages];
+                  next[targetIdx] = res.url;
+                  onChange(next);
+                } else {
+                  setError('Image recadrée trop volumineuse pour le repli local.');
+                }
+              })
+              .catch((err) => {
+                if (mountedRef.current) {
+                  setError(
+                    err instanceof Error ? err.message : 'Échec de l’envoi de l’image recadrée.'
+                  );
+                }
+              })
+              .finally(() => setBusy(false));
+          }}
+        />
       )}
     </div>
   );

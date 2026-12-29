@@ -751,6 +751,7 @@ export interface RoleChangeRequest {
   clubId?: string;
   clubName?: string;
   discipline?: string;
+  disciplines?: string[];
   message?: string;
   status: ModerationStatus;
   requestedAt: string;

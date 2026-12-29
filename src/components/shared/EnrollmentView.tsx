@@ -9,6 +9,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Crop,
   FileCheck2,
   FileText,
   Lock,
@@ -45,6 +46,7 @@ import { formatCurrency, formatDateShort, getPlanById } from '../../utils/logic'
 import { getClubLogo, getMemberAvatar } from '../../utils/seasons';
 import { DatePickerField } from './FormWidgets';
 import { EASE_SMOOTH, Modal, QrBadge } from './UiPrimitives';
+import { ImageCropModal } from './ImageCropModal';
 import {
   MembershipRequestsQueue,
   type ClubReviewOptions,
@@ -459,6 +461,7 @@ export function EnrollmentView({
   const [cameraError, setCameraError] = useState('');
   const [selfieDataUrl, setSelfieDataUrl] = useState<string | undefined>(undefined);
   const [selfieMethod, setSelfieMethod] = useState<'camera' | 'upload' | undefined>(undefined);
+  const [selfieCropSrc, setSelfieCropSrc] = useState<{ src: string; fileName: string; isObjectUrl: boolean; originalFile?: File } | null>(null);
 
   // Step 4: Privacy clauses consent
   const [consents, setConsents] = useState({
@@ -543,9 +546,20 @@ export function EnrollmentView({
     );
   };
 
-  const handleSelfieUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const closeSelfieCrop = () => {
+    setSelfieCropSrc((prev) => {
+      if (prev?.isObjectUrl) {
+        try {
+          URL.revokeObjectURL(prev.src);
+        } catch {
+          // ignore
+        }
+      }
+      return null;
+    });
+  };
+
+  const uploadSelfieFile = (file: File, method: 'camera' | 'upload' = 'upload') => {
     void uploadMediaWithFallback(file, 'enrollments', {
       ownerId: fullName || email || 'member',
       maxFallbackBytes: 1024 * 1024,
@@ -553,13 +567,29 @@ export function EnrollmentView({
       .then((res) => {
         if (res.url) {
           setSelfieDataUrl(res.url);
-          setSelfieMethod('upload');
+          setSelfieMethod(method);
           stopCamera();
         }
       })
       .catch(() => {
         // Keep previous selfie if upload fails
       });
+  };
+
+  const handleSelfieUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.type.startsWith('image/') && file.type !== 'image/gif') {
+      setSelfieCropSrc({
+        src: URL.createObjectURL(file),
+        fileName: file.name || 'selfie.jpg',
+        isObjectUrl: true,
+        originalFile: file,
+      });
+      return;
+    }
+    uploadSelfieFile(file, 'upload');
   };
 
   const handleDocPick = (
@@ -1191,15 +1221,56 @@ referrerPolicy="no-referrer"                       src={selfieDataUrl}
                   </label>
 
                   {selfieDataUrl && (
-                    <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-300 pt-1">
-                      <CheckCircle2 className="h-4 w-4 shrink-0" />
-                      <span>
-                        Selfie enregistré ({selfieMethod === 'camera' ? 'caméra directe' : 'import fichier'}) — prêt pour l’étape finale.
-                      </span>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                        <CheckCircle2 className="h-4 w-4 shrink-0" />
+                        <span>
+                          Selfie enregistré ({selfieMethod === 'camera' ? 'caméra directe' : 'import fichier'}) — prêt pour l’étape finale.
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelfieCropSrc({
+                            src: selfieDataUrl,
+                            fileName: 'selfie.jpg',
+                            isObjectUrl: false,
+                          })
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3 py-1.5 text-xs font-bold text-petrol-900 hover:bg-petrol-50 cursor-pointer dark:border-white/15 dark:bg-petrol-900 dark:text-white"
+                      >
+                        <Crop className="h-3.5 w-3.5 text-apricot-600" />
+                        <span>Recadrer / Ajuster</span>
+                      </button>
                     </div>
                   )}
                 </div>
               </div>
+              {selfieCropSrc && (
+                <ImageCropModal
+                  open
+                  imageSrc={selfieCropSrc.src}
+                  fileName={selfieCropSrc.fileName}
+                  shape="circle"
+                  initialPreset="1:1"
+                  title="Recadrer votre selfie"
+                  allowSkip={Boolean(selfieCropSrc.originalFile)}
+                  onCancel={closeSelfieCrop}
+                  onSkip={() => {
+                    const orig = selfieCropSrc.originalFile;
+                    closeSelfieCrop();
+                    if (orig) uploadSelfieFile(orig, 'upload');
+                  }}
+                  onConfirm={(croppedFile, previewDataUrl) => {
+                    const method = selfieCropSrc.originalFile ? 'upload' : selfieMethod || 'camera';
+                    closeSelfieCrop();
+                    setSelfieDataUrl(previewDataUrl);
+                    setSelfieMethod(method);
+                    stopCamera();
+                    uploadSelfieFile(croppedFile, method);
+                  }}
+                />
+              )}
             </motion.div>
           )}
 

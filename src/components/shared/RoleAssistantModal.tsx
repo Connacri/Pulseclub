@@ -49,6 +49,12 @@ import {
 } from './DocumentPreviewModal';
 import { Modal } from './UiPrimitives';
 import { MediaImagePicker } from './MediaImagePicker';
+import { DisciplineAutocompleteMulti } from './DisciplineAutocompleteMulti';
+import {
+  formatDisciplinesSummary,
+  mergeUniqueDisciplineLabels,
+  parseDisciplinesValue,
+} from '../../utils/disciplineSuggestions';
 import {
   ClubVerificationBadge,
   ModerationStatusPill,
@@ -64,6 +70,7 @@ export interface RoleRequestPayload {
   clubName?: string;
   city?: string;
   discipline?: string;
+  disciplines?: string[];
   message?: string;
   verificationDossier?: ClubVerificationDossier;
   logoUrl?: string;
@@ -186,7 +193,7 @@ export function RoleAssistantModal({
   const [selectedRole, setSelectedRole] = useState<Exclude<AppRole, 'admin'> | null>(null);
   const [targetType, setTargetType] = useState<'admin' | 'club' | 'coach'>('club');
   const [targetId, setTargetId] = useState<string>('');
-  const [discipline, setDiscipline] = useState<string>('');
+  const [disciplines, setDisciplines] = useState<string[]>([]);
   const [clubName, setClubName] = useState('');
   const [clubCity, setClubCity] = useState('');
   const [clubLogoUrl, setClubLogoUrl] = useState('');
@@ -222,7 +229,15 @@ export function RoleAssistantModal({
     };
   }, [open, authReady, user, isAdmin]);
 
-  const createdDisciplines = disciplineOptions;
+  const extraDisciplineSuggestions = useMemo(
+    () =>
+      mergeUniqueDisciplineLabels(
+        db.settings.customDisciplines,
+        db.clubs.flatMap((c) => c.disciplines || []),
+        (db.coaches || []).flatMap((co) => co.specialties || [])
+      ),
+    [db.settings.customDisciplines, db.clubs, db.coaches]
+  );
 
   const activeClubId = db.settings.activeClubManagerId;
   const activeCoachId = db.settings.activeCoachId;
@@ -320,7 +335,7 @@ export function RoleAssistantModal({
   const resetForm = () => {
     setSelectedRole(null);
     setTargetId('');
-    setDiscipline('');
+    setDisciplines([]);
     setClubName('');
     setClubCity('');
     setClubLogoUrl('');
@@ -343,7 +358,7 @@ export function RoleAssistantModal({
     setApplicantName(existingRequest?.applicantName || userName || '');
     setEmail(existingRequest?.email || userEmail || '');
     setPhone(existingRequest?.phone || '');
-    setDiscipline(sameExisting?.discipline || '');
+    setDisciplines(parseDisciplinesValue(sameExisting?.discipline, sameExisting?.disciplines));
     setMessage(sameExisting?.message || '');
     if (role === 'client') {
       setTargetType(sameExisting?.targetType === 'coach' ? 'coach' : 'club');
@@ -555,7 +570,8 @@ export function RoleAssistantModal({
       clubId: resolvedClubId,
       clubName: resolvedClubName,
       city: resolvedClubCity,
-      discipline: discipline || undefined,
+      discipline: formatDisciplinesSummary(disciplines),
+      disciplines: disciplines.length > 0 ? disciplines : undefined,
       message: message.trim() || undefined,
       verificationDossier: selectedRole === 'club' ? draftDossier : undefined,
       logoUrl: selectedRole === 'club' && !targetId ? clubLogoUrl || undefined : undefined,
@@ -1626,26 +1642,18 @@ export function RoleAssistantModal({
                   </div>
                 )}
 
-                {createdDisciplines.length > 0 && activeCard.role !== 'club' && (
-                  <div className="space-y-1.5">
-                    <span className="field-label">Discipline concernée (optionnel)</span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {createdDisciplines.map((disc) => (
-                        <button
-                          key={disc}
-                          type="button"
-                          onClick={() => setDiscipline((prev) => (prev === disc ? '' : disc))}
-                          className={`rounded-full px-3 py-1 text-xs font-semibold cursor-pointer ${
-                            discipline === disc
-                              ? 'bg-petrol-800 text-white'
-                              : 'bg-petrol-50 text-petrol-800 dark:bg-white/10 dark:text-slate-200'
-                          }`}
-                        >
-                          {disc}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+                {activeCard.role !== 'visiteur' && (
+                  <DisciplineAutocompleteMulti
+                    id="role-assistant-discipline"
+                    label="Discipline concernée (optionnel)"
+                    helperText="Recherchez une discipline existante (autocomplétion) ou saisissez la vôtre pour la créer et en ajouter plusieurs."
+                    placeholder="Ex : Padel, Escalade, CrossFit…"
+                    values={disciplines}
+                    onChange={setDisciplines}
+                    catalog={disciplineOptions}
+                    extraOptions={extraDisciplineSuggestions}
+                    maxSelections={12}
+                  />
                 )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

@@ -3800,6 +3800,11 @@ function parseRoleChangeRequestDoc(d: QueryDocumentSnapshot<DocumentData>): Role
     clubId: data.clubId ? String(data.clubId) : undefined,
     clubName: data.clubName ? String(data.clubName) : undefined,
     discipline: data.discipline ? String(data.discipline) : undefined,
+    disciplines: Array.isArray(data.disciplines)
+      ? data.disciplines.map((x: unknown) => String(x || '').trim()).filter(Boolean)
+      : data.discipline
+      ? String(data.discipline).split(/[,;•|]/).map((s) => s.trim()).filter(Boolean)
+      : undefined,
     message: data.message ? String(data.message) : undefined,
     status,
     requestedAt:
@@ -3850,7 +3855,13 @@ export async function saveRoleRequestToCloud(
   if (req.targetName) basePayload.targetName = clampString(req.targetName, 160);
   if (resolvedClubId) basePayload.clubId = sanitizeId(resolvedClubId);
   if (resolvedClubName) basePayload.clubName = clampString(resolvedClubName, 160);
-  if (req.discipline) basePayload.discipline = clampString(req.discipline, 80);
+  if (req.discipline) basePayload.discipline = clampString(req.discipline, 160);
+  if (Array.isArray(req.disciplines) && req.disciplines.length > 0) {
+    basePayload.disciplines = req.disciplines
+      .slice(0, 12)
+      .map((d) => clampString(d, 60))
+      .filter(Boolean);
+  }
   if (req.message) basePayload.message = clampString(req.message, 1000);
 
   const createPayload = {

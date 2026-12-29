@@ -32,6 +32,7 @@ export interface UpsertRoleRequestInput {
   clubName?: string;
   city?: string;
   discipline?: string;
+  disciplines?: string[];
   message?: string;
   verificationDossier?: ClubVerificationDossier;
   logoUrl?: string;
@@ -197,6 +198,7 @@ export function upsertSingleRoleRequest(
         clubId: input.clubId ?? (input.targetType === 'club' ? input.targetId : undefined),
         clubName: input.clubName ?? (input.targetType === 'club' ? input.targetName : undefined),
         discipline: input.discipline,
+        disciplines: input.disciplines,
         message: input.message,
         status: 'en_attente',
         requestedAt: input.nowIso,
@@ -218,6 +220,7 @@ export function upsertSingleRoleRequest(
         clubId: input.clubId ?? (input.targetType === 'club' ? input.targetId : undefined),
         clubName: input.clubName ?? (input.targetType === 'club' ? input.targetName : undefined),
         discipline: input.discipline,
+        disciplines: input.disciplines,
         message: input.message,
         status: 'en_attente',
         requestedAt: input.nowIso,

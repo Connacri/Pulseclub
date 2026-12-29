@@ -1,81 +1,74 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  findDisciplineSuggestions,
-  mergeDisciplineCatalog,
+  addDisciplineSelection,
+  canCreateCustomDiscipline,
+  filterDisciplineSuggestions,
+  formatDisciplinesSummary,
+  mergeUniqueDisciplineLabels,
   normalizeDisciplineKey,
-  resolveCanonicalDiscipline,
+  parseDisciplinesValue,
+  removeDisciplineSelection,
 } from './disciplineSuggestions';
 
-test('normalizeDisciplineKey trims, collapses spaces, lowercases, and strips accents', () => {
-  assert.equal(normalizeDisciplineKey('  Arts   martiaux  '), 'arts martiaux');
-  assert.equal(normalizeDisciplineKey('Équitation'), 'equitation');
-  assert.equal(normalizeDisciplineKey('Boxe & MMA'), 'boxe & mma');
+test('normalizeDisciplineKey strips accents, case, and extra spaces', () => {
+  assert.equal(normalizeDisciplineKey('  Boxe &   MMA  '), 'boxe & mma');
+  assert.equal(normalizeDisciplineKey('Haltérophilie'), 'halterophilie');
+  assert.equal(normalizeDisciplineKey('Karaté'), 'karate');
 });
 
-test('mergeDisciplineCatalog keeps all entries without truncating and deduplicates case/accent-insensitively', () => {
-  const starter = [
-    'Musculation',
-    'Fitness & Cardio',
-    'CrossFit',
-    'Natation',
-    'Padel',
-    'Tennis',
-    'Boxe & MMA',
-    'Yoga & Pilates',
-    'Arts martiaux',
-    'Basketball',
-    'Football',
-    'Volleyball',
-    'Escalade',
-    'Cyclisme',
-  ];
-  const custom = ['musculation', 'équitation', 'Calisthenics', 'Karaté'];
-  const merged = mergeDisciplineCatalog([starter, custom]);
-
-  // All 14 starter + 3 new unique disciplines must remain (no 14-item cap!)
-  assert.equal(merged.length, 17);
-  assert.ok(merged.includes('Calisthenics'));
-  assert.ok(merged.includes('Karaté'));
-  assert.ok(merged.includes('équitation'));
-  // Original canonical casing preserved
-  assert.equal(merged[0], 'Musculation');
-  assert.equal(merged.filter((d) => normalizeDisciplineKey(d) === 'musculation').length, 1);
+test('filterDisciplineSuggestions ranks prefix matches first and hides selected items', () => {
+  const catalog = ['CrossFit', 'Athlétisme', 'Pilates', 'Padel'];
+  const matches = filterDisciplineSuggestions('pa', catalog, []);
+  assert.equal(matches[0], 'Padel');
+  const filteredOut = filterDisciplineSuggestions('pa', catalog, ['Padel']);
+  assert.equal(filteredOut.includes('Padel'), false);
 });
 
-test('resolveCanonicalDiscipline reuses existing catalog casing when matching', () => {
-  const catalog = ['Musculation', 'CrossFit', 'Équitation', 'Boxe & MMA'];
-  assert.deepEqual(resolveCanonicalDiscipline('  crossfit ', catalog), {
-    label: 'CrossFit',
-    isExisting: true,
-  });
-  assert.deepEqual(resolveCanonicalDiscipline('equitation', catalog), {
-    label: 'Équitation',
-    isExisting: true,
-  });
-  assert.deepEqual(resolveCanonicalDiscipline('Padel Indoor', catalog), {
-    label: 'Padel Indoor',
-    isExisting: false,
-  });
-  assert.deepEqual(resolveCanonicalDiscipline('   ', catalog), {
-    label: '',
-    isExisting: false,
-  });
+test('filterDisciplineSuggestions returns defaults even when catalog is empty', () => {
+  const matches = filterDisciplineSuggestions('esc', [], []);
+  assert.ok(matches.includes('Escalade'));
 });
 
-test('findDisciplineSuggestions ranks exact & prefix matches first and flags selected items', () => {
-  const catalog = ['Boxe anglaise', 'Boxe & MMA', 'Kickboxing', 'Basket-ball', 'Badminton'];
-  const empty = findDisciplineSuggestions('', catalog);
-  assert.deepEqual(empty, []);
+test('canCreateCustomDiscipline detects brand-new vs existing disciplines', () => {
+  const catalog = ['Padel', 'CrossFit'];
+  assert.equal(canCreateCustomDiscipline('padel', catalog), false);
+  assert.equal(canCreateCustomDiscipline('Parkour', catalog), true);
+  assert.equal(canCreateCustomDiscipline('a', catalog), false);
+  assert.equal(canCreateCustomDiscipline('Parkour', catalog, ['parkour']), false);
+});
 
-  const boxMatches = findDisciplineSuggestions('boxe', catalog, ['Boxe & MMA']);
-  assert.deepEqual(boxMatches.map((m) => m.label), ['Boxe & MMA', 'Boxe anglaise']);
-  assert.equal(boxMatches[0].alreadySelected, true);
-  assert.equal(boxMatches[1].alreadySelected, false);
+test('addDisciplineSelection canonicalizes existing entries and adds custom ones', () => {
+  const catalog = ['CrossFit', 'Yoga & Pilates'];
+  const r1 = addDisciplineSelection([], 'crossfit', catalog);
+  assert.deepEqual(r1.next, ['CrossFit']);
+  assert.equal(r1.added, 'CrossFit');
+  assert.equal(r1.isNew, false);
 
-  const partialMatches = findDisciplineSuggestions('box', catalog, ['Boxe & MMA']);
-  assert.deepEqual(partialMatches.map((m) => m.label), ['Boxe & MMA', 'Boxe anglaise', 'Kickboxing']);
+  const r2 = addDisciplineSelection(r1.next, 'Escalade Indoor', catalog);
+  assert.deepEqual(r2.next, ['CrossFit', 'Escalade Indoor']);
+  assert.equal(r2.isNew, true);
 
-  const accentMatches = findDisciplineSuggestions('equi', ['Équitation', 'Aviron']);
-  assert.deepEqual(accentMatches.map((m) => m.label), ['Équitation']);
+  const r3 = addDisciplineSelection(r2.next, 'escalade indoor', catalog);
+  assert.deepEqual(r3.next, ['CrossFit', 'Escalade Indoor']);
+  assert.equal(r3.added, null);
+});
+
+test('addDisciplineSelection enforces max selection cap', () => {
+  const res = addDisciplineSelection(['A', 'B'], 'C', [], 2);
+  assert.equal(res.limitReached, true);
+  assert.deepEqual(res.next, ['A', 'B']);
+});
+
+test('removeDisciplineSelection removes accent/case-insensitively', () => {
+  const next = removeDisciplineSelection(['Karaté', 'Padel'], 'karate');
+  assert.deepEqual(next, ['Padel']);
+});
+
+test('parseDisciplinesValue and formatDisciplinesSummary round-trip cleanly', () => {
+  const parsed = parseDisciplinesValue('Padel, CrossFit; Padel');
+  assert.deepEqual(parsed, ['Padel', 'CrossFit']);
+  assert.equal(formatDisciplinesSummary(parsed), 'Padel, CrossFit');
+  assert.equal(formatDisciplinesSummary([]), undefined);
+  assert.deepEqual(mergeUniqueDisciplineLabels(['Padel'], ['padel', 'Judo']), ['Padel', 'Judo']);
 });

@@ -41,6 +41,8 @@ import { useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
 import { isCoachInClub, isMemberInClub } from '../../utils/affiliations';
 import { ProfileBanner, resolveProfileBannerTone } from './ProfileBanner';
 import { MediaImagePicker } from './MediaImagePicker';
+import { DisciplineAutocompleteMulti } from './DisciplineAutocompleteMulti';
+import { mergeUniqueDisciplineLabels } from '../../utils/disciplineSuggestions';
 import { AppearanceSelectorPanel } from './AppearanceSelector';
 import { resolveUnifiedSessionScope } from '../../utils/identityModel';
 
@@ -693,37 +695,49 @@ export function ProfileManagerView({
             </div>
           </div>
 
-          <div className="space-y-2">
-            <div>
-              <span className="field-label">Disciplines (choix multiple)</span>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Un club, un coach ou un adhérent peut sélectionner plusieurs disciplines (jusqu’à 16).
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {disciplineOptions.map((disc) => {
-                const active = profileForm.disciplines.includes(disc);
-                return (
-                  <button
-                    key={disc}
-                    type="button"
-                    onClick={() =>
-                      setProfileForm((p) => ({
-                        ...p,
-                        disciplines: toggleDiscipline(p.disciplines, disc),
-                      }))
-                    }
-                    className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-petrol-800 text-white dark:bg-apricot-500 dark:text-petrol-950'
-                        : 'bg-petrol-50 text-petrol-700 hover:bg-petrol-100 dark:bg-white/5 dark:text-slate-300'
-                    }`}
-                  >
-                    {disc}
-                  </button>
-                );
-              })}
-            </div>
+          <div className="space-y-3">
+            <DisciplineAutocompleteMulti
+              id="profile-disciplines-autocomplete"
+              label="Disciplines (choix multiple)"
+              helperText="Un club, un coach ou un adhérent peut sélectionner ou créer plusieurs disciplines (jusqu’à 16)."
+              placeholder="Ex : Padel, Escalade, Natation…"
+              values={profileForm.disciplines}
+              onChange={(next) =>
+                setProfileForm((p) => ({
+                  ...p,
+                  disciplines: next as Discipline[],
+                }))
+              }
+              catalog={mergeUniqueDisciplineLabels(disciplineOptions, profileForm.disciplines)}
+              extraOptions={db.settings.customDisciplines}
+              maxSelections={16}
+            />
+            {disciplineOptions.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {disciplineOptions.map((disc) => {
+                  const active = profileForm.disciplines.includes(disc);
+                  return (
+                    <button
+                      key={disc}
+                      type="button"
+                      onClick={() =>
+                        setProfileForm((p) => ({
+                          ...p,
+                          disciplines: toggleDiscipline(p.disciplines, disc),
+                        }))
+                      }
+                      className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-petrol-800 text-white dark:bg-apricot-500 dark:text-petrol-950'
+                          : 'bg-petrol-50 text-petrol-700 hover:bg-petrol-100 dark:bg-white/5 dark:text-slate-300'
+                      }`}
+                    >
+                      {disc}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           <div className="flex justify-end">

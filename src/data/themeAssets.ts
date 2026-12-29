@@ -33,21 +33,21 @@ import clubParcImg from '../assets/images/ghibli_dz_parc_1797672532693.jpg';
 import clubTournamentImg from '../assets/images/ghibli_dz_tournoi_1797672534368.jpg';
 import clubMascotImg from '../assets/images/ghibli_mascot_card_1797671922562.jpg';
 import clubCoachAvatarImg from '../assets/images/ghibli_dz_coach_1797672534489.jpg';
-import themeCardClubsImg from '../assets/images/theme_card_clubs_1798421148072.jpg';
-import themeCardScheduleImg from '../assets/images/theme_card_schedule_1798421148856.jpg';
-import themeCardTournamentsImg from '../assets/images/theme_card_tournaments_1798421148743.jpg';
-import themeCardMemberImg from '../assets/images/theme_card_member_1798421161484.jpg';
-import themeCardCoachImg from '../assets/images/theme_card_coach_1798421162613.jpg';
-import themeCardFooterHorizonImg from '../assets/images/theme_card_footer_horizon_1798421162270.jpg';
-import themeCardCatalogImg from '../assets/images/theme_card_catalog_1798421201645.jpg';
-import themeCardCommunityImg from '../assets/images/theme_card_community_1798421202927.jpg';
-import themeCardWellnessImg from '../assets/images/theme_card_wellness_1798421203255.jpg';
-import illusHeroHorizonImg from '../assets/images/illus_hero_horizon_1798423356453.jpg';
-import illusClubsInteriorImg from '../assets/images/illus_clubs_interior_1798423356492.jpg';
-import illusCommunityTerraceImg from '../assets/images/illus_community_terrace_1798423358260.jpg';
-import illusWellnessRecoveryImg from '../assets/images/illus_wellness_recovery_1798423358573.jpg';
-import illusTournamentsNightImg from '../assets/images/illus_tournaments_night_1798423358523.jpg';
-import illusScheduleSessionImg from '../assets/images/illus_schedule_session_1798423359797.jpg';
+import themeCardClubsImg from '../assets/images/ghibli_dz_centre_1797672533374.jpg';
+import themeCardScheduleImg from '../assets/images/season_banner_event_1797675844077.jpg';
+import themeCardTournamentsImg from '../assets/images/ghibli_dz_tournoi_1797672534368.jpg';
+import themeCardMemberImg from '../assets/images/member_avatar_portrait_1797675843367.jpg';
+import themeCardCoachImg from '../assets/images/coach_avatar_portrait_1797675843780.jpg';
+import themeCardFooterHorizonImg from '../assets/images/ghibli_dz_marina_1797672532116.jpg';
+import themeCardCatalogImg from '../assets/images/palette_catalog_pack_1797949089862.jpg';
+import themeCardCommunityImg from '../assets/images/palette_widget_groups_1797949089384.jpg';
+import themeCardWellnessImg from '../assets/images/family_wellness_club_1797720430041.jpg';
+import illusHeroHorizonImg from '../assets/images/ghibli_dz_marina_1797672532116.jpg';
+import illusClubsInteriorImg from '../assets/images/ghibli_dz_centre_1797672533374.jpg';
+import illusCommunityTerraceImg from '../assets/images/ghibli_dz_parc_1797672532693.jpg';
+import illusWellnessRecoveryImg from '../assets/images/family_wellness_club_1797720430041.jpg';
+import illusTournamentsNightImg from '../assets/images/ghibli_dz_tournoi_1797672534368.jpg';
+import illusScheduleSessionImg from '../assets/images/palette_widget_training_1797949091624.jpg';
 
 export const THEME_ASSETS = {
   training: trainingImg,

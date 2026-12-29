@@ -1,9 +1,11 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { Camera, Check, ImagePlus, Link2, Loader2, Trash2, Upload } from 'lucide-react';
+import { Camera, Check, Crop, ImagePlus, Link2, Loader2, Trash2, Upload } from 'lucide-react';
 import {
   uploadMediaWithFallback,
   type MediaBucketFolder,
 } from '../../lib/supabaseStorage';
+import { ImageCropModal } from './ImageCropModal';
+import type { CropAspectPreset } from '../../utils/imageCrop';
 
 export interface MediaImagePickerProps {
   label: string;
@@ -22,6 +24,10 @@ export interface MediaImagePickerProps {
   showUrlInput?: boolean;
   urlLabel?: string;
   urlPlaceholder?: string;
+  /** Disable crop editor when explicitly unwanted (defaults to true everywhere). */
+  enableCrop?: boolean;
+  /** Default aspect ratio preset for the crop editor. */
+  cropPreset?: CropAspectPreset;
 }
 
 function isValidImageUrlInput(raw: string): boolean {
@@ -29,6 +35,19 @@ function isValidImageUrlInput(raw: string): boolean {
   if (!trimmed) return true;
   if (trimmed.length > 500) return false;
   return /^https?:\/\//i.test(trimmed) || trimmed.startsWith('/');
+}
+
+function isCroppableImageFile(file: File): boolean {
+  const mime = (file.type || '').toLowerCase();
+  if (mime === 'image/gif' || mime === 'image/svg+xml') return false;
+  return mime.startsWith('image/') || /\.(jpe?g|jfif|png|webp|bmp|avif)$/i.test(file.name);
+}
+
+interface PendingCropState {
+  src: string;
+  fileName: string;
+  originalFile?: File;
+  isObjectUrl: boolean;
 }
 
 export function MediaImagePicker({
@@ -48,6 +67,8 @@ export function MediaImagePicker({
   showUrlInput = false,
   urlLabel = 'URL de photo de profil (https://…)',
   urlPlaceholder = 'https://exemple.com/photo.jpg',
+  enableCrop = true,
+  cropPreset,
 }: MediaImagePickerProps) {
   const inputId = useId();
   const urlInputId = useId();
@@ -56,6 +77,7 @@ export function MediaImagePicker({
   const [error, setError] = useState('');
   const [usedLocalFallback, setUsedLocalFallback] = useState(false);
   const [urlOpen, setUrlOpen] = useState(false);
+  const [cropState, setCropState] = useState<PendingCropState | null>(null);
   const [urlDraft, setUrlDraft] = useState(() =>
     value && !value.startsWith('data:') ? value : ''
   );
@@ -64,15 +86,37 @@ export function MediaImagePicker({
     setUrlDraft(value && !value.startsWith('data:') ? value : '');
   }, [value]);
 
+  useEffect(() => {
+    return () => {
+      if (cropState?.isObjectUrl) {
+        try {
+          URL.revokeObjectURL(cropState.src);
+        } catch {
+          // ignore
+        }
+      }
+    };
+  }, [cropState]);
+
   const setBusy = (next: boolean) => {
     setUploading(next);
     onUploadingChange?.(next);
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
+  const closeCropModal = () => {
+    setCropState((prev) => {
+      if (prev?.isObjectUrl) {
+        try {
+          URL.revokeObjectURL(prev.src);
+        } catch {
+          // ignore
+        }
+      }
+      return null;
+    });
+  };
+
+  const uploadFile = (file: File) => {
     setError('');
     setUsedLocalFallback(false);
     setBusy(true);
@@ -93,6 +137,35 @@ export function MediaImagePicker({
         );
       })
       .finally(() => setBusy(false));
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setError('');
+    setUsedLocalFallback(false);
+    if (enableCrop && isCroppableImageFile(file)) {
+      const objectUrl = URL.createObjectURL(file);
+      setCropState({
+        src: objectUrl,
+        fileName: file.name || 'photo.jpg',
+        originalFile: file,
+        isObjectUrl: true,
+      });
+      return;
+    }
+    uploadFile(file);
+  };
+
+  const handleOpenCropExisting = () => {
+    if (!value || uploading) return;
+    setError('');
+    setCropState({
+      src: value,
+      fileName: `${ownerId || folder}-photo.jpg`,
+      isObjectUrl: false,
+    });
   };
 
   const handleApplyUrl = () => {
@@ -202,6 +275,19 @@ export function MediaImagePicker({
             </span>
           </label>
 
+          {enableCrop && value && !uploading && (
+            <button
+              type="button"
+              onClick={handleOpenCropExisting}
+              aria-label="Recadrer ou ajuster l’image"
+              title="Recadrer, glisser ou zoomer l’image"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3 text-xs font-bold text-petrol-800 hover:bg-petrol-50 transition cursor-pointer dark:border-white/15 dark:bg-petrol-900 dark:text-slate-200 dark:hover:bg-petrol-800"
+            >
+              <Crop className="h-3.5 w-3.5 text-apricot-600" />
+              <span>Recadrer</span>
+            </button>
+          )}
+
           {showUrlInput && (
             <button
               type="button"
@@ -291,6 +377,27 @@ export function MediaImagePicker({
         <p className="mt-2 rounded-xl bg-rose-50 px-2.5 py-1.5 text-[11px] font-semibold text-rose-700 dark:bg-rose-950/40 dark:text-rose-200">
           {error}
         </p>
+      )}
+
+      {cropState && (
+        <ImageCropModal
+          open={Boolean(cropState)}
+          imageSrc={cropState.src}
+          fileName={cropState.fileName}
+          shape={shape}
+          initialPreset={cropPreset}
+          allowSkip={Boolean(cropState.originalFile)}
+          onCancel={closeCropModal}
+          onSkip={() => {
+            const orig = cropState.originalFile;
+            closeCropModal();
+            if (orig) uploadFile(orig);
+          }}
+          onConfirm={(croppedFile) => {
+            closeCropModal();
+            uploadFile(croppedFile);
+          }}
+        />
       )}
     </div>
   );
