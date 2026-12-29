@@ -1113,6 +1113,32 @@ export function translatePattern(raw: string, locale: Locale): string | null {
     return `Retomar mi registro (${m[1]})`;
   }
 
+  // Discipline picker autocomplete feedback
+  if ((m = raw.match(/^Ajouter\s+«\s*(.+?)\s*»$/i))) {
+    if (locale === 'ar') return `إضافة « ${m[1]} »`;
+    if (locale === 'zh') return `添加「${m[1]}」`;
+    if (locale === 'en') return `Add "${m[1]}"`;
+    return `Añadir « ${m[1]} »`;
+  }
+  if ((m = raw.match(/^«\s*(.+?)\s*»\s+ajoutée et enregistrée$/i))) {
+    if (locale === 'ar') return `تمت إضافة « ${m[1]} » وحفظها`;
+    if (locale === 'zh') return `已添加并保存「${m[1]}」`;
+    if (locale === 'en') return `"${m[1]}" added and saved`;
+    return `« ${m[1]} » añadida y guardada`;
+  }
+  if ((m = raw.match(/^«\s*(.+?)\s*»\s+est déjà sélectionnée$/i))) {
+    if (locale === 'ar') return `« ${m[1]} » محددة بالفعل`;
+    if (locale === 'zh') return `「${m[1]}」已被选中`;
+    if (locale === 'en') return `"${m[1]}" is already selected`;
+    return `« ${m[1]} » ya está seleccionada`;
+  }
+  if ((m = raw.match(/^«\s*(.+?)\s*»\s+sélectionnée$/i))) {
+    if (locale === 'ar') return `تم تحديد « ${m[1]} »`;
+    if (locale === 'zh') return `已选择「${m[1]}」`;
+    if (locale === 'en') return `"${m[1]}" selected`;
+    return `« ${m[1]} » seleccionada`;
+  }
+
   // "Parcours : X"
   if ((m = raw.match(/^Parcours\s*:\s*(.+)$/i))) {
     const val = lookupExact(m[1].trim(), locale) || m[1].trim();

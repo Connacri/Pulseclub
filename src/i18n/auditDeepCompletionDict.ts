@@ -951,4 +951,10 @@ export const AUDIT_DEEP_COMPLETION_DICT: Record<string, TranslationTriplet> = {
   'Raccourcis utiles :': { ar: 'اختصارات مفيدة:', en: 'Helpful shortcuts:', es: 'Accesos útiles:', zh: '实用快捷方式：' },
   'Parcours pas-à-pas avec brouillon': { ar: 'مسار خطوة بخطوة مع مسودة', en: 'Step-by-step flow with draft', es: 'Recorrido paso a paso con borrador', zh: '支持草稿的分步引导流程' },
   'Rejoindre un créneau / coach': { ar: 'الانضمام لحصة / مدرب', en: 'Join a slot / coach', es: 'Unirse a un turno / entrenador', zh: '预约时段 / 教练' },
+
+  // --- DisciplinePickerSection ---
+  'Ajouter ou rechercher une discipline…': { ar: 'أضف أو ابحث عن رياضة…', en: 'Add or search a discipline…', es: 'Añadir o buscar una disciplina…', zh: '添加或搜索运动项目…' },
+  'Ajouter ou rechercher une spécialité…': { ar: 'أضف أو ابحث عن تخصص…', en: 'Add or search a specialty…', es: 'Añadir o buscar una especialidad…', zh: '添加或搜索擅长项目…' },
+  'Déjà sélectionnée': { ar: 'محددة بالفعل', en: 'Already selected', es: 'Ya seleccionada', zh: '已选中' },
+  'Existante': { ar: 'موجودة', en: 'Existing', es: 'Existente', zh: '已存在' },
 };

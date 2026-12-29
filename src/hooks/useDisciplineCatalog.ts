@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { collection, onSnapshot, query, where } from 'firebase/firestore';
 import { auth, firestoreDb } from '../lib/firebase';
+import { normalizeDisciplineKey } from '../utils/disciplineSuggestions';
 
 const CACHE_KEY = 'pulseclub:catalog:disciplines:v1';
 const CUSTOM_CACHE_KEY = 'pulseclub:catalog:disciplines:custom:v1';
@@ -39,11 +40,18 @@ function publish(values: string[], persist = false) {
 
 /** Register a club-created discipline so it is immediately available across all dropdowns. */
 export function registerCustomDiscipline(label: string): string {
-  const clean = label.trim();
+  const clean = label.trim().replace(/\s+/g, ' ');
   if (!clean) return '';
+  const key = normalizeDisciplineKey(clean);
+  const existingInActive = activeDisciplines.find((d) => normalizeDisciplineKey(d) === key);
+  if (existingInActive) return existingInActive;
   const currentCustom = readArrayCache(CUSTOM_CACHE_KEY);
-  const exists = currentCustom.some((d) => d.toLowerCase() === clean.toLowerCase());
-  const nextCustom = exists ? currentCustom : [...currentCustom, clean];
+  const existingInCustom = currentCustom.find((d) => normalizeDisciplineKey(d) === key);
+  if (existingInCustom) {
+    publish(activeDisciplines);
+    return existingInCustom;
+  }
+  const nextCustom = [...currentCustom, clean];
   try {
     localStorage.setItem(CUSTOM_CACHE_KEY, JSON.stringify(nextCustom));
   } catch {
@@ -55,6 +63,8 @@ export function registerCustomDiscipline(label: string): string {
 
 function startCatalogSubscription() {
   if (stopAuth) return;
+  const initialCached = readCache();
+  if (initialCached.length) publish(initialCached);
   stopAuth = onAuthStateChanged(auth, (user) => {
     stopCatalog?.();
     stopCatalog = undefined;

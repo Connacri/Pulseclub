@@ -15,7 +15,6 @@ import {
   Lock,
   LogIn,
   MapPin,
-  Plus,
   RotateCcw,
   Save,
   ShieldCheck,
@@ -72,6 +71,13 @@ import {
 } from '../../utils/proOnboarding';
 import { Modal } from './UiPrimitives';
 import { MediaImagePicker } from './MediaImagePicker';
+import { DisciplinePickerSection } from './DisciplinePickerSection';
+import { registerCustomDiscipline, useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
+import {
+  mergeDisciplineCatalog,
+  normalizeDisciplineKey,
+  resolveCanonicalDiscipline,
+} from '../../utils/disciplineSuggestions';
 import type { RoleRequestPayload } from './RoleAssistantModal';
 
 export interface ProOnboardingModalProps {
@@ -164,7 +170,6 @@ export function ProOnboardingModal({
   const [step, setStep] = useState<number>(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [savedNotice, setSavedNotice] = useState(false);
-  const [customDiscipline, setCustomDiscipline] = useState('');
   const [logoUploading, setLogoUploading] = useState(false);
   const [coverUploading, setCoverUploading] = useState(false);
   const savedTimerRef = useRef<number | null>(null);
@@ -238,7 +243,6 @@ export function ProOnboardingModal({
     setClubDraft(loadedClub);
     setCoachDraft(loadedCoach);
     setErrors({});
-    setCustomDiscipline('');
     setSavedNotice(false);
 
     const nextTrack = initialTrack ?? null;
@@ -282,16 +286,28 @@ export function ProOnboardingModal({
     [db.clubs]
   );
 
-  const disciplineNames = useMemo(() => {
-    const names = new Set<string>();
-    STARTER_DISCIPLINES.forEach((d) => names.add(d.name));
-    (db.clubs || []).forEach((c) => {
-      (c.disciplines || []).forEach((d) => {
-        if (d?.trim()) names.add(d.trim());
-      });
-    });
-    return Array.from(names).slice(0, 14);
-  }, [db.clubs]);
+  const catalogDisciplines = useDisciplineCatalog();
+
+  const disciplineNames = useMemo(
+    () =>
+      mergeDisciplineCatalog([
+        STARTER_DISCIPLINES.map((d) => d.name),
+        catalogDisciplines,
+        db.settings.customDisciplines || [],
+        (db.clubs || []).flatMap((c) => c.disciplines || []),
+        adherentDraft.disciplines,
+        clubDraft.disciplines,
+        coachDraft.disciplines,
+      ]),
+    [
+      catalogDisciplines,
+      db.settings.customDisciplines,
+      db.clubs,
+      adherentDraft.disciplines,
+      clubDraft.disciplines,
+      coachDraft.disciplines,
+    ]
+  );
 
   const persistClub = (next: ClubOnboardingDraft, nextStep?: number) => {
     const stamped: ClubOnboardingDraft = {
@@ -371,7 +387,6 @@ export function ProOnboardingModal({
       return;
     }
     setErrors({});
-    setCustomDiscipline('');
     setActiveTrack(track);
     trackProOnboardingEvent('professional_type_selected', { track });
     const targetStep =
@@ -543,29 +558,52 @@ export function ProOnboardingModal({
     }
   };
 
-  const addCustomDiscipline = () => {
-    const clean = customDiscipline.trim();
-    if (!clean) return;
-    if (activeTrack === 'adherent') {
-      if (!adherentDraft.disciplines.includes(clean)) {
-        const next = { ...adherentDraft, disciplines: [...adherentDraft.disciplines, clean] };
-        persistAdherent(next);
-        setErrors((prev) => ({ ...prev, disciplines: '' }));
-      }
-    } else if (activeTrack === 'club') {
-      if (!clubDraft.disciplines.includes(clean)) {
-        const next = { ...clubDraft, disciplines: [...clubDraft.disciplines, clean] };
-        persistClub(next);
-        setErrors((prev) => ({ ...prev, disciplines: '' }));
-      }
-    } else if (activeTrack === 'coach') {
-      if (!coachDraft.disciplines.includes(clean)) {
-        const next = { ...coachDraft, disciplines: [...coachDraft.disciplines, clean] };
-        persistCoach(next);
-        setErrors((prev) => ({ ...prev, disciplines: '' }));
-      }
+  const handleAddOrSelectDiscipline = (
+    rawInput: string
+  ): { label: string; isNew: boolean; alreadySelected: boolean } => {
+    const resolved = resolveCanonicalDiscipline(rawInput, disciplineNames);
+    if (!resolved.label) {
+      return { label: '', isNew: false, alreadySelected: false };
     }
-    setCustomDiscipline('');
+
+    // Always persist newly created disciplines to the shared catalog cache so
+    // they appear immediately alongside existing disciplines and survive reloads.
+    const label = resolved.isExisting
+      ? resolved.label
+      : registerCustomDiscipline(resolved.label) || resolved.label;
+    const targetKey = normalizeDisciplineKey(label);
+
+    if (activeTrack === 'adherent') {
+      const alreadySelected = adherentDraft.disciplines.some(
+        (d) => normalizeDisciplineKey(d) === targetKey
+      );
+      if (!alreadySelected) {
+        persistAdherent({ ...adherentDraft, disciplines: [...adherentDraft.disciplines, label] });
+        if (errors.disciplines) setErrors((prev) => ({ ...prev, disciplines: '' }));
+      }
+      return { label, isNew: !resolved.isExisting, alreadySelected };
+    }
+    if (activeTrack === 'club') {
+      const alreadySelected = clubDraft.disciplines.some(
+        (d) => normalizeDisciplineKey(d) === targetKey
+      );
+      if (!alreadySelected) {
+        persistClub({ ...clubDraft, disciplines: [...clubDraft.disciplines, label] });
+        if (errors.disciplines) setErrors((prev) => ({ ...prev, disciplines: '' }));
+      }
+      return { label, isNew: !resolved.isExisting, alreadySelected };
+    }
+    if (activeTrack === 'coach') {
+      const alreadySelected = coachDraft.disciplines.some(
+        (d) => normalizeDisciplineKey(d) === targetKey
+      );
+      if (!alreadySelected) {
+        persistCoach({ ...coachDraft, disciplines: [...coachDraft.disciplines, label] });
+        if (errors.disciplines) setErrors((prev) => ({ ...prev, disciplines: '' }));
+      }
+      return { label, isNew: !resolved.isExisting, alreadySelected };
+    }
+    return { label, isNew: !resolved.isExisting, alreadySelected: false };
   };
 
   const modalTitle = !activeTrack
@@ -942,63 +980,21 @@ export function ProOnboardingModal({
 
               {step === 1 && (
                 <>
-                  <div>
-                    <p className="field-label">Disciplines qui vous intéressent *</p>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                      {disciplineNames.map((disc) => {
-                        const selected = adherentDraft.disciplines.includes(disc);
-                        return (
-                          <button
-                            key={disc}
-                            type="button"
-                            onClick={() => {
-                              setAdherentDraft((prev) => ({
-                                ...prev,
-                                disciplines: toggleInList(prev.disciplines, disc),
-                              }));
-                              if (errors.disciplines) setErrors((prev) => ({ ...prev, disciplines: '' }));
-                            }}
-                            className={`flex min-h-[44px] items-center justify-between gap-2 rounded-2xl border px-3 py-2 text-start text-xs font-bold transition cursor-pointer ${
-                              selected
-                                ? 'border-petrol-900 bg-petrol-900 text-white dark:border-apricot-400 dark:bg-apricot-500 dark:text-petrol-950'
-                                : 'border-petrol-200/80 bg-white text-petrol-800 hover:border-apricot-400 dark:border-white/10 dark:bg-white/5 dark:text-slate-200'
-                            }`}
-                          >
-                            <span className="truncate">{disc}</span>
-                            {selected && <Check className="h-3.5 w-3.5 shrink-0" />}
-                          </button>
-                        );
-                      })}
-                    </div>
-                    <div className="mt-2.5 flex gap-2">
-                      <input
-                        type="text"
-                        className="field-input flex-1"
-                        placeholder="Ajouter une autre discipline…"
-                        value={customDiscipline}
-                        onChange={(e) => setCustomDiscipline(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') {
-                            e.preventDefault();
-                            addCustomDiscipline();
-                          }
-                        }}
-                      />
-                      <button
-                        type="button"
-                        onClick={addCustomDiscipline}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-2xl border border-petrol-200 bg-white px-4 text-xs font-bold text-petrol-900 hover:border-apricot-500 cursor-pointer dark:border-white/15 dark:bg-white/5 dark:text-white"
-                      >
-                        <Plus className="h-4 w-4" />
-                        <span>Ajouter</span>
-                      </button>
-                    </div>
-                    {errors.disciplines && (
-                      <p role="alert" className="mt-1 text-xs font-medium text-rose-700 dark:text-rose-300">
-                        {errors.disciplines}
-                      </p>
-                    )}
-                  </div>
+                  <DisciplinePickerSection
+                    label="Disciplines qui vous intéressent *"
+                    catalog={disciplineNames}
+                    selected={adherentDraft.disciplines}
+                    placeholder="Ajouter ou rechercher une discipline…"
+                    error={errors.disciplines}
+                    onToggle={(disc) => {
+                      persistAdherent({
+                        ...adherentDraft,
+                        disciplines: toggleInList(adherentDraft.disciplines, disc),
+                      });
+                      if (errors.disciplines) setErrors((prev) => ({ ...prev, disciplines: '' }));
+                    }}
+                    onAddOrSelect={handleAddOrSelectDiscipline}
+                  />
 
                   <div>
                     <p className="field-label">Votre niveau actuel</p>
@@ -1392,63 +1388,21 @@ export function ProOnboardingModal({
                     </div>
                   </div>
 
-                  <div>
-                    <p className="field-label">Disciplines principales *</p>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                      {disciplineNames.map((disc) => {
-                        const selected = clubDraft.disciplines.includes(disc);
-                        return (
-                          <button
-                            key={disc}
-                            type="button"
-                            onClick={() => {
-                              setClubDraft((prev) => ({
-                                ...prev,
-                                disciplines: toggleInList(prev.disciplines, disc),
-                              }));
-                              if (errors.disciplines) setErrors((prev) => ({ ...prev, disciplines: '' }));
-                            }}
-                            className={`flex min-h-[44px] items-center justify-between gap-2 rounded-2xl border px-3 py-2 text-start text-xs font-bold transition cursor-pointer ${
-                              selected
-                                ? 'border-petrol-900 bg-petrol-900 text-white dark:border-apricot-400 dark:bg-apricot-500 dark:text-petrol-950'
-                                : 'border-petrol-200/80 bg-white text-petrol-800 hover:border-apricot-400 dark:border-white/10 dark:bg-white/5 dark:text-slate-200'
-                            }`}
-                          >
-                            <span className="truncate">{disc}</span>
-                            {selected && <Check className="h-3.5 w-3.5 shrink-0" />}
-                          </button>
-                        );
-                      })}
-                    </div>
-                    <div className="mt-2.5 flex gap-2">
-                      <input
-                        type="text"
-                        className="field-input flex-1"
-                        placeholder="Ajouter une autre discipline…"
-                        value={customDiscipline}
-                        onChange={(e) => setCustomDiscipline(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') {
-                            e.preventDefault();
-                            addCustomDiscipline();
-                          }
-                        }}
-                      />
-                      <button
-                        type="button"
-                        onClick={addCustomDiscipline}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-2xl border border-petrol-200 bg-white px-4 text-xs font-bold text-petrol-900 hover:border-apricot-500 cursor-pointer dark:border-white/15 dark:bg-white/5 dark:text-white"
-                      >
-                        <Plus className="h-4 w-4" />
-                        <span>Ajouter</span>
-                      </button>
-                    </div>
-                    {errors.disciplines && (
-                      <p role="alert" className="mt-1 text-xs font-medium text-rose-700 dark:text-rose-300">
-                        {errors.disciplines}
-                      </p>
-                    )}
-                  </div>
+                  <DisciplinePickerSection
+                    label="Disciplines principales *"
+                    catalog={disciplineNames}
+                    selected={clubDraft.disciplines}
+                    placeholder="Ajouter ou rechercher une discipline…"
+                    error={errors.disciplines}
+                    onToggle={(disc) => {
+                      persistClub({
+                        ...clubDraft,
+                        disciplines: toggleInList(clubDraft.disciplines, disc),
+                      });
+                      if (errors.disciplines) setErrors((prev) => ({ ...prev, disciplines: '' }));
+                    }}
+                    onAddOrSelect={handleAddOrSelectDiscipline}
+                  />
                 </>
               )}
 
@@ -1924,63 +1878,21 @@ export function ProOnboardingModal({
 
               {step === 1 && (
                 <>
-                  <div>
-                    <p className="field-label">Disciplines & spécialités *</p>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                      {disciplineNames.map((disc) => {
-                        const selected = coachDraft.disciplines.includes(disc);
-                        return (
-                          <button
-                            key={disc}
-                            type="button"
-                            onClick={() => {
-                              setCoachDraft((prev) => ({
-                                ...prev,
-                                disciplines: toggleInList(prev.disciplines, disc),
-                              }));
-                              if (errors.disciplines) setErrors((prev) => ({ ...prev, disciplines: '' }));
-                            }}
-                            className={`flex min-h-[44px] items-center justify-between gap-2 rounded-2xl border px-3 py-2 text-start text-xs font-bold transition cursor-pointer ${
-                              selected
-                                ? 'border-petrol-900 bg-petrol-900 text-white dark:border-apricot-400 dark:bg-apricot-500 dark:text-petrol-950'
-                                : 'border-petrol-200/80 bg-white text-petrol-800 hover:border-apricot-400 dark:border-white/10 dark:bg-white/5 dark:text-slate-200'
-                            }`}
-                          >
-                            <span className="truncate">{disc}</span>
-                            {selected && <Check className="h-3.5 w-3.5 shrink-0" />}
-                          </button>
-                        );
-                      })}
-                    </div>
-                    <div className="mt-2.5 flex gap-2">
-                      <input
-                        type="text"
-                        className="field-input flex-1"
-                        placeholder="Ajouter une autre spécialité…"
-                        value={customDiscipline}
-                        onChange={(e) => setCustomDiscipline(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') {
-                            e.preventDefault();
-                            addCustomDiscipline();
-                          }
-                        }}
-                      />
-                      <button
-                        type="button"
-                        onClick={addCustomDiscipline}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-2xl border border-petrol-200 bg-white px-4 text-xs font-bold text-petrol-900 hover:border-apricot-500 cursor-pointer dark:border-white/15 dark:bg-white/5 dark:text-white"
-                      >
-                        <Plus className="h-4 w-4" />
-                        <span>Ajouter</span>
-                      </button>
-                    </div>
-                    {errors.disciplines && (
-                      <p role="alert" className="mt-1 text-xs font-medium text-rose-700 dark:text-rose-300">
-                        {errors.disciplines}
-                      </p>
-                    )}
-                  </div>
+                  <DisciplinePickerSection
+                    label="Disciplines & spécialités *"
+                    catalog={disciplineNames}
+                    selected={coachDraft.disciplines}
+                    placeholder="Ajouter ou rechercher une spécialité…"
+                    error={errors.disciplines}
+                    onToggle={(disc) => {
+                      persistCoach({
+                        ...coachDraft,
+                        disciplines: toggleInList(coachDraft.disciplines, disc),
+                      });
+                      if (errors.disciplines) setErrors((prev) => ({ ...prev, disciplines: '' }));
+                    }}
+                    onAddOrSelect={handleAddOrSelectDiscipline}
+                  />
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
