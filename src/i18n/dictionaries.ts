@@ -369,6 +369,7 @@ export const PHRASE_DICT: Record<string, TranslationTriplet> = {
   },
   'Actions rapides': { ar: 'إجراءات سريعة', en: 'Quick actions', es: 'Acciones rápidas' },
   'Démarrage rapide': { ar: 'بداية سريعة', en: 'Quick start', es: 'Inicio rápido' },
+  'Délibération ANPDP n° 01': { ar: 'مداولة ANPDP رقم 01', en: 'ANPDP Deliberation No. 01', es: 'Resolución ANPDP n.º 01' },
 };
 
 /**
