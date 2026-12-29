@@ -296,19 +296,24 @@ export function ImageCropModal({
       ctx.drawImage(img, -naturalSize.w / 2, -naturalSize.h / 2, naturalSize.w, naturalSize.h);
       ctx.restore();
 
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+      const preferredDataUrl = canvas.toDataURL('image/webp', 0.86);
+      const supportsWebp = preferredDataUrl.startsWith('data:image/webp');
+      const outputMime = supportsWebp ? 'image/webp' : 'image/jpeg';
+      const outputExt = supportsWebp ? 'webp' : 'jpg';
+      const outputQuality = supportsWebp ? 0.86 : 0.84;
+      const dataUrl = supportsWebp ? preferredDataUrl : canvas.toDataURL('image/jpeg', outputQuality);
       const blob: Blob = await new Promise((resolve, reject) => {
         canvas.toBlob(
           (b) => {
             if (b) resolve(b);
             else reject(new Error('Impossible de générer l’image recadrée.'));
           },
-          'image/jpeg',
-          0.88
+          outputMime,
+          outputQuality
         );
       });
       const safeBase = fileName.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]+/g, '-').slice(0, 48) || 'photo';
-      const croppedFile = new File([blob], `${safeBase}-crop.jpg`, { type: 'image/jpeg' });
+      const croppedFile = new File([blob], `${safeBase}-crop.${outputExt}`, { type: outputMime });
       onConfirm(croppedFile, dataUrl);
     } catch (err) {
       const msg =

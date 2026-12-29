@@ -165,13 +165,13 @@ export function SportsGalleryCarousel({
                 className="shrink-0 px-1.5"
                 style={{ width: `${slideWidthPct}%` }}
               >
-                <figure className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-petrol-950 shadow-sm">
+                <figure className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-petrol-900/8 bg-petrol-100 shadow-sm">
                   <CachedSlideImage
                     url={imageUrls[index]}
                     alt={`Illustration sportive PulseClub ${index + 1}`}
                     eager={index >= Math.max(0, safeIndex - 1) && index < safeIndex + visibleCount + 2}
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#062328]/60 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#062328]/40 via-transparent to-transparent" />
                 </figure>
               </div>
             ))}
@@ -184,7 +184,7 @@ export function SportsGalleryCarousel({
               type="button"
               onClick={() => step(-1)}
               aria-label="Image précédente"
-              className="absolute start-2 top-1/2 -translate-y-1/2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-petrol-950/75 text-white backdrop-blur-xs hover:bg-petrol-950 transition cursor-pointer shadow-md"
+              className="absolute start-2 top-1/2 -translate-y-1/2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-petrol-900/12 bg-white/92 text-petrol-900 backdrop-blur-xs hover:bg-white hover:border-apricot-500 transition cursor-pointer shadow-md"
             >
               <ChevronLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </button>
@@ -192,7 +192,7 @@ export function SportsGalleryCarousel({
               type="button"
               onClick={() => step(1)}
               aria-label="Image suivante"
-              className="absolute end-2 top-1/2 -translate-y-1/2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-petrol-950/75 text-white backdrop-blur-xs hover:bg-petrol-950 transition cursor-pointer shadow-md"
+              className="absolute end-2 top-1/2 -translate-y-1/2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-petrol-900/12 bg-white/92 text-petrol-900 backdrop-blur-xs hover:bg-white hover:border-apricot-500 transition cursor-pointer shadow-md"
             >
               <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </button>
@@ -202,14 +202,14 @@ export function SportsGalleryCarousel({
 
       {maxStart > 0 && (
         <div className="flex items-center justify-between gap-3 px-1">
-          <div className="flex-1 h-1.5 rounded-full bg-petrol-900/10 dark:bg-white/10 overflow-hidden">
+          <div className="flex-1 h-1.5 rounded-full bg-petrol-900/10 overflow-hidden">
             <div
               className="h-full rounded-full bg-apricot-500 transition-all duration-500 ease-out"
               style={{ width: `${progressPct}%` }}
             />
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <span className="font-mono text-[11px] font-bold tabular-nums text-petrol-800 dark:text-slate-300">
+            <span className="font-mono text-[11px] font-bold tabular-nums text-petrol-800">
               {safeIndex + 1}/{maxStart + 1}
             </span>
             <button
@@ -217,7 +217,7 @@ export function SportsGalleryCarousel({
               onClick={() => setUserPaused((p) => !p)}
               aria-label={userPaused ? 'Reprendre le défilement' : 'Mettre en pause le défilement'}
               aria-pressed={userPaused}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-petrol-900/12 bg-white text-petrol-900 hover:bg-petrol-50 dark:border-white/15 dark:bg-white/10 dark:text-white transition cursor-pointer"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-petrol-900/12 bg-white text-petrol-900 hover:bg-petrol-50 hover:border-apricot-500 transition cursor-pointer shadow-xs"
             >
               {userPaused ? (
                 <Play className="h-3.5 w-3.5" aria-hidden="true" />

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 
-export const IMAGE_CACHE_NAME = 'pulseclub-images-v1';
-export const MAX_MEMORY_CACHE_ENTRIES = 80;
-export const MAX_PERSISTENT_CACHE_ENTRIES = 120;
-const MAX_CONCURRENT_PRELOADS = 3;
+export const IMAGE_CACHE_NAME = 'pulseclub-images-v2';
+const LEGACY_IMAGE_CACHE_NAMES = ['pulseclub-images-v1'];
+export const MAX_MEMORY_CACHE_ENTRIES = 100;
+export const MAX_PERSISTENT_CACHE_ENTRIES = 160;
+const MAX_CONCURRENT_PRELOADS = 4;
 
 export interface NetworkConnectionLike {
   saveData?: boolean;
@@ -135,8 +136,18 @@ function getConnectionInfo(): NetworkConnectionLike | null {
   return nav.connection ?? null;
 }
 
+let legacyCachesPruned = false;
+
 function canUseCacheStorage(): boolean {
   return typeof window !== 'undefined' && typeof window.caches !== 'undefined';
+}
+
+function pruneLegacyImageCaches(): void {
+  if (legacyCachesPruned || !canUseCacheStorage()) return;
+  legacyCachesPruned = true;
+  for (const name of LEGACY_IMAGE_CACHE_NAMES) {
+    window.caches.delete(name).catch(() => undefined);
+  }
 }
 
 function touchMemoryEntry(key: string, entry: MemoryCacheEntry): void {
@@ -238,6 +249,7 @@ export async function loadCachedImage(rawUrl: string): Promise<string> {
       let cache: Cache | null = null;
 
       if (canUseCacheStorage()) {
+        pruneLegacyImageCaches();
         try {
           cache = await window.caches.open(IMAGE_CACHE_NAME);
           response = await cache.match(key);

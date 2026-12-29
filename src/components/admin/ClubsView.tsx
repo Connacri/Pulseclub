@@ -35,8 +35,8 @@ import { FreshnessBadge, ModerationStatusPill, ClubVerificationBadge } from '../
 import { EASE_SMOOTH, Modal } from '../shared/UiPrimitives';
 import { AutoImageCarousel } from '../shared/AutoImageCarousel';
 import { ClubProfileWizard, DisciplineIcon } from './ClubProfileWizard';
-import stepIdentityImg from '../../assets/images/club_step_identity_1798065538783.jpg';
-import stepReadyImg from '../../assets/images/club_step_ready_1798065539587.jpg';
+import stepIdentityImg from '../../assets/images/club_step_identity_1798065538783.webp';
+import stepReadyImg from '../../assets/images/club_step_ready_1798065539587.webp';
 import { useI18n } from '../../i18n/I18nContext';
 
 export interface PrefillClubCoords {

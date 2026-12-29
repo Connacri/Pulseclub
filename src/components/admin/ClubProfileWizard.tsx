@@ -52,11 +52,11 @@ import { MediaImagePicker } from '../shared/MediaImagePicker';
 import { Modal } from '../shared/UiPrimitives';
 import { AppearanceSelectorPanel } from '../shared/AppearanceSelector';
 
-import stepIdentityImg from '../../assets/images/club_step_identity_1798065538783.jpg';
-import stepDisciplinesImg from '../../assets/images/club_step_disciplines_1798065538141.jpg';
-import stepProgramsImg from '../../assets/images/club_step_programs_1798065539352.jpg';
-import stepLocationImg from '../../assets/images/club_step_location_1798065539380.jpg';
-import stepReadyImg from '../../assets/images/club_step_ready_1798065539587.jpg';
+import stepIdentityImg from '../../assets/images/club_step_identity_1798065538783.webp';
+import stepDisciplinesImg from '../../assets/images/club_step_disciplines_1798065538141.webp';
+import stepProgramsImg from '../../assets/images/club_step_programs_1798065539352.webp';
+import stepLocationImg from '../../assets/images/club_step_location_1798065539380.webp';
+import stepReadyImg from '../../assets/images/club_step_ready_1798065539587.webp';
 
 const STEP_ILLUSTRATIONS: Record<ClubWizardStepId, string> = {
   identity: stepIdentityImg,

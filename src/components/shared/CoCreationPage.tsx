@@ -18,9 +18,9 @@ import {
   ThumbsUp,
   Timer,
 } from 'lucide-react';
-import heroIllustration from '../../assets/images/palette_cocreation_hero_1797949090754.jpg';
-import mindsIllustration from '../../assets/images/cocreation_minds_1797849922702.jpg';
-import impactIllustration from '../../assets/images/cocreation_impact_1797849921681.jpg';
+import heroIllustration from '../../assets/images/palette_cocreation_hero_1797949090754.webp';
+import mindsIllustration from '../../assets/images/cocreation_minds_1797849922702.webp';
+import impactIllustration from '../../assets/images/cocreation_impact_1797849921681.webp';
 import { useI18n } from '../../i18n/I18nContext';
 import { LOCALES } from '../../i18n/types';
 import { CO_CREATION_CONTENT } from '../../i18n/coCreationDictionary';
@@ -482,6 +482,8 @@ export function CoCreationPage({
           <img
             src={heroIllustration}
             alt={content.hero.title}
+            decoding="async"
+            fetchPriority="high"
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
           <div
@@ -611,6 +613,8 @@ export function CoCreationPage({
             <img
               src={mindsIllustration}
               alt={content.who.title}
+              loading="lazy"
+              decoding="async"
               className="aspect-[4/3] w-full object-cover"
             />
           </div>
@@ -845,6 +849,8 @@ export function CoCreationPage({
             <img
               src={impactIllustration}
               alt={content.impact.title}
+              loading="lazy"
+              decoding="async"
               className="aspect-[4/3] w-full object-cover"
             />
           </div>

@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import bannerIllustration from '../../assets/images/cocreation_banner_1797849921073.jpg';
+import bannerIllustration from '../../assets/images/cocreation_banner_1797849921073.webp';
 import { useI18n } from '../../i18n/I18nContext';
 import { CO_CREATION_CONTENT } from '../../i18n/coCreationDictionary';
 
@@ -25,6 +25,8 @@ export function CoCreationBanner({
         src={bannerIllustration}
         alt=""
         aria-hidden="true"
+        loading="lazy"
+        decoding="async"
         className={`absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03] ${
           isRtl ? '-scale-x-100' : ''
         }`}

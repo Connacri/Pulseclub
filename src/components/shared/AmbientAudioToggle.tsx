@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
-import { useI18n } from '../../i18n/I18nContext';
+import { useCallback, useEffect, useRef, useState} from'react';
+import { Volume2, VolumeX} from'lucide-react';
+import { useI18n} from'../../i18n/I18nContext';
 
 interface AudioEngine {
   ctx: AudioContext;
@@ -8,31 +8,31 @@ interface AudioEngine {
   timer: number;
 }
 
-const AUDIO_LABELS: Record<string, { on: string; off: string; titleOff: string }> = {
+const AUDIO_LABELS: Record<string, { on: string; off: string; titleOff: string}> = {
   fr: {
-    on: 'Couper la musique d’ambiance',
-    off: 'Activer la musique d’ambiance',
-    titleOff: 'Musique d’ambiance (synthé original)',
+    on:'Couper la musique d’ambiance',
+    off:'Activer la musique d’ambiance',
+    titleOff:'Musique d’ambiance (synthé original)',
   },
   ar: {
-    on: 'كتم موسيقى الأجواء',
-    off: 'تشغيل موسيقى الأجواء',
-    titleOff: 'موسيقى أجواء (معزوفة أصلية)',
+    on:'كتم موسيقى الأجواء',
+    off:'تشغيل موسيقى الأجواء',
+    titleOff:'موسيقى أجواء (معزوفة أصلية)',
   },
   en: {
-    on: 'Mute ambient music',
-    off: 'Enable ambient music',
-    titleOff: 'Ambient music (original synth)',
+    on:'Mute ambient music',
+    off:'Enable ambient music',
+    titleOff:'Ambient music (original synth)',
   },
   es: {
-    on: 'Silenciar música ambiente',
-    off: 'Activar música ambiente',
-    titleOff: 'Música ambiente (sintetizador original)',
+    on:'Silenciar música ambiente',
+    off:'Activar música ambiente',
+    titleOff:'Música ambiente (sintetizador original)',
   },
   zh: {
-    on: '静音环境音乐',
-    off: '开启环境音乐',
-    titleOff: '环境音乐（原创合成器）',
+    on:'静音环境音乐',
+    off:'开启环境音乐',
+    titleOff:'环境音乐（原创合成器）',
   },
 };
 
@@ -42,7 +42,7 @@ const AUDIO_LABELS: Record<string, { on: string; off: string; titleOff: string }
  * Starts muted/stopped and requires an explicit user tap to play.
  */
 export function AmbientAudioToggle() {
-  const { locale } = useI18n();
+  const { locale} = useI18n();
   const labels = AUDIO_LABELS[locale] ?? AUDIO_LABELS.fr;
   const [playing, setPlaying] = useState(false);
   const engineRef = useRef<AudioEngine | null>(null);
@@ -67,8 +67,8 @@ export function AmbientAudioToggle() {
   useEffect(() => () => stopEngine(), [stopEngine]);
 
   const startEngine = useCallback(() => {
-    if (engineRef.current || typeof window === 'undefined') return;
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (engineRef.current || typeof window ==='undefined') return;
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext}).webkitAudioContext;
     if (!AudioCtx) return;
 
     const ctx = new AudioCtx();
@@ -78,7 +78,7 @@ export function AmbientAudioToggle() {
 
     // Subtle low-pass filter for warm moody nocturnal texture
     const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
+    filter.type ='lowpass';
     filter.frequency.setValueAtTime(620, ctx.currentTime);
     filter.Q.setValueAtTime(1.4, ctx.currentTime);
     filter.connect(master);
@@ -98,7 +98,7 @@ export function AmbientAudioToggle() {
       chord.forEach((freq, idx) => {
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
-        osc.type = idx === 0 ? 'sawtooth' : 'triangle';
+        osc.type = idx === 0 ?'sawtooth' :'triangle';
         osc.frequency.setValueAtTime(freq, now);
         osc.detune.setValueAtTime((idx - 1) * 5, now);
         g.gain.setValueAtTime(0.0001, now);
@@ -115,7 +115,7 @@ export function AmbientAudioToggle() {
         const t = now + b * 0.9;
         const kick = ctx.createOscillator();
         const kg = ctx.createGain();
-        kick.type = 'sine';
+        kick.type ='sine';
         kick.frequency.setValueAtTime(92, t);
         kick.frequency.exponentialRampToValueAtTime(38, t + 0.18);
         kg.gain.setValueAtTime(0.22, t);
@@ -129,13 +129,13 @@ export function AmbientAudioToggle() {
       step += 1;
     };
 
-    if (ctx.state === 'suspended') {
+    if (ctx.state ==='suspended') {
       ctx.resume().catch(() => undefined);
     }
     master.gain.setTargetAtTime(0.2, ctx.currentTime, 0.3);
     triggerPad();
     const timer = window.setInterval(triggerPad, 3600);
-    engineRef.current = { ctx, master, timer };
+    engineRef.current = { ctx, master, timer};
   }, []);
 
   const toggle = () => {
@@ -157,8 +157,8 @@ export function AmbientAudioToggle() {
       title={playing ? labels.on : labels.titleOff}
       className={`inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition cursor-pointer shrink-0 ${
         playing
-          ? 'border-apricot-500/70 bg-apricot-500/18 text-apricot-700 dark:text-apricot-300 shadow-xs'
-          : 'border-petrol-900/12 bg-white/80 text-petrol-800 hover:border-petrol-900/25 hover:bg-petrol-50/90 dark:border-white/15 dark:bg-white/8 dark:text-slate-100 dark:hover:bg-white/15'
+          ?'border-apricot-500/70 bg-apricot-500/18 text-apricot-700  shadow-xs'
+          :'border-petrol-900/12 bg-white/80 text-petrol-800 hover:border-petrol-900/25 hover:bg-petrol-50/90'
       }`}
     >
       {playing ? (
