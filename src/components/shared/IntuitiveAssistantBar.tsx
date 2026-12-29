@@ -28,6 +28,7 @@ import {
 } from '../../utils/intuitiveInsights';
 import { countConsecutiveAbsences, formatDateShort } from '../../utils/logic';
 import { Modal } from './UiPrimitives';
+import { useI18n } from '../../i18n/I18nContext';
 
 interface IntuitiveAssistantBarProps {
   db: PulseClubDatabase;
@@ -54,6 +55,7 @@ export function IntuitiveAssistantBar({
   onQuickRenewMember,
   onToast,
 }: IntuitiveAssistantBarProps) {
+  const { t } = useI18n();
   const [onboardingHidden, setOnboardingHidden] = useState<boolean>(() => {
     try {
       return window.localStorage.getItem(ONBOARDING_KEY) === '1';
@@ -141,33 +143,34 @@ export function IntuitiveAssistantBar({
           </div>
           <div className="min-w-0">
             <p className="text-[11px] font-bold uppercase tracking-wider text-petrol-600 dark:text-apricot-300">
-              {isClient ? 'À faire maintenant · Espace adhérent' : 'À faire maintenant · Équipe'}
+              {t(isClient ? 'À faire maintenant · Espace adhérent' : 'À faire maintenant · Équipe')}
             </p>
-            <p className="truncate text-xs sm:text-sm font-semibold text-petrol-950 dark:text-white">
+            <p data-no-translate="true" className="truncate text-xs sm:text-sm font-semibold text-petrol-950 dark:text-white">
               {isClient ? (
                 nextClientEvent ? (
                   <>
-                    Prochain cours : <strong>{nextClientEvent.title}</strong> ({nextClientEvent.date} · {nextClientEvent.startTime})
+                    {t(`Prochain cours : ${nextClientEvent.title} (${nextClientEvent.date} · ${nextClientEvent.startTime})`)}
                   </>
                 ) : quietSlot ? (
                   <>
-                    Meilleur créneau calme : <strong>{quietSlot.hourLabel}</strong> à {quietSlot.clubName} ({quietSlot.percent}% d’affluence)
+                    {t(`Meilleur créneau calme : ${quietSlot.hourLabel} · ${quietSlot.clubName} (${quietSlot.percent}%)`)}
                   </>
                 ) : (
-                  'Prêt pour votre prochaine séance ? Affichez votre Pass QR en 1 clic.'
+                  t('Prêt pour votre prochaine séance ? Affichez votre Pass QR en 1 clic.')
                 )
               ) : followUpCandidates.length > 0 ? (
                 <>
-                  {followUpCandidates.length} adhérent{followUpCandidates.length > 1 ? 's' : ''} à relancer ·{' '}
-                  {alerts.find((a) => a.id === 'alert-pending-cash')?.label ||
-                    'Vérifiez la clôture Z du jour'}
+                  {`${t(`${followUpCandidates.length} adhérent(s) à relancer`)} · ${t(
+                    alerts.find((a) => a.id === 'alert-pending-cash')?.label ||
+                      'Vérifiez la clôture Z du jour'
+                  )}`}
                 </>
               ) : quietSlot ? (
                 <>
-                  Heure la plus calme estimée : <strong>{quietSlot.hourLabel}</strong> ({quietSlot.clubName})
+                  {t(`Heure la plus calme estimée : ${quietSlot.hourLabel} (${quietSlot.clubName})`)}
                 </>
               ) : (
-                'Toutes les opérations du jour sont fluides.'
+                t('Toutes les opérations du jour sont fluides.')
               )}
             </p>
           </div>
@@ -200,7 +203,7 @@ export function IntuitiveAssistantBar({
               className="btn-amber inline-flex h-8 items-center gap-1.5 rounded-full bg-apricot-500 px-3 text-[11px] font-bold text-petrol-950 hover:bg-apricot-400 cursor-pointer"
             >
               <Mail className="h-3.5 w-3.5" />
-              <span>Relancer ({followUpCandidates.length})</span>
+              <span data-no-translate="true">{t(`Relancer (${followUpCandidates.length})`)}</span>
             </button>
           )}
         </div>
@@ -239,8 +242,8 @@ export function IntuitiveAssistantBar({
               onClick={() => setOnboardingExpanded((v) => !v)}
               className="flex flex-1 items-center gap-2 text-left text-xs font-bold text-petrol-900 dark:text-white cursor-pointer"
             >
-              <span>
-                Démarrage rapide ({doneSteps}/{onboardingSteps.length})
+              <span data-no-translate="true">
+                {t(`Démarrage rapide (${doneSteps}/${onboardingSteps.length})`)}
               </span>
               <span className="h-1.5 w-20 overflow-hidden rounded-full bg-petrol-200/70 dark:bg-white/10">
                 <span
@@ -257,7 +260,7 @@ export function IntuitiveAssistantBar({
             <button
               type="button"
               onClick={dismissOnboarding}
-              aria-label="Masquer le guide"
+              aria-label={t('Masquer le guide')}
               className="rounded-lg p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />

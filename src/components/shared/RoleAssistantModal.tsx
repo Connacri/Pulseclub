@@ -4,12 +4,9 @@ import {
   ArrowRight,
   Building2,
   CheckCircle2,
-  Clock3,
-  Compass,
   Dumbbell,
   Edit3,
   Eye,
-  HelpCircle,
   LayoutDashboard,
   Mail,
   RefreshCw,
@@ -641,20 +638,45 @@ export function RoleAssistantModal({
           </div>
         )}
 
-        {/* Step 1: Guided Role Cards */}
+        {/* Clear 3-step guide */}
+        <ol
+          aria-label="Étapes du changement de rôle"
+          className="grid grid-cols-3 gap-2 rounded-2xl border border-petrol-200/70 bg-petrol-50/70 p-2.5 text-[11px] sm:text-xs dark:border-white/10 dark:bg-white/5"
+        >
+          {[
+            { num: 1, label: 'Choisir un rôle', active: !activeCard, done: Boolean(activeCard) },
+            { num: 2, label: 'Compléter & envoyer', active: Boolean(activeCard), done: Boolean(!activeCard && existingRequest) },
+            { num: 3, label: 'Validation & suivi', active: Boolean(!activeCard && existingRequest), done: existingRequest?.status === 'valide' },
+          ].map((step) => (
+            <li
+              key={step.num}
+              className={`flex items-center gap-2 rounded-xl px-2.5 py-2 font-bold transition-colors ${
+                step.active
+                  ? 'bg-petrol-900 text-white shadow-sm dark:bg-apricot-500 dark:text-petrol-950'
+                  : step.done
+                  ? 'bg-emerald-100/80 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-200'
+                  : 'text-petrol-700/75 dark:text-slate-400'
+              }`}
+            >
+              <span
+                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold ${
+                  step.active
+                    ? 'bg-apricot-400 text-petrol-950 dark:bg-petrol-950 dark:text-apricot-300'
+                    : step.done
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-petrol-200/80 text-petrol-800 dark:bg-white/10 dark:text-slate-300'
+                }`}
+              >
+                {step.done && !step.active ? '✓' : step.num}
+              </span>
+              <span className="truncate">{step.label}</span>
+            </li>
+          ))}
+        </ol>
+
+        {/* Step 1: Guided Role Selection (Single unified flow) */}
         {!activeCard ? (
           <>
-            <div className="rounded-2xl bg-petrol-50/80 border border-petrol-200/70 p-3.5 flex items-start gap-2.5 text-xs text-petrol-900 dark:bg-white/5 dark:border-white/10 dark:text-slate-200">
-              <HelpCircle className="h-4 w-4 text-apricot-600 shrink-0 mt-0.5" />
-              <p className="leading-relaxed">
-                <strong>Comment ça fonctionne ?</strong> Cliquez sur le rôle qui correspond à votre objectif.
-                Le statut <strong>Visiteur</strong> est actif immédiatement, et tout utilisateur connecté peut
-                souscrire une offre publicitaire depuis la section <strong>Publicités</strong> (soumise à paiement
-                et validation admin). Pour devenir <strong>Adhérent</strong>, <strong>Coach</strong> ou{' '}
-                <strong>Club</strong>, chaque utilisateur dispose d’<strong>une seule demande modifiable à tout moment</strong>,
-                soumise à validation des responsables concernés.
-              </p>
-            </div>
 
             {existingRequest && existingRequest.requestedRole !== 'admin' && (() => {
               const linkedClubReq =
@@ -702,10 +724,15 @@ export function RoleAssistantModal({
                         {isVerifiedClub && <ClubVerificationBadge isVerified size="lg" />}
                       </div>
                       <p className="text-[11px] leading-relaxed text-petrol-800 dark:text-slate-300">
-                        Une seule demande par utilisateur — vous pouvez la modifier à tout moment
-                        (toute modification repasse en attente de validation des concernés).
-                        {existingRequest.targetName ? ` Validateur : ${existingRequest.targetName}.` : ''}
+                        Mise à jour le {formatDateShort(existingRequest.requestedAt)}
+                        {existingRequest.targetName ? ` · Validateur : ${existingRequest.targetName}` : ''}
+                        {existingRequest.discipline ? ` · ${existingRequest.discipline}` : ''}
                       </p>
+                      {existingRequest.moderationReason && (
+                        <p className="text-[11px] text-rose-700 dark:text-rose-300">
+                          Motif : {existingRequest.moderationReason}
+                        </p>
+                      )}
                       {existingRequest.requestedRole === 'club' && user && !user.emailVerified && (
                         <div className="mt-2 rounded-xl border border-amber-300 bg-amber-50 p-2.5 text-[11px] text-amber-950 space-y-2 dark:border-amber-500/40 dark:bg-amber-950/40 dark:text-amber-100">
                           <p className="font-semibold leading-snug">
@@ -767,74 +794,10 @@ export function RoleAssistantModal({
               );
             })()}
 
-            {onOpenMembershipRequest && (
-              <div className="rounded-2xl border border-apricot-300 bg-apricot-50/70 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 dark:border-apricot-500/35 dark:bg-apricot-500/12">
-                <div className="text-xs text-petrol-950 dark:text-slate-100">
-                  <p className="font-bold">Rejoindre un créneau ou choisir un coach personnel</p>
-                  <p className="text-petrol-800/80 dark:text-slate-300">
-                    Utilisez le parcours unifié (créneau en club, coach direct, ou coach attribué par le club).
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onOpenMembershipRequest();
-                  }}
-                  className="btn-amber shrink-0 self-start sm:self-auto inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-apricot-500 px-4 text-xs font-bold text-petrol-950 hover:bg-apricot-400 cursor-pointer"
-                >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span>Ouvrir la demande guidée</span>
-                </button>
-              </div>
-            )}
-
-            {onOpenProOnboarding && (
-              <div className="rounded-2xl border border-petrol-200/80 bg-petrol-50/70 p-3.5 flex flex-col gap-2.5 dark:border-white/10 dark:bg-white/5">
-                <div className="text-xs text-petrol-950 dark:text-slate-100">
-                  <p className="font-bold">Créez votre espace PulseClub</p>
-                  <p className="text-petrol-700/85 dark:text-slate-300">
-                    Parcours guidé unifié avec brouillon sauvegardé et aperçu public immédiat.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onOpenProOnboarding('adherent');
-                    }}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-apricot-500 px-3.5 text-xs font-bold text-petrol-950 hover:bg-apricot-400 cursor-pointer"
-                  >
-                    <Users className="h-3.5 w-3.5" />
-                    <span>Profil Adhérent</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onOpenProOnboarding('coach');
-                    }}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-petrol-700 px-3.5 text-xs font-bold text-white hover:bg-petrol-600 cursor-pointer"
-                  >
-                    <Dumbbell className="h-3.5 w-3.5" />
-                    <span>Profil Coach</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onOpenProOnboarding('club');
-                    }}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-petrol-900 px-3.5 text-xs font-bold text-white hover:bg-petrol-800 cursor-pointer dark:bg-white dark:text-petrol-950"
-                  >
-                    <Building2 className="h-3.5 w-3.5" />
-                    <span>Inscrire mon club</span>
-                  </button>
-                </div>
-              </div>
-            )}
-
+            <div className="space-y-2">
+              <p className="text-xs font-semibold text-petrol-700 dark:text-slate-300">
+                Cliquez sur le rôle souhaité pour continuer :
+              </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {ROLE_CARDS.map((card) => {
                 const Icon = card.icon;
@@ -907,73 +870,23 @@ export function RoleAssistantModal({
                 );
               })}
             </div>
+            </div>
 
-            {/* My Single Editable Request Status */}
-            {myRequests.length > 0 && (
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5 dark:border-white/10 dark:bg-white/5">
-                <h3 className="font-display text-sm font-bold text-petrol-950 dark:text-white flex items-center gap-2">
-                  <Compass className="h-4 w-4 text-apricot-600" />
-                  <span>Ma demande unique de changement de profil</span>
-                </h3>
-                <div className="space-y-2">
-                  {myRequests.map((req) => {
-                    const linkedCr =
-                      req.requestedRole === 'club'
-                        ? allClubRoleRequests.find((cr) =>
-                            (req.userId && cr.userId === req.userId) ||
-                            (cr.email && req.email && cr.email.trim().toLowerCase() === req.email.trim().toLowerCase())
-                          )
-                        : undefined;
-                    const verified =
-                      req.status === 'valide' &&
-                      req.requestedRole === 'club' &&
-                      Boolean(linkedCr && isClubDossierComplete(linkedCr.verificationDossier));
-                    return (
-                    <div
-                      key={req.id}
-                      className={`flex flex-wrap items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-xs border ${
-                        req.status === 'valide'
-                          ? 'bg-emerald-50/70 border-emerald-300 dark:bg-emerald-950/30 dark:border-emerald-500/40'
-                          : 'bg-white border-slate-100 dark:bg-petrol-950/50 dark:border-white/10'
-                      }`}
-                    >
-                      <div className="min-w-0 space-y-0.5">
-                        <p className="font-bold text-petrol-900 dark:text-white">
-                          Demande : {ROLE_NAME[req.requestedRole]}
-                          {req.targetName ? ` → ${req.targetName}` : ''}
-                        </p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                          Mise à jour le {formatDateShort(req.requestedAt)}
-                          {req.discipline ? ` · ${req.discipline}` : ''}
-                        </p>
-                        {req.moderationReason && (
-                          <p className="text-[11px] text-rose-700 dark:text-rose-300 mt-0.5">
-                            Motif : {req.moderationReason}
-                          </p>
-                        )}
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <ModerationStatusPill status={req.status} size={req.status === 'valide' ? 'lg' : 'sm'} />
-                        {verified && <ClubVerificationBadge isVerified size="lg" />}
-                        {req.requestedRole !== 'admin' && (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleOpenRole(req.requestedRole as Exclude<AppRole, 'admin'>)
-                            }
-                            className="inline-flex min-h-[34px] items-center gap-1 rounded-full border border-petrol-200 px-3 text-[11px] font-bold text-petrol-900 hover:border-apricot-500 dark:border-white/15 dark:text-slate-100 cursor-pointer"
-                          >
-                            <Edit3 className="h-3 w-3" />
-                            <span>Modifier</span>
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-petrol-200/60 bg-petrol-50/50 px-3.5 py-2.5 text-[11px] text-petrol-800 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+              <span>Une seule demande modifiable par compte — chaque modification repasse en validation.</span>
+              {onOpenAds && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenAds();
+                  }}
+                  className="font-bold text-apricot-700 underline underline-offset-2 hover:text-apricot-600 dark:text-apricot-300 cursor-pointer shrink-0"
+                >
+                  Publier une publicité
+                </button>
+              )}
+            </div>
 
             {/* Incoming Approvals Queue for Admin / Club / Coach */}
             {incomingRequests.length > 0 && (
@@ -1144,9 +1057,62 @@ export function RoleAssistantModal({
                 <Sparkles className="h-4 w-4 text-apricot-600 shrink-0 mt-0.5" />
                 <span>
                   L’espace Visiteur affiche les écrans publics essentiels (planning, clubs, carte, catalogue,
-                  tournois et publicités). Vous pouvez publier vos propres annonces depuis Publicités (après
+                  tournois et publicités). Vous pouvez publier vos propres annonces depuis{' '}
+                  {onOpenAds ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        onOpenAds();
+                      }}
+                      className="font-bold text-apricot-700 underline underline-offset-2 hover:text-apricot-600 dark:text-apricot-300 cursor-pointer"
+                    >
+                      Publicités
+                    </button>
+                  ) : (
+                    'Publicités'
+                  )}{' '}
+                  (après
                   paiement et validation admin) ou évoluer vers Adhérent, Coach ou Club à tout moment.
                 </span>
+              </div>
+            )}
+
+            {!activeCard.instant && (onOpenProOnboarding || (activeCard.role === 'client' && onOpenMembershipRequest)) && (
+              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-petrol-200/70 bg-petrol-50/70 px-3.5 py-2.5 text-xs dark:border-white/10 dark:bg-white/5">
+                <span className="font-semibold text-petrol-800 dark:text-slate-200">Raccourcis utiles :</span>
+                {onOpenProOnboarding && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenProOnboarding(
+                        activeCard.role === 'client'
+                          ? 'adherent'
+                          : activeCard.role === 'coach'
+                          ? 'coach'
+                          : 'club'
+                      );
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white border border-petrol-200 px-3 py-1 text-[11px] font-bold text-petrol-900 hover:border-apricot-500 dark:bg-white/10 dark:border-white/15 dark:text-white cursor-pointer"
+                  >
+                    <Sparkles className="h-3 w-3 text-apricot-600" />
+                    <span>Parcours pas-à-pas avec brouillon</span>
+                  </button>
+                )}
+                {activeCard.role === 'client' && onOpenMembershipRequest && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenMembershipRequest();
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-apricot-500 px-3 py-1 text-[11px] font-bold text-petrol-950 hover:bg-apricot-400 cursor-pointer"
+                  >
+                    <Users className="h-3 w-3" />
+                    <span>Rejoindre un créneau / coach</span>
+                  </button>
+                )}
               </div>
             )}
 
@@ -1619,7 +1585,7 @@ export function RoleAssistantModal({
                           </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            {REQUIRED_CLUB_DOSSIER_DOCS.map((docReq) => {
+                            {REQUIRED_CLUB_DOSSIER_DOCS.filter((docReq) => docReq.kind !== 'agrement_sportif').map((docReq) => {
                               const attached = dossierDocs.find((d) => d.kind === docReq.kind);
                               const uploading = dossierUploadingKind === docReq.kind;
                               return (

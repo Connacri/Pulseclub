@@ -53,7 +53,6 @@ import {
   Users,
   UsersRound,
   Wind,
-  X,
 } from 'lucide-react';
 import type { AdminView, AppRole, ClientView } from '../../types/pulseclub';
 import { ROLE_LABELS as CANONICAL_ROLE_LABELS } from '../../utils/roleAccess';

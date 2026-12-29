@@ -59,7 +59,7 @@ export function DatePickerField({
   showYearSelector?: boolean;
   showQuickShortcuts?: boolean;
 }) {
-  const { locale } = useI18n();
+  const { locale, t } = useI18n();
   const dateLocale = LOCALE_MAP[locale].dateLocale;
   const weekdays = useMemo(() => buildWeekdays(dateLocale), [dateLocale]);
   const [open, setOpen] = useState(false);
@@ -169,7 +169,7 @@ export function DatePickerField({
       >
         <span className="inline-flex items-center gap-2.5 min-w-0">
           <CalendarIcon className="h-4.5 w-4.5 shrink-0 text-apricot-600 dark:text-apricot-400" />
-          <span className="capitalize truncate font-medium text-[15px]">
+          <span data-no-translate="true" className="capitalize truncate font-medium text-[15px]">
             {formatReadableDate(value, dateLocale)}
           </span>
         </span>
@@ -214,20 +214,20 @@ export function DatePickerField({
               <button
                 type="button"
                 onClick={goPrevMonth}
-                aria-label="Mois précédent"
+                aria-label={t('Mois précédent')}
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-petrol-200 text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/10 cursor-pointer"
               >
-                <ChevronLeft className="h-4 w-4" />
+                <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
               </button>
               {showYearSelector ? (
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="font-display text-sm font-bold text-petrol-900 dark:text-white truncate capitalize">
+                  <span data-no-translate="true" className="font-display text-sm font-bold text-petrol-900 dark:text-white truncate capitalize">
                     {new Intl.DateTimeFormat(dateLocale, { month: 'long' }).format(new Date(viewYear, viewMonth, 1, 12, 0, 0))}
                   </span>
                   <select
                     value={viewYear}
                     onChange={(e) => setViewYear(Number(e.target.value))}
-                    aria-label="Choisir l'année"
+                    aria-label={t("Choisir l'année")}
                     className="rounded-xl border border-petrol-200 bg-petrol-50 px-2 py-1 text-xs font-bold text-petrol-900 dark:border-white/15 dark:bg-petrol-950 dark:text-white cursor-pointer"
                   >
                     {years.map((yr) => (
@@ -238,22 +238,22 @@ export function DatePickerField({
                   </select>
                 </div>
               ) : (
-                <span className="font-display text-sm font-bold text-petrol-900 dark:text-white">
+                <span data-no-translate="true" className="font-display text-sm font-bold text-petrol-900 dark:text-white">
                   {monthLabel}
                 </span>
               )}
               <button
                 type="button"
                 onClick={goNextMonth}
-                aria-label="Mois suivant"
+                aria-label={t('Mois suivant')}
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-petrol-200 text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/10 cursor-pointer"
               >
-                <ChevronRight className="h-4 w-4" />
+                <ChevronRight className="h-4 w-4 rtl:rotate-180" />
               </button>
             </div>
 
             {/* Weekday headers */}
-            <div className="grid grid-cols-7 gap-1 text-center mb-1.5">
+            <div data-no-translate="true" className="grid grid-cols-7 gap-1 text-center mb-1.5">
               {weekdays.map((wd) => (
                 <span key={wd} className="text-[11px] font-semibold text-petrol-500 dark:text-slate-400 truncate">
                   {wd}

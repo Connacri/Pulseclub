@@ -22,6 +22,8 @@ import {
   setAllFeaturesForRole,
   toggleFeatureForRole,
 } from '../../utils/featureVisibility';
+import { useI18n } from '../../i18n/I18nContext';
+import { LOCALE_MAP } from '../../i18n/types';
 
 interface FounderFeatureVisibilityPanelProps {
   config?: FeatureVisibilityConfig;
@@ -43,6 +45,8 @@ export function FounderFeatureVisibilityPanel({
   actorEmail,
   onSaveConfig,
 }: FounderFeatureVisibilityPanelProps) {
+  const { locale } = useI18n();
+  const dateLocale = LOCALE_MAP[locale].dateLocale;
   const [activeRole, setActiveRole] = useState<FeatureVisibilityRole>('club');
   const [query, setQuery] = useState('');
 
@@ -277,7 +281,7 @@ export function FounderFeatureVisibilityPanel({
           <span>
             Application immédiate en local et synchronisation Cloud pour tous les utilisateurs connectés.
             {safeConfig.updatedAt
-              ? ` Dernière mise à jour : ${new Date(safeConfig.updatedAt).toLocaleString('fr-FR')}.`
+              ? ` Dernière mise à jour : ${new Date(safeConfig.updatedAt).toLocaleString(dateLocale)}.`
               : ''}
           </span>
         </div>

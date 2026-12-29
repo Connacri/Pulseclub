@@ -37,6 +37,7 @@ import { AutoImageCarousel } from '../shared/AutoImageCarousel';
 import { ClubProfileWizard, DisciplineIcon } from './ClubProfileWizard';
 import stepIdentityImg from '../../assets/images/club_step_identity_1798065538783.jpg';
 import stepReadyImg from '../../assets/images/club_step_ready_1798065539587.jpg';
+import { useI18n } from '../../i18n/I18nContext';
 
 export interface PrefillClubCoords {
   lat: number;
@@ -71,6 +72,7 @@ export function ClubsView({
   prefillCoords?: PrefillClubCoords | null;
   onConsumePrefillCoords?: () => void;
 }) {
+  const { t } = useI18n();
   const isClubRole = role === 'club';
   const dark = Boolean(db.settings.darkMode);
 
@@ -428,8 +430,8 @@ export function ClubsView({
                       {/* Discipline Visual Icons List */}
                       <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                            Disciplines ({club.disciplines.length})
+                          <span data-no-translate="true" className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                            {t(`Disciplines (${club.disciplines.length})`)}
                           </span>
                           {onUpdateClub && (
                             <button
@@ -492,11 +494,11 @@ export function ClubsView({
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 dark:text-slate-300 font-mono tabular-nums">
                         <span className="inline-flex items-center gap-1.5">
                           <Users className="h-3.5 w-3.5 text-apricot-600" />
-                          {memberCount} adhérents / {club.capacity} places
+                          <span data-no-translate="true">{t(`${memberCount} adhérents / ${club.capacity} places`)}</span>
                         </span>
                         <span className="inline-flex items-center gap-1.5">
                           <CalendarClock className="h-3.5 w-3.5 text-apricot-600" />
-                          {eventCount} séance{eventCount > 1 ? 's' : ''}
+                          <span data-no-translate="true">{t(`${eventCount} séance${eventCount > 1 ? 's' : ''}`)}</span>
                         </span>
                         <span className="inline-flex items-center gap-1.5">
                           <Flag className="h-3.5 w-3.5 text-slate-400" />

@@ -23,7 +23,7 @@ import {
 } from '../../utils/holidays';
 import { getDisciplineColor } from '../../utils/disciplineColors';
 import { getCoachAvatar } from '../../utils/seasons';
-import { EASE_SMOOTH, EmptyState, Modal, SafeImage } from '../shared/UiPrimitives';
+import { EASE_SMOOTH, EmptyState, Modal } from '../shared/UiPrimitives';
 import { DatePickerField, TimeSlotField } from '../shared/FormWidgets';
 import { AvailableSessionsTable } from '../shared/AvailableSessionsTable';
 import { HorizontalPillCalendar } from '../shared/HorizontalPillCalendar';

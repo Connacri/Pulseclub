@@ -9,6 +9,7 @@ import {
 import { Modal } from './UiPrimitives';
 import { StyledAdCard } from './EditorialWidgets';
 import { useAppearance } from '../../contexts/AppearanceContext';
+import { useI18n } from '../../i18n/I18nContext';
 
 interface AdSlotBannerProps {
   ads?: AdCampaign[];
@@ -245,6 +246,7 @@ export function ProfileHomeAds({
   onOpenAdDetail,
   onOpenAdsSpace,
 }: ProfileHomeAdsProps) {
+  const { t } = useI18n();
   const { getAdCardStyle } = useAppearance();
   const matchingAds = useMemo(() => {
     const list = getActiveAdsForProfile(ads, audience, clubId).filter(
@@ -274,12 +276,12 @@ export function ProfileHomeAds({
       >
         <div className="flex items-center gap-2.5 min-w-0">
           <Megaphone className="h-4 w-4 text-apricot-600 shrink-0" />
-          <span className="text-xs font-semibold text-petrol-800 dark:text-slate-200 truncate">
-            Aucune publicité active pour le profil {AD_AUDIENCE_META[audience].shortLabel} · Publiez une campagne
+          <span data-no-translate="true" className="text-xs font-semibold text-petrol-800 dark:text-slate-200 truncate">
+            {t(`Aucune publicité active pour le profil ${AD_AUDIENCE_META[audience].shortLabel} · Publiez une campagne`)}
           </span>
         </div>
-        <span className="text-xs font-bold text-apricot-600 shrink-0 whitespace-nowrap">
-          Annoncer ici
+        <span data-no-translate="true" className="text-xs font-bold text-apricot-600 shrink-0 whitespace-nowrap">
+          {t('Annoncer ici')}
         </span>
       </button>
     );
@@ -293,17 +295,18 @@ export function ProfileHomeAds({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <Megaphone className="h-4 w-4 text-apricot-600 shrink-0" />
-          <h2 className="font-display text-sm sm:text-base font-bold text-petrol-900 dark:text-white truncate">
-            {heading || `Partenaires & Annonces (${matchingAds.length})`}
+          <h2 data-no-translate="true" className="font-display text-sm sm:text-base font-bold text-petrol-900 dark:text-white truncate">
+            {heading ? t(heading) : t(`Partenaires & Annonces (${matchingAds.length})`)}
           </h2>
         </div>
         {onOpenAdsSpace && (
           <button
             type="button"
             onClick={onOpenAdsSpace}
+            data-no-translate="true"
             className="text-xs font-bold text-apricot-600 hover:underline cursor-pointer whitespace-nowrap"
           >
-            Créer ou gérer une ad
+            {t('Créer ou gérer une ad')}
           </button>
         )}
       </div>
@@ -311,7 +314,7 @@ export function ProfileHomeAds({
       {/* Featured Matching Ad */}
       <StyledAdCard
         styleOverride={getAdCardStyle(featured.id)}
-        eyebrow={`Sponsorisé · ${getAdPlacementSpec(featured.placement).shortLabel}`}
+        eyebrow={`${t('Sponsorisé')} · ${t(getAdPlacementSpec(featured.placement).shortLabel)}`}
         title={featured.title}
         subtitle={featured.subtitle}
         advertiserName={featured.advertiserName}

@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Award,
-  Briefcase,
   Building2,
   CalendarDays,
   Clock,

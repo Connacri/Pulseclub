@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import {
   ArrowLeft,
   Building2,
-  Check,
   CreditCard,
   Lock,
   Minus,
@@ -19,8 +18,6 @@ import {
   Wallet,
 } from 'lucide-react';
 import type {
-  AppRole,
-  CatalogCategory,
   CatalogItem,
   PaymentMethod,
 } from '../../types/pulseclub';

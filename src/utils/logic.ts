@@ -30,7 +30,7 @@ export function formatCurrency(amount: number, currency: CurrencyCode = 'DZD'): 
   return `${formatted} ${meta.symbol}`;
 }
 
-function getActiveDateLocale(): string {
+export function getActiveDateLocale(): string {
   if (typeof document === 'undefined') return 'fr-FR';
   const lang = document.documentElement.lang || 'fr';
   if (lang.startsWith('ar')) return 'ar-DZ';

@@ -13,6 +13,7 @@ import type { DailyClosing, PulseClubDatabase } from '../../types/pulseclub';
 import { formatCurrency, formatDateShort } from '../../utils/logic';
 import { THEME_ASSETS } from '../../data/themeAssets';
 import { useMergedClubs } from '../../hooks/useSyncClubId';
+import { useI18n } from '../../i18n/I18nContext';
 
 interface CashRegisterViewProps {
   db: PulseClubDatabase;
@@ -29,6 +30,7 @@ export function CashRegisterView({
   canSelectAllClubs = true,
   onSaveDailyClosing,
 }: CashRegisterViewProps) {
+  const { t } = useI18n();
   const { clubs: availableClubs } = useMergedClubs(db.clubs);
   const todayIso = new Date().toISOString().slice(0, 10);
   const [selectedDate, setSelectedDate] = useState(todayIso);
@@ -232,7 +234,7 @@ export function CashRegisterView({
         <div className="rounded-3xl border border-[#073E46]/20 bg-[#073E46]/5 p-5 shadow-sm">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#073E46]/75">
             <Receipt className="h-4 w-4 text-[#073E46]" />
-            Total journée ({stats.count})
+            <span data-no-translate="true">{t(`Total journée (${stats.count})`)}</span>
           </div>
           <div className="mt-2 text-2xl font-extrabold text-[#073E46]">
             {formatCurrency(stats.grandTotal, db.settings.currency)}

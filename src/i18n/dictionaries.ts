@@ -545,6 +545,21 @@ export function translatePattern(raw: string, locale: Locale): string | null {
       : `Eliminar ${m[1]}${m[2] ? ' ?' : ''}`;
   }
 
+  // "Modifier le/la/l' <club|coach|adhérent|séance> <name>" (must precede generic Modifier)
+  if ((m = raw.match(/^Modifier\s+(?:le|la|l[’'])\s*(club|coach|adhérent|séance)\s+(.+)$/i))) {
+    const nounMap: Record<string, Record<Locale, string>> = {
+      club: { fr: 'club', ar: 'النادي', en: 'club', es: 'club', zh: '俱乐部' },
+      coach: { fr: 'coach', ar: 'المدرب', en: 'coach', es: 'entrenador', zh: '教练' },
+      adhérent: { fr: 'adhérent', ar: 'العضو', en: 'member', es: 'socio', zh: '会员' },
+      séance: { fr: 'séance', ar: 'الحصة', en: 'session', es: 'sesión', zh: '课程' },
+    };
+    const n = nounMap[m[1].toLowerCase()]?.[locale] || m[1];
+    if (locale === 'ar') return `تعديل ${n} ${m[2]}`;
+    if (locale === 'zh') return `编辑${n} ${m[2]}`;
+    if (locale === 'en') return `Edit ${n} ${m[2]}`;
+    return `Editar ${n} ${m[2]}`;
+  }
+
   // "Modifier <name>"
   if ((m = raw.match(/^Modifier\s+(.+)$/))) {
     return locale === 'ar'
@@ -1209,6 +1224,295 @@ export function translatePattern(raw: string, locale: Locale): string | null {
     const cap = m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase();
     const tMonth = lookupExact(cap, locale);
     if (tMonth) return `${tMonth} ${m[2]}`;
+  }
+
+  // "N séance(s)" (HorizontalPillCalendar header & counters)
+  if ((m = raw.match(/^(\d+)\s*séance\(s\)$/i))) {
+    if (locale === 'ar') return `${m[1]} حصة`;
+    if (locale === 'zh') return `${m[1]} 节课`;
+    if (locale === 'en') return Number(m[1]) === 1 ? '1 session' : `${m[1]} sessions`;
+    return Number(m[1]) === 1 ? '1 sesión' : `${m[1]} sesiones`;
+  }
+
+  // "<Holiday Title> (jour férié)"
+  if ((m = raw.match(/^(.+?)\s*\(jour férié\)$/i))) {
+    const inner = m[1].trim();
+    const trInner = lookupExact(inner, locale) || inner;
+    if (locale === 'ar') return `${trInner} (عطلة رسمية)`;
+    if (locale === 'zh') return `${trInner}（法定节假日）`;
+    if (locale === 'en') return `${trInner} (public holiday)`;
+    return `${trInner} (festivo)`;
+  }
+
+  // Role prefixes: "Rôle : X", "Rôle X", "Espace X", "Vue X", "Basculer vers X"
+  const roleWordMap: Record<string, Record<Locale, string>> = {
+    admin: { fr: 'Admin', ar: 'مدير', en: 'Admin', es: 'Admin', zh: '管理员' },
+    administrateur: { fr: 'Administrateur', ar: 'مدير', en: 'Administrator', es: 'Administrador', zh: '管理员' },
+    club: { fr: 'Club', ar: 'نادي', en: 'Club', es: 'Club', zh: '俱乐部' },
+    coach: { fr: 'Coach', ar: 'مدرب', en: 'Coach', es: 'Entrenador', zh: '教练' },
+    adhérent: { fr: 'Adhérent', ar: 'عضو', en: 'Member', es: 'Socio', zh: '会员' },
+    client: { fr: 'Client', ar: 'عضو', en: 'Member', es: 'Cliente', zh: '会员' },
+    visiteur: { fr: 'Visiteur', ar: 'زائر', en: 'Visitor', es: 'Visitante', zh: '访客' },
+    utilisateur: { fr: 'Utilisateur', ar: 'مستخدم', en: 'User', es: 'Usuario', zh: '用户' },
+    extra: { fr: 'Extra', ar: 'إضافي', en: 'Extra', es: 'Extra', zh: '单次/扩展' },
+  };
+  if ((m = raw.match(/^Rôle\s*:\s*(Admin|Administrateur|Club|Coach|Adhérent|Client|Visiteur|Utilisateur|Extra)$/i))) {
+    const r = roleWordMap[m[1].toLowerCase()]?.[locale];
+    if (r) {
+      if (locale === 'ar') return `الدور: ${r}`;
+      if (locale === 'zh') return `角色：${r}`;
+      if (locale === 'en') return `Role: ${r}`;
+      return `Rol: ${r}`;
+    }
+  }
+  if ((m = raw.match(/^Rôle\s+(Admin|Administrateur|Club|Coach|Adhérent|Client|Visiteur|Utilisateur|Extra)$/i))) {
+    const r = roleWordMap[m[1].toLowerCase()]?.[locale];
+    if (r) {
+      if (locale === 'ar') return `دور ${r}`;
+      if (locale === 'zh') return `${r}角色`;
+      if (locale === 'en') return `${r} role`;
+      return `Rol ${r}`;
+    }
+  }
+  if ((m = raw.match(/^Espace\s+(Admin|Administrateur|Club|Coach|Adhérent|Client|Visiteur|Utilisateur|Extra)$/i))) {
+    const r = roleWordMap[m[1].toLowerCase()]?.[locale];
+    if (r) {
+      if (locale === 'ar') return `مساحة ${r}`;
+      if (locale === 'zh') return `${r}空间`;
+      if (locale === 'en') return `${r} workspace`;
+      return `Espacio ${r}`;
+    }
+  }
+  if ((m = raw.match(/^Vue\s+(Admin|Administrateur|Club|Coach|Adhérent|Client|Visiteur|Utilisateur|Extra)$/i))) {
+    const r = roleWordMap[m[1].toLowerCase()]?.[locale];
+    if (r) {
+      if (locale === 'ar') return `عرض ${r}`;
+      if (locale === 'zh') return `${r}视图`;
+      if (locale === 'en') return `${r} view`;
+      return `Vista ${r}`;
+    }
+  }
+  if ((m = raw.match(/^Basculer vers\s+(Admin|Administrateur|Club|Coach|Adhérent|Client|Visiteur|Utilisateur|Extra)$/i))) {
+    const r = roleWordMap[m[1].toLowerCase()]?.[locale];
+    if (r) {
+      if (locale === 'ar') return `التبديل إلى ${r}`;
+      if (locale === 'zh') return `切换为${r}`;
+      if (locale === 'en') return `Switch to ${r}`;
+      return `Cambiar a ${r}`;
+    }
+  }
+
+  // Relative dates & governance statuses
+  if ((m = raw.match(/^à l[’']instant$/i))) {
+    if (locale === 'ar') return 'الآن';
+    if (locale === 'zh') return '刚刚';
+    if (locale === 'en') return 'just now';
+    return 'ahora mismo';
+  }
+  if ((m = raw.match(/^il y a\s+(\d+)\s*(min|h|j|mois)$/i))) {
+    const n = m[1];
+    const u = m[2].toLowerCase();
+    if (locale === 'ar') {
+      const unit = u === 'min' ? 'د' : u === 'h' ? 'س' : u === 'j' ? 'يوم' : 'شهر';
+      return `منذ ${n} ${unit}`;
+    }
+    if (locale === 'zh') {
+      const unit = u === 'min' ? '分钟' : u === 'h' ? '小时' : u === 'j' ? '天' : '个月';
+      return `${n} ${unit}前`;
+    }
+    if (locale === 'en') {
+      const unit = u === 'min' ? 'm' : u === 'h' ? 'h' : u === 'j' ? 'd' : 'mo';
+      return `${n}${unit} ago`;
+    }
+    const unit = u === 'min' ? 'min' : u === 'h' ? 'h' : u === 'j' ? 'd' : 'meses';
+    return `hace ${n} ${unit}`;
+  }
+  if ((m = raw.match(/^En retard\s*\((\d+)\s*j\)$/i))) {
+    if (locale === 'ar') return `متأخر (${m[1]} ي)`;
+    if (locale === 'zh') return `已逾期（${m[1]} 天）`;
+    if (locale === 'en') return `Overdue (${m[1]}d)`;
+    return `Atrasado (${m[1]} d)`;
+  }
+  if ((m = raw.match(/^Bientôt\s*\((\d+)\s*j\)$/i))) {
+    if (locale === 'ar') return `قريباً (${m[1]} ي)`;
+    if (locale === 'zh') return `即将到来（${m[1]} 天）`;
+    if (locale === 'en') return `Soon (${m[1]}d)`;
+    return `Pronto (${m[1]} d)`;
+  }
+
+  // "Synchro HH:MM" & "Dernière mise à jour : ..."
+  if ((m = raw.match(/^Synchro\s+(.+)$/i))) {
+    if (locale === 'ar') return `مزامنة ${m[1]}`;
+    if (locale === 'zh') return `同步于 ${m[1]}`;
+    if (locale === 'en') return `Synced ${m[1]}`;
+    return `Sincronizado ${m[1]}`;
+  }
+  if ((m = raw.match(/^Dernière mise à jour\s*:\s*(.+?)\.?$/i))) {
+    if (locale === 'ar') return `آخر تحديث: ${m[1]}.`;
+    if (locale === 'zh') return `最后更新：${m[1]}。`;
+    if (locale === 'en') return `Last updated: ${m[1]}.`;
+    return `Última actualización: ${m[1]}.`;
+  }
+
+  // "N inscrits", "N passage(s) validé(s)", "N action(s) hors-ligne synchronisée(s) !"
+  if ((m = raw.match(/^(\d+)\s*inscrits?$/i))) {
+    if (locale === 'ar') return `${m[1]} مسجل`;
+    if (locale === 'zh') return `${m[1]} 人已报名`;
+    if (locale === 'en') return `${m[1]} enrolled`;
+    return `${m[1]} inscritos`;
+  }
+  if ((m = raw.match(/^(\d+)\s*passage\(s\)\s*validé\(s\)$/i))) {
+    if (locale === 'ar') return `${m[1]} زيارة معتمدة`;
+    if (locale === 'zh') return `${m[1]} 次已验证签到`;
+    if (locale === 'en') return `${m[1]} validated check-in(s)`;
+    return `${m[1]} acceso(s) validado(s)`;
+  }
+  if ((m = raw.match(/^(\d+)\s*action\(s\)\s*hors-ligne\s*synchronisée\(s\)\s*!$/i))) {
+    if (locale === 'ar') return `تمت مزامنة ${m[1]} إجراء غير متصل!`;
+    if (locale === 'zh') return `已同步 ${m[1]} 项离线操作！`;
+    if (locale === 'en') return `${m[1]} offline action(s) synced!`;
+    return `¡${m[1]} acción(es) sin conexión sincronizada(s)!`;
+  }
+
+  // Timetable & governance actions
+  if ((m = raw.match(/^Déplacer ou permuter\s+(.+)$/i))) {
+    if (locale === 'ar') return `نقل أو تبديل ${m[1]}`;
+    if (locale === 'zh') return `移动或互换 ${m[1]}`;
+    if (locale === 'en') return `Move or swap ${m[1]}`;
+    return `Mover o intercambiar ${m[1]}`;
+  }
+  if ((m = raw.match(/^Ajouter un cours le\s+(.+?)\s+à\s+(.+)$/i))) {
+    if (locale === 'ar') return `إضافة حصة يوم ${m[1]} الساعة ${m[2]}`;
+    if (locale === 'zh') return `在 ${m[1]} ${m[2]} 添加课程`;
+    if (locale === 'en') return `Add a class on ${m[1]} at ${m[2]}`;
+    return `Añadir una clase el ${m[1]} a las ${m[2]}`;
+  }
+  if ((m = raw.match(/^Proposer mes services le\s+(.+?)\s+à\s+(.+)$/i))) {
+    if (locale === 'ar') return `عرض خدماتي يوم ${m[1]} الساعة ${m[2]}`;
+    if (locale === 'zh') return `在 ${m[1]} ${m[2]} 提供教学服务`;
+    if (locale === 'en') return `Offer my services on ${m[1]} at ${m[2]}`;
+    return `Ofrecer mis servicios el ${m[1]} a las ${m[2]}`;
+  }
+  if ((m = raw.match(/^Réorganiser\s*·\s*(.+)$/i))) {
+    if (locale === 'ar') return `إعادة تنظيم · ${m[1]}`;
+    if (locale === 'zh') return `调整排课 · ${m[1]}`;
+    if (locale === 'en') return `Reorganize · ${m[1]}`;
+    return `Reorganizar · ${m[1]}`;
+  }
+  if ((m = raw.match(/^Horaires jours fériés pour\s+(.+)$/i))) {
+    if (locale === 'ar') return `مواعيد العطل الرسمية لـ ${m[1]}`;
+    if (locale === 'zh') return `${m[1]} 节假日营业时间`;
+    if (locale === 'en') return `Holiday hours for ${m[1]}`;
+    return `Horario en festivos para ${m[1]}`;
+  }
+  if ((m = raw.match(/^Aperçu immédiat\s*:\s*(.+?)\s*\(sans validation\)\.?$/i))) {
+    const r = lookupExact(m[1].trim(), locale) || m[1].trim();
+    if (locale === 'ar') return `معاينة فورية: ${r} (بدون اعتماد).`;
+    if (locale === 'zh') return `即时预览：${r}（无需审核）。`;
+    if (locale === 'en') return `Instant preview: ${r} (no approval required).`;
+    return `Vista previa inmediata: ${r} (sin validación).`;
+  }
+
+  // "Démarrage rapide (X/Y)"
+  if ((m = raw.match(/^Démarrage rapide\s*\((\d+)\s*\/\s*(\d+)\)$/i))) {
+    if (locale === 'ar') return `البدء السريع (${m[1]}/${m[2]})`;
+    if (locale === 'zh') return `快速上手 (${m[1]}/${m[2]})`;
+    if (locale === 'en') return `Quick start (${m[1]}/${m[2]})`;
+    return `Inicio rápido (${m[1]}/${m[2]})`;
+  }
+
+  // "Aucune publicité active pour le profil <role> · Publiez une campagne"
+  if ((m = raw.match(/^Aucune publicité active pour le profil\s+(.+?)\s*·\s*Publiez une campagne$/i))) {
+    const rawRole = m[1].trim();
+    const r = roleWordMap[rawRole.toLowerCase()]?.[locale] || lookupExact(rawRole, locale) || rawRole;
+    if (locale === 'ar') return `لا يوجد إعلان نشط لدور ${r} · انشر حملتك`;
+    if (locale === 'zh') return `当前${r}身份暂无活跃广告 · 发布推广活动`;
+    if (locale === 'en') return `No active ad for ${r} profile · Publish a campaign`;
+    return `No hay anuncios activos para el perfil ${r} · Publica una campaña`;
+  }
+
+  // "Partenaires & Annonces (N)", "Relancer (N)", "Tout voir (N)", "Total journée (N)", "Disciplines (N)"
+  if ((m = raw.match(/^Partenaires & Annonces\s*\((\d+)\)$/i))) {
+    if (locale === 'ar') return `الشركاء والإعلانات (${m[1]})`;
+    if (locale === 'zh') return `合作伙伴与广告 (${m[1]})`;
+    if (locale === 'en') return `Partners & Ads (${m[1]})`;
+    return `Socios y Anuncios (${m[1]})`;
+  }
+  if ((m = raw.match(/^Relancer\s*\((\d+)\)$/i))) {
+    if (locale === 'ar') return `متابعة (${m[1]})`;
+    if (locale === 'zh') return `提醒跟进 (${m[1]})`;
+    if (locale === 'en') return `Follow up (${m[1]})`;
+    return `Recordar (${m[1]})`;
+  }
+  if ((m = raw.match(/^Tout voir\s*\((\d+)\)$/i))) {
+    if (locale === 'ar') return `عرض الكل (${m[1]})`;
+    if (locale === 'zh') return `查看全部 (${m[1]})`;
+    if (locale === 'en') return `View all (${m[1]})`;
+    return `Ver todo (${m[1]})`;
+  }
+  if ((m = raw.match(/^Total journée\s*\((\d+)\)$/i))) {
+    if (locale === 'ar') return `إجمالي اليوم (${m[1]})`;
+    if (locale === 'zh') return `今日合计 (${m[1]})`;
+    if (locale === 'en') return `Daily total (${m[1]})`;
+    return `Total diario (${m[1]})`;
+  }
+  if ((m = raw.match(/^Liste des jours fériés\s*\((\d+)\)$/i))) {
+    if (locale === 'ar') return `قائمة العطل الرسمية (${m[1]})`;
+    if (locale === 'zh') return `法定节假日列表 (${m[1]})`;
+    if (locale === 'en') return `Public holidays list (${m[1]})`;
+    return `Lista de festivos (${m[1]})`;
+  }
+  if ((m = raw.match(/^Cartes prépayées\s*\((\d+)\)$/i))) {
+    if (locale === 'ar') return `البطاقات مسبقة الدفع (${m[1]})`;
+    if (locale === 'zh') return `储值卡 (${m[1]})`;
+    if (locale === 'en') return `Prepaid cards (${m[1]})`;
+    return `Tarjetas prepago (${m[1]})`;
+  }
+  if ((m = raw.match(/^Journal des paiements\s*\((\d+)\)$/i))) {
+    if (locale === 'ar') return `سجل المدفوعات (${m[1]})`;
+    if (locale === 'zh') return `支付记录 (${m[1]})`;
+    if (locale === 'en') return `Payment ledger (${m[1]})`;
+    return `Registro de pagos (${m[1]})`;
+  }
+
+  // "N adhérent(s) à relancer" / "N tournois programmés" / "N adhérents / M places"
+  if ((m = raw.match(/^(\d+)\s*adhérent\(s\)\s*à relancer$/i))) {
+    if (locale === 'ar') return `${m[1]} عضو يحتاج للمتابعة`;
+    if (locale === 'zh') return `${m[1]} 名会员待跟进提醒`;
+    if (locale === 'en') return `${m[1]} member(s) to follow up`;
+    return `${m[1]} socio(s) por contactar`;
+  }
+  if ((m = raw.match(/^(\d+)\s*tournois?\s*programmés?$/i))) {
+    if (locale === 'ar') return `${m[1]} بطولة مبرمجة`;
+    if (locale === 'zh') return `已安排 ${m[1]} 场赛事`;
+    if (locale === 'en') return Number(m[1]) === 1 ? '1 scheduled tournament' : `${m[1]} scheduled tournaments`;
+    return Number(m[1]) === 1 ? '1 torneo programado' : `${m[1]} torneos programados`;
+  }
+  if ((m = raw.match(/^(\d+)\s*adhérents?\s*\/\s*(\d+)\s*places?$/i))) {
+    if (locale === 'ar') return `${m[1]} عضو / ${m[2]} مكان`;
+    if (locale === 'zh') return `${m[1]} 名会员 / ${m[2]} 个名额`;
+    if (locale === 'en') return `${m[1]} members / ${m[2]} spots`;
+    return `${m[1]} socios / ${m[2]} plazas`;
+  }
+
+  // IntuitiveAssistantBar status strings
+  if ((m = raw.match(/^Prochain cours\s*:\s*(.+)$/i))) {
+    if (locale === 'ar') return `الحصة القادمة: ${m[1]}`;
+    if (locale === 'zh') return `下节课程：${m[1]}`;
+    if (locale === 'en') return `Next class: ${m[1]}`;
+    return `Próxima clase: ${m[1]}`;
+  }
+  if ((m = raw.match(/^Meilleur créneau calme\s*:\s*(.+)$/i))) {
+    if (locale === 'ar') return `أفضل وقت هادئ: ${m[1]}`;
+    if (locale === 'zh') return `最佳错峰时段：${m[1]}`;
+    if (locale === 'en') return `Best quiet slot: ${m[1]}`;
+    return `Mejor hora tranquila: ${m[1]}`;
+  }
+  if ((m = raw.match(/^Heure la plus calme estimée\s*:\s*(.+)$/i))) {
+    if (locale === 'ar') return `الساعة الأكثر هدوءاً المتوقعة: ${m[1]}`;
+    if (locale === 'zh') return `预计最空闲时段：${m[1]}`;
+    if (locale === 'en') return `Estimated quietest hour: ${m[1]}`;
+    return `Hora más tranquila estimada: ${m[1]}`;
   }
 
   return null;

@@ -23,6 +23,7 @@ import type { AuditLogEntry, Club } from '../../types/pulseclub';
 import type { CreateAuditLogInput } from '../../utils/auditLog';
 import { FounderAuditLogView } from './FounderAuditLogView';
 import { FounderDangerZone } from './FounderDangerZone';
+import { getActiveDateLocale } from '../../utils/logic';
 
 type CatalogCategory = {
   id: string;
@@ -140,7 +141,7 @@ function toEntry(id: string, data: DocumentData): CatalogEntry {
     description: typeof data.description === 'string' ? data.description : '',
     active: data.active !== false,
     sortOrder: Number.isFinite(data.sortOrder) ? Number(data.sortOrder) : 0,
-    updatedAt: updatedAt instanceof Date ? updatedAt.toLocaleString('fr-FR') : undefined,
+    updatedAt: updatedAt instanceof Date ? updatedAt.toLocaleString(getActiveDateLocale()) : undefined,
   };
 }
 

@@ -4,32 +4,25 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
-  Building2,
   CalendarDays,
   ChevronRight,
   Clock,
   Compass,
-  Dumbbell,
   ExternalLink,
   Home,
   Info,
   Lock,
   LogIn,
   Mail,
-  MapPin,
   Megaphone,
   Menu,
   MessageCircle,
   Phone,
-  RotateCcw,
   Share2,
-  ShieldCheck,
   Sparkles,
-  Star,
   Store,
   Tag,
   Trophy,
-  UserPlus,
   Users,
   X,
 } from 'lucide-react';
@@ -46,9 +39,7 @@ import { buildAdShareUrl, getActiveAdsForProfile, getAdDaysRemaining, getAdPlace
 import { getClubLogo } from '../../utils/seasons';
 import { ProfileBanner } from '../shared/ProfileBanner';
 import { isClubPubliclyVisible, isEventPubliclyVisible } from '../../utils/governance';
-import { FreshnessBadge, ClubVerificationBadge } from '../shared/FreshnessBadge';
 import { EASE_SMOOTH, EmptyState, Modal, SafeImage } from '../shared/UiPrimitives';
-import { AutoImageCarousel } from '../shared/AutoImageCarousel';
 import { LanguageSwitcher } from '../shared/LanguageSwitcher';
 import { useI18n } from '../../i18n/I18nContext';
 import { ClubsMapView } from '../shared/ClubsMapView';
@@ -73,6 +64,7 @@ import {
   LottieMotion,
 } from '../shared/MediaMotion';
 import { AmbientAudioToggle } from '../shared/AmbientAudioToggle';
+import { ProOnboardingCardsSection } from '../shared/ProOnboardingCardsSection';
 import { preloadImages } from '../../utils/imageCache';
 
 type VisitorTab = 'home' | 'clubs' | 'catalog' | 'schedule' | 'tournaments';
@@ -807,146 +799,10 @@ export function PublicVisitorShell({
 
               {/* Espace unifié PulseClub — Adhérent, Coach & Club */}
               {onOpenProSpace && (
-                <section
-                  aria-labelledby="pro-space-title"
-                  className="rounded-3xl border border-petrol-200/80 bg-white p-4 sm:p-8 shadow-sm space-y-5 dark:border-white/10 dark:bg-petrol-950/50 min-w-0 max-w-full overflow-hidden"
-                >
-                  <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4 min-w-0">
-                    <div className="max-w-2xl space-y-1.5 min-w-0">
-                      <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-apricot-700 dark:text-apricot-300">
-                        <LottieMotion name="sparkOrbit" className="h-6 w-6" />
-                        <span>Inscription unifiée</span>
-                      </p>
-                      <h2
-                        id="pro-space-title"
-                        className="font-display text-xl sm:text-3xl font-extrabold text-petrol-950 dark:text-white leading-tight [text-wrap:balance]"
-                      >
-                        Développez votre activité sportive avec PulseClub
-                      </h2>
-                      <p className="text-sm leading-relaxed text-petrol-700/85 dark:text-slate-300">
-                        Créez votre profil Adhérent, Coach ou Club dans un seul parcours simple et progressif.
-                      </p>
-                    </div>
-                    {resumableProTrack && (
-                      <button
-                        type="button"
-                        data-keep-label="true"
-                        onClick={() => onOpenProSpace(resumableProTrack.track)}
-                        className="w-full sm:w-auto max-w-full sm:max-w-[340px] min-w-0 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-2xl sm:rounded-full bg-apricot-500 px-4 py-2.5 text-xs font-extrabold text-petrol-950 hover:bg-apricot-400 transition cursor-pointer"
-                      >
-                        <RotateCcw className="h-4 w-4 shrink-0" />
-                        <span className="min-w-0 truncate">
-                          Reprendre mon inscription ({resumableProTrack.label})
-                        </span>
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 py-1">
-                    <button
-                      type="button"
-                      onClick={() => onOpenProSpace('adherent')}
-                      className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-petrol-200/80 bg-petrol-50/40 text-start transition hover:border-apricot-500 hover:bg-white hover:shadow-lg dark:border-white/10 dark:bg-white/5 dark:hover:border-apricot-400 cursor-pointer"
-                    >
-                      <div className="relative h-32 sm:h-36 w-full overflow-hidden bg-petrol-900">
-                        <img
-                          src={THEME_ASSETS.themeCardMember}
-                          alt="Athlète souriant prêt à courir au lever du soleil en bord de mer"
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#062328]/70 via-[#062328]/15 to-transparent" />
-                      </div>
-                      <div className="relative flex flex-1 flex-col justify-between gap-3 p-5 pt-0">
-                        <div>
-                          <div className="-mt-6 mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-apricot-500 text-petrol-950 shadow-md ring-4 ring-white dark:ring-[#0b2f35] transition group-hover:scale-105">
-                            <UserPlus className="h-5 w-5" />
-                          </div>
-                          <h3 className="font-display text-base sm:text-lg font-extrabold text-petrol-950 dark:text-white leading-snug">
-                            Créer mon profil Adhérent
-                          </h3>
-                          <p className="mt-1 text-xs sm:text-sm leading-relaxed text-petrol-700/85 dark:text-slate-300">
-                            Rejoindre des clubs, réserver mes séances et suivre mes objectifs sportifs.
-                          </p>
-                        </div>
-                        <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-petrol-800 group-hover:text-apricot-600 dark:text-apricot-300">
-                          <span>Commencer</span>
-                          <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 rtl:rotate-180" />
-                        </span>
-                      </div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onOpenProSpace('coach')}
-                      className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-petrol-200/80 bg-petrol-50/40 text-start transition hover:border-apricot-500 hover:bg-white hover:shadow-lg dark:border-white/10 dark:bg-white/5 dark:hover:border-apricot-400 cursor-pointer"
-                    >
-                      <div className="relative h-32 sm:h-36 w-full overflow-hidden bg-petrol-900">
-                        <img
-                          src={THEME_ASSETS.themeCardCoach}
-                          alt="Coach guidant ses sportifs sous une pergola ensoleillée"
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#062328]/70 via-[#062328]/15 to-transparent" />
-                      </div>
-                      <div className="relative flex flex-1 flex-col justify-between gap-3 p-5 pt-0">
-                        <div>
-                          <div className="-mt-6 mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-petrol-800 text-white shadow-md ring-4 ring-white dark:ring-[#0b2f35] transition group-hover:bg-apricot-500 group-hover:text-petrol-950">
-                            <Dumbbell className="h-5 w-5" />
-                          </div>
-                          <h3 className="font-display text-base sm:text-lg font-extrabold text-petrol-950 dark:text-white leading-snug">
-                            Créer mon profil Coach
-                          </h3>
-                          <p className="mt-1 text-xs sm:text-sm leading-relaxed text-petrol-700/85 dark:text-slate-300">
-                            Présenter mes compétences, mes services et mes disponibilités.
-                          </p>
-                        </div>
-                        <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-petrol-800 group-hover:text-apricot-600 dark:text-apricot-300">
-                          <span>Commencer</span>
-                          <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 rtl:rotate-180" />
-                        </span>
-                      </div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onOpenProSpace('club')}
-                      className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-petrol-200/80 bg-petrol-50/40 text-start transition hover:border-apricot-500 hover:bg-white hover:shadow-lg dark:border-white/10 dark:bg-white/5 dark:hover:border-apricot-400 cursor-pointer"
-                    >
-                      <div className="relative h-32 sm:h-36 w-full overflow-hidden bg-petrol-900">
-                        <IllustratedCardMedia
-                          imageSrc={THEME_ASSETS.illusClubsInterior}
-                          alt="Intérieur lumineux d’un club multisports moderne"
-                          className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#062328]/70 via-[#062328]/15 to-transparent" />
-                      </div>
-                      <div className="relative flex flex-1 flex-col justify-between gap-3 p-5 pt-0">
-                        <div>
-                          <div className="-mt-6 mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-petrol-950 text-apricot-400 shadow-md ring-4 ring-white dark:ring-[#0b2f35] transition group-hover:bg-apricot-500 group-hover:text-petrol-950">
-                            <Building2 className="h-5 w-5" />
-                          </div>
-                          <h3 className="font-display text-base sm:text-lg font-extrabold text-petrol-950 dark:text-white leading-snug">
-                            Inscrire mon club
-                          </h3>
-                          <p className="mt-1 text-xs sm:text-sm leading-relaxed text-petrol-700/85 dark:text-slate-300">
-                            Créer la page de mon établissement, présenter ses disciplines et ses séances.
-                          </p>
-                        </div>
-                        <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-petrol-800 group-hover:text-apricot-600 dark:text-apricot-300">
-                          <span>Commencer</span>
-                          <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 rtl:rotate-180" />
-                        </span>
-                      </div>
-                    </button>
-                  </div>
-
-                  <p className="text-xs font-medium text-petrol-700/80 dark:text-slate-300 flex items-center gap-2">
-                    <ShieldCheck className="h-4 w-4 shrink-0 text-apricot-600 dark:text-apricot-300" />
-                    <span>Vous pourrez compléter votre profil plus tard. Votre progression sera sauvegardée.</span>
-                  </p>
-                </section>
+                <ProOnboardingCardsSection
+                  onOpenProSpace={onOpenProSpace}
+                  resumableProTrack={resumableProTrack}
+                />
               )}
 
               {isLocalEmptyPreview && (

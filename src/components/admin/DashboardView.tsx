@@ -39,6 +39,8 @@ import { THEME_ASSETS } from '../../data/themeAssets';
 import { getClubLogo } from '../../utils/seasons';
 import { EASE_SMOOTH, SafeImage } from '../shared/UiPrimitives';
 import { SeasonBanner } from '../shared/SeasonBanner';
+import { useI18n } from '../../i18n/I18nContext';
+import { LOCALE_MAP } from '../../i18n/types';
 import { ProfileHomeAds } from '../shared/AdSlotBanner';
 import {
   AllocationRingCard,
@@ -85,6 +87,8 @@ export function DashboardView({
   onOpenAdDetail?: (adId: string) => void;
   notifications?: PulseClubDatabase['notifications'];
 }) {
+  const { locale, t } = useI18n();
+  const dateLocale = LOCALE_MAP[locale].dateLocale;
   const [gaugeShowAttendance, setGaugeShowAttendance] = useState(true);
   const metrics = computeDashboardMetrics(db, selectedClubId);
   const currency = db.settings.currency;
@@ -128,10 +132,10 @@ export function DashboardView({
     const now = new Date();
     return {
       dayNumber: now.getDate(),
-      weekday: new Intl.DateTimeFormat('fr-FR', { weekday: 'short' }).format(now).replace('.', ''),
-      monthLabel: new Intl.DateTimeFormat('fr-FR', { month: 'long' }).format(now),
+      weekday: new Intl.DateTimeFormat(dateLocale, { weekday: 'short' }).format(now).replace('.', ''),
+      monthLabel: new Intl.DateTimeFormat(dateLocale, { month: 'long' }).format(now),
     };
-  }, []);
+  }, [dateLocale]);
 
   const sparklinePoints = useMemo(() => {
     const vals = (metrics.monthlyTrend || []).map((p) => Number(p.revenus || 0));
@@ -213,11 +217,11 @@ export function DashboardView({
     return [-2, -1, 0, 1, 2].map((delta) => {
       const d = new Date(base);
       d.setDate(base.getDate() + delta);
-      return new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric' })
+      return new Intl.DateTimeFormat(dateLocale, { weekday: 'short', day: 'numeric' })
         .format(d)
         .replace('.', '');
     });
-  }, []);
+  }, [dateLocale]);
 
   const disciplineIcons = [Dumbbell, Flame, Activity, Trophy];
   const disciplineRows = metrics.membersByDiscipline.slice(0, 4).map((item, idx) => {
@@ -829,9 +833,10 @@ export function DashboardView({
             <button
               type="button"
               onClick={() => onNavigate('notifications')}
+              data-no-translate="true"
               className="rounded-full bg-petrol-50 px-3 py-1 text-xs font-bold text-petrol-900 hover:bg-petrol-100 dark:bg-white/8 dark:text-apricot-300 cursor-pointer"
             >
-              Tout voir ({unreadRoleNotifications.length})
+              {t(`Tout voir (${unreadRoleNotifications.length})`)}
             </button>
           </div>
           {urgentAlerts.length === 0 ? (
@@ -885,8 +890,8 @@ export function DashboardView({
                 <Calendar className="h-3.5 w-3.5" />
                 <span>Calendrier compétitions</span>
               </div>
-              <h2 className="font-display text-base font-extrabold mt-0.5">
-                {tournaments.length} tournois programmés
+              <h2 data-no-translate="true" className="font-display text-base font-extrabold mt-0.5">
+                {t(`${tournaments.length} tournois programmés`)}
               </h2>
             </div>
           </div>

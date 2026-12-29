@@ -44,6 +44,8 @@ import {
 import { PRIMARY_ADMIN_EMAIL } from '../../utils/governance';
 import { ROLE_LABELS as CANONICAL_ROLE_LABELS } from '../../utils/roleAccess';
 import { ProfileBanner } from '../shared/ProfileBanner';
+import { useI18n } from '../../i18n/I18nContext';
+import { LOCALE_MAP } from '../../i18n/types';
 
 interface FounderAuditLogViewProps {
   localLogs: AuditLogEntry[];
@@ -58,10 +60,10 @@ const ROLE_LABELS: Record<string, string> = {
 
 const CLOUD_PAGE_SIZE = 50;
 
-function formatDateTimeFr(iso: string): string {
+function formatDateTimeLocalized(iso: string, dateLocale: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleString('fr-FR', {
+  return date.toLocaleString(dateLocale, {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -134,6 +136,8 @@ export function FounderAuditLogView({
   clubs,
   isPrimaryAdmin,
 }: FounderAuditLogViewProps) {
+  const { locale, t } = useI18n();
+  const dateLocale = LOCALE_MAP[locale].dateLocale;
   const [cloudLogs, setCloudLogs] = useState<AuditLogEntry[]>([]);
   const [catalogAuditLogs, setCatalogAuditLogs] = useState<AuditLogEntry[]>([]);
   const [cursor, setCursor] = useState<QueryDocumentSnapshot<DocumentData> | null>(null);
@@ -374,10 +378,10 @@ export function FounderAuditLogView({
             <p className="mt-1 text-2xl font-black tabular-nums text-slate-900 dark:text-white">
               {stats.uniqueActors}
             </p>
-            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+            <p data-no-translate="true" className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
               {lastSyncedAt
-                ? `Synchro ${new Date(lastSyncedAt).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`
-                : 'En attente synchro'}
+                ? t(`Synchro ${new Date(lastSyncedAt).toLocaleTimeString(dateLocale, { hour: '2-digit', minute: '2-digit' })}`)
+                : t('En attente synchro')}
             </p>
           </div>
         </div>
@@ -606,8 +610,8 @@ export function FounderAuditLogView({
                   {/* When & Expand */}
                   <div className="flex shrink-0 items-center justify-between gap-3 border-t border-slate-100 pt-2.5 dark:border-white/10 lg:flex-col lg:items-end lg:border-t-0 lg:pt-0">
                     <div className="lg:text-right">
-                      <p className="text-xs font-bold tabular-nums text-slate-800 dark:text-slate-100">
-                        {formatDateTimeFr(entry.timestamp)}
+                      <p data-no-translate="true" className="text-xs font-bold tabular-nums text-slate-800 dark:text-slate-100">
+                        {formatDateTimeLocalized(entry.timestamp, dateLocale)}
                       </p>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">
                         {formatRelativeFr(entry.timestamp)}

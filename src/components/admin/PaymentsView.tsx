@@ -14,6 +14,7 @@ import { EASE_SMOOTH, Modal, QrBadge } from '../shared/UiPrimitives';
 import { PulseClubLogo } from '../shared/PulseClubLogo';
 import { THEME_ASSETS } from '../../data/themeAssets';
 import { useMergedClubs, useMergedMembers } from '../../hooks/useSyncClubId';
+import { useI18n } from '../../i18n/I18nContext';
 
 export function PaymentsView({
   db,
@@ -26,6 +27,7 @@ export function PaymentsView({
   onRechargeCard: (cardId: string, amount: number) => void;
   onToggleCardStatus: (cardId: string) => void;
 }) {
+  const { t } = useI18n();
   const [tab, setTab] = useState<'ledger' | 'cards'>('cards');
   const [methodFilter, setMethodFilter] = useState<'all' | 'cash' | 'carte_prepayee'>('all');
   const [showNewCardModal, setShowNewCardModal] = useState(false);
@@ -158,7 +160,7 @@ export function PaymentsView({
                 : 'text-slate-600 hover:text-slate-900 dark:text-slate-400'
             }`}
           >
-            Cartes prépayées ({db.prepaidCards.length})
+            <span data-no-translate="true">{t(`Cartes prépayées (${db.prepaidCards.length})`)}</span>
           </button>
           <button
             type="button"
@@ -169,7 +171,7 @@ export function PaymentsView({
                 : 'text-slate-600 hover:text-slate-900 dark:text-slate-400'
             }`}
           >
-            Journal des paiements ({db.payments.length})
+            <span data-no-translate="true">{t(`Journal des paiements (${db.payments.length})`)}</span>
           </button>
         </div>
 

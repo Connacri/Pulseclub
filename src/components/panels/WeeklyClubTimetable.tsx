@@ -35,40 +35,33 @@ import { getCoachAvatar } from '../../utils/seasons';
 import { Modal } from '../shared/UiPrimitives';
 import { useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
 import { DatePickerField, TimeSlotField } from '../shared/FormWidgets';
+import { useI18n } from '../../i18n/I18nContext';
+import { LOCALE_MAP } from '../../i18n/types';
 
 const START_HOUR = 5;
 const END_HOUR = 24;
 const HOURS = Array.from({ length: END_HOUR - START_HOUR + 1 }, (_, i) => i + START_HOUR); // 05:00 .. 24:00
-const DAY_SHORT_FR = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
-const MONTH_SHORT_FR = [
-  'janv.',
-  'févr.',
-  'mars',
-  'avr.',
-  'mai',
-  'juin',
-  'juil.',
-  'août',
-  'sept.',
-  'oct.',
-  'nov.',
-  'déc.',
-];
-
-function formatDayHeader(iso: string) {
+function formatDayHeader(iso: string, dateLocale: string) {
   const [y, m, d] = iso.split('-').map(Number);
-  const dt = new Date(Date.UTC(y, m - 1, d));
+  const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+  const dayName = new Intl.DateTimeFormat(dateLocale, { weekday: 'short', timeZone: 'UTC' })
+    .format(dt)
+    .replace('.', '');
+  const monthShort = new Intl.DateTimeFormat(dateLocale, { month: 'short', timeZone: 'UTC' }).format(dt);
   return {
-    dayName: DAY_SHORT_FR[dt.getUTCDay()],
+    dayName: dayName.charAt(0).toUpperCase() + dayName.slice(1),
     dayNum: String(d).padStart(2, '0'),
-    monthShort: MONTH_SHORT_FR[m - 1],
+    monthShort,
   };
 }
 
-function formatWeekRangeLabel(weekDates: string[]) {
+function formatWeekRangeLabel(weekDates: string[], dateLocale: string) {
   if (weekDates.length < 7) return '';
-  const start = formatDayHeader(weekDates[0]);
-  const end = formatDayHeader(weekDates[6]);
+  const start = formatDayHeader(weekDates[0], dateLocale);
+  const end = formatDayHeader(weekDates[6], dateLocale);
+  if (dateLocale.startsWith('zh')) {
+    return `${start.monthShort}${start.dayNum}日 – ${end.monthShort}${end.dayNum}日 · ${weekDates[6].slice(0, 4)}`;
+  }
   return `${start.dayNum} ${start.monthShort} – ${end.dayNum} ${end.monthShort} ${weekDates[6].slice(0, 4)}`;
 }
 
@@ -85,17 +78,17 @@ export interface WeeklyClubTimetableProps {
   activeClub?: Club;
   conflictIds: Set<string>;
   canEdit: boolean;
-  onCreateAtSlot: (date: string, startTime: string) => void;
+  onCreateAtSlot?: (date: string, startTime: string) => void;
   onEmptySlotClick?: (date: string, startTime: string) => void;
-  onEditEvent: (ev: ScheduleEvent) => void;
-  onMoveEvent: (
+  onEditEvent?: (ev: ScheduleEvent) => void;
+  onMoveEvent?: (
     ev: ScheduleEvent,
     targetDate: string,
     targetStartTime: string,
     targetEndTime: string
   ) => { ok: boolean; error?: string };
-  onSwapEvents: (evA: ScheduleEvent, evB: ScheduleEvent) => { ok: boolean; error?: string };
-  onDeleteEvent: (eventId: string) => void;
+  onSwapEvents?: (evA: ScheduleEvent, evB: ScheduleEvent) => { ok: boolean; error?: string };
+  onDeleteEvent?: (eventId: string) => void;
 }
 
 export function WeeklyClubTimetable({
@@ -113,6 +106,8 @@ export function WeeklyClubTimetable({
   onSwapEvents,
   onDeleteEvent,
 }: WeeklyClubTimetableProps) {
+  const { locale, t } = useI18n();
+  const dateLocale = LOCALE_MAP[locale].dateLocale;
   const disciplineOptions = useDisciplineCatalog();
   const today = new Date().toISOString().slice(0, 10);
   const initialAnchor = scopedEvents[0]?.date || today;
@@ -212,6 +207,7 @@ export function WeeklyClubTimetable({
     const targetStart = `${String(targetHour).padStart(2, '0')}:00`;
     const slot = computeMovedSlot(ev.startTime, ev.endTime, targetStart);
     if (ev.date === targetDate && ev.startTime === slot.startTime) return;
+    if (!onMoveEvent) return;
     const res = onMoveEvent(ev, targetDate, slot.startTime, slot.endTime);
     if (res.ok) {
       flashBanner(
@@ -233,6 +229,7 @@ export function WeeklyClubTimetable({
     if (!canEdit || !sourceId || sourceId === targetEv.id) return;
     const sourceEv = scopedEvents.find((item) => item.id === sourceId);
     if (!sourceEv) return;
+    if (!onSwapEvents) return;
     const res = onSwapEvents(sourceEv, targetEv);
     if (res.ok) {
       flashBanner(
@@ -277,6 +274,7 @@ export function WeeklyClubTimetable({
       setActionError(moveConflicts[0].message);
       return;
     }
+    if (!onMoveEvent) return;
     const res = onMoveEvent(actionEvent, moveDate, moveStart, moveEnd);
     if (!res.ok) {
       setActionError(res.error || 'Déplacement refusé.');
@@ -291,6 +289,7 @@ export function WeeklyClubTimetable({
 
   const handleConfirmSwap = (targetEv: ScheduleEvent) => {
     if (!actionEvent) return;
+    if (!onSwapEvents) return;
     const res = onSwapEvents(actionEvent, targetEv);
     if (!res.ok) {
       setActionError(res.error || 'Permutation impossible (conflit détecté).');
@@ -308,29 +307,31 @@ export function WeeklyClubTimetable({
           <button
             type="button"
             onClick={() => setAnchorDate((d) => shiftIsoDate(d, -7))}
-            aria-label="Semaine précédente"
+            aria-label={t('Semaine précédente')}
             className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-petrol-800 hover:bg-petrol-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 cursor-pointer shrink-0"
           >
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
           </button>
           <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-petrol-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white whitespace-nowrap">
             <CalendarDays className="h-4 w-4 text-apricot-500 shrink-0" />
-            <span className="tabular-nums">{formatWeekRangeLabel(weekDates)}</span>
+            <span data-no-translate="true" className="tabular-nums">
+              {formatWeekRangeLabel(weekDates, dateLocale)}
+            </span>
           </div>
           <button
             type="button"
             onClick={() => setAnchorDate((d) => shiftIsoDate(d, 7))}
-            aria-label="Semaine suivante"
+            aria-label={t('Semaine suivante')}
             className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-petrol-800 hover:bg-petrol-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 cursor-pointer shrink-0"
           >
-            <ChevronRight className="h-4 w-4" />
+            <ChevronRight className="h-4 w-4 rtl:rotate-180" />
           </button>
           <button
             type="button"
             onClick={() => setAnchorDate(today)}
             className="hidden sm:inline-flex min-h-[40px] items-center rounded-xl border border-petrol-200 bg-petrol-50 px-3 text-xs font-bold text-petrol-800 hover:bg-petrol-100 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 cursor-pointer whitespace-nowrap"
           >
-            Aujourd’hui
+            {t('Aujourd’hui')}
           </button>
         </div>
 
@@ -404,7 +405,7 @@ export function WeeklyClubTimetable({
                 Heure
               </div>
               {weekDates.map((iso) => {
-                const { dayName, dayNum, monthShort } = formatDayHeader(iso);
+                const { dayName, dayNum, monthShort } = formatDayHeader(iso, dateLocale);
                 const isToday = iso === today;
                 const count = dayCountMap.get(iso) || 0;
                 const holiday = getHolidayForDate(holidays, iso, activeClub?.id);
@@ -418,6 +419,7 @@ export function WeeklyClubTimetable({
                     }`}
                   >
                     <p
+                      data-no-translate="true"
                       className={`text-[10px] font-bold uppercase tracking-wider ${
                         isToday ? 'text-apricot-600 dark:text-apricot-300' : 'text-slate-500 dark:text-slate-400'
                       }`}
@@ -426,6 +428,7 @@ export function WeeklyClubTimetable({
                     </p>
                     <div className="mt-0.5 flex items-center justify-center gap-1">
                       <span
+                        data-no-translate="true"
                         className={`inline-flex h-7 w-7 items-center justify-center rounded-full font-display text-sm font-extrabold tabular-nums ${
                           isToday
                             ? 'bg-petrol-800 text-white dark:bg-apricot-500 dark:text-petrol-950'
@@ -440,7 +443,7 @@ export function WeeklyClubTimetable({
                         </span>
                       )}
                     </div>
-                    <p className="text-[10px] text-slate-400 dark:text-slate-500">{monthShort}</p>
+                    <p data-no-translate="true" className="text-[10px] text-slate-400 dark:text-slate-500">{monthShort}</p>
                     {holiday && (
                       <span
                         title={`${holiday.title}${holidayStatus ? ` · ${holidayStatus.label}` : ''}`}
@@ -618,7 +621,7 @@ export function WeeklyClubTimetable({
                                       data-keep-label="true"
                                       onClick={(e) => {
                                         e.stopPropagation();
-                                        onEditEvent(ev);
+                                        onEditEvent?.(ev);
                                       }}
                                       title="Modifier le cours"
                                       aria-label={`Modifier ${ev.title}`}
@@ -631,7 +634,7 @@ export function WeeklyClubTimetable({
                                       data-keep-label="true"
                                       onClick={(e) => {
                                         e.stopPropagation();
-                                        onDeleteEvent(ev.id);
+                                        onDeleteEvent?.(ev.id);
                                       }}
                                       title="Supprimer le cours"
                                       aria-label={`Supprimer ${ev.title}`}
@@ -646,7 +649,7 @@ export function WeeklyClubTimetable({
                           })}
 
                           {/* Quick Add Trigger on Empty Slot (editable) or Service Proposal Trigger (read-only coach) */}
-                          {canEdit && cellEvents.length === 0 && (
+                          {canEdit && onCreateAtSlot && cellEvents.length === 0 && (
                             <button
                               type="button"
                               onClick={() => onCreateAtSlot(iso, hour === 24 ? '23:00' : hourLabel)}

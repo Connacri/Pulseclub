@@ -160,6 +160,14 @@ export function HorizontalPillCalendar({
     return label.charAt(0).toUpperCase() + label.slice(1);
   }, [visibleMonthIso, dateLocale]);
 
+  const monthShortLabel = useMemo(() => {
+    const d = new Date(`${visibleMonthIso}T12:00:00`);
+    const label = new Intl.DateTimeFormat(dateLocale, {
+      month: locale === 'zh' ? 'short' : 'long',
+    }).format(d);
+    return label.charAt(0).toUpperCase() + label.slice(1);
+  }, [visibleMonthIso, dateLocale, locale]);
+
   const jumpToToday = () => {
     onSelectDate(todayIso);
     setVisibleMonthIso(todayIso);
@@ -178,14 +186,20 @@ export function HorizontalPillCalendar({
         <div className="min-w-0">
           <div className="flex items-center gap-2 min-w-0">
             <CalendarDays className="h-5 w-5 shrink-0 text-petrol-800 dark:text-apricot-400" />
-            <h3 className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-petrol-950 dark:text-white truncate">
+            <h3
+              data-no-translate="true"
+              className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-petrol-950 dark:text-white truncate"
+            >
               {monthLabel}
             </h3>
           </div>
-          <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+          <p
+            data-no-translate="true"
+            className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums"
+          >
             {selectedDate === 'all'
-              ? `${Object.values(eventCountsByDate).reduce((a, b) => a + b, 0)} séance(s)`
-              : `${eventCountsByDate[selectedDate] || 0} séance(s) · ${selectedDate}`}
+              ? t(`${Object.values(eventCountsByDate).reduce((a, b) => a + b, 0)} séance(s)`)
+              : `${t(`${eventCountsByDate[selectedDate] || 0} séance(s)`)} · ${selectedDate}`}
           </p>
         </div>
 
@@ -193,7 +207,7 @@ export function HorizontalPillCalendar({
           <button
             type="button"
             onClick={() => scrollBy(-280)}
-            aria-label="Jours précédents"
+            aria-label={t('Jours précédents')}
             className="flex h-9 w-9 items-center justify-center rounded-full border border-petrol-900/10 bg-white text-petrol-900 hover:bg-petrol-50 dark:border-white/12 dark:bg-white/6 dark:text-white transition-colors cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
@@ -204,13 +218,15 @@ export function HorizontalPillCalendar({
               onClick={onOpenMonthPicker}
               className="hidden sm:inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-petrol-900/12 bg-white px-3.5 text-xs font-bold text-petrol-900 hover:bg-petrol-50 dark:border-white/12 dark:bg-white/6 dark:text-white transition-colors cursor-pointer"
             >
-              <span className="truncate max-w-[110px]">{monthLabel.split(' ')[0]}</span>
+              <span data-no-translate="true" className="truncate max-w-[110px]">
+                {monthShortLabel}
+              </span>
             </button>
           )}
           <button
             type="button"
             onClick={() => scrollBy(280)}
-            aria-label="Jours suivants"
+            aria-label={t('Jours suivants')}
             className="flex h-9 w-9 items-center justify-center rounded-full border border-petrol-900/10 bg-white text-petrol-900 hover:bg-petrol-50 dark:border-white/12 dark:bg-white/6 dark:text-white transition-colors cursor-pointer"
           >
             <ChevronRight className="h-4 w-4 rtl:rotate-180" />
@@ -245,13 +261,13 @@ export function HorizontalPillCalendar({
                   onSelectDate(iso);
                   setVisibleMonthIso(iso);
                 }}
-                title={holiday ? `${holiday.title} (jour férié)` : undefined}
+                title={holiday ? t(`${holiday.title} (jour férié)`) : undefined}
                 className="relative flex min-w-[56px] sm:min-w-[62px] shrink-0 flex-col items-center gap-2.5 cursor-pointer group"
               >
                 <span
                   className={`relative flex h-[74px] w-full flex-col items-center justify-center gap-1 rounded-full border transition-all ${
                     isSelected
-                      ? 'border-apricot-500 bg-gradient-to-b from-apricot-300 to-apricot-500 text-petrol-950 shadow-[0_10px_22px_-8px_rgba(248, 131, 36,0.65)] scale-[1.03]'
+                      ? 'border-apricot-500 bg-gradient-to-b from-apricot-300 to-apricot-500 text-petrol-950 shadow-[0_10px_22px_-8px_rgba(248,131,36,0.65)] scale-[1.03]'
                       : holiday
                       ? 'border-apricot-300 bg-apricot-50 text-petrol-950 dark:border-apricot-400/40 dark:bg-apricot-500/15 dark:text-apricot-100'
                       : isToday
@@ -259,10 +275,10 @@ export function HorizontalPillCalendar({
                       : 'border-petrol-900/6 bg-[#f6f9fa] text-petrol-900 hover:bg-petrol-50 dark:border-white/8 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10'
                   }`}
                 >
-                  <span className="font-display text-base font-extrabold tabular-nums leading-none">
+                  <span data-no-translate="true" className="font-display text-base font-extrabold tabular-nums leading-none">
                     {dayNum}
                   </span>
-                  <span className="text-[11px] font-semibold capitalize opacity-75 leading-none">
+                  <span data-no-translate="true" className="text-[11px] font-semibold capitalize opacity-75 leading-none">
                     {isToday ? t('Auj.') : locale === 'zh' || locale === 'ar' ? weekday : weekday.slice(0, 3)}
                   </span>
                   {holiday && (
@@ -317,7 +333,7 @@ export function HorizontalPillCalendar({
             onClick={jumpToToday}
             className="flex min-h-[42px] flex-1 min-w-[120px] items-center justify-center gap-2 rounded-full bg-petrol-950 px-5 text-xs sm:text-sm font-bold text-white hover:bg-petrol-800 dark:bg-apricot-500 dark:text-petrol-950 transition-colors cursor-pointer"
           >
-            Aller à aujourd’hui
+            {t('Aller à aujourd’hui')}
           </button>
         )}
 
@@ -331,7 +347,7 @@ export function HorizontalPillCalendar({
                 : 'bg-petrol-50 text-petrol-900 hover:bg-petrol-100 dark:bg-white/8 dark:text-slate-200'
             }`}
           >
-            Tout voir
+            {t('Tout voir')}
           </button>
         )}
       </div>

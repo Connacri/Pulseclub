@@ -26,6 +26,7 @@ import { DatePickerField } from '../shared/FormWidgets';
 import { MonthlyScheduleCalendar } from '../shared/MonthlyScheduleCalendar';
 import { THEME_ASSETS } from '../../data/themeAssets';
 import { useMergedClubs, useMergedCoaches } from '../../hooks/useSyncClubId';
+import { useI18n } from '../../i18n/I18nContext';
 
 interface HolidaysViewProps {
   db: PulseClubDatabase;
@@ -46,6 +47,7 @@ export function HolidaysView({
   onUpdateClubHoliday,
   onToggleCoachHoliday,
 }: HolidaysViewProps) {
+  const { t } = useI18n();
   const todayIso = new Date().toISOString().slice(0, 10);
   const defaultFocus = db.holidays?.[0]?.date || addDays(todayIso, 4);
   const [selectedDate, setSelectedDate] = useState(defaultFocus);
@@ -383,8 +385,8 @@ export function HolidaysView({
 
           {/* List of Holidays */}
           <section className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900 space-y-4">
-            <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
-              Liste des jours fériés ({sortedHolidays.length})
+            <h2 data-no-translate="true" className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
+              {t(`Liste des jours fériés (${sortedHolidays.length})`)}
             </h2>
 
             <div className="divide-y divide-slate-100 dark:divide-slate-800">

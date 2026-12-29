@@ -190,7 +190,6 @@ import { PrintableListsView } from './components/admin/PrintableListsView';
 import { PRIVACY_CLAUSES, buildDefaultEnrollments } from './data/privacyClauses';
 import { AlgerianLawsSection } from './components/shared/AlgerianLawsSection';
 import { AD_FORBIDDEN_REASON, buildDefaultAds, canRoleCreateAds } from './data/adsConfig';
-import { getClubLogo, getCoachAvatar } from './utils/seasons';
 import { recordMatchResult } from './utils/tournaments';
 import { useFirebase } from './contexts/FirebaseContext';
 import { isQuotaExceededError } from './lib/firebase';
@@ -264,6 +263,7 @@ import {
   findMatchingMembersForDiscipline,
 } from './utils/coachMarketplace';
 import { PublicVisitorShell } from './components/public/PublicVisitorShell';
+import { ProOnboardingCardsSection } from './components/shared/ProOnboardingCardsSection';
 import { LanguageSwitcher } from './components/shared/LanguageSwitcher';
 import { useI18n } from './i18n/I18nContext';
 import { LOCALES } from './i18n/types';
@@ -337,7 +337,6 @@ import {
   buildPendingApprovalsSummary,
   type PendingApprovalItem,
 } from './utils/pendingApprovals';
-import { CoCreationBanner } from './components/shared/CoCreationBanner';
 import {
   CoCreationPage,
   type CoCreationSubmission,
@@ -9227,14 +9226,21 @@ export default function App() {
                   {adminView === 'schedule' && (
                     <div className="space-y-6">
                       {mode === 'visiteur' && (
-                        <ProfileHomeAds
-                          ads={db.ads}
-                          audience="visiteur"
-                          heading="Annonces & Offres du moment"
-                          onClickAd={handleClickAd}
-                          onOpenAdDetail={openAdDetail}
-                          onOpenAdsSpace={() => setAdminView('ads')}
-                        />
+                        <>
+                          <ProOnboardingCardsSection
+                            headingId="visitor-pro-space-title"
+                            onOpenProSpace={(track) => openProOnboarding(track)}
+                            resumableProTrack={resumableProTrack}
+                          />
+                          <ProfileHomeAds
+                            ads={db.ads}
+                            audience="visiteur"
+                            heading="Annonces & Offres du moment"
+                            onClickAd={handleClickAd}
+                            onOpenAdDetail={openAdDetail}
+                            onOpenAdsSpace={() => setAdminView('ads')}
+                          />
+                        </>
                       )}
                       <ScheduleView
                         db={viewDb}

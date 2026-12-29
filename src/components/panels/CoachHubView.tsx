@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Briefcase,
-  Building2,
   CalendarClock,
   CheckCircle2,
   Download,
@@ -1059,12 +1058,7 @@ export function CoachHubView({
             activeClub={selectedTargetClub}
             conflictIds={new Set()}
             canEdit={false}
-            onCreateAtSlot={() => {}}
             onEmptySlotClick={openSlotProposal}
-            onEditEvent={() => {}}
-            onMoveEvent={() => ({ ok: false })}
-            onSwapEvents={() => ({ ok: false })}
-            onDeleteEvent={() => {}}
           />
         </div>
       )}

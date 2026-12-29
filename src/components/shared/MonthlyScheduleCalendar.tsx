@@ -41,7 +41,7 @@ export function MonthlyScheduleCalendar({
   coaches = [],
   clubId,
 }: MonthlyScheduleCalendarProps) {
-  const { locale } = useI18n();
+  const { locale, t } = useI18n();
   const dateLocale = LOCALE_MAP[locale].dateLocale;
   const weekdays = useMemo(() => buildLocalizedWeekdays(dateLocale), [dateLocale]);
   const initialDate = new Date(`${selectedDate || new Date().toISOString().slice(0, 10)}T12:00:00`);
@@ -82,31 +82,31 @@ export function MonthlyScheduleCalendar({
     <div className="rounded-3xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 space-y-5">
       {/* Header */}
       <div className="flex items-center justify-between gap-2">
-        <h3 className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
+        <h3 data-no-translate="true" className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
           {monthLabel}
         </h3>
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={prevMonth}
-            aria-label="Mois précédent"
+            aria-label={t('Mois précédent')}
             className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 cursor-pointer"
           >
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
           </button>
           <button
             type="button"
             onClick={nextMonth}
-            aria-label="Mois suivant"
+            aria-label={t('Mois suivant')}
             className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 cursor-pointer"
           >
-            <ChevronRight className="h-4 w-4" />
+            <ChevronRight className="h-4 w-4 rtl:rotate-180" />
           </button>
         </div>
       </div>
 
       {/* Weekday headers */}
-      <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-slate-400">
+      <div data-no-translate="true" className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-slate-400">
         {weekdays.map((wd) => (
           <span key={wd} className="truncate">{wd}</span>
         ))}
@@ -132,7 +132,7 @@ export function MonthlyScheduleCalendar({
               key={iso}
               type="button"
               onClick={() => onSelectDate(iso)}
-              title={dayHoliday ? `${dayHoliday.title} (jour férié)` : undefined}
+              title={dayHoliday ? t(`${dayHoliday.title} (jour férié)`) : undefined}
               className={`relative flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold tabular-nums transition-all cursor-pointer ${
                 isSelected
                   ? dayHoliday
