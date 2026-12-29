@@ -1,32 +1,94 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import { LottieLight } from 'lottie-react';
+import pulseRingsAnim from '../../assets/lottie/pulseRings.json';
+import sparkOrbitAnim from '../../assets/lottie/sparkOrbit.json';
+import energyWaveAnim from '../../assets/lottie/energyWave.json';
+import horizonMotionAnim from '../../assets/lottie/horizonMotion.json';
+import { useCachedImage } from '../../utils/imageCache';
 
-export interface BackdropMediaProps {
+export const LOTTIE_ANIMATIONS = {
+  pulseRings: pulseRingsAnim,
+  sparkOrbit: sparkOrbitAnim,
+  energyWave: energyWaveAnim,
+  horizonMotion: horizonMotionAnim,
+} as const;
+
+export type LottiePresetName = keyof typeof LOTTIE_ANIMATIONS;
+
+interface LottieMotionProps {
+  name: LottiePresetName;
+  className?: string;
+  loop?: boolean;
+  ariaHidden?: boolean;
+}
+
+/**
+ * Compact, reduced-motion-safe wrapper for PulseClub's bespoke Bodymovin Lottie accents.
+ */
+export function LottieMotion({
+  name,
+  className = 'h-7 w-7',
+  loop = true,
+  ariaHidden = true,
+}: LottieMotionProps) {
+  const prefersReducedMotion = useReducedMotion();
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center justify-center pointer-events-none select-none ${className}`}
+      aria-hidden={ariaHidden}
+    >
+      <LottieLight
+        as="span"
+        src={LOTTIE_ANIMATIONS[name]}
+        loop={prefersReducedMotion ? false : loop}
+        autoplay={!prefersReducedMotion}
+        rendererSettings={{ preserveAspectRatio: 'xMidYMid meet' }}
+        className="h-full w-full block"
+      />
+    </span>
+  );
+}
+
+interface BackdropMediaProps {
   imageSrc: string;
+  alt?: string;
   opacityClass?: string;
   overlayClass?: string;
+  objectPositionClass?: string;
   eager?: boolean;
 }
 
+/**
+ * Static illustrated backdrop with measured gradient scrim and graceful fallback surface.
+ */
 export function BackdropMedia({
   imageSrc,
-  opacityClass = 'opacity-35',
-  overlayClass = 'bg-gradient-to-t from-petrol-950/90 via-petrol-950/55 to-transparent',
+  alt = '',
+  opacityClass = 'opacity-40',
+  overlayClass = 'bg-gradient-to-r from-[#062328]/92 via-[#073E46]/76 to-[#062328]/58',
+  objectPositionClass = 'object-center',
   eager = false,
 }: BackdropMediaProps) {
-  const [failed, setFailed] = useState(false);
+  const { src: cachedSrc, isMemoryHit } = useCachedImage(imageSrc);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const failed = Boolean(cachedSrc && failedSrc === cachedSrc);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      {!failed && imageSrc && (
+    <div
+      className="pointer-events-none absolute inset-0 overflow-hidden bg-gradient-to-br from-[#062328] via-[#073E46] to-[#0D4F58]"
+      aria-hidden="true"
+    >
+      {cachedSrc && !failed && (
         <img
-          src={imageSrc}
-          alt=""
-          loading={eager ? 'eager' : 'lazy'}
-          decoding="async"
+          src={cachedSrc}
+          alt={alt}
           referrerPolicy="no-referrer"
-          onError={() => setFailed(true)}
-          className={`h-full w-full object-cover ${opacityClass}`}
+          loading={eager || isMemoryHit ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchPriority={eager ? 'high' : undefined}
+          onError={() => setFailedSrc(cachedSrc)}
+          className={`h-full w-full object-cover ${objectPositionClass} ${opacityClass}`}
         />
       )}
       <div className={`absolute inset-0 ${overlayClass}`} />
@@ -34,99 +96,48 @@ export function BackdropMedia({
   );
 }
 
-export interface IllustratedCardMediaProps {
+interface IllustratedCardMediaProps {
   imageSrc: string;
   alt: string;
   className?: string;
+  objectPositionClass?: string;
+  eager?: boolean;
 }
 
+/**
+ * Editorial illustration frame for bento cards and spotlight banners with resilient fallback.
+ */
 export function IllustratedCardMedia({
   imageSrc,
   alt,
-  className = 'h-full w-full object-cover',
+  className = 'absolute inset-0 h-full w-full object-cover',
+  objectPositionClass = 'object-center',
+  eager = false,
 }: IllustratedCardMediaProps) {
-  const [failed, setFailed] = useState(false);
+  const { src: cachedSrc, isMemoryHit } = useCachedImage(imageSrc);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const failed = Boolean(cachedSrc && failedSrc === cachedSrc);
 
-  if (failed || !imageSrc) {
+  if (!cachedSrc || failed) {
     return (
       <div
         role="img"
         aria-label={alt}
-        className={`bg-gradient-to-br from-petrol-800 to-petrol-950 ${className}`}
+        className={`${className} bg-gradient-to-br from-[#073E46] via-[#0D525C] to-[#1A6B73]`}
       />
     );
   }
 
   return (
     <img
-      src={imageSrc}
+      src={cachedSrc}
       alt={alt}
-      loading="lazy"
-      decoding="async"
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
-      className={className}
+      loading={eager || isMemoryHit ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchPriority={eager ? 'high' : undefined}
+      onError={() => setFailedSrc(cachedSrc)}
+      className={`${className} ${objectPositionClass}`}
     />
-  );
-}
-
-export interface LottieMotionProps {
-  name: 'pulseRings' | 'energyWave' | 'horizonMotion';
-  className?: string;
-}
-
-export function LottieMotion({ name, className = 'h-5 w-5' }: LottieMotionProps) {
-  if (name === 'pulseRings') {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
-        <motion.circle
-          cx="12"
-          cy="12"
-          r="5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          className="text-apricot-400"
-          animate={{ r: [4, 10], opacity: [0.95, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut' }}
-        />
-        <circle cx="12" cy="12" r="3" fill="currentColor" className="text-apricot-400" />
-      </svg>
-    );
-  }
-
-  if (name === 'energyWave') {
-    return (
-      <svg viewBox="0 0 36 20" aria-hidden="true" className={className}>
-        <motion.path
-          d="M2 10 Q 9 2, 18 10 T 34 10"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          className="text-apricot-500"
-          animate={{ pathLength: [0.4, 1, 0.4], opacity: [0.7, 1, 0.7] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-        />
-      </svg>
-    );
-  }
-
-  return (
-    <svg viewBox="0 0 48 20" aria-hidden="true" className={className}>
-      <motion.line
-        x1="2"
-        y1="10"
-        x2="46"
-        y2="10"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        className="text-apricot-300"
-        strokeDasharray="6 6"
-        animate={{ strokeDashoffset: [0, -24] }}
-        transition={{ duration: 2.6, repeat: Infinity, ease: 'linear' }}
-      />
-    </svg>
   );
 }

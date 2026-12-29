@@ -214,3 +214,82 @@ export function formatDisciplinesSummary(
   if (joined.length <= maxLength) return joined;
   return joined.slice(0, maxLength - 1).trimEnd() + '…';
 }
+
+export interface DisciplineSuggestion {
+  label: string;
+  alreadySelected: boolean;
+  isExactMatch: boolean;
+}
+
+export interface CanonicalDisciplineResolution {
+  label: string;
+  isExisting: boolean;
+}
+
+/**
+ * Merges multiple discipline lists into one deduplicated catalog, keeping first-occurrence casing/order.
+ */
+export function mergeDisciplineCatalog(
+  sources: ReadonlyArray<ReadonlyArray<string | null | undefined>>
+): string[] {
+  return mergeUniqueDisciplineLabels(...sources);
+}
+
+/**
+ * Resolves user input against the known catalog, reusing an existing canonical label when equivalent.
+ */
+export function resolveCanonicalDiscipline(
+  input: string,
+  catalog: ReadonlyArray<string>
+): CanonicalDisciplineResolution {
+  const clean = sanitizeDisciplineLabel(input);
+  const key = normalizeDisciplineKey(clean);
+  if (!key) return { label: '', isExisting: false };
+  for (const item of catalog) {
+    const itemClean = sanitizeDisciplineLabel(item);
+    if (normalizeDisciplineKey(itemClean) === key) {
+      return { label: itemClean, isExisting: true };
+    }
+  }
+  return { label: clean, isExisting: false };
+}
+
+/**
+ * Computes autocomplete suggestions from the catalog, ranking exact/prefix matches before substrings.
+ */
+export function findDisciplineSuggestions(
+  query: string,
+  catalog: ReadonlyArray<string>,
+  selected: ReadonlyArray<string> = [],
+  limit = 6
+): DisciplineSuggestion[] {
+  const qKey = normalizeDisciplineKey(query);
+  if (!qKey) return [];
+
+  const selectedKeys = new Set(
+    selected.map((item) => normalizeDisciplineKey(item)).filter(Boolean)
+  );
+  const seen = new Set<string>();
+  const matches: Array<{ score: number; suggestion: DisciplineSuggestion }> = [];
+
+  for (const raw of catalog) {
+    const label = sanitizeDisciplineLabel(raw);
+    const key = normalizeDisciplineKey(label);
+    if (!key || seen.has(key) || !key.includes(qKey)) continue;
+    seen.add(key);
+
+    const isExactMatch = key === qKey;
+    const score = isExactMatch ? 0 : key.startsWith(qKey) ? 1 : 2;
+    matches.push({
+      score,
+      suggestion: {
+        label,
+        alreadySelected: selectedKeys.has(key),
+        isExactMatch,
+      },
+    });
+  }
+
+  matches.sort((a, b) => a.score - b.score || a.suggestion.label.localeCompare(b.suggestion.label, 'fr'));
+  return matches.slice(0, limit).map((entry) => entry.suggestion);
+}
