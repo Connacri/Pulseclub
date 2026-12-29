@@ -308,11 +308,11 @@ export function WeeklyClubTimetable({
             type="button"
             onClick={() => setAnchorDate((d) => shiftIsoDate(d, -7))}
             aria-label={t('Semaine précédente')}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-petrol-800 hover:bg-petrol-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 cursor-pointer shrink-0"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-petrol-800 hover:bg-petrol-50 cursor-pointer shrink-0"
           >
             <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
           </button>
-          <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-petrol-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white whitespace-nowrap">
+          <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-petrol-900 whitespace-nowrap">
             <CalendarDays className="h-4 w-4 text-apricot-500 shrink-0" />
             <span data-no-translate="true" className="tabular-nums">
               {formatWeekRangeLabel(weekDates, dateLocale)}
@@ -322,20 +322,20 @@ export function WeeklyClubTimetable({
             type="button"
             onClick={() => setAnchorDate((d) => shiftIsoDate(d, 7))}
             aria-label={t('Semaine suivante')}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-petrol-800 hover:bg-petrol-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 cursor-pointer shrink-0"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-petrol-800 hover:bg-petrol-50 cursor-pointer shrink-0"
           >
             <ChevronRight className="h-4 w-4 rtl:rotate-180" />
           </button>
           <button
             type="button"
             onClick={() => setAnchorDate(today)}
-            className="hidden sm:inline-flex min-h-[40px] items-center rounded-xl border border-petrol-200 bg-petrol-50 px-3 text-xs font-bold text-petrol-800 hover:bg-petrol-100 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 cursor-pointer whitespace-nowrap"
+            className="hidden sm:inline-flex min-h-[40px] items-center rounded-xl border border-petrol-200 bg-petrol-50 px-3 text-xs font-bold text-petrol-800 hover:bg-petrol-100 cursor-pointer whitespace-nowrap"
           >
             {t('Aujourd’hui')}
           </button>
         </div>
 
-        <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-[11px] sm:text-xs text-slate-500">
           <span className="sm:hidden">Glissez horizontalement pour parcourir les jours (horaires figés).</span>
           <span className="hidden sm:inline">
             Glissez-déposez un cours sur une case libre pour déplacer, ou sur un autre cours pour permuter.
@@ -350,8 +350,8 @@ export function WeeklyClubTimetable({
           onClick={() => setDisciplineFilter('all')}
           className={`shrink-0 rounded-full border px-3 py-1.5 text-[11px] font-bold transition cursor-pointer whitespace-nowrap ${
             disciplineFilter === 'all'
-              ? 'bg-petrol-800 text-white border-petrol-800 dark:bg-apricot-500 dark:text-petrol-950 dark:border-apricot-500'
-              : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-700'
+              ? 'bg-petrol-800 text-white border-petrol-800'
+              : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
           }`}
         >
           Toutes ({scopedEvents.filter((e) => weekSet.has(e.date)).length})
@@ -367,7 +367,7 @@ export function WeeklyClubTimetable({
               className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold transition cursor-pointer whitespace-nowrap ${
                 active
                   ? theme.legendActiveClass
-                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-700'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
               }`}
             >
               <span
@@ -385,8 +385,8 @@ export function WeeklyClubTimetable({
           role="status"
           className={`rounded-2xl border px-4 py-2.5 text-xs font-semibold flex items-center gap-2 ${
             feedbackBanner.tone === 'ok'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-100'
-              : 'border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-100'
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+              : 'border-rose-200 bg-rose-50 text-rose-900'
           }`}
         >
           {feedbackBanner.tone === 'error' && <AlertTriangle className="h-4 w-4 shrink-0" />}
@@ -395,13 +395,13 @@ export function WeeklyClubTimetable({
       )}
 
       {/* Horizontal Weekly Timetable: Frozen vertical time axis + 2 day columns on mobile / 7 on desktop */}
-      <div className="rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-[#073e46] overflow-hidden">
+      <div className="rounded-3xl border border-slate-200 bg-white shadow-sm overflow-hidden">
         <div className="overflow-x-auto overflow-y-auto max-h-[74vh] snap-x snap-mandatory relative">
           <div className="min-w-full w-max lg:w-full">
             {/* Sticky Day Header Row */}
-            <div className="sticky top-0 z-20 grid grid-cols-[56px_repeat(7,calc((100vw-88px)/2))] sm:grid-cols-[64px_repeat(7,180px)] lg:grid-cols-[64px_repeat(7,minmax(0,1fr))] border-b border-slate-200 dark:border-slate-700/80 bg-slate-50/95 dark:bg-[#072C32]/95 backdrop-blur-md">
+            <div className="sticky top-0 z-20 grid grid-cols-[56px_repeat(7,calc((100vw-88px)/2))] sm:grid-cols-[64px_repeat(7,180px)] lg:grid-cols-[64px_repeat(7,minmax(0,1fr))] border-b border-slate-200 bg-slate-50/95 backdrop-blur-md">
               {/* Frozen corner cell */}
-              <div className="sticky left-0 z-30 flex items-center justify-center border-e border-slate-200 dark:border-slate-700/80 bg-slate-50/95 dark:bg-[#072C32]/95 px-1 py-3 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <div className="sticky left-0 z-30 flex items-center justify-center border-e border-slate-200 bg-slate-50/95 px-1 py-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 Heure
               </div>
               {weekDates.map((iso) => {
@@ -414,14 +414,14 @@ export function WeeklyClubTimetable({
                 return (
                   <div
                     key={iso}
-                    className={`snap-start border-e last:border-e-0 border-slate-200/80 dark:border-slate-700/60 px-2 py-2.5 text-center transition-colors ${
-                      isToday ? 'bg-apricot-50/80 dark:bg-apricot-500/12' : ''
+                    className={`snap-start border-e last:border-e-0 border-slate-200/80 px-2 py-2.5 text-center transition-colors ${
+                      isToday ? 'bg-apricot-50/80' : ''
                     }`}
                   >
                     <p
                       data-no-translate="true"
                       className={`text-[10px] font-bold uppercase tracking-wider ${
-                        isToday ? 'text-apricot-600 dark:text-apricot-300' : 'text-slate-500 dark:text-slate-400'
+                        isToday ? 'text-apricot-600' : 'text-slate-500'
                       }`}
                     >
                       {dayName}
@@ -431,26 +431,26 @@ export function WeeklyClubTimetable({
                         data-no-translate="true"
                         className={`inline-flex h-7 w-7 items-center justify-center rounded-full font-display text-sm font-extrabold tabular-nums ${
                           isToday
-                            ? 'bg-petrol-800 text-white dark:bg-apricot-500 dark:text-petrol-950'
-                            : 'text-slate-900 dark:text-slate-100'
+                            ? 'bg-petrol-800 text-white'
+                            : 'text-slate-900'
                         }`}
                       >
                         {dayNum}
                       </span>
                       {count > 0 && (
-                        <span className="rounded-full bg-petrol-100 dark:bg-white/10 px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums text-petrol-800 dark:text-slate-200">
+                        <span className="rounded-full bg-petrol-100 px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums text-petrol-800">
                           {count}
                         </span>
                       )}
                     </div>
-                    <p data-no-translate="true" className="text-[10px] text-slate-400 dark:text-slate-500">{monthShort}</p>
+                    <p data-no-translate="true" className="text-[10px] text-slate-400">{monthShort}</p>
                     {holiday && (
                       <span
                         title={`${holiday.title}${holidayStatus ? ` · ${holidayStatus.label}` : ''}`}
                         className={`mt-1 inline-flex max-w-full items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-bold truncate ${
                           holidayStatus && !holidayStatus.open
-                            ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-200'
-                            : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-200'
+                            ? 'bg-rose-100 text-rose-700'
+                            : 'bg-amber-100 text-amber-800'
                         }`}
                       >
                         <Flag className="h-2.5 w-2.5 shrink-0" />
@@ -463,7 +463,7 @@ export function WeeklyClubTimetable({
             </div>
 
             {/* Hourly Rows */}
-            <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+            <div className="divide-y divide-slate-100">
               {HOURS.map((hour) => {
                 const hourLabel = `${String(hour).padStart(2, '0')}:00`;
                 return (
@@ -472,8 +472,8 @@ export function WeeklyClubTimetable({
                     className="grid grid-cols-[56px_repeat(7,calc((100vw-88px)/2))] sm:grid-cols-[64px_repeat(7,180px)] lg:grid-cols-[64px_repeat(7,minmax(0,1fr))] min-h-[84px]"
                   >
                     {/* Frozen Vertical Time Cell */}
-                    <div className="sticky left-0 z-10 flex flex-col items-center justify-start pt-2 border-e border-slate-200 dark:border-slate-700/80 bg-white/95 dark:bg-[#073e46]/95 backdrop-blur-md">
-                      <span className="font-mono text-[11px] font-bold tabular-nums text-petrol-700 dark:text-slate-300">
+                    <div className="sticky left-0 z-10 flex flex-col items-center justify-start pt-2 border-e border-slate-200 bg-white/95 backdrop-blur-md">
+                      <span className="font-mono text-[11px] font-bold tabular-nums text-petrol-700">
                         {hourLabel}
                       </span>
                     </div>
@@ -496,11 +496,11 @@ export function WeeklyClubTimetable({
                             if (dropCellKey === key) setDropCellKey(null);
                           }}
                           onDrop={(e) => handleCellDrop(e, iso, hour)}
-                          className={`snap-start relative border-e last:border-e-0 border-slate-100 dark:border-slate-800/70 p-1.5 space-y-1.5 transition-colors min-w-0 ${
+                          className={`snap-start relative border-e last:border-e-0 border-slate-100 p-1.5 space-y-1.5 transition-colors min-w-0 ${
                             isDropTarget
-                              ? 'bg-apricot-100/80 ring-2 ring-inset ring-apricot-500 dark:bg-apricot-500/20'
+                              ? 'bg-apricot-100/80 ring-2 ring-inset ring-apricot-500'
                               : isToday
-                              ? 'bg-apricot-50/25 dark:bg-apricot-500/5'
+                              ? 'bg-apricot-50/25'
                               : ''
                           }`}
                         >
@@ -568,11 +568,11 @@ export function WeeklyClubTimetable({
                                   {ev.title}
                                 </p>
 
-                                <p className="mt-0.5 font-mono text-[10px] font-semibold tabular-nums text-slate-600 dark:text-slate-300">
+                                <p className="mt-0.5 font-mono text-[10px] font-semibold tabular-nums text-slate-600">
                                   {ev.startTime}–{ev.endTime}
                                 </p>
 
-                                <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                                <p className="text-[10px] text-slate-500 truncate">
                                   {ev.room}
                                 </p>
 
@@ -583,26 +583,26 @@ export function WeeklyClubTimetable({
                                       referrerPolicy="no-referrer"
                                       src={avatarSrc}
                                       alt={ev.coach}
-                                      className="h-7 w-7 rounded-full object-cover ring-2 ring-white dark:ring-slate-900 shrink-0 bg-white"
+                                      className="h-7 w-7 rounded-full object-cover ring-2 ring-white shrink-0 bg-white"
                                     />
-                                    <span className="text-[10px] font-semibold text-slate-700 dark:text-slate-200 truncate">
+                                    <span className="text-[10px] font-semibold text-slate-700 truncate">
                                       {ev.coach.split(' ')[0]}
                                     </span>
                                   </div>
-                                  <span className="font-mono text-[9px] font-bold tabular-nums text-slate-600 dark:text-slate-300 shrink-0">
+                                  <span className="font-mono text-[9px] font-bold tabular-nums text-slate-600 shrink-0">
                                     {ev.registeredMemberIds.length}/{ev.capacity}
                                   </span>
                                 </div>
 
                                 {isConflict && (
-                                  <div className="mt-1 flex items-center gap-1 text-[9px] font-bold text-rose-700 dark:text-rose-300">
+                                  <div className="mt-1 flex items-center gap-1 text-[9px] font-bold text-rose-700">
                                     <AlertTriangle className="h-3 w-3 shrink-0" />
                                     <span>Conflit</span>
                                   </div>
                                 )}
 
                                 {canEdit && (
-                                  <div className="mt-1.5 flex items-center justify-end gap-1 pt-1 border-t border-black/5 dark:border-white/10">
+                                  <div className="mt-1.5 flex items-center justify-end gap-1 pt-1 border-t border-black/5">
                                     <button
                                       type="button"
                                       data-keep-label="true"
@@ -612,7 +612,7 @@ export function WeeklyClubTimetable({
                                       }}
                                       title="Déplacer ou permuter"
                                       aria-label={`Déplacer ou permuter ${ev.title}`}
-                                      className="flex h-7 w-7 min-h-[28px] items-center justify-center rounded-lg bg-white/85 text-petrol-800 hover:bg-white border border-black/10 dark:bg-slate-900/75 dark:text-slate-200 dark:border-white/10 cursor-pointer"
+                                      className="flex h-7 w-7 min-h-[28px] items-center justify-center rounded-lg bg-white/85 text-petrol-800 hover:bg-white border border-black/10 cursor-pointer"
                                     >
                                       <ArrowLeftRight className="h-3.5 w-3.5" />
                                     </button>
@@ -625,7 +625,7 @@ export function WeeklyClubTimetable({
                                       }}
                                       title="Modifier le cours"
                                       aria-label={`Modifier ${ev.title}`}
-                                      className="flex h-7 w-7 min-h-[28px] items-center justify-center rounded-lg bg-white/85 text-petrol-800 hover:bg-white border border-black/10 dark:bg-slate-900/75 dark:text-slate-200 dark:border-white/10 cursor-pointer"
+                                      className="flex h-7 w-7 min-h-[28px] items-center justify-center rounded-lg bg-white/85 text-petrol-800 hover:bg-white border border-black/10 cursor-pointer"
                                     >
                                       <Pencil className="h-3.5 w-3.5" />
                                     </button>
@@ -638,7 +638,7 @@ export function WeeklyClubTimetable({
                                       }}
                                       title="Supprimer le cours"
                                       aria-label={`Supprimer ${ev.title}`}
-                                      className="flex h-7 w-7 min-h-[28px] items-center justify-center rounded-lg bg-white/85 text-rose-600 hover:bg-rose-50 border border-black/10 dark:bg-slate-900/75 dark:text-rose-300 dark:border-white/10 cursor-pointer"
+                                      className="flex h-7 w-7 min-h-[28px] items-center justify-center rounded-lg bg-white/85 text-rose-600 hover:bg-rose-50 border border-black/10 cursor-pointer"
                                     >
                                       <Trash2 className="h-3.5 w-3.5" />
                                     </button>
@@ -654,9 +654,9 @@ export function WeeklyClubTimetable({
                               type="button"
                               onClick={() => onCreateAtSlot(iso, hour === 24 ? '23:00' : hourLabel)}
                               aria-label={`Ajouter un cours le ${formatDateShort(iso)} à ${hourLabel}`}
-                              className="group flex h-full min-h-[68px] w-full items-center justify-center rounded-xl border border-dashed border-transparent hover:border-petrol-300 hover:bg-petrol-50/50 dark:hover:border-white/20 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                              className="group flex h-full min-h-[68px] w-full items-center justify-center rounded-xl border border-dashed border-transparent hover:border-petrol-300 hover:bg-petrol-50/50 transition-colors cursor-pointer"
                             >
-                              <Plus className="h-4 w-4 text-slate-300 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 dark:text-slate-600 transition-opacity" />
+                              <Plus className="h-4 w-4 text-slate-300 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity" />
                             </button>
                           )}
                           {!canEdit && onEmptySlotClick && cellEvents.length === 0 && (
@@ -664,10 +664,10 @@ export function WeeklyClubTimetable({
                               type="button"
                               onClick={() => onEmptySlotClick(iso, hour === 24 ? '23:00' : hourLabel)}
                               aria-label={`Proposer mes services le ${formatDateShort(iso)} à ${hourLabel}`}
-                              className="group flex h-full min-h-[68px] w-full flex-col items-center justify-center gap-0.5 rounded-xl border border-dashed border-emerald-200/80 bg-emerald-50/25 hover:border-emerald-500 hover:bg-emerald-50 dark:border-emerald-800/60 dark:bg-emerald-950/15 dark:hover:bg-emerald-950/40 transition-colors cursor-pointer px-1"
+                              className="group flex h-full min-h-[68px] w-full flex-col items-center justify-center gap-0.5 rounded-xl border border-dashed border-emerald-200/80 bg-emerald-50/25 hover:border-emerald-500 hover:bg-emerald-50 transition-colors cursor-pointer px-1"
                             >
-                              <Plus className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                              <span className="text-[9px] font-bold text-emerald-700 dark:text-emerald-300">
+                              <Plus className="h-3.5 w-3.5 text-emerald-600" />
+                              <span className="text-[9px] font-bold text-emerald-700">
                                 Libre
                               </span>
                             </button>
@@ -697,7 +697,7 @@ export function WeeklyClubTimetable({
       >
         {actionEvent && (
           <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
+            <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1">
               <button
                 type="button"
                 onClick={() => {
@@ -706,8 +706,8 @@ export function WeeklyClubTimetable({
                 }}
                 className={`rounded-lg py-2 text-xs font-bold transition cursor-pointer ${
                   actionTab === 'swap'
-                    ? 'bg-white text-petrol-900 shadow-sm dark:bg-petrol-800 dark:text-white'
-                    : 'text-slate-600 dark:text-slate-300'
+                    ? 'bg-white text-petrol-900 shadow-sm'
+                    : 'text-slate-600'
                 }`}
               >
                 Permuter avec un cours
@@ -720,8 +720,8 @@ export function WeeklyClubTimetable({
                 }}
                 className={`rounded-lg py-2 text-xs font-bold transition cursor-pointer ${
                   actionTab === 'move'
-                    ? 'bg-white text-petrol-900 shadow-sm dark:bg-petrol-800 dark:text-white'
-                    : 'text-slate-600 dark:text-slate-300'
+                    ? 'bg-white text-petrol-900 shadow-sm'
+                    : 'text-slate-600'
                 }`}
               >
                 Déplacer l’horaire
@@ -729,7 +729,7 @@ export function WeeklyClubTimetable({
             </div>
 
             {actionError && (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-800 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200 flex items-start gap-2">
+              <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-800 flex items-start gap-2">
                 <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{actionError}</span>
               </div>
@@ -751,25 +751,25 @@ export function WeeklyClubTimetable({
                         type="button"
                         onClick={() => handleConfirmSwap(cand)}
                         style={theme.borderLeftStyle}
-                        className="w-full flex items-center justify-between gap-3 rounded-2xl border border-l-4 border-slate-200 bg-white px-3.5 py-2.5 text-left hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 cursor-pointer transition"
+                        className="w-full flex items-center justify-between gap-3 rounded-2xl border border-l-4 border-slate-200 bg-white px-3.5 py-2.5 text-left hover:bg-slate-50 cursor-pointer transition"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <img
                             referrerPolicy="no-referrer"
                             src={getCoachAvatar(cCoach)}
                             alt={cand.coach}
-                            className="h-8 w-8 rounded-full object-cover ring-2 ring-slate-100 dark:ring-slate-800 shrink-0"
+                            className="h-8 w-8 rounded-full object-cover ring-2 ring-slate-100 shrink-0"
                           />
                           <div className="min-w-0">
-                            <p className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                            <p className="text-xs font-extrabold text-slate-900 truncate">
                               {cand.title}
                             </p>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                            <p className="text-[11px] text-slate-500 truncate">
                               {formatDateShort(cand.date)} · {cand.startTime}–{cand.endTime} · {cand.discipline}
                             </p>
                           </div>
                         </div>
-                        <ArrowLeftRight className="h-4 w-4 text-petrol-700 dark:text-apricot-400 shrink-0" />
+                        <ArrowLeftRight className="h-4 w-4 text-petrol-700 shrink-0" />
                       </button>
                     );
                   })
@@ -799,7 +799,7 @@ export function WeeklyClubTimetable({
                   />
                 </div>
                 {moveConflicts.length > 0 && (
-                  <p className="text-xs font-semibold text-rose-600 dark:text-rose-400">
+                  <p className="text-xs font-semibold text-rose-600">
                     {moveConflicts[0].message}
                   </p>
                 )}
@@ -807,7 +807,7 @@ export function WeeklyClubTimetable({
                   <button
                     type="button"
                     onClick={() => setActionEvent(null)}
-                    className="min-h-[42px] rounded-xl border border-slate-300 px-4 text-xs font-bold text-slate-700 dark:border-slate-700 dark:text-slate-200 cursor-pointer"
+                    className="min-h-[42px] rounded-xl border border-slate-300 px-4 text-xs font-bold text-slate-700 cursor-pointer"
                   >
                     Annuler
                   </button>

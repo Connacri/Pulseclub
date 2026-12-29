@@ -1304,8 +1304,8 @@ export function InnovationHubView({
               onClick={() => setTab(th.tabs[0].id)}
               className={`flex min-h-[48px] items-center justify-between gap-2 rounded-2xl border px-4 py-2.5 text-start text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                 active
-                  ? 'border-[#073E46] bg-[#073E46] text-white shadow-sm dark:border-[#F88324] dark:bg-[#F88324]/20'
-                  : 'border-slate-200 bg-white text-[#073E46] hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10'
+                  ? 'border-[#073E46] bg-[#073E46] text-white shadow-sm'
+                  : 'border-slate-200 bg-white text-[#073E46] hover:bg-slate-50'
               }`}
             >
               <span className="flex items-center gap-2 min-w-0">
@@ -1333,13 +1333,13 @@ export function InnovationHubView({
               onClick={() => setTab(t.id)}
               className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                 active
-                  ? 'bg-[#073E46] text-white shadow-sm dark:bg-[#F88324] dark:text-[#0D0F11]'
+                  ? 'bg-[#073E46] text-white shadow-sm'
                   : t.highlight
-                  ? 'border border-[#F88324]/60 bg-[#F88324]/15 text-[#073E46] hover:bg-[#F88324]/25 dark:text-[#F88324]'
-                  : 'border border-slate-200 bg-white text-[#073E46] hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-200'
+                  ? 'border border-[#F88324]/60 bg-[#F88324]/15 text-[#073E46] hover:bg-[#F88324]/25'
+                  : 'border border-slate-200 bg-white text-[#073E46] hover:bg-slate-50'
               }`}
             >
-              <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#F88324] dark:text-[#0D0F11]' : ''}`} />
+              <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#F88324]' : ''}`} />
               <span>{t.label}</span>
             </button>
           );

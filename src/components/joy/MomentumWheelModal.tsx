@@ -71,27 +71,27 @@ export function MomentumWheelModal({
       onClick={onClose}
     >
       <div
-        className="relative my-auto w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-3xl bg-white p-6 text-petrol-950 shadow-2xl dark:bg-[#073E46] dark:text-white"
+        className="relative my-auto w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-3xl bg-white p-6 text-petrol-950 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Fermer la Roue d’Élan"
-          className="absolute end-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-petrol-800 hover:bg-slate-200 dark:bg-white/10 dark:text-white cursor-pointer"
+          className="absolute end-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-petrol-800 hover:bg-slate-200 cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
 
         <div className="text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-apricot-100 px-3 py-1 text-[11px] font-bold text-apricot-800 dark:bg-apricot-500/20 dark:text-apricot-300">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-apricot-100 px-3 py-1 text-[11px] font-bold text-apricot-800">
             <Sparkles className="h-3.5 w-3.5" />
             100 % positif · Zéro perdant
           </span>
           <h2 id="momentum-wheel-title" className="mt-2 font-display text-2xl font-extrabold">
             Roue d’Élan du Bon Moment
           </h2>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-xs text-slate-600">
             Une surprise bienveillante par jour pour célébrer ta présence (dopamine éthique).
           </p>
         </div>
@@ -100,10 +100,10 @@ export function MomentumWheelModal({
         <div className="relative mx-auto mt-6 h-56 w-56">
           <div
             aria-hidden="true"
-            className="absolute left-1/2 -top-2 z-20 -translate-x-1/2 border-x-[10px] border-t-[18px] border-x-transparent border-t-[#073E46] dark:border-t-[#F88324]"
+            className="absolute left-1/2 -top-2 z-20 -translate-x-1/2 border-x-[10px] border-t-[18px] border-x-transparent border-t-[#073E46]"
           />
           <div
-            className="relative h-full w-full rounded-full border-4 border-white shadow-xl transition-transform duration-[2300ms] ease-out dark:border-white/20"
+            className="relative h-full w-full rounded-full border-4 border-white shadow-xl transition-transform duration-[2300ms] ease-out"
             style={{
               background: `conic-gradient(${conicGradient})`,
               transform: `rotate(${rotation}deg)`,
@@ -132,14 +132,14 @@ export function MomentumWheelModal({
         {/* Result or CTA */}
         <div className="mt-6">
           {displayedPrize ? (
-            <div className="rounded-2xl border border-apricot-200 bg-apricot-50 p-4 text-center dark:border-apricot-400/30 dark:bg-apricot-500/10">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-apricot-700 dark:text-apricot-300">
+            <div className="rounded-2xl border border-apricot-200 bg-apricot-50 p-4 text-center">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-apricot-700">
                 {displayedPrize.hormone} · Cadeau du jour
               </p>
-              <h3 className="mt-1 font-display text-lg font-extrabold text-petrol-950 dark:text-white">
+              <h3 className="mt-1 font-display text-lg font-extrabold text-petrol-950">
                 {displayedPrize.label}
               </h3>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-xs text-slate-600">
                 {displayedPrize.detail}
               </p>
               {displayedPrize.shareableCode && (

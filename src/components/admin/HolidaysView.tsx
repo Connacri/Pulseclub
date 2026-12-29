@@ -147,41 +147,41 @@ export function HolidaysView({
 
       {/* Quick overview metrics */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-3xl border border-amber-200/80 bg-amber-50/70 p-5 dark:border-amber-700/50 dark:bg-amber-950/30">
-          <p className="text-xs font-semibold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+        <div className="rounded-3xl border border-amber-200/80 bg-amber-50/70 p-5">
+          <p className="text-xs font-semibold text-amber-800 flex items-center gap-1.5">
             <Flag className="h-3.5 w-3.5" />
             Jours fériés enregistrés
           </p>
-          <p className="mt-1.5 font-display text-3xl font-bold tabular-nums text-amber-950 dark:text-amber-100">
+          <p className="mt-1.5 font-display text-3xl font-bold tabular-nums text-amber-950">
             {holidays.length}
           </p>
-          <p className="text-xs text-amber-800/80 dark:text-amber-300/80 mt-0.5">
+          <p className="text-xs text-amber-800/80 mt-0.5">
             {holidays.filter((h) => h.scope === 'national').length} officiels Algérie · {holidays.filter((h) => h.scope === 'club').length} ajoutés
           </p>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+        <div className="rounded-3xl border border-slate-200 bg-white p-5">
+          <p className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
             <Building2 className="h-3.5 w-3.5 text-apricot-600" />
             Clubs ouverts les fériés
           </p>
-          <p className="mt-1.5 font-display text-3xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
+          <p className="mt-1.5 font-display text-3xl font-bold tabular-nums text-slate-900">
             {openClubsCount} / {db.clubs.length}
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-500 mt-0.5">
             Horaires aménagés par établissement
           </p>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+        <div className="rounded-3xl border border-slate-200 bg-white p-5">
+          <p className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
             <Users className="h-3.5 w-3.5 text-apricot-600" />
             Coachs disponibles fériés
           </p>
-          <p className="mt-1.5 font-display text-3xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
+          <p className="mt-1.5 font-display text-3xl font-bold tabular-nums text-slate-900">
             {workingCoachesCount} / {coaches.length}
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-500 mt-0.5">
             Visible lors de la planification
           </p>
         </div>
@@ -205,20 +205,20 @@ export function HolidaysView({
           <div
             className={`rounded-3xl border p-5 ${
               selectedHoliday
-                ? 'border-amber-300 bg-amber-50/80 dark:border-amber-600/60 dark:bg-amber-950/35'
-                : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'
+                ? 'border-amber-300 bg-amber-50/80'
+                : 'border-slate-200 bg-white'
             }`}
           >
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-semibold text-slate-500">
               Date sélectionnée · {formatDateShort(selectedDate)}
             </p>
             {selectedHoliday ? (
               <>
-                <h3 className="mt-1 font-display text-lg font-bold text-amber-950 dark:text-amber-100 flex items-center gap-2">
+                <h3 className="mt-1 font-display text-lg font-bold text-amber-950 flex items-center gap-2">
                   <Flag className="h-4.5 w-4.5 text-amber-600 shrink-0" />
                   {selectedHoliday.title}
                 </h3>
-                <p className="mt-1 text-xs text-amber-800 dark:text-amber-200">
+                <p className="mt-1 text-xs text-amber-800">
                   {selectedHoliday.scope === 'national'
                     ? 'Jour férié national (Algérie)'
                     : selectedHoliday.clubId
@@ -228,7 +228,7 @@ export function HolidaysView({
                 </p>
               </>
             ) : (
-              <p className="mt-1 text-sm font-medium text-slate-700 dark:text-slate-200">
+              <p className="mt-1 text-sm font-medium text-slate-700">
                 Journée ordinaire — tous les clubs et coachs fonctionnent selon leurs horaires habituels.
               </p>
             )}
@@ -238,17 +238,17 @@ export function HolidaysView({
         {/* Right: Club & Coach Holiday Toggle Tables + Holiday List */}
         <div className="xl:col-span-7 space-y-6">
           {/* Clubs Holiday Availability */}
-          <section className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900 space-y-4">
+          <section className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4">
             <div>
-              <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
+              <h2 className="font-display text-base sm:text-lg font-bold text-slate-900">
                 Ouverture des clubs les jours fériés d’Algérie
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-500 mt-0.5">
                 Définissez si chaque salle reste ouverte avec horaires réduits ou fermée.
               </p>
             </div>
 
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-slate-100">
               {db.clubs.map((club) => {
                 const status = getClubHolidayStatus(
                   club,
@@ -262,10 +262,10 @@ export function HolidaysView({
                     className="py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="min-w-0">
-                      <p className="font-semibold text-sm text-slate-900 dark:text-slate-100">
+                      <p className="font-semibold text-sm text-slate-900">
                         {club.name}
                       </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5">
+                      <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1.5">
                         {works ? (
                           <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                         ) : (
@@ -298,7 +298,7 @@ export function HolidaysView({
                           className={`min-h-[40px] rounded-full px-4 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                             works
                               ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                              : 'bg-amber-100 text-amber-900 hover:bg-amber-200 dark:bg-amber-950/60 dark:text-amber-200'
+                              : 'bg-amber-100 text-amber-900 hover:bg-amber-200'
                           }`}
                         >
                           {works ? 'Ouvert fériés' : 'Fermé fériés'}
@@ -306,7 +306,7 @@ export function HolidaysView({
                       ) : (
                         <span
                           className={`text-xs font-semibold ${
-                            works ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'
+                            works ? 'text-emerald-700' : 'text-amber-700'
                           }`}
                         >
                           {works ? 'Ouvert fériés' : 'Fermé fériés'}
@@ -320,17 +320,17 @@ export function HolidaysView({
           </section>
 
           {/* Coaches Holiday Availability */}
-          <section className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900 space-y-4">
+          <section className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4">
             <div>
-              <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
+              <h2 className="font-display text-base sm:text-lg font-bold text-slate-900">
                 Coachs qui travaillent les jours fériés
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-500 mt-0.5">
                 Utilisé pour prévenir automatiquement les conflits d’horaires les jours fériés.
               </p>
             </div>
 
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-slate-100">
               {coaches.map((coach) => {
                 const clubIds = getCoachClubIds(coach);
                 const club = clubMap[clubIds[0] || coach.primaryClubId];
@@ -346,10 +346,10 @@ export function HolidaysView({
                     className="py-3.5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="min-w-0">
-                      <p className="font-semibold text-sm text-slate-900 dark:text-slate-100">
+                      <p className="font-semibold text-sm text-slate-900">
                         {coach.name}
                       </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      <p className="text-xs text-slate-500 mt-0.5">
                         {clubNames || 'Indépendant'} · {coach.specialties.join(', ')} · {state.label}
                       </p>
                     </div>
@@ -360,8 +360,8 @@ export function HolidaysView({
                         onClick={() => onToggleCoachHoliday(coach.id, !coach.worksOnHolidays)}
                         className={`self-start sm:self-center min-h-[40px] rounded-full px-4 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                           coach.worksOnHolidays
-                            ? 'bg-slate-900 text-white hover:bg-petrol-800 dark:bg-petrol-600'
-                            : 'border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-200'
+                            ? 'bg-slate-900 text-white hover:bg-petrol-800'
+                            : 'border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100'
                         }`}
                       >
                         {coach.worksOnHolidays ? 'Travaille fériés' : 'Repos fériés'}
@@ -370,8 +370,8 @@ export function HolidaysView({
                       <span
                         className={`text-xs font-semibold ${
                           coach.worksOnHolidays
-                            ? 'text-petrol-800 dark:text-apricot-400'
-                            : 'text-amber-700 dark:text-amber-400'
+                            ? 'text-petrol-800'
+                            : 'text-amber-700'
                         }`}
                       >
                         {coach.worksOnHolidays ? 'Travaille fériés' : 'Repos fériés'}
@@ -384,12 +384,12 @@ export function HolidaysView({
           </section>
 
           {/* List of Holidays */}
-          <section className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900 space-y-4">
-            <h2 data-no-translate="true" className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
+          <section className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4">
+            <h2 data-no-translate="true" className="font-display text-base sm:text-lg font-bold text-slate-900">
               {t(`Liste des jours fériés (${sortedHolidays.length})`)}
             </h2>
 
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-slate-100">
               {sortedHolidays.map((h) => (
                 <motion.div
                   key={h.id}
@@ -404,14 +404,14 @@ export function HolidaysView({
                     onClick={() => setSelectedDate(h.date)}
                     className="text-left min-w-0 flex-1 cursor-pointer group"
                   >
-                    <p className="font-mono text-xs font-semibold text-amber-700 dark:text-amber-400">
+                    <p className="font-mono text-xs font-semibold text-amber-700">
                       {formatDateShort(h.date)} · {h.scope === 'national' ? 'Algérie (officiel)' : h.clubId ? clubMap[h.clubId]?.name.replace('PulseClub ', '') || 'Club' : 'Tous les clubs'}
                     </p>
-                    <p className="font-semibold text-sm text-slate-900 dark:text-slate-100 group-hover:text-petrol-800 dark:group-hover:text-apricot-400 mt-0.5">
+                    <p className="font-semibold text-sm text-slate-900 group-hover:text-petrol-800 mt-0.5">
                       {h.title}
                     </p>
                     {h.notes && (
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      <p className="text-xs text-slate-500 mt-0.5">
                         {h.notes}
                       </p>
                     )}
@@ -424,7 +424,7 @@ export function HolidaysView({
                       type="button"
                       onClick={() => onDeleteHoliday(h.id)}
                       aria-label={`Supprimer ${h.title}`}
-                      className="flex h-10 w-10 items-center justify-center rounded-full text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40 shrink-0 cursor-pointer"
+                      className="flex h-10 w-10 items-center justify-center rounded-full text-slate-400 hover:bg-red-50 hover:text-red-600 shrink-0 cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -506,7 +506,7 @@ export function HolidaysView({
             <button
               type="button"
               onClick={() => setShowAddModal(false)}
-              className="min-h-[46px] rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-300 cursor-pointer"
+              className="min-h-[46px] rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 cursor-pointer"
             >
               Annuler
             </button>

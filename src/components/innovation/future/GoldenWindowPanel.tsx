@@ -35,16 +35,16 @@ export function GoldenWindowPanel({ profile, clubs, onChangeProfile }: GoldenWin
 
   return (
     <div className="grid gap-5 lg:grid-cols-5">
-      <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-4">
+      <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
         <div>
           <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F88324]">
             <Sun className="h-3.5 w-3.5" />
             Première mondiale · v4
           </p>
-          <h3 className="font-display text-lg font-extrabold text-[#073E46] dark:text-white">
+          <h3 className="font-display text-lg font-extrabold text-[#073E46]">
             Fenêtre d’Or Circadienne
           </h3>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-xs text-slate-600">
             Croisez votre horloge biologique et l’affluence réelle du club pour trouver votre créneau idéal de performance.
           </p>
         </div>
@@ -61,7 +61,7 @@ export function GoldenWindowPanel({ profile, clubs, onChangeProfile }: GoldenWin
                 className={`rounded-2xl border p-2.5 text-center transition cursor-pointer ${
                   active
                     ? 'border-[#073E46] bg-[#073E46] text-white'
-                    : 'border-slate-200 bg-slate-50 text-[#073E46] dark:border-white/10 dark:bg-white/5 dark:text-slate-100'
+                    : 'border-slate-200 bg-slate-50 text-[#073E46]'
                 }`}
               >
                 <Icon className={`mx-auto h-4 w-4 mb-1 ${active ? 'text-[#F88324]' : ''}`} />
@@ -73,7 +73,7 @@ export function GoldenWindowPanel({ profile, clubs, onChangeProfile }: GoldenWin
 
         <div className="space-y-3">
           <label className="block space-y-1">
-            <div className="flex justify-between text-xs font-bold text-slate-600 dark:text-slate-300">
+            <div className="flex justify-between text-xs font-bold text-slate-600">
               <span>Heure de réveil</span>
               <span className="tabular-nums">{profile.wakeHour}h00</span>
             </div>
@@ -88,7 +88,7 @@ export function GoldenWindowPanel({ profile, clubs, onChangeProfile }: GoldenWin
           </label>
 
           <label className="block space-y-1">
-            <div className="flex justify-between text-xs font-bold text-slate-600 dark:text-slate-300">
+            <div className="flex justify-between text-xs font-bold text-slate-600">
               <span>Heure de coucher</span>
               <span className="tabular-nums">{profile.sleepHour}h00</span>
             </div>
@@ -103,7 +103,7 @@ export function GoldenWindowPanel({ profile, clubs, onChangeProfile }: GoldenWin
           </label>
 
           <label className="block space-y-1">
-            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Club</span>
+            <span className="text-[11px] font-bold text-slate-600">Club</span>
             <select
               value={profile.clubId}
               onChange={(e) => onChangeProfile({ ...profile, clubId: e.target.value })}
@@ -127,14 +127,14 @@ export function GoldenWindowPanel({ profile, clubs, onChangeProfile }: GoldenWin
         </button>
 
         {profile.savedWeeklySlot && (
-          <p className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-300 w-full">
+          <p className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-700 w-full">
             <Check className="h-4 w-4 shrink-0" />
             <span>{profile.savedWeeklySlot}</span>
           </p>
         )}
       </div>
 
-      <div className="lg:col-span-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-5">
+      <div className="lg:col-span-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-5">
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="rounded-2xl bg-[#073E46] p-4 text-white">
             <p className="text-[11px] font-bold uppercase tracking-wider text-white/70">
@@ -145,25 +145,25 @@ export function GoldenWindowPanel({ profile, clubs, onChangeProfile }: GoldenWin
             </p>
           </div>
           <div className="rounded-2xl bg-emerald-500/10 p-4">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
               Score bio-affluence
             </p>
-            <p className="mt-1 font-display text-xl font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums">
+            <p className="mt-1 font-display text-xl font-extrabold text-emerald-700 tabular-nums">
               {best.score}/100
             </p>
           </div>
           <div className="rounded-2xl bg-sky-500/10 p-4">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-sky-700">
               Créneau mobilité
             </p>
-            <p className="mt-1 font-display text-xl font-extrabold text-sky-700 dark:text-sky-300 tabular-nums">
+            <p className="mt-1 font-display text-xl font-extrabold text-sky-700 tabular-nums">
               {String(best.recoveryHour).padStart(2, '0')}h00
             </p>
           </div>
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-300">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-600">
             <span>Courbe biologique 06h–23h</span>
             <span className="inline-flex items-center gap-3 text-[11px]">
               <span className="inline-flex items-center gap-1">
@@ -171,13 +171,13 @@ export function GoldenWindowPanel({ profile, clubs, onChangeProfile }: GoldenWin
                 Énergie
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-slate-300 dark:bg-white/25" />
+                <span className="h-2 w-2 rounded-full bg-slate-300" />
                 Affluence
               </span>
             </span>
           </div>
 
-          <div className="flex items-end gap-1.5 h-44 rounded-2xl bg-slate-50 p-3 dark:bg-white/5 overflow-x-auto">
+          <div className="flex items-end gap-1.5 h-44 rounded-2xl bg-slate-50 p-3 overflow-x-auto">
             {curve.map((pt) => {
               const isGolden = pt.hour >= best.startHour && pt.hour < best.endHour;
               return (
@@ -185,18 +185,18 @@ export function GoldenWindowPanel({ profile, clubs, onChangeProfile }: GoldenWin
                   <div className="flex items-end gap-0.5 h-full w-full justify-center">
                     <div
                       className={`w-2 rounded-t-md transition-all ${
-                        isGolden ? 'bg-[#F88324]' : 'bg-[#073E46]/75 dark:bg-[#F88324]/55'
+                        isGolden ? 'bg-[#F88324]' : 'bg-[#073E46]/75'
                       }`}
                       style={{ height: `${pt.readiness}%` }}
                       title={`${pt.label} · ${pt.readiness}%`}
                     />
                     <div
-                      className="w-1.5 rounded-t-md bg-slate-300 dark:bg-white/20"
+                      className="w-1.5 rounded-t-md bg-slate-300"
                       style={{ height: `${pt.crowd}%` }}
                       title={`${pt.label} · ${pt.crowd}%`}
                     />
                   </div>
-                  <span className={`text-[11px] font-bold tabular-nums ${isGolden ? 'text-[#073E46] dark:text-[#F88324]' : 'text-slate-400'}`}>
+                  <span className={`text-[11px] font-bold tabular-nums ${isGolden ? 'text-[#073E46]' : 'text-slate-400'}`}>
                     {pt.hour}
                   </span>
                 </div>

@@ -378,23 +378,23 @@ export function FounderDangerZone({
   return (
     <section
       aria-labelledby="founder-danger-zone-title"
-      className="rounded-3xl border border-rose-200 bg-rose-50/70 p-5 shadow-sm dark:border-rose-500/30 dark:bg-rose-950/20 sm:p-6"
+      className="rounded-3xl border border-rose-200 bg-rose-50/70 p-5 shadow-sm sm:p-6"
     >
       <div className="flex flex-wrap items-start gap-3">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-rose-600 text-white shadow-sm">
           <ShieldAlert className="h-5 w-5" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-rose-700 dark:text-rose-300">
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-rose-700">
             Zone critique · Founder uniquement
           </p>
           <h2
             id="founder-danger-zone-title"
-            className="mt-1 text-lg font-black text-rose-950 dark:text-white sm:text-xl"
+            className="mt-1 text-lg font-black text-rose-950 sm:text-xl"
           >
             Réinitialisation & suppression forcée globale
           </h2>
-          <p className="mt-1 max-w-3xl text-xs leading-relaxed text-rose-900/80 dark:text-rose-100/80 sm:text-sm">
+          <p className="mt-1 max-w-3xl text-xs leading-relaxed text-rose-900/80 sm:text-sm">
             Actions irréversibles réservées au compte Fondateur vérifié ({PRIMARY_ADMIN_EMAIL}).
             Un basculement automatique document par document est appliqué si un lot rencontre une erreur.
           </p>
@@ -402,15 +402,15 @@ export function FounderDangerZone({
       </div>
 
       <div className="mt-5 grid gap-4 md:grid-cols-2">
-        <article className="flex flex-col justify-between gap-4 rounded-2xl border border-rose-200/90 bg-white p-4 dark:border-rose-500/25 dark:bg-[#073e46]">
+        <article className="flex flex-col justify-between gap-4 rounded-2xl border border-rose-200/90 bg-white p-4">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-rose-700 dark:text-rose-300">
+            <div className="flex items-center gap-2 text-rose-700">
               <DatabaseZap className="h-4 w-4 shrink-0" />
-              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+              <h3 className="text-sm font-extrabold text-slate-900">
                 Supprimer toutes les collections en force
               </h3>
             </div>
-            <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="text-xs leading-relaxed text-slate-600">
               Purge en force {ALL_DATA_COLLECTIONS.length} collections racines, les journaux d’audit
               ({FOUNDER_AUDIT_COLLECTIONS.length}), les sous-collections orphelines et{' '}
               {catalogCategoryIds.length} familles de référentiels, puis réinitialise le cache local
@@ -427,15 +427,15 @@ export function FounderDangerZone({
           </button>
         </article>
 
-        <article className="flex flex-col justify-between gap-4 rounded-2xl border border-amber-200/90 bg-white p-4 dark:border-amber-500/25 dark:bg-[#073e46]">
+        <article className="flex flex-col justify-between gap-4 rounded-2xl border border-amber-200/90 bg-white p-4">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-amber-700 dark:text-amber-300">
+            <div className="flex items-center gap-2 text-amber-700">
               <UserX className="h-4 w-4 shrink-0" />
-              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+              <h3 className="text-sm font-extrabold text-slate-900">
                 Supprimer tous les utilisateurs Auth
               </h3>
             </div>
-            <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="text-xs leading-relaxed text-slate-600">
               La suppression groupée des comptes depuis l’authentification Firebase ne peut pas
               être exécutée directement depuis le navigateur : utilisez la console Firebase ou un
               serveur dédié autorisé.
@@ -461,9 +461,9 @@ export function FounderDangerZone({
         maxWidth="max-w-2xl"
       >
         <div className="space-y-4">
-          <div className="rounded-2xl border border-rose-200 bg-rose-50 p-3.5 text-xs leading-relaxed text-rose-900 dark:border-rose-500/30 dark:bg-rose-950/35 dark:text-rose-100">
+          <div className="rounded-2xl border border-rose-200 bg-rose-50 p-3.5 text-xs leading-relaxed text-rose-900">
             <div className="flex items-start gap-2.5">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-300" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
               <div className="space-y-1">
                 <p className="font-extrabold">
                   Cette opération efface définitivement tous les documents de la base Cloud, y
@@ -478,18 +478,18 @@ export function FounderDangerZone({
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-white/5">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
               Collections ciblées ({targetCollections.length} racines + sous-collections)
             </p>
-            <p className="mt-1.5 break-words font-mono text-[11px] leading-relaxed text-slate-700 dark:text-slate-200">
+            <p className="mt-1.5 break-words font-mono text-[11px] leading-relaxed text-slate-700">
               {targetCollections.join(', ')}, platform_catalogs/*/items, groups/*/memberships, users/*/private
             </p>
           </div>
 
           {!summary && (
             <div className="space-y-3">
-              <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-rose-200/80 bg-rose-50/60 p-3 text-xs font-semibold text-rose-950 dark:border-rose-500/25 dark:bg-rose-950/25 dark:text-rose-100">
+              <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-rose-200/80 bg-rose-50/60 p-3 text-xs font-semibold text-rose-950">
                 <input
                   type="checkbox"
                   checked={includeAuditLogs}
@@ -502,7 +502,7 @@ export function FounderDangerZone({
                 </span>
               </label>
 
-              <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-3 text-xs font-semibold text-slate-800 dark:border-white/10 dark:bg-white/5 dark:text-slate-200">
+              <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-3 text-xs font-semibold text-slate-800">
                 <input
                   type="checkbox"
                   checked={resetLocalAfterWipe}
@@ -516,9 +516,9 @@ export function FounderDangerZone({
               </label>
 
               <label className="block space-y-1.5">
-                <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                <span className="text-xs font-bold text-slate-800">
                   Pour confirmer, saisissez exactement :{' '}
-                  <strong className="font-mono text-rose-700 dark:text-rose-300">
+                  <strong className="font-mono text-rose-700">
                     {CONFIRM_FORCE_WIPE_PHRASE}
                   </strong>
                 </span>
@@ -529,7 +529,7 @@ export function FounderDangerZone({
                   onChange={(event) => setConfirmText(event.target.value)}
                   placeholder={CONFIRM_FORCE_WIPE_PHRASE}
                   autoComplete="off"
-                  className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900 outline-none focus:border-rose-500 disabled:opacity-60 dark:border-white/15 dark:bg-white/5 dark:text-white"
+                  className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-bold text-slate-900 outline-none focus:border-rose-500 disabled:opacity-60"
                 />
               </label>
             </div>
@@ -538,7 +538,7 @@ export function FounderDangerZone({
           {wiping && (
             <div
               role="status"
-              className="flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs font-semibold text-amber-900 dark:border-amber-500/30 dark:bg-amber-950/30 dark:text-amber-100"
+              className="flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs font-semibold text-amber-900"
             >
               <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
               <div className="min-w-0">
@@ -555,7 +555,7 @@ export function FounderDangerZone({
           {sweepError && (
             <p
               role="alert"
-              className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-semibold text-rose-800 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-200"
+              className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-semibold text-rose-800"
             >
               {sweepError}
             </p>
@@ -564,7 +564,7 @@ export function FounderDangerZone({
           {summary && (
             <div
               role="status"
-              className="space-y-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-950/30 dark:text-emerald-100"
+              className="space-y-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-950"
             >
               <p className="font-extrabold">
                 Purge forcée terminée : {summary.totalDeleted} document(s) supprimé(s) sur{' '}
@@ -572,17 +572,17 @@ export function FounderDangerZone({
                 {summary.totalFailed > 0 ? ` (${summary.totalFailed} échec(s))` : ''}.
               </p>
               {summary.resetLocal && (
-                <p className="font-semibold text-emerald-800 dark:text-emerald-200">
+                <p className="font-semibold text-emerald-800">
                   Le cache local de cet appareil a également été vidé.
                 </p>
               )}
               {summary.abortedByQuota && (
-                <p className="font-semibold text-amber-800 dark:text-amber-200">
+                <p className="font-semibold text-amber-800">
                   La suppression a été arrêtée car le quota Cloud a été atteint.
                 </p>
               )}
               {errorResults.length > 0 && (
-                <div className="space-y-1 pt-1 text-rose-800 dark:text-rose-200">
+                <div className="space-y-1 pt-1 text-rose-800">
                   <p className="font-bold">Cibles ayant signalé une erreur :</p>
                   <ul className="list-disc space-y-0.5 pl-4">
                     {errorResults.map((item) => (
@@ -602,7 +602,7 @@ export function FounderDangerZone({
               type="button"
               disabled={wiping}
               onClick={closeCollectionsModal}
-              className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 cursor-pointer"
+              className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
             >
               {summary ? 'Fermer' : 'Annuler'}
             </button>
@@ -633,10 +633,10 @@ export function FounderDangerZone({
         subtitle="Protection plateforme : opération impossible depuis le navigateur."
         maxWidth="max-w-xl"
       >
-        <div className="space-y-4 text-xs leading-relaxed text-slate-700 dark:text-slate-200 sm:text-sm">
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-amber-950 dark:border-amber-500/30 dark:bg-amber-950/30 dark:text-amber-100">
+        <div className="space-y-4 text-xs leading-relaxed text-slate-700 sm:text-sm">
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-amber-950">
             <div className="flex items-start gap-2.5">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-300" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
               <p>
                 Par sécurité, Firebase Auth interdit à une application navigateur de lister ou de
                 supprimer les comptes des autres utilisateurs.
@@ -661,7 +661,7 @@ export function FounderDangerZone({
             Ouvrir la console Firebase Authentication
           </a>
 
-          <p className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-[11px] text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+          <p className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-[11px] text-slate-600">
             L’automatisation de cette suppression directement depuis ce bouton nécessite un serveur
             sécurisé relié à un projet Google Cloud / Firebase dont vous êtes propriétaire (avec
             facturation et autorisations IAM configurées). Elle n’est pas disponible sur un projet
@@ -672,7 +672,7 @@ export function FounderDangerZone({
             <button
               type="button"
               onClick={() => setAuthModalOpen(false)}
-              className="min-h-10 rounded-xl border border-slate-200 bg-white px-4 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 cursor-pointer"
+              className="min-h-10 rounded-xl border border-slate-200 bg-white px-4 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer"
             >
               Fermer
             </button>

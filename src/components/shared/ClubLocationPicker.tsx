@@ -8,7 +8,6 @@ interface ClubLocationPickerProps {
   value: LatLngPoint;
   onChange: (point: LatLngPoint, meta?: { address?: string; placeId?: string }) => void;
   heightClass?: string;
-  darkMode?: boolean;
   entityLabel?: string;
   searchPlaceholder?: string;
 }
@@ -18,7 +17,6 @@ export function ClubLocationPicker({
   value,
   onChange,
   heightClass = 'h-[260px] sm:h-[300px]',
-  darkMode = false,
   entityLabel = 'du club',
   searchPlaceholder,
 }: ClubLocationPickerProps) {
@@ -162,7 +160,6 @@ export function ClubLocationPicker({
         <div className="flex-1 min-w-0">
           <PlaceSearchInput
             placeholder={searchPlaceholder || `Rechercher l’adresse ou le quartier ${entityLabel}…`}
-            darkMode={darkMode}
             onSelect={handlePlaceSelect}
             onError={setStatusMsg}
           />
@@ -203,7 +200,7 @@ export function ClubLocationPicker({
         <button
           type="button"
           onClick={() => setShowManual((v) => !v)}
-          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3 text-[11px] font-bold text-petrol-800 hover:bg-petrol-50 cursor-pointer dark:border-white/15 dark:bg-white/5 dark:text-slate-200 whitespace-nowrap"
+          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3 text-[11px] font-bold text-petrol-800 hover:bg-petrol-50 cursor-pointer whitespace-nowrap"
         >
           <SlidersHorizontal className="h-3.5 w-3.5 text-apricot-600" />
           <span>{showManual ? 'Masquer lat/lng' : 'Saisie manuelle'}</span>
@@ -211,13 +208,13 @@ export function ClubLocationPicker({
       </div>
 
       {showManual && (
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 rounded-xl border border-petrol-200/80 bg-white p-3 dark:border-white/10 dark:bg-petrol-900/50 items-end">
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 rounded-xl border border-petrol-200/80 bg-white p-3 items-end">
           <div className="sm:col-span-4 min-w-0">
-            <label htmlFor="picker-lat" className="text-[11px] font-semibold text-petrol-700 dark:text-slate-300">Latitude</label>
+            <label htmlFor="picker-lat" className="text-[11px] font-semibold text-petrol-700">Latitude</label>
             <input id="picker-lat" type="text" inputMode="decimal" value={latDraft} onChange={(e) => setLatDraft(e.target.value)} className="field-input mt-0.5 min-h-[38px] font-mono text-xs" />
           </div>
           <div className="sm:col-span-4 min-w-0">
-            <label htmlFor="picker-lng" className="text-[11px] font-semibold text-petrol-700 dark:text-slate-300">Longitude</label>
+            <label htmlFor="picker-lng" className="text-[11px] font-semibold text-petrol-700">Longitude</label>
             <input id="picker-lng" type="text" inputMode="decimal" value={lngDraft} onChange={(e) => setLngDraft(e.target.value)} className="field-input mt-0.5 min-h-[38px] font-mono text-xs" />
           </div>
           <div className="sm:col-span-4">
@@ -226,13 +223,12 @@ export function ClubLocationPicker({
         </div>
       )}
 
-      <div className={`relative w-full ${heightClass} overflow-hidden rounded-2xl border border-petrol-200 dark:border-white/15`}>
+      <div className={`relative w-full ${heightClass} overflow-hidden rounded-2xl border border-petrol-200`}>
         <InteractiveOsmMap
           center={focusState.pt}
           zoom={focusState.zoom}
           focusKey={`picker-${focusState.seq}`}
           markers={pickerMarkers}
-          darkMode={darkMode}
           ariaLabel={`Carte OpenStreetMap interactive — position ${entityLabel}`}
           onMarkerDragEnd={(_id, pt) => handlePinMove(pt)}
           onMapClick={handlePinMove}
@@ -243,18 +239,18 @@ export function ClubLocationPicker({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-petrol-700 dark:text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-petrol-700">
         <div className="flex flex-wrap items-center gap-3 min-w-0">
           <span className="inline-flex items-center gap-1.5 font-mono font-semibold">
             <MapPin className="h-3.5 w-3.5 text-apricot-600 shrink-0" />
             {safePoint.lat.toFixed(5)}, {safePoint.lng.toFixed(5)}
           </span>
-          <a href={osmOpenUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-petrol-800 hover:text-apricot-600 underline dark:text-apricot-300 whitespace-nowrap">
+          <a href={osmOpenUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-petrol-800 hover:text-apricot-600 underline whitespace-nowrap">
             <span>Ouvrir sur OpenStreetMap</span>
             <ExternalLink className="h-3 w-3" />
           </a>
         </div>
-        <span className="text-petrol-600 dark:text-slate-400 truncate max-w-full">
+        <span className="text-petrol-600 truncate max-w-full">
           {statusMsg || 'Glissez le pointeur, touchez la carte ou utilisez le GPS.'}
         </span>
       </div>

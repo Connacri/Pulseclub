@@ -258,10 +258,10 @@ export function CommandPalette({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-[28px] border border-petrol-900/10 bg-white shadow-2xl dark:border-white/10 dark:bg-[#1A1E36]"
+        className="w-full max-w-xl overflow-hidden rounded-[28px] border border-petrol-900/10 bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3.5 dark:border-white/10">
+        <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3.5">
           <Search className="h-5 w-5 shrink-0 text-apricot-500" />
           <input
             ref={inputRef}
@@ -272,13 +272,13 @@ export function CommandPalette({
               setActiveIndex(0);
             }}
             placeholder="Rechercher un club, un membre, une séance ou une action…"
-            className="flex-1 bg-transparent text-sm font-medium text-petrol-950 placeholder:text-slate-400 outline-none dark:text-white"
+            className="flex-1 bg-transparent text-sm font-medium text-petrol-950 placeholder:text-slate-400 outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Fermer"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 cursor-pointer"
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -303,7 +303,7 @@ export function CommandPalette({
                       className={`flex w-full items-center justify-between gap-3 rounded-2xl px-3.5 py-2.5 text-left transition cursor-pointer ${
                         active
                           ? 'bg-petrol-800 text-white'
-                          : 'text-petrol-900 hover:bg-petrol-50 dark:text-slate-100 dark:hover:bg-white/10'
+                          : 'text-petrol-900 hover:bg-petrol-50'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
@@ -311,7 +311,7 @@ export function CommandPalette({
                           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                             active
                               ? 'bg-apricot-500 text-petrol-950'
-                              : 'bg-petrol-100 text-petrol-800 dark:bg-white/10 dark:text-apricot-300'
+                              : 'bg-petrol-100 text-petrol-800'
                           }`}
                         >
                           <Icon className="h-4 w-4" />
@@ -320,7 +320,7 @@ export function CommandPalette({
                           <div className="truncate text-sm font-bold">{item.title}</div>
                           <div
                             className={`truncate text-xs ${
-                              active ? 'text-white/75' : 'text-slate-500 dark:text-slate-400'
+                              active ? 'text-white/75' : 'text-slate-500'
                             }`}
                           >
                             {item.group} · {item.subtitle}
@@ -340,7 +340,7 @@ export function CommandPalette({
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-4 py-2 text-[11px] text-slate-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-400">
+        <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-4 py-2 text-[11px] text-slate-500">
           <span>↑↓ pour naviguer · Entrée pour ouvrir</span>
           <span>Échap pour fermer</span>
         </div>

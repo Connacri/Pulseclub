@@ -119,30 +119,30 @@ export function PaymentsView({
 
       {/* Totals */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
             <span>Encaissements espèces</span>
             <Banknote className="h-4 w-4" />
           </div>
-          <p className="mt-2 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
+          <p className="mt-2 font-display text-2xl font-bold tabular-nums text-slate-900">
             {formatCurrency(cashTotal, currency)}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
             <span>Paiements par carte prépayée</span>
             <CreditCard className="h-4 w-4" />
           </div>
-          <p className="mt-2 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
+          <p className="mt-2 font-display text-2xl font-bold tabular-nums text-slate-900">
             {formatCurrency(prepaidTotal, currency)}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
             <span>Crédits en circulation</span>
             <CreditCard className="h-4 w-4 text-apricot-600" />
           </div>
-          <p className="mt-2 font-display text-2xl font-bold tabular-nums text-petrol-800 dark:text-apricot-400">
+          <p className="mt-2 font-display text-2xl font-bold tabular-nums text-petrol-800">
             {formatCurrency(totalBalance, currency)}
           </p>
         </div>
@@ -150,14 +150,14 @@ export function PaymentsView({
 
       {/* View Switch */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1">
           <button
             type="button"
             onClick={() => setTab('cards')}
             className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               tab === 'cards'
-                ? 'bg-slate-900 text-white dark:bg-petrol-600'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400'
+                ? 'bg-slate-900 text-white'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <span data-no-translate="true">{t(`Cartes prépayées (${db.prepaidCards.length})`)}</span>
@@ -167,8 +167,8 @@ export function PaymentsView({
             onClick={() => setTab('ledger')}
             className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               tab === 'ledger'
-                ? 'bg-slate-900 text-white dark:bg-petrol-600'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400'
+                ? 'bg-slate-900 text-white'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <span data-no-translate="true">{t(`Journal des paiements (${db.payments.length})`)}</span>
@@ -176,7 +176,7 @@ export function PaymentsView({
         </div>
 
         {tab === 'ledger' && (
-          <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
+          <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
             {[
               { id: 'all' as const, label: 'Tous' },
               { id: 'cash' as const, label: 'Cash' },
@@ -188,8 +188,8 @@ export function PaymentsView({
                 onClick={() => setMethodFilter(f.id)}
                 className={`rounded-md px-3 py-1 text-xs font-medium cursor-pointer ${
                   methodFilter === f.id
-                    ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-slate-100'
-                    : 'text-slate-600 dark:text-slate-400'
+                    ? 'bg-white text-slate-900 shadow-sm'
+                    : 'text-slate-600'
                 }`}
               >
                 {f.label}
@@ -209,7 +209,7 @@ export function PaymentsView({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.24, ease: EASE_SMOOTH }}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white overflow-hidden dark:border-slate-800 dark:bg-slate-900"
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white overflow-hidden"
               >
                 <div
                   className={`p-5 text-white ${
@@ -244,9 +244,9 @@ export function PaymentsView({
                 </div>
 
                 <div className="p-4 flex items-center justify-between gap-2">
-                  <div className="text-xs text-slate-500 dark:text-slate-400">
+                  <div className="text-xs text-slate-500">
                     {isLow ? (
-                      <span className="font-medium text-amber-700 dark:text-amber-400">
+                      <span className="font-medium text-amber-700">
                         Solde faible
                       </span>
                     ) : (
@@ -269,7 +269,7 @@ export function PaymentsView({
                       type="button"
                       onClick={() => onToggleCardStatus(card.id)}
                       aria-label={card.status === 'active' ? `Bloquer ${card.code}` : `Débloquer ${card.code}`}
-                      className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+                      className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer"
                     >
                       {card.status === 'active' ? <Lock className="h-3.5 w-3.5" /> : <Unlock className="h-3.5 w-3.5" />}
                     </button>
@@ -280,11 +280,11 @@ export function PaymentsView({
           })}
         </div>
       ) : (
-        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-100 bg-slate-50/70 text-xs font-medium text-slate-500 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-400">
+                <tr className="border-b border-slate-100 bg-slate-50/70 text-xs font-medium text-slate-500">
                   <th className="px-4 py-3">Reçu</th>
                   <th className="px-4 py-3">Payeur &amp; Motif</th>
                   <th className="px-4 py-3">Club</th>
@@ -294,33 +294,33 @@ export function PaymentsView({
                   <th className="px-4 py-3 text-right">Justificatif</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+              <tbody className="divide-y divide-slate-100 text-sm">
                 {filteredPayments.map((p) => (
-                  <tr key={p.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
-                    <td className="px-4 py-3 font-mono text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                  <tr key={p.id} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="px-4 py-3 font-mono text-xs text-slate-600 whitespace-nowrap">
                       {p.receiptNumber}
                     </td>
                     <td className="px-4 py-3">
-                      <div className="font-medium text-slate-900 dark:text-slate-100">{p.payerName}</div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400">{p.description}</div>
+                      <div className="font-medium text-slate-900">{p.payerName}</div>
+                      <div className="text-xs text-slate-500">{p.description}</div>
                     </td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                    <td className="px-4 py-3 text-slate-600 whitespace-nowrap">
                       {(clubMap[p.clubId] || '').replace('PulseClub ', '')}
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                    <td className="px-4 py-3 text-xs text-slate-700 whitespace-nowrap">
                       {p.method === 'cash' ? 'Espèces' : 'Carte prépayée'}
                     </td>
-                    <td className="px-4 py-3 text-xs font-mono text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                    <td className="px-4 py-3 text-xs font-mono text-slate-500 whitespace-nowrap">
                       {formatDateTime(p.date)}
                     </td>
-                    <td className="px-4 py-3 text-right font-mono font-semibold tabular-nums text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                    <td className="px-4 py-3 text-right font-mono font-semibold tabular-nums text-slate-900 whitespace-nowrap">
                       {formatCurrency(p.amount, currency)}
                     </td>
                     <td className="px-4 py-3 text-right">
                       <button
                         type="button"
                         onClick={() => setReceipt(p)}
-                        className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+                        className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
                       >
                         Reçu
                       </button>
@@ -395,7 +395,7 @@ export function PaymentsView({
             <button
               type="button"
               onClick={() => setShowNewCardModal(false)}
-              className="min-h-[46px] rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-300 cursor-pointer"
+              className="min-h-[46px] rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 cursor-pointer"
             >
               Annuler
             </button>
@@ -419,7 +419,7 @@ export function PaymentsView({
       >
         {targetRechargeCard && (
           <form onSubmit={handleRecharge} className="space-y-4">
-            <p className="text-sm text-slate-600 dark:text-slate-300">
+            <p className="text-sm text-slate-600">
               Solde actuel : <strong className="font-mono tabular-nums">{formatCurrency(targetRechargeCard.balance, currency)}</strong>
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -431,7 +431,7 @@ export function PaymentsView({
                   className={`min-h-[44px] rounded-xl border text-xs font-mono font-semibold cursor-pointer ${
                     rechargeAmount === String(amt)
                       ? 'border-petrol-800 bg-petrol-800 text-white'
-                      : 'border-slate-300 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300'
+                      : 'border-slate-300 text-slate-700 hover:bg-slate-50'
                   }`}
                 >
                   +{amt.toLocaleString('fr-FR')}
@@ -457,7 +457,7 @@ export function PaymentsView({
               <button
                 type="button"
                 onClick={() => setRechargeCardId(null)}
-                className="min-h-[46px] rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-300 cursor-pointer"
+                className="min-h-[46px] rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 cursor-pointer"
               >
                 Annuler
               </button>
@@ -482,13 +482,13 @@ export function PaymentsView({
       >
         {receipt && (
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
                 <PulseClubLogo className="h-[20px] sm:h-[22px] w-auto mb-1.5" alt={db.settings.organizationName} />
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-500">
                   {clubMap[receipt.clubId] || ''}
                 </p>
-                <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs font-mono text-slate-500 mt-1">
                   {formatDateTime(receipt.date)}
                 </p>
               </div>
@@ -497,29 +497,29 @@ export function PaymentsView({
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
                 <span className="text-slate-500">Payeur</span>
-                <span className="font-medium text-slate-900 dark:text-slate-100">{receipt.payerName}</span>
+                <span className="font-medium text-slate-900">{receipt.payerName}</span>
               </div>
               <div className="flex justify-between gap-4">
                 <span className="text-slate-500">Prestation</span>
-                <span className="text-right font-medium text-slate-900 dark:text-slate-100">{receipt.description}</span>
+                <span className="text-right font-medium text-slate-900">{receipt.description}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Mode</span>
-                <span className="font-medium text-slate-900 dark:text-slate-100">
+                <span className="font-medium text-slate-900">
                   {receipt.method === 'cash' ? 'Espèces (Cash)' : 'Carte prépayée'}
                 </span>
               </div>
               {receipt.changeGiven !== undefined && (
                 <div className="flex justify-between">
                   <span className="text-slate-500">Rendu monnaie</span>
-                  <span className="font-mono tabular-nums text-slate-900 dark:text-slate-100">
+                  <span className="font-mono tabular-nums text-slate-900">
                     {formatCurrency(receipt.changeGiven, currency)}
                   </span>
                 </div>
               )}
-              <div className="flex justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
-                <span className="font-semibold text-slate-900 dark:text-slate-100">Total réglé</span>
-                <span className="font-display text-lg font-bold tabular-nums text-petrol-800 dark:text-apricot-400">
+              <div className="flex justify-between pt-3 border-t border-slate-100">
+                <span className="font-semibold text-slate-900">Total réglé</span>
+                <span className="font-display text-lg font-bold tabular-nums text-petrol-800">
                   {formatCurrency(receipt.amount, currency)}
                 </span>
               </div>
@@ -528,7 +528,7 @@ export function PaymentsView({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
               >
                 <Printer className="h-3.5 w-3.5" />
                 Imprimer
@@ -536,7 +536,7 @@ export function PaymentsView({
               <button
                 type="button"
                 onClick={() => setReceipt(null)}
-                className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white dark:bg-petrol-600 cursor-pointer"
+                className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white cursor-pointer"
               >
                 Fermer
               </button>

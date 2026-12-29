@@ -168,7 +168,7 @@ export function TournamentsView({
   return (
     <div className="space-y-6">
       {/* Painterly Ghibli Tournament Hero Banner */}
-      <div className="relative rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-sm min-h-[190px] flex items-end">
+      <div className="relative rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm min-h-[190px] flex items-end">
         <SafeImage
           src={activeTournament?.imageUrl || CLUB_IMAGES.tournament}
           alt="Arène de tournoi PulseClub"
@@ -234,8 +234,8 @@ export function TournamentsView({
                   onClick={() => setSelectedId(tr.id)}
                   className={`text-left rounded-2xl border p-4 transition-colors cursor-pointer ${
                     selected
-                      ? 'border-petrol-800 bg-white shadow-sm dark:border-apricot-400 dark:bg-slate-900'
-                      : 'border-slate-200 bg-white/85 hover:bg-white dark:border-slate-800 dark:bg-slate-900/75'
+                      ? 'border-petrol-800 bg-white shadow-sm'
+                      : 'border-slate-200 bg-white/85 hover:bg-white'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -246,25 +246,25 @@ referrerPolicy="no-referrer"                         src={getClubLogo(availableC
                         className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-petrol-900/10 bg-white"
                       />
                       <div className="min-w-0">
-                        <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                        <p className="text-xs text-slate-500 truncate">
                           {tr.discipline} · Norme {tr.standardRef}
                         </p>
-                        <h2 className="mt-0.5 font-display text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
+                        <h2 className="mt-0.5 font-display text-sm font-bold text-slate-900 truncate">
                           {tr.title}
                         </h2>
                       </div>
                     </div>
-                    <span className="font-mono text-xs tabular-nums font-semibold text-petrol-800 dark:text-apricot-400 shrink-0">
+                    <span className="font-mono text-xs tabular-nums font-semibold text-petrol-800 shrink-0">
                       {prog.percent}%
                     </span>
                   </div>
-                  <div className="mt-3 h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div className="mt-3 h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
                     <div
                       className="h-full rounded-full bg-petrol-800 transition-all duration-300"
                       style={{ width: `${Math.max(4, prog.percent)}%` }}
                     />
                   </div>
-                  <div className="mt-2.5 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                  <div className="mt-2.5 flex items-center justify-between text-xs text-slate-500">
                     <span className="truncate">{prog.currentStageLabel}</span>
                     <span className="font-mono tabular-nums shrink-0 ml-2">
                       {tr.participants.length} éq.
@@ -278,9 +278,9 @@ referrerPolicy="no-referrer"                         src={getClubLogo(availableC
           {activeTournament && activeProgress && (
             <div className="space-y-6">
               {/* Active Tournament Summary Row */}
-              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between rounded-2xl border border-slate-200 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/95">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between rounded-2xl border border-slate-200 bg-white/95 p-5">
                 <div className="space-y-1.5 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                     <span className="inline-flex items-center gap-1.5">
                       <img
 referrerPolicy="no-referrer"                         src={getClubLogo(availableClubs.find((c) => c.id === activeTournament.clubId))}
@@ -303,31 +303,31 @@ referrerPolicy="no-referrer"                         src={getClubLogo(availableC
                       {activeTournament.startTime ? ` à ${activeTournament.startTime}` : ''}
                     </span>
                     <span aria-hidden="true">·</span>
-                    <span className="font-semibold text-petrol-800 dark:text-apricot-400">
+                    <span className="font-semibold text-petrol-800">
                       Norme {activeTournament.standardRef}
                     </span>
                   </div>
-                  <h2 className="font-display text-xl font-bold text-slate-900 dark:text-slate-100">
+                  <h2 className="font-display text-xl font-bold text-slate-900">
                     {activeTournament.title}
                   </h2>
                   {activeTournament.description && (
-                    <p className="text-xs text-slate-600 dark:text-slate-300">
+                    <p className="text-xs text-slate-600">
                       {activeTournament.description}
                     </p>
                   )}
-                  <p className="text-xs text-slate-600 dark:text-slate-400">
+                  <p className="text-xs text-slate-600">
                     Règle : {activeTournament.scoringRule} · Dotation : {activeTournament.prizePool}
                     {activeTournament.courtsCount ? ` · ${activeTournament.courtsCount} terrain(s)` : ''}
                     {activeTournament.refereeName ? ` · Arbitre : ${activeTournament.refereeName}` : ''}
                   </p>
                   <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[11px]">
                     {activeTournament.medicalCertificateRequired && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-800">
                         <ShieldCheck className="h-3 w-3" /> Certificat médical
                       </span>
                     )}
                     {activeTournament.insuranceRequired && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-petrol-50 px-2.5 py-0.5 font-semibold text-petrol-800 dark:bg-white/10 dark:text-slate-200">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-petrol-50 px-2.5 py-0.5 font-semibold text-petrol-800">
                         <Award className="h-3 w-3" /> Assurance requise
                       </span>
                     )}
@@ -349,8 +349,8 @@ referrerPolicy="no-referrer"                         src={getClubLogo(availableC
 
                 <div className="flex flex-wrap items-center gap-4 shrink-0">
                   <div className="text-right">
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Avancement</p>
-                    <p className="font-mono text-sm font-bold tabular-nums text-slate-900 dark:text-slate-100">
+                    <p className="text-[11px] text-slate-500">Avancement</p>
+                    <p className="font-mono text-sm font-bold tabular-nums text-slate-900">
                       {activeProgress.completedMatches} / {activeProgress.totalMatches} matchs
                     </p>
                   </div>
@@ -359,7 +359,7 @@ referrerPolicy="no-referrer"                         src={getClubLogo(availableC
                       type="button"
                       onClick={() => onDeleteTournament(activeTournament.id)}
                       aria-label={`Supprimer ${activeTournament.title}`}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 hover:border-red-200 hover:text-red-600 dark:border-slate-700 dark:text-slate-300 dark:hover:text-red-400 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 hover:border-red-200 hover:text-red-600 cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       <span>Supprimer</span>
@@ -374,37 +374,37 @@ referrerPolicy="no-referrer"                         src={getClubLogo(availableC
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, ease: EASE_SMOOTH }}
-                  className="rounded-2xl border border-amber-300/70 bg-gradient-to-r from-amber-50 via-[#FFFBF0] to-emerald-50 p-5 dark:border-amber-700/60 dark:from-amber-950/35 dark:via-slate-900 dark:to-petrol-900/35"
+                  className="rounded-2xl border border-amber-300/70 bg-gradient-to-r from-amber-50 via-[#FFFBF0] to-emerald-50 p-5"
                 >
-                  <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300">
+                  <div className="flex items-center gap-2 text-amber-800">
                     <Crown className="h-5 w-5" />
                     <h3 className="font-display text-base font-bold">Podium officiel du tournoi</h3>
                   </div>
                   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    <div className="rounded-xl border border-amber-300/80 bg-white/90 p-3.5 dark:border-amber-700/50 dark:bg-slate-900/90">
-                      <p className="text-xs font-medium text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
+                    <div className="rounded-xl border border-amber-300/80 bg-white/90 p-3.5">
+                      <p className="text-xs font-medium text-amber-700 flex items-center gap-1.5">
                         <Trophy className="h-3.5 w-3.5" /> 1er · Champion
                       </p>
-                      <p className="mt-1 font-display text-base font-bold text-slate-900 dark:text-slate-100">
+                      <p className="mt-1 font-display text-base font-bold text-slate-900">
                         {champion.name}
                       </p>
                     </div>
                     {runnerUp && (
-                      <div className="rounded-xl border border-slate-200 bg-white/90 p-3.5 dark:border-slate-700 dark:bg-slate-900/90">
-                        <p className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                      <div className="rounded-xl border border-slate-200 bg-white/90 p-3.5">
+                        <p className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
                           <Medal className="h-3.5 w-3.5" /> 2e · Finaliste
                         </p>
-                        <p className="mt-1 font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+                        <p className="mt-1 font-display text-base font-semibold text-slate-900">
                           {runnerUp.name}
                         </p>
                       </div>
                     )}
                     {thirdPlace && (
-                      <div className="rounded-xl border border-orange-200 bg-white/90 p-3.5 dark:border-orange-900/50 dark:bg-slate-900/90">
-                        <p className="text-xs font-medium text-orange-700 dark:text-orange-400 flex items-center gap-1.5">
+                      <div className="rounded-xl border border-orange-200 bg-white/90 p-3.5">
+                        <p className="text-xs font-medium text-orange-700 flex items-center gap-1.5">
                           <Award className="h-3.5 w-3.5" /> 3e · Petite finale
                         </p>
-                        <p className="mt-1 font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+                        <p className="mt-1 font-display text-base font-semibold text-slate-900">
                           {thirdPlace.name}
                         </p>
                       </div>
@@ -414,12 +414,12 @@ referrerPolicy="no-referrer"                         src={getClubLogo(availableC
               )}
 
               {/* Interactive Knockout Bracket Grid */}
-              <div className="rounded-2xl border border-slate-200 bg-white/95 p-5 dark:border-slate-800 dark:bg-slate-900/95">
+              <div className="rounded-2xl border border-slate-200 bg-white/95 p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+                  <h3 className="font-display text-base font-semibold text-slate-900">
                     Tableau à élimination directe
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500">
                     {activeTournamentReadOnly
                       ? 'Suivi en temps réel des qualifications'
                       : 'Cliquez sur un match prêt pour saisir le score et qualifier le vainqueur'}
@@ -432,8 +432,8 @@ referrerPolicy="no-referrer"                         src={getClubLogo(availableC
                       const isFinalCol = colIdx === groupedRounds.length - 1;
                       return (
                         <div key={col.roundIndex} className="w-[268px] shrink-0 flex flex-col">
-                          <div className="mb-3 pb-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                            <span className="font-display text-xs font-bold text-slate-800 dark:text-slate-200">
+                          <div className="mb-3 pb-2 border-b border-slate-100 flex items-center justify-between">
+                            <span className="font-display text-xs font-bold text-slate-800">
                               {col.label}
                             </span>
                             <span className="font-mono text-[11px] text-slate-400">
@@ -453,8 +453,8 @@ referrerPolicy="no-referrer"                         src={getClubLogo(availableC
 
                             {/* 3rd place match tucked cleanly beneath the Finale */}
                             {isFinalCol && thirdPlaceMatch && (
-                              <div className="pt-3 border-t border-dashed border-slate-200 dark:border-slate-700">
-                                <p className="text-[11px] font-semibold text-orange-700 dark:text-orange-400 mb-2">
+                              <div className="pt-3 border-t border-dashed border-slate-200">
+                                <p className="text-[11px] font-semibold text-orange-700 mb-2">
                                   Petite finale · 3e place
                                 </p>
                                 <BracketMatchCard
@@ -474,30 +474,30 @@ referrerPolicy="no-referrer"                         src={getClubLogo(availableC
 
               {/* International Standards & Organizer Suggestions Card */}
               {activeStd && (
-              <div className="rounded-2xl border border-emerald-200/80 bg-[#F4F9F5] p-5 dark:border-petrol-700/50 dark:bg-petrol-900/25">
+              <div className="rounded-2xl border border-emerald-200/80 bg-[#F4F9F5] p-5">
                 <div className="flex items-start gap-3">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-petrol-800 text-white">
                     <BookOpen className="h-4 w-4" />
                   </div>
                   <div className="space-y-2 min-w-0 flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
+                      <h3 className="font-display text-sm font-bold text-slate-900">
                         Recommandations internationales · {activeStd.body} ({activeStd.code})
                       </h3>
-                      <span className="text-xs font-medium text-petrol-800 dark:text-apricot-300">
+                      <span className="text-xs font-medium text-petrol-800">
                         Repos min. : {activeStd.minRestMinutes} min · {activeStd.matchDurationLabel}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-700 dark:text-slate-300">
+                    <p className="text-xs text-slate-700">
                       {activeStd.notes}
                     </p>
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 pt-1 text-xs text-slate-600 dark:text-slate-400">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 pt-1 text-xs text-slate-600">
                       <p>
-                        <strong className="text-slate-800 dark:text-slate-200">Têtes de série :</strong>{' '}
+                        <strong className="text-slate-800">Têtes de série :</strong>{' '}
                         {activeStd.seedingRule}
                       </p>
                       <p>
-                        <strong className="text-slate-800 dark:text-slate-200">Départage :</strong>{' '}
+                        <strong className="text-slate-800">Départage :</strong>{' '}
                         {activeStd.tieBreakers.join(' → ')}
                       </p>
                     </div>
@@ -532,17 +532,17 @@ referrerPolicy="no-referrer"                         src={getClubLogo(availableC
         {scoringMatch && (
           <form onSubmit={handleSubmitScore} className="space-y-4">
             {scoreError && (
-              <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-200">
+              <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
                 {scoreError}
               </div>
             )}
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <div className="rounded-xl border border-slate-200 p-3">
+                <p className="text-[11px] text-slate-500">
                   Tête de série #{scoringMatch.slotA?.seed}
                 </p>
-                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+                <p className="text-sm font-semibold text-slate-900 truncate">
                   {scoringMatch.slotA?.name}
                 </p>
                 <input
@@ -552,15 +552,15 @@ referrerPolicy="no-referrer"                         src={getClubLogo(availableC
                   value={scoreA}
                   onChange={(e) => setScoreA(e.target.value)}
                   placeholder="0"
-                  className="mt-2 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-lg font-mono font-bold tabular-nums text-center dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="mt-2 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-lg font-mono font-bold tabular-nums text-center"
                 />
               </div>
 
-              <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <div className="rounded-xl border border-slate-200 p-3">
+                <p className="text-[11px] text-slate-500">
                   Tête de série #{scoringMatch.slotB?.seed}
                 </p>
-                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+                <p className="text-sm font-semibold text-slate-900 truncate">
                   {scoringMatch.slotB?.name}
                 </p>
                 <input
@@ -570,7 +570,7 @@ referrerPolicy="no-referrer"                         src={getClubLogo(availableC
                   value={scoreB}
                   onChange={(e) => setScoreB(e.target.value)}
                   placeholder="0"
-                  className="mt-2 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-lg font-mono font-bold tabular-nums text-center dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="mt-2 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-lg font-mono font-bold tabular-nums text-center"
                 />
               </div>
             </div>
@@ -593,7 +593,7 @@ referrerPolicy="no-referrer"                         src={getClubLogo(availableC
               <button
                 type="button"
                 onClick={() => setScoringMatch(null)}
-                className="min-h-[46px] rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-300 cursor-pointer"
+                className="min-h-[46px] rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 cursor-pointer"
               >
                 Annuler
               </button>
@@ -628,15 +628,15 @@ function BracketMatchCard({
     <motion.div
       whileHover={canScore ? { y: -1.5 } : undefined}
       transition={{ duration: 0.16, ease: EASE_SMOOTH }}
-      className="rounded-xl border border-slate-200 bg-[#FAFDF9] overflow-hidden dark:border-slate-700/80 dark:bg-slate-800/80 shadow-xs"
+      className="rounded-xl border border-slate-200 bg-[#FAFDF9] overflow-hidden shadow-xs"
     >
-      <div className="divide-y divide-slate-200/70 dark:divide-slate-700/70">
+      <div className="divide-y divide-slate-200/70">
         {/* Slot A */}
         <div
           className={`flex items-center justify-between gap-2 px-3 py-2 text-xs ${
             aWon
-              ? 'bg-petrol-50/90 font-semibold text-petrol-950 dark:bg-petrol-900/55 dark:text-apricot-200'
-              : 'text-slate-700 dark:text-slate-300'
+              ? 'bg-petrol-50/90 font-semibold text-petrol-950'
+              : 'text-slate-700'
           }`}
         >
           <span className="truncate flex items-center gap-1.5 min-w-0">
@@ -660,8 +660,8 @@ function BracketMatchCard({
         <div
           className={`flex items-center justify-between gap-2 px-3 py-2 text-xs ${
             bWon
-              ? 'bg-petrol-50/90 font-semibold text-petrol-950 dark:bg-petrol-900/55 dark:text-apricot-200'
-              : 'text-slate-700 dark:text-slate-300'
+              ? 'bg-petrol-50/90 font-semibold text-petrol-950'
+              : 'text-slate-700'
           }`}
         >
           <span className="truncate flex items-center gap-1.5 min-w-0">
@@ -685,11 +685,11 @@ function BracketMatchCard({
       </div>
 
       {/* Footer status / score trigger */}
-      <div className="flex items-center justify-between gap-2 px-3 py-1.5 bg-slate-50/90 border-t border-slate-200/60 dark:bg-slate-900/60 dark:border-slate-700/60 text-[11px]">
-        <span className="truncate text-slate-500 dark:text-slate-400 flex items-center gap-1">
+      <div className="flex items-center justify-between gap-2 px-3 py-1.5 bg-slate-50/90 border-t border-slate-200/60 text-[11px]">
+        <span className="truncate text-slate-500 flex items-center gap-1">
           {match.status === 'termine' ? (
             <>
-              <CheckCircle2 className="h-3 w-3 text-apricot-600 dark:text-apricot-400 shrink-0" />
+              <CheckCircle2 className="h-3 w-3 text-apricot-600 shrink-0" />
               <span className="truncate">{match.detail || 'Validé'}</span>
             </>
           ) : (
@@ -703,7 +703,7 @@ function BracketMatchCard({
           <button
             type="button"
             onClick={onScore}
-            className="inline-flex items-center gap-1 font-semibold text-petrol-800 hover:text-petrol-950 dark:text-apricot-400 dark:hover:text-apricot-200 cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 font-semibold text-petrol-800 hover:text-petrol-950 cursor-pointer shrink-0"
           >
             <Pencil className="h-2.5 w-2.5" />
             <span>{match.status === 'termine' ? 'Modifier' : 'Score'}</span>

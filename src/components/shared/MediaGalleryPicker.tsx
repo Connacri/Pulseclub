@@ -38,7 +38,7 @@ class GalleryPreviewBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex h-28 w-full items-center justify-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-3 text-xs font-medium text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-200">
+        <div className="flex h-28 w-full items-center justify-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-3 text-xs font-medium text-rose-700">
           <ImageOff className="h-4 w-4 shrink-0" />
           <span>Impossible d’afficher l’aperçu des images, mais le formulaire reste actif.</span>
         </div>
@@ -150,17 +150,17 @@ export function MediaGalleryPicker({
   };
 
   return (
-    <div className="w-full max-w-full min-w-0 rounded-2xl border border-petrol-200/70 bg-petrol-50/60 p-3.5 space-y-3 dark:border-white/15 dark:bg-white/5">
+    <div className="w-full max-w-full min-w-0 rounded-2xl border border-petrol-200/70 bg-petrol-50/60 p-3.5 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-1.5 text-xs font-bold text-petrol-900 dark:text-white">
+          <p className="flex items-center gap-1.5 text-xs font-bold text-petrol-900">
             <Images className="h-4 w-4 text-apricot-600 shrink-0" />
             <span className="truncate">
               {label} ({safeImages.length}/{maxImages})
             </span>
           </p>
           {helperText && (
-            <p className="text-[11px] text-petrol-600 dark:text-slate-300 mt-0.5 leading-snug">
+            <p className="text-[11px] text-petrol-600 mt-0.5 leading-snug">
               {helperText}
             </p>
           )}
@@ -182,10 +182,10 @@ export function MediaGalleryPicker({
             type="button"
             onClick={handleOpenPicker}
             disabled={uploading || safeImages.length >= maxImages}
-            className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3.5 text-xs font-bold text-petrol-900 transition dark:border-white/15 dark:bg-petrol-900 dark:text-white ${
+            className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3.5 text-xs font-bold text-petrol-900 transition ${
               uploading || safeImages.length >= maxImages
                 ? 'opacity-60 cursor-not-allowed'
-                : 'hover:bg-petrol-50 dark:hover:bg-petrol-800 cursor-pointer'
+                : 'hover:bg-petrol-50 cursor-pointer'
             }`}
           >
             {uploading ? (
@@ -214,10 +214,10 @@ export function MediaGalleryPicker({
                 return (
                   <div
                     key={`${idx}-${url.length}-${url.slice(0, 16)}-${url.slice(-16)}`}
-                    className="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl border border-petrol-200 bg-white dark:border-white/15 dark:bg-petrol-900"
+                    className="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl border border-petrol-200 bg-white"
                   >
                     {isFailed ? (
-                      <div className="flex h-full w-full items-center justify-center bg-slate-100 text-slate-400 dark:bg-slate-800">
+                      <div className="flex h-full w-full items-center justify-center bg-slate-100 text-slate-400">
                         <ImageOff className="h-4 w-4" />
                       </div>
                     ) : (
@@ -262,7 +262,7 @@ export function MediaGalleryPicker({
       {error && (
         <p
           role="alert"
-          className="rounded-xl bg-rose-50 px-2.5 py-1.5 text-[11px] font-semibold text-rose-700 dark:bg-rose-950/40 dark:text-rose-200"
+          className="rounded-xl bg-rose-50 px-2.5 py-1.5 text-[11px] font-semibold text-rose-700"
         >
           {error}
         </p>

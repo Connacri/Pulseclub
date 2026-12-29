@@ -55,23 +55,23 @@ export function GuerrillaQrPanel({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-[#073E46]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4">
         <div className="flex items-center gap-3 min-w-0">
           <img
             src={THEME_ASSETS.joyGuerrilla}
             alt="Parcours découverte du club"
             referrerPolicy="no-referrer"
-            className="hidden sm:block h-16 w-20 shrink-0 rounded-xl object-cover border border-slate-200/80 dark:border-white/10"
+            className="hidden sm:block h-16 w-20 shrink-0 rounded-xl object-cover border border-slate-200/80"
           />
           <div className="min-w-0">
-          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-apricot-700 dark:text-apricot-300">
+          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-apricot-700">
             <QrCode className="h-3.5 w-3.5" />
             Guerrilla Marketing de Quartier
           </p>
-          <h3 className="font-display text-lg font-extrabold text-petrol-950 dark:text-white">
+          <h3 className="font-display text-lg font-extrabold text-petrol-950">
             Stickers QR cachés dans le club ({unlockedCount}/{GUERRILLA_SPOTS.length})
           </h3>
-          <p className="text-xs text-slate-600 dark:text-slate-300">
+          <p className="text-xs text-slate-600">
             Un scan aux endroits où l’inertie frappe = 30 s de défi joyeux + capsule secrète.
           </p>
           </div>
@@ -84,7 +84,7 @@ export function GuerrillaQrPanel({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3.5 text-xs font-bold text-petrol-800 hover:bg-slate-100 cursor-pointer dark:border-white/15 dark:bg-white/10 dark:text-white"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3.5 text-xs font-bold text-petrol-800 hover:bg-slate-100 cursor-pointer"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>Imprimer</span>
@@ -105,8 +105,8 @@ export function GuerrillaQrPanel({
                 onClick={() => setSelectedSpot(spot)}
                 className={`flex flex-col items-start gap-1 rounded-2xl border p-3.5 text-start transition cursor-pointer ${
                   selected
-                    ? 'border-[#073E46] bg-[#073E46] text-white dark:border-[#F88324] dark:bg-[#F88324]/20'
-                    : 'border-slate-200 bg-white text-petrol-950 hover:bg-slate-50 dark:border-white/10 dark:bg-white/5 dark:text-white'
+                    ? 'border-[#073E46] bg-[#073E46] text-white'
+                    : 'border-slate-200 bg-white text-petrol-950 hover:bg-slate-50'
                 }`}
               >
                 <div className="flex w-full items-center justify-between gap-2">
@@ -129,16 +129,16 @@ export function GuerrillaQrPanel({
           })}
         </div>
 
-        <div className="flex flex-col items-center justify-between rounded-3xl border border-slate-200 bg-white p-5 text-center shadow-sm lg:col-span-5 dark:border-white/10 dark:bg-[#073E46]">
+        <div className="flex flex-col items-center justify-between rounded-3xl border border-slate-200 bg-white p-5 text-center shadow-sm lg:col-span-5">
           <div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-apricot-100 px-3 py-1 text-[11px] font-bold text-apricot-800 dark:bg-apricot-500/20 dark:text-apricot-300">
+            <span className="inline-flex items-center gap-1 rounded-full bg-apricot-100 px-3 py-1 text-[11px] font-bold text-apricot-800">
               <Sparkles className="h-3 w-3" />
               {selectedSpot.zoneLabel}
             </span>
-            <h4 className="mt-2 font-display text-lg font-extrabold text-petrol-950 dark:text-white">
+            <h4 className="mt-2 font-display text-lg font-extrabold text-petrol-950">
               {selectedSpot.challengeTitle}
             </h4>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
               {selectedSpot.challengePrompt}
             </p>
           </div>
@@ -154,7 +154,7 @@ referrerPolicy="no-referrer"                 src={qrDataUrl}
           )}
 
           <div className="w-full space-y-2">
-            <p className="text-[11px] font-semibold text-petrol-700 dark:text-apricot-200">
+            <p className="text-[11px] font-semibold text-petrol-700">
               Récompense : {selectedSpot.secretReward}
             </p>
             <button

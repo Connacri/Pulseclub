@@ -235,18 +235,18 @@ export function PublicProfilePreview({
       <div
         className={`mx-auto transition-all duration-300 ${
           device === 'mobile'
-            ? 'max-w-[390px] rounded-[36px] border-[8px] border-petrol-950 bg-[#F8F6F2] p-3 shadow-2xl dark:bg-[#072C32]'
+            ? 'max-w-[390px] rounded-[36px] border-[8px] border-petrol-950 bg-[#F8F6F2] p-3 shadow-2xl'
             : 'w-full'
         }`}
       >
-        <div className="space-y-5 rounded-3xl border border-slate-200/80 bg-white p-4 sm:p-6 shadow-xs dark:border-slate-800 dark:bg-[#073e46]">
+        <div className="space-y-5 rounded-3xl border border-slate-200/80 bg-white p-4 sm:p-6 shadow-xs">
           {/* Tiny browser/visitor badge */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-800">
               <ShieldCheck className="h-3.5 w-3.5" />
               Fiche publique vérifiée PulseClub
             </span>
-            <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
               <EyeOff className="h-3.5 w-3.5" />
               Données privées protégées
             </span>
@@ -269,7 +269,7 @@ export function PublicProfilePreview({
               {/* 1. CLUB PUBLIC PREVIEW */}
               {role === 'club' && activeClub && (
             <div className="space-y-5">
-              <div className="overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-700">
+              <div className="overflow-hidden rounded-3xl border border-slate-200">
                 <ProfileBanner
                   tone="club"
                   label="Club sportif"
@@ -282,11 +282,11 @@ export function PublicProfilePreview({
                   referrerPolicy="no-referrer"
                   src={getClubLogo(activeClub)}
                   alt={activeClub.name}
-                  className="h-20 w-20 rounded-3xl object-cover ring-4 ring-apricot-100 dark:ring-apricot-500/20 bg-white shrink-0"
+                  className="h-20 w-20 rounded-3xl object-cover ring-4 ring-apricot-100 bg-white shrink-0"
                 />
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="font-display text-2xl font-extrabold text-petrol-900 dark:text-white">
+                    <h2 className="font-display text-2xl font-extrabold text-petrol-900">
                       {activeClub.name}
                     </h2>
                     <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">
@@ -307,11 +307,11 @@ export function PublicProfilePreview({
                       thresholdDays={db.settings.monthlyWarningDaysThreshold || 30}
                     />
                   </div>
-                  <p className="flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-300">
+                  <p className="flex items-center gap-1.5 text-sm text-slate-600">
                     <MapPin className="h-4 w-4 text-apricot-500 shrink-0" />
                     <span>{activeClub.address}, {activeClub.city}</span>
                   </p>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
                     <span className="inline-flex items-center gap-1">
                       <Clock className="h-3.5 w-3.5" />
                       {activeClub.openingHours}
@@ -328,7 +328,7 @@ export function PublicProfilePreview({
                     </span>
                   </div>
                   {todayHoliday && (
-                    <p className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">
+                    <p className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900">
                       <Flag className="h-3.5 w-3.5" />
                       Aujourd’hui : {todayHoliday.title} · {getClubHolidayStatus(activeClub, todayHoliday).label}
                     </p>
@@ -353,7 +353,7 @@ export function PublicProfilePreview({
               </div>
 
               <div className="space-y-2.5">
-                <h3 className="font-display text-sm font-bold text-petrol-900 dark:text-white flex items-center gap-1.5">
+                <h3 className="font-display text-sm font-bold text-petrol-900 flex items-center gap-1.5">
                   <CalendarDays className="h-4 w-4 text-apricot-500" />
                   Séances publiques ouvertes ({publicClubEvents.length})
                 </h3>
@@ -365,21 +365,21 @@ export function PublicProfilePreview({
                       <div
                         key={ev.id}
                         style={theme.borderLeftStyle}
-                        className="rounded-2xl border border-l-4 border-slate-200 p-3 dark:border-slate-700"
+                        className="rounded-2xl border border-l-4 border-slate-200 p-3"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
                             <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${theme.badgeClass}`}>
                               {ev.discipline}
                             </span>
-                            <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white truncate">
+                            <p className="mt-1 text-sm font-bold text-slate-900 truncate">
                               {ev.title}
                             </p>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                            <p className="text-xs text-slate-500">
                               {formatDateShort(ev.date)} · {ev.startTime}–{ev.endTime} · Coach {ev.coach}
                             </p>
                           </div>
-                          <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300 whitespace-nowrap">
+                          <span className="text-xs font-mono font-bold text-emerald-700 whitespace-nowrap">
                             {seatsLeft} pl.
                           </span>
                         </div>
@@ -407,7 +407,7 @@ export function PublicProfilePreview({
           {/* 3. CLIENT / ADHERENT PUBLIC PREVIEW */}
           {role === 'client' && activeMember && (
             <div className="space-y-5">
-              <div className="overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-700">
+              <div className="overflow-hidden rounded-3xl border border-slate-200">
                 <ProfileBanner
                   tone="client"
                   label="Adhérent"
@@ -416,7 +416,7 @@ export function PublicProfilePreview({
                   size="hero"
                 />
                 <div className="p-4 sm:p-5 flex flex-col sm:flex-row gap-4 items-start">
-                <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-petrol-800 to-petrol-600 font-display text-2xl font-extrabold text-apricot-300 ring-4 ring-apricot-100 dark:ring-apricot-500/20">
+                <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-petrol-800 to-petrol-600 font-display text-2xl font-extrabold text-apricot-300 ring-4 ring-apricot-100">
                   {activeMember.fullName
                     .split(/\s+/)
                     .slice(0, 2)
@@ -424,10 +424,10 @@ export function PublicProfilePreview({
                     .join('')}
                 </div>
                 <div className="space-y-1.5 min-w-0">
-                  <h2 className="font-display text-2xl font-extrabold text-petrol-900 dark:text-white">
+                  <h2 className="font-display text-2xl font-extrabold text-petrol-900">
                     {activeMember.fullName}
                   </h2>
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-sm text-slate-600">
                     Athlète membre · {activeMemberAffiliation}
                   </p>
                   <div className="flex flex-wrap gap-1.5 pt-1">
@@ -484,9 +484,9 @@ export function PublicProfilePreview({
                     {memberKpis.map((item) => {
                       const Icon = item.icon;
                       return (
-                        <div key={item.key} className="rounded-2xl bg-slate-50 p-3.5 dark:bg-slate-900">
+                        <div key={item.key} className="rounded-2xl bg-slate-50 p-3.5">
                           <Icon className={`h-4 w-4 ${item.iconClass}`} />
-                          <p className="mt-1 font-display text-xl font-extrabold text-petrol-900 dark:text-white tabular-nums">
+                          <p className="mt-1 font-display text-xl font-extrabold text-petrol-900 tabular-nums">
                             {item.value}
                           </p>
                           <p className="text-[11px] text-slate-500">{item.label}</p>
@@ -497,7 +497,7 @@ export function PublicProfilePreview({
                 );
               })()}
 
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/35 dark:text-emerald-200 flex items-start gap-2">
+              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs text-emerald-900 flex items-start gap-2">
                 <EyeOff className="h-4 w-4 shrink-0 mt-0.5" />
                 <p>
                   <strong>Toujours masqués au public :</strong> votre numéro de téléphone, email, contact d’urgence, code QR d’accès, solde carte prépayée et historique de paiements.
@@ -509,7 +509,7 @@ export function PublicProfilePreview({
           {/* 4. EXTRA / PARTNER PUBLIC PREVIEW */}
           {role === 'extra' && (
             <div className="space-y-5">
-              <div className="overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-700">
+              <div className="overflow-hidden rounded-3xl border border-slate-200">
                 <ProfileBanner
                   tone="visiteur"
                   label="Utilisateur & Annonceur"
@@ -518,10 +518,10 @@ export function PublicProfilePreview({
                   size="hero"
                 />
                 <div className="p-4 sm:p-5 space-y-1.5">
-                  <h2 className="font-display text-2xl font-extrabold text-petrol-900 dark:text-white">
+                  <h2 className="font-display text-2xl font-extrabold text-petrol-900">
                     {userDisplayName || 'Utilisateur PulseClub'}
                   </h2>
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-sm text-slate-600">
                     Voici vos offres, annonces sponsorisées et articles visibles par les visiteurs, clubs et adhérents.
                   </p>
                 </div>
@@ -529,7 +529,7 @@ export function PublicProfilePreview({
 
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-display text-sm font-bold text-petrol-900 dark:text-white flex items-center gap-1.5">
+                  <h3 className="font-display text-sm font-bold text-petrol-900 flex items-center gap-1.5">
                     <Megaphone className="h-4 w-4 text-apricot-500" />
                     Annonces visibles ({activeAds.length})
                   </h3>
@@ -545,10 +545,10 @@ export function PublicProfilePreview({
                 </div>
                 <div className={`grid gap-2.5 ${device === 'mobile' ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>
                   {activeAds.map((ad) => (
-                    <div key={ad.id} className="rounded-2xl border border-slate-200 p-3.5 dark:border-slate-700">
+                    <div key={ad.id} className="rounded-2xl border border-slate-200 p-3.5">
                       <span className="text-[10px] font-bold uppercase text-apricot-600">Sponsorisé</span>
-                      <p className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">{ad.title}</p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">{ad.subtitle}</p>
+                      <p className="mt-0.5 text-sm font-bold text-slate-900">{ad.title}</p>
+                      <p className="text-xs text-slate-500">{ad.subtitle}</p>
                     </div>
                   ))}
                 </div>
@@ -556,18 +556,18 @@ export function PublicProfilePreview({
 
               {publicCatalog.length > 0 && (
                 <div className="space-y-2.5">
-                  <h3 className="font-display text-sm font-bold text-petrol-900 dark:text-white flex items-center gap-1.5">
+                  <h3 className="font-display text-sm font-bold text-petrol-900 flex items-center gap-1.5">
                     <ShoppingBag className="h-4 w-4 text-apricot-500" />
                     Catalogue public ({publicCatalog.length})
                   </h3>
                   <div className={`grid gap-2.5 ${device === 'mobile' ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>
                     {publicCatalog.map((it) => (
-                      <div key={it.id} className="rounded-2xl border border-slate-200 p-3 flex items-center justify-between gap-2 dark:border-slate-700">
+                      <div key={it.id} className="rounded-2xl border border-slate-200 p-3 flex items-center justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{it.title}</p>
+                          <p className="text-xs font-bold text-slate-900 truncate">{it.title}</p>
                           <p className="text-[11px] text-slate-500 capitalize">{it.category}</p>
                         </div>
-                        <span className="font-mono text-xs font-bold text-petrol-800 dark:text-apricot-400 whitespace-nowrap">
+                        <span className="font-mono text-xs font-bold text-petrol-800 whitespace-nowrap">
                           {formatCurrency(it.price, it.currency)}
                         </span>
                       </div>
@@ -630,7 +630,7 @@ export function PublicProfilePreview({
               {db.clubs.length > 0 && (
               <div className={`grid gap-3 ${device === 'mobile' ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-3'}`}>
                 {db.clubs.map((club) => (
-                  <div key={club.id} className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-col">
+                  <div key={club.id} className="overflow-hidden rounded-2xl border border-slate-200 flex flex-col">
                     <ProfileBanner
                       tone="club"
                       label="Club"
@@ -648,7 +648,7 @@ export function PublicProfilePreview({
                         className="h-10 w-10 rounded-full object-cover bg-white shrink-0"
                       />
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{club.name}</p>
+                        <p className="text-sm font-bold text-slate-900 truncate">{club.name}</p>
                         <p className="text-[11px] text-slate-500 flex items-center gap-1">
                           <Building2 className="h-3 w-3" />
                           {club.city}
@@ -672,13 +672,13 @@ export function PublicProfilePreview({
 
           {/* 6. PUBLIC COACHES & SERVICES DIRECTORY (for all non-coach previews) */}
           {role !== 'coach' && publicCoaches.length > 0 && (
-            <div className="space-y-3 border-t border-slate-100 pt-5 dark:border-slate-800">
+            <div className="space-y-3 border-t border-slate-100 pt-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-display text-base font-extrabold text-petrol-900 dark:text-white flex items-center gap-2">
+                <h3 className="font-display text-base font-extrabold text-petrol-900 flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-apricot-500" />
                   <span>Coachs & Services publics ({publicCoaches.length})</span>
                 </h3>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                <span className="text-[11px] text-slate-500">
                   Club & Indépendants free-lance
                 </span>
               </div>
@@ -691,7 +691,7 @@ export function PublicProfilePreview({
                   return (
                     <div
                       key={coach.id}
-                      className="overflow-hidden flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/60 dark:border-slate-700 dark:bg-white/5"
+                      className="overflow-hidden flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/60"
                     >
                       <ProfileBanner
                         tone={indep ? 'coach_indep' : 'coach'}
@@ -708,13 +708,13 @@ export function PublicProfilePreview({
                             referrerPolicy="no-referrer"
                             src={getCoachAvatar(coach)}
                             alt={coach.name}
-                            className="h-12 w-12 rounded-full object-cover ring-2 ring-apricot-200 dark:ring-apricot-500/30 shrink-0"
+                            className="h-12 w-12 rounded-full object-cover ring-2 ring-apricot-200 shrink-0"
                           />
                           <div className="min-w-0 flex-1">
-                            <p className="text-sm font-bold text-petrol-950 dark:text-white truncate">
+                            <p className="text-sm font-bold text-petrol-950 truncate">
                               Coach {coach.name}
                             </p>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                            <p className="text-[11px] text-slate-500 truncate">
                               {affiliation}
                             </p>
                           </div>
@@ -731,11 +731,11 @@ export function PublicProfilePreview({
                           ))}
                         </div>
 
-                        <p className="line-clamp-2 text-xs text-slate-600 dark:text-slate-300">
+                        <p className="line-clamp-2 text-xs text-slate-600">
                           {coach.bio || 'Accompagnement personnalisé et séances adaptées à votre niveau.'}
                         </p>
 
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
                           {coach.city && (
                             <span className="inline-flex items-center gap-1">
                               <MapPin className="h-3 w-3 text-apricot-500" />
@@ -743,7 +743,7 @@ export function PublicProfilePreview({
                             </span>
                           )}
                           {startingPrice && (
-                            <span className="font-mono font-bold text-petrol-900 dark:text-apricot-300">
+                            <span className="font-mono font-bold text-petrol-900">
                               dès {formatCurrency(startingPrice, currency)}
                             </span>
                           )}
@@ -756,7 +756,7 @@ export function PublicProfilePreview({
                       <button
                         type="button"
                         onClick={() => setSelectedCoachId(coach.id)}
-                        className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl bg-petrol-900 px-3 text-xs font-bold text-white hover:bg-petrol-800 dark:bg-apricot-500 dark:text-petrol-950 dark:hover:bg-apricot-400 cursor-pointer"
+                        className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl bg-petrol-900 px-3 text-xs font-bold text-white hover:bg-petrol-800 cursor-pointer"
                       >
                         <span>Voir la fiche services</span>
                         <ArrowRight className="h-3.5 w-3.5" />

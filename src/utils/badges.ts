@@ -17,32 +17,32 @@ export const TIER_META: Record<
 > = {
   bronze: {
     label: 'Bronze',
-    bg: 'bg-[#FBE6D1] dark:bg-[#4B2E19]/60',
-    text: 'text-[#8C4A19] dark:text-[#F5B785]',
+    bg: 'bg-[#FBE6D1]',
+    text: 'text-[#8C4A19]',
     ring: 'ring-[#C9854C]/40',
   },
   argent: {
     label: 'Argent',
-    bg: 'bg-[#E6ECEF] dark:bg-slate-700/60',
-    text: 'text-[#314C59] dark:text-slate-200',
+    bg: 'bg-[#E6ECEF]',
+    text: 'text-[#314C59]',
     ring: 'ring-[#96918A]/40',
   },
   or: {
     label: 'Or',
-    bg: 'bg-apricot-100 dark:bg-apricot-500/20',
-    text: 'text-[#B04F07] dark:text-apricot-300',
+    bg: 'bg-apricot-100',
+    text: 'text-[#B04F07]',
     ring: 'ring-apricot-500/45',
   },
   platine: {
     label: 'Platine',
-    bg: 'bg-petrol-100 dark:bg-petrol-700/50',
-    text: 'text-petrol-900 dark:text-petrol-100',
+    bg: 'bg-petrol-100',
+    text: 'text-petrol-900',
     ring: 'ring-petrol-500/45',
   },
   legende: {
     label: 'Légende',
-    bg: 'bg-petrol-800 dark:bg-apricot-500',
-    text: 'text-apricot-400 dark:text-petrol-950',
+    bg: 'bg-petrol-800',
+    text: 'text-apricot-400',
     ring: 'ring-apricot-400/60',
   },
 };

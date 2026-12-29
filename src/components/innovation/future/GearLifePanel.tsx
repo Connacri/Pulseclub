@@ -53,17 +53,17 @@ export function GearLifePanel({
     <div className="grid gap-5 lg:grid-cols-5">
       <form
         onSubmit={handleAdd}
-        className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-4"
+        className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4"
       >
         <div>
           <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F88324]">
             <Recycle className="h-3.5 w-3.5" />
             Première mondiale · v5
           </p>
-          <h3 className="font-display text-lg font-extrabold text-[#073E46] dark:text-white">
+          <h3 className="font-display text-lg font-extrabold text-[#073E46]">
             Vie du Matériel &amp; Re-Sport
           </h3>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-xs text-slate-600">
             Suivez l’usure réelle de vos équipements et offrez-leur une seconde vie (don débutant, association ou recyclage).
           </p>
         </div>
@@ -81,7 +81,7 @@ export function GearLifePanel({
         </div>
 
         <label className="block space-y-1">
-          <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">
+          <span className="text-[11px] font-bold text-slate-600">
             Équipement à suivre
           </span>
           <input
@@ -96,7 +96,7 @@ export function GearLifePanel({
 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block space-y-1">
-            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Type</span>
+            <span className="text-[11px] font-bold text-slate-600">Type</span>
             <select
               value={type}
               onChange={(e) => setType(e.target.value as GearType)}
@@ -110,7 +110,7 @@ export function GearLifePanel({
             </select>
           </label>
           <label className="block space-y-1">
-            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">
+            <span className="text-[11px] font-bold text-slate-600">
               Durée cible
             </span>
             <input
@@ -125,7 +125,7 @@ export function GearLifePanel({
         </div>
 
         <label className="block space-y-1">
-          <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Club</span>
+          <span className="text-[11px] font-bold text-slate-600">Club</span>
           <select
             value={clubId}
             onChange={(e) => setClubId(e.target.value)}
@@ -148,8 +148,8 @@ export function GearLifePanel({
         </button>
       </form>
 
-      <div className="lg:col-span-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-4">
-        <h4 className="font-display text-base font-extrabold text-[#073E46] dark:text-white inline-flex items-center gap-2">
+      <div className="lg:col-span-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+        <h4 className="font-display text-base font-extrabold text-[#073E46] inline-flex items-center gap-2">
           <Wrench className="h-4 w-4 text-[#F88324]" />
           Jauges d’usure actives
         </h4>
@@ -171,29 +171,29 @@ export function GearLifePanel({
             return (
               <div
                 key={item.id}
-                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-white/10 dark:bg-white/5 space-y-2.5"
+                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="font-bold text-sm text-[#073E46] dark:text-white">{item.name}</p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="font-bold text-sm text-[#073E46]">{item.name}</p>
+                    <p className="text-[11px] text-slate-500">
                       {GEAR_TYPE_LABELS[item.type]} · {item.sessionsUsed}/{item.maxSessions} séances
                     </p>
                   </div>
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
                       item.donated
-                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                        ? 'bg-emerald-500/15 text-emerald-700'
                         : pct >= 85
-                        ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
-                        : 'bg-[#073E46]/10 text-[#073E46] dark:bg-white/10 dark:text-slate-200'
+                        ? 'bg-rose-500/15 text-rose-700'
+                        : 'bg-[#073E46]/10 text-[#073E46]'
                     }`}
                   >
                     {stageLabel}
                   </span>
                 </div>
 
-                <div className="h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+                <div className="h-2 rounded-full bg-slate-200 overflow-hidden">
                   <div className={`h-full rounded-full transition-all ${barColor}`} style={{ width: `${pct}%` }} />
                 </div>
 
@@ -219,7 +219,7 @@ export function GearLifePanel({
                       )}
                     </>
                   ) : (
-                    <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                    <span className="text-xs font-bold text-emerald-700">
                       Transmis : {item.donationTarget || 'Débutant'}
                     </span>
                   )}

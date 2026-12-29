@@ -2,8 +2,8 @@ interface PulseClubLogoProps {
   className?: string;
   alt?: string;
   /**
-   * 'auto' switches automatically between black (light mode) and white (dark mode) wordmarks via CSS.
-   * Use 'dark' for always-dark surfaces (e.g. petrol cards) and 'light' for always-light surfaces (e.g. receipts).
+   * 'auto' and 'light' render the dark wordmark for light backgrounds.
+   * Use 'dark' for always-dark surfaces (e.g. petrol cards).
    */
   variant?: 'auto' | 'light' | 'dark';
 }
@@ -40,19 +40,11 @@ export function PulseClubLogo({
   }
 
   return (
-    <>
-      <img
-        src={lightSrc}
-        alt={alt}
-        className={`block max-w-full object-contain object-left select-none shrink-0 dark:hidden ${className}`}
-        draggable={false}
-      />
-      <img
-        src={darkSrc}
-        alt={alt}
-        className={`hidden max-w-full object-contain object-left select-none shrink-0 dark:block ${className}`}
-        draggable={false}
-      />
-    </>
+    <img
+      src={lightSrc}
+      alt={alt}
+      className={`block max-w-full object-contain object-left select-none shrink-0 ${className}`}
+      draggable={false}
+    />
   );
 }

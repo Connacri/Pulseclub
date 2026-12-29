@@ -23,16 +23,16 @@ export function GraceStreakPanel({
 
   return (
     <div className="grid gap-5 lg:grid-cols-5">
-      <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-4">
+      <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
         <div>
           <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F88324]">
             <HeartHandshake className="h-3.5 w-3.5" />
             Première mondiale · v5
           </p>
-          <h3 className="font-display text-lg font-extrabold text-[#073E46] dark:text-white">
+          <h3 className="font-display text-lg font-extrabold text-[#073E46]">
             Série avec Jours de Grâce
           </h3>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-xs text-slate-600">
             Zéro culpabilité : vos 2 jokers mensuels préservent votre série en cas de voyage, maladie ou fête familiale.
           </p>
         </div>
@@ -45,7 +45,7 @@ export function GraceStreakPanel({
             </p>
             <p className="text-[11px] text-white/75">Série protégée</p>
           </div>
-          <div className="rounded-2xl bg-sky-500/10 p-4 text-sky-800 dark:text-sky-300">
+          <div className="rounded-2xl bg-sky-500/10 p-4 text-sky-800">
             <Shield className="h-4 w-4 mb-1" />
             <p className="font-display text-2xl font-extrabold tabular-nums">{graceTokensLeft}</p>
             <p className="text-[11px]">Jokers restants</p>
@@ -53,7 +53,7 @@ export function GraceStreakPanel({
         </div>
 
         <div className="space-y-2">
-          <p className="text-[11px] font-bold text-slate-600 dark:text-slate-300">
+          <p className="text-[11px] font-bold text-slate-600">
             Motif d’un jour de grâce
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -65,7 +65,7 @@ export function GraceStreakPanel({
                 className={`rounded-full px-3 py-1 text-[11px] font-bold transition cursor-pointer ${
                   reason === r
                     ? 'bg-[#073E46] text-white'
-                    : 'bg-slate-100 text-[#073E46] dark:bg-white/5 dark:text-slate-200'
+                    : 'bg-slate-100 text-[#073E46]'
                 }`}
               >
                 {r}
@@ -95,8 +95,8 @@ export function GraceStreakPanel({
         </div>
       </div>
 
-      <div className="lg:col-span-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-4">
-        <h4 className="font-display text-base font-extrabold text-[#073E46] dark:text-white">
+      <div className="lg:col-span-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+        <h4 className="font-display text-base font-extrabold text-[#073E46]">
           Rythme bienveillant sur 14 jours
         </h4>
 
@@ -107,7 +107,7 @@ export function GraceStreakPanel({
                 ? 'bg-emerald-500 text-white'
                 : day.status === 'grace'
                 ? 'bg-[#F88324] text-[#073E46]'
-                : 'bg-slate-200 text-slate-600 dark:bg-white/10 dark:text-slate-300';
+                : 'bg-slate-200 text-slate-600';
             return (
               <div
                 key={idx}
@@ -123,7 +123,7 @@ export function GraceStreakPanel({
           })}
         </div>
 
-        <div className="flex flex-wrap gap-4 text-[11px] font-bold text-slate-600 dark:text-slate-300 pt-1">
+        <div className="flex flex-wrap gap-4 text-[11px] font-bold text-slate-600 pt-1">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
             Séance réalisée
@@ -133,7 +133,7 @@ export function GraceStreakPanel({
             Jour de grâce (série préservée)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-white/20" />
+            <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
             Repos libre
           </span>
         </div>

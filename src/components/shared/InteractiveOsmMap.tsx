@@ -23,7 +23,6 @@ interface InteractiveOsmMapProps {
   focusKey?: string;
   markers: OsmMapMarker[];
   userPosition?: LatLngPoint | null;
-  darkMode?: boolean;
   ariaLabel?: string;
   className?: string;
   onMarkerClick?: (id: string, kind: OsmMarkerKind) => void;
@@ -107,7 +106,6 @@ export function InteractiveOsmMap({
   focusKey,
   markers,
   userPosition,
-  darkMode = false,
   ariaLabel = 'Carte OpenStreetMap interactive',
   className = 'h-full w-full',
   onMarkerClick,
@@ -266,9 +264,7 @@ export function InteractiveOsmMap({
       ref={containerRef}
       role="region"
       aria-label={ariaLabel}
-      className={`relative z-0 h-full w-full overflow-hidden bg-slate-100 dark:bg-slate-900 ${
-        darkMode ? '[&_.leaflet-tile-pane]:brightness-90 [&_.leaflet-tile-pane]:contrast-105' : ''
-      } ${className}`}
+      className={`relative z-0 h-full w-full overflow-hidden bg-slate-100 ${className}`}
     />
   );
 }

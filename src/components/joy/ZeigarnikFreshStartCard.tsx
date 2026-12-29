@@ -49,22 +49,22 @@ export function ZeigarnikFreshStartCard({
       className="grid grid-cols-1 gap-3 lg:grid-cols-2"
     >
       {/* Ardoise Fresh Start */}
-      <div className="rounded-3xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-sm dark:border-white/10 dark:bg-[#073E46]">
+      <div className="rounded-3xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-apricot-100 text-apricot-700 dark:bg-apricot-500/20 dark:text-apricot-300">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-apricot-100 text-apricot-700">
               <Sun className="h-4 w-4" />
             </span>
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-apricot-700 dark:text-apricot-300">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-apricot-700">
                 {landmark.active ? landmark.reason : 'Ardoise Fresh Start'}
               </p>
-              <h3 className="font-display text-sm sm:text-base font-extrabold text-petrol-950 dark:text-white">
+              <h3 className="font-display text-sm sm:text-base font-extrabold text-petrol-950">
                 Une seule intention légère cette semaine
               </h3>
             </div>
           </div>
-          <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+          <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
             Zéro échec affiché
           </span>
         </div>
@@ -79,8 +79,8 @@ export function ZeigarnikFreshStartCard({
                 onClick={() => onSelectIntention(opt.id)}
                 className={`flex min-h-[52px] flex-col items-start justify-center rounded-2xl border px-3 py-2 text-start transition cursor-pointer ${
                   selected
-                    ? 'border-petrol-800 bg-petrol-800 text-white shadow-sm dark:border-apricot-400 dark:bg-apricot-500 dark:text-petrol-950'
-                    : 'border-slate-200 bg-slate-50/70 text-petrol-900 hover:bg-apricot-50/60 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10'
+                    ? 'border-petrol-800 bg-petrol-800 text-white shadow-sm'
+                    : 'border-slate-200 bg-slate-50/70 text-petrol-900 hover:bg-apricot-50/60'
                 }`}
               >
                 <span className="text-xs font-extrabold leading-tight">
@@ -92,8 +92,8 @@ export function ZeigarnikFreshStartCard({
                 <span
                   className={`mt-0.5 text-[11px] leading-tight ${
                     selected
-                      ? 'text-white/80 dark:text-petrol-950/80'
-                      : 'text-slate-500 dark:text-slate-400'
+                      ? 'text-white/80'
+                      : 'text-slate-500'
                   }`}
                 >
                   {opt.sublabel}

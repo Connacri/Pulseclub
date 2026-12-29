@@ -15,7 +15,6 @@ import type {
 import { addDays, computeMemberStatus } from '../utils/logic';
 import { buildKnockoutBracket, recordMatchResult } from '../utils/tournaments';
 import { THEME_ASSETS } from './themeAssets';
-import { isAutoDarkMode } from '../utils/theme';
 
 export const CLUB_IMAGES = {
   centre: THEME_ASSETS.clubCentre,
@@ -759,7 +758,7 @@ export function createSeedDatabase(): PulseClubDatabase {
       currency: 'DZD',
       lowBalanceThreshold: 2500,
       expiryAlertDays: 10,
-      darkMode: isAutoDarkMode(),
+      darkMode: false,
       defaultClubId: 'all',
       activeClientMemberId: 'm-01',
       activeRole: 'visiteur',

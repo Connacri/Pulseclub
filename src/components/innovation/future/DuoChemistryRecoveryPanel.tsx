@@ -61,13 +61,13 @@ export function DuoChemistryRecoveryPanel({
   return (
     <div className="space-y-6">
       {/* Radar de Chimie de Duo */}
-      <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-4 dark:border-white/10 dark:bg-[#1A1E36]">
+      <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-4">
         <div>
-          <h3 className="font-display text-lg font-bold text-[#073E46] dark:text-white flex items-center gap-2">
+          <h3 className="font-display text-lg font-bold text-[#073E46] flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-[#F88324]" />
             Radar de « Chimie de Duo »
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500">
             Croise les styles (Attaquant / Défenseur / Polyvalent), les scores et le club pour révéler des binômes surprises.
           </p>
         </div>
@@ -76,7 +76,7 @@ export function DuoChemistryRecoveryPanel({
           {pairs.map((pair) => (
             <div
               key={pair.id}
-              className="rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-3 dark:border-white/10"
+              className="rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-3"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
@@ -87,11 +87,11 @@ export function DuoChemistryRecoveryPanel({
                     {pair.chemistryScore}% chimie
                   </span>
                 </div>
-                <p className="font-display text-sm font-bold text-[#073E46] dark:text-white">
+                <p className="font-display text-sm font-bold text-[#073E46]">
                   {pair.memberA.fullName.split(' ')[0]} ({pair.roleA}) +{' '}
                   {pair.memberB.fullName.split(' ')[0]} ({pair.roleB})
                 </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] text-slate-500">
                   {pair.reason}
                 </p>
               </div>
@@ -110,7 +110,7 @@ export function DuoChemistryRecoveryPanel({
                     compatibilityScore: pair.chemistryScore,
                   })
                 }
-                className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-full bg-[#F88324]/20 px-3 text-xs font-bold text-[#073E46] hover:bg-[#F88324]/35 cursor-pointer dark:text-[#F88324]"
+                className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-full bg-[#F88324]/20 px-3 text-xs font-bold text-[#073E46] hover:bg-[#F88324]/35 cursor-pointer"
               >
                 <Swords className="h-3.5 w-3.5" />
                 <span>Tester ce duo</span>

@@ -306,7 +306,7 @@ export function GovernanceView({
           <button
             type="button"
             onClick={opts.onEdit}
-            className="inline-flex min-h-[32px] items-center gap-1 rounded-full border border-petrol-200 bg-white px-2.5 text-[11px] font-bold text-petrol-900 hover:border-apricot-500 cursor-pointer dark:border-white/15 dark:bg-petrol-900 dark:text-white"
+            className="inline-flex min-h-[32px] items-center gap-1 rounded-full border border-petrol-200 bg-white px-2.5 text-[11px] font-bold text-petrol-900 hover:border-apricot-500 cursor-pointer"
           >
             <Pencil className="h-3 w-3" />
             <span>Éditer</span>
@@ -316,7 +316,7 @@ export function GovernanceView({
           <button
             type="button"
             onClick={() => setPendingAction({ kind, id, label, action: 'pause' })}
-            className="inline-flex min-h-[32px] items-center gap-1 rounded-full bg-slate-100 px-2.5 text-[11px] font-bold text-slate-700 hover:bg-slate-200 cursor-pointer dark:bg-white/10 dark:text-slate-200"
+            className="inline-flex min-h-[32px] items-center gap-1 rounded-full bg-slate-100 px-2.5 text-[11px] font-bold text-slate-700 hover:bg-slate-200 cursor-pointer"
           >
             <PauseCircle className="h-3 w-3" />
             <span>Pause</span>
@@ -326,7 +326,7 @@ export function GovernanceView({
           <button
             type="button"
             onClick={() => setPendingAction({ kind, id, label, action: 'suspendu' })}
-            className="inline-flex min-h-[32px] items-center gap-1 rounded-full bg-amber-100 px-2.5 text-[11px] font-bold text-amber-900 hover:bg-amber-200 cursor-pointer dark:bg-amber-500/20 dark:text-amber-200"
+            className="inline-flex min-h-[32px] items-center gap-1 rounded-full bg-amber-100 px-2.5 text-[11px] font-bold text-amber-900 hover:bg-amber-200 cursor-pointer"
           >
             <ShieldAlert className="h-3 w-3" />
             <span>Suspendre</span>
@@ -336,7 +336,7 @@ export function GovernanceView({
           <button
             type="button"
             onClick={() => setPendingAction({ kind, id, label, action: 'revoque' })}
-            className="inline-flex min-h-[32px] items-center gap-1 rounded-full bg-rose-100 px-2.5 text-[11px] font-bold text-rose-800 hover:bg-rose-200 cursor-pointer dark:bg-rose-500/20 dark:text-rose-200"
+            className="inline-flex min-h-[32px] items-center gap-1 rounded-full bg-rose-100 px-2.5 text-[11px] font-bold text-rose-800 hover:bg-rose-200 cursor-pointer"
           >
             <Ban className="h-3 w-3" />
             <span>Révoquer</span>
@@ -346,7 +346,7 @@ export function GovernanceView({
           type="button"
           onClick={() => setPendingAction({ kind, id, label, action: 'delete' })}
           aria-label={`Supprimer ${label}`}
-          className="inline-flex h-[32px] w-[32px] items-center justify-center rounded-full border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-300"
+          className="inline-flex h-[32px] w-[32px] items-center justify-center rounded-full border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer"
         >
           <Trash2 className="h-3.5 w-3.5" />
         </button>
@@ -433,7 +433,7 @@ export function GovernanceView({
       </section>
 
       {!isPrimaryAdmin && (
-        <div className="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs sm:text-sm text-amber-950 flex items-start gap-2.5 dark:border-amber-500/40 dark:bg-amber-950/30 dark:text-amber-100">
+        <div className="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs sm:text-sm text-amber-950 flex items-start gap-2.5">
           <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
           <p>
             Connecté en tant que <strong>{actorEmail || 'administrateur délégué'}</strong>. Les demandes de <strong>rôles clubs</strong>, de <strong>nouveaux clubs</strong> et de <strong>publicités en attente</strong> sont visibles uniquement par le Fondateur (<strong className="font-mono">{PRIMARY_ADMIN_EMAIL}</strong>).
@@ -502,8 +502,8 @@ export function GovernanceView({
               onClick={() => setTab(item.id)}
               className={`inline-flex min-h-[42px] items-center gap-2 rounded-full px-4 text-xs sm:text-sm font-bold transition cursor-pointer ${
                 active
-                  ? 'bg-petrol-900 text-white shadow-sm dark:bg-apricot-500 dark:text-petrol-950'
-                  : 'border border-petrol-200 bg-white text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:bg-slate-900 dark:text-slate-200'
+                  ? 'bg-petrol-900 text-white shadow-sm'
+                  : 'border border-petrol-200 bg-white text-petrol-800 hover:bg-petrol-50'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -512,8 +512,8 @@ export function GovernanceView({
                 <span
                   className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold tabular-nums ${
                     active
-                      ? 'bg-apricot-400 text-petrol-950 dark:bg-petrol-950 dark:text-white'
-                      : 'bg-petrol-100 text-petrol-900 dark:bg-white/15 dark:text-white'
+                      ? 'bg-apricot-400 text-petrol-950'
+                      : 'bg-petrol-100 text-petrol-900'
                   }`}
                 >
                   {item.count}
@@ -554,17 +554,17 @@ export function GovernanceView({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <UserCheck className="h-5 w-5 text-apricot-600" />
-                    <h2 className="font-display text-lg font-extrabold text-petrol-950 dark:text-white">
+                    <h2 className="font-display text-lg font-extrabold text-petrol-950">
                       Demandes de rôle Club en attente ({pendingClubReqs.length})
                     </h2>
                   </div>
-                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-bold text-slate-500">
                     Validation obligatoire par {PRIMARY_ADMIN_EMAIL}
                   </span>
                 </div>
 
                 {pendingClubReqs.length === 0 ? (
-                  <p className="rounded-2xl border border-dashed border-petrol-200 p-4 text-xs text-slate-500 dark:border-white/15">
+                  <p className="rounded-2xl border border-dashed border-petrol-200 p-4 text-xs text-slate-500">
                     Aucune demande de rôle club en attente. Toute nouvelle demande d’accès Club apparaîtra ici avant d’être publique.
                   </p>
                 ) : (
@@ -606,11 +606,11 @@ export function GovernanceView({
                       return (
                       <div
                         key={req.id}
-                        className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between dark:border-white/10 dark:bg-white/5"
+                        className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between"
                       >
                         <div className="space-y-2 min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <p className="font-bold text-sm text-petrol-950 dark:text-white">
+                            <p className="font-bold text-sm text-petrol-950">
                               {req.clubName}
                             </p>
                             <ModerationStatusPill status={req.status} size={req.status === 'valide' ? 'md' : 'sm'} />
@@ -619,28 +619,28 @@ export function GovernanceView({
                               size={isClubDossierComplete(req.verificationDossier) ? 'lg' : 'md'}
                             />
                           </div>
-                          <p className="text-xs text-slate-600 dark:text-slate-300">
+                          <p className="text-xs text-slate-600">
                             Demandeur : <strong>{req.applicantName}</strong> ({req.email})
                             {req.city ? ` · ${req.city}` : ''} · Demandé le {formatDateShort(req.requestedAt)}
                           </p>
                           {req.verificationDossier ? (
-                            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300">
+                            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600">
                               <span className="font-semibold">
                                 Dossier ({req.verificationDossier.documents.length}/4 pièces)
                               </span>
                               {req.verificationDossier.registrationNumber && (
-                                <span className="rounded-md bg-white/80 px-1.5 py-0.5 font-mono dark:bg-white/10">
+                                <span className="rounded-md bg-white/80 px-1.5 py-0.5 font-mono">
                                   RC {req.verificationDossier.registrationNumber}
                                 </span>
                               )}
                               {req.verificationDossier.taxId && (
-                                <span className="rounded-md bg-white/80 px-1.5 py-0.5 font-mono dark:bg-white/10">
+                                <span className="rounded-md bg-white/80 px-1.5 py-0.5 font-mono">
                                   NIF {req.verificationDossier.taxId}
                                 </span>
                               )}
                             </div>
                           ) : (
-                            <p className="text-[11px] text-amber-700 dark:text-amber-300">
+                            <p className="text-[11px] text-amber-700">
                               Aucun dossier joint — sera publié avec le badge <strong>Non vérifié</strong>.
                             </p>
                           )}
@@ -656,7 +656,7 @@ export function GovernanceView({
                             </div>
                           )}
                           {req.moderationReason && (
-                            <p className="text-[11px] text-rose-700 dark:text-rose-300">
+                            <p className="text-[11px] text-rose-700">
                               Motif : {req.moderationReason}
                             </p>
                           )}
@@ -672,8 +672,8 @@ export function GovernanceView({
                 )}
 
                 {processedClubReqs.length > 0 && (
-                  <details className="rounded-2xl border border-slate-200/80 bg-white/60 p-3 dark:border-white/10 dark:bg-white/5">
-                    <summary className="cursor-pointer text-xs font-bold text-slate-600 dark:text-slate-300">
+                  <details className="rounded-2xl border border-slate-200/80 bg-white/60 p-3">
+                    <summary className="cursor-pointer text-xs font-bold text-slate-600">
                       Historique traité ({processedClubReqs.length})
                     </summary>
                     <div className="mt-3 space-y-2">
@@ -690,21 +690,21 @@ export function GovernanceView({
                         return (
                           <div
                             key={req.id}
-                            className="rounded-xl border border-slate-200/70 bg-slate-50/70 px-3.5 py-2.5 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between dark:border-white/10 dark:bg-white/5"
+                            className="rounded-xl border border-slate-200/70 bg-slate-50/70 px-3.5 py-2.5 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between"
                           >
                             <div className="space-y-0.5 min-w-0">
                               <div className="flex flex-wrap items-center gap-2">
-                                <p className="font-semibold text-xs text-petrol-950 dark:text-white">
+                                <p className="font-semibold text-xs text-petrol-950">
                                   {req.clubName}
                                 </p>
                                 <ModerationStatusPill status={req.status} />
                                 {needsClubPublish && (
-                                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900 dark:bg-amber-500/20 dark:text-amber-200">
+                                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
                                     {linkedClub ? 'Club non publié' : 'Club manquant'}
                                   </span>
                                 )}
                               </div>
-                              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                              <p className="text-[11px] text-slate-500">
                                 {req.applicantName} ({req.email})
                                 {req.reviewedAt ? ` · Traité le ${formatDateShort(req.reviewedAt)}` : ''}
                               </p>
@@ -803,17 +803,17 @@ export function GovernanceView({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Users className="h-5 w-5 text-apricot-600" />
-                    <h2 className="font-display text-lg font-extrabold text-petrol-950 dark:text-white">
+                    <h2 className="font-display text-lg font-extrabold text-petrol-950">
                       Demandes de changement de statut en attente ({pendingRoleReqs.length})
                     </h2>
                   </div>
-                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-bold text-slate-500">
                     Coach · Adhérent · Extra
                   </span>
                 </div>
 
                 {pendingRoleReqs.length === 0 ? (
-                  <p className="rounded-2xl border border-dashed border-petrol-200 p-4 text-xs text-slate-500 dark:border-white/15">
+                  <p className="rounded-2xl border border-dashed border-petrol-200 p-4 text-xs text-slate-500">
                     Aucune demande de changement de statut en attente. Les nouvelles demandes apparaîtront ici.
                   </p>
                 ) : (
@@ -828,16 +828,16 @@ export function GovernanceView({
                       return (
                       <div
                         key={req.id}
-                        className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between dark:border-white/10 dark:bg-white/5"
+                        className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
                       >
                         <div className="space-y-1.5 min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <p className="font-bold text-sm text-petrol-950 dark:text-white">
+                            <p className="font-bold text-sm text-petrol-950">
                               {req.applicantName} ({req.currentRole}) → {req.requestedRole.toUpperCase()}
                             </p>
                             <ModerationStatusPill status={req.status} />
                           </div>
-                          <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-slate-700 dark:text-slate-200">
+                          <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-slate-700">
                             <span>
                               <strong>De :</strong> {req.applicantName}
                               {req.email ? ` · ${req.email}` : ''}
@@ -847,24 +847,24 @@ export function GovernanceView({
                               <strong>À :</strong> {destLabel}
                             </span>
                           </div>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                          <p className="text-[11px] text-slate-500">
                             Rôle actuel : {req.currentRole} → Demandé : {req.requestedRole.toUpperCase()}
                             {req.discipline ? ` · Discipline : ${req.discipline}` : ''} · Le {formatDateShort(req.requestedAt)}
                           </p>
                           {req.message && (
-                            <p className="text-xs italic text-slate-600 dark:text-slate-300">
+                            <p className="text-xs italic text-slate-600">
                               « {req.message} »
                             </p>
                           )}
                           {req.moderationReason && (
-                            <p className="text-[11px] text-rose-700 dark:text-rose-300">
+                            <p className="text-[11px] text-rose-700">
                               Motif : {req.moderationReason}
                             </p>
                           )}
                         </div>
                         <div className="flex flex-wrap items-center gap-2 shrink-0">
                           {req.requestedRole === 'club' && !canPubliclyApproveClubOrAd && (
-                            <span className="text-[11px] font-bold text-amber-800 dark:text-amber-200">
+                            <span className="text-[11px] font-bold text-amber-800">
                               Validation réservée à {PRIMARY_ADMIN_EMAIL}
                             </span>
                           )}
@@ -894,7 +894,7 @@ export function GovernanceView({
                               type="button"
                               onClick={() => actions.onDeleteRoleRequest?.(req.id)}
                               aria-label="Supprimer la demande"
-                              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 hover:text-rose-600 cursor-pointer dark:border-white/10 dark:bg-white/5"
+                              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 hover:text-rose-600 cursor-pointer"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -907,8 +907,8 @@ export function GovernanceView({
                 )}
 
                 {processedRoleReqs.length > 0 && (
-                  <details className="rounded-2xl border border-slate-200/80 bg-white/60 p-3 dark:border-white/10 dark:bg-white/5">
-                    <summary className="cursor-pointer text-xs font-bold text-slate-600 dark:text-slate-300">
+                  <details className="rounded-2xl border border-slate-200/80 bg-white/60 p-3">
+                    <summary className="cursor-pointer text-xs font-bold text-slate-600">
                       Historique traité ({processedRoleReqs.length})
                     </summary>
                     <div className="mt-3 space-y-2">
@@ -922,16 +922,16 @@ export function GovernanceView({
                         return (
                         <div
                           key={req.id}
-                          className="rounded-xl border border-slate-200/70 bg-slate-50/70 px-3.5 py-2.5 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between dark:border-white/10 dark:bg-white/5"
+                          className="rounded-xl border border-slate-200/70 bg-slate-50/70 px-3.5 py-2.5 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between"
                         >
                           <div className="space-y-0.5 min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="font-semibold text-xs text-petrol-950 dark:text-white">
+                              <p className="font-semibold text-xs text-petrol-950">
                                 {req.applicantName} ({req.currentRole}) → {req.requestedRole.toUpperCase()}
                               </p>
                               <ModerationStatusPill status={req.status} />
                             </div>
-                            <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                            <p className="text-[11px] text-slate-600">
                               <strong>De :</strong> {req.email}
                               {req.phone ? ` · ${req.phone}` : ''} · <strong>À :</strong> {destLabel}
                               {req.discipline ? ` · ${req.discipline}` : ''}
@@ -943,7 +943,7 @@ export function GovernanceView({
                               type="button"
                               onClick={() => actions.onDeleteRoleRequest?.(req.id)}
                               aria-label="Supprimer la demande"
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 hover:text-rose-600 cursor-pointer dark:border-white/10 dark:bg-white/5 self-start lg:self-center"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 hover:text-rose-600 cursor-pointer self-start lg:self-center"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -967,7 +967,7 @@ export function GovernanceView({
           <section className="card-porcelain rounded-3xl p-5 space-y-4">
             <div className="flex items-center gap-2">
               <Building2 className="h-5 w-5 text-apricot-600" />
-              <h2 className="font-display text-lg font-extrabold text-petrol-950 dark:text-white">
+              <h2 className="font-display text-lg font-extrabold text-petrol-950">
                 Clubs du réseau ({visibleClubs.length})
               </h2>
             </div>
@@ -975,11 +975,11 @@ export function GovernanceView({
               {visibleClubs.map((club) => (
                 <div
                   key={club.id}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between dark:border-white/10 dark:bg-white/5"
+                  className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
                 >
                   <div className="space-y-1.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-bold text-sm text-petrol-950 dark:text-white">{club.name}</p>
+                      <p className="font-bold text-sm text-petrol-950">{club.name}</p>
                       <ClubVerificationBadge
                         isVerified={club.isVerified}
                         verificationStatus={club.verificationStatus}
@@ -990,7 +990,7 @@ export function GovernanceView({
                         size={(club.moderationStatus || 'valide') === 'valide' ? 'md' : 'sm'}
                       />
                     </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-300">
+                    <p className="text-xs text-slate-600">
                       {club.city} · Direction : {club.managerName} · {club.openingHours}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -998,7 +998,7 @@ export function GovernanceView({
                       <FreshnessBadge label="Planning" dateIso={club.scheduleUpdatedAt || club.lastUpdatedAt} thresholdDays={thresholdDays} />
                     </div>
                     {club.moderationReason && (
-                      <p className="text-[11px] text-rose-700 dark:text-rose-300">
+                      <p className="text-[11px] text-rose-700">
                         Motif : {club.moderationReason}
                       </p>
                     )}
@@ -1073,11 +1073,11 @@ export function GovernanceView({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Megaphone className="h-5 w-5 text-apricot-600" />
-                <h2 className="font-display text-lg font-extrabold text-petrol-950 dark:text-white">
+                <h2 className="font-display text-lg font-extrabold text-petrol-950">
                   Publicités &amp; Ads ({visibleAds.length})
                 </h2>
               </div>
-              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-bold text-slate-500">
                 Activation publique réservée à {PRIMARY_ADMIN_EMAIL}
               </span>
             </div>
@@ -1088,21 +1088,21 @@ export function GovernanceView({
                 visibleAds.map((ad) => (
                   <div
                     key={ad.id}
-                    className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between dark:border-white/10 dark:bg-white/5"
+                    className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
                   >
                     <div className="space-y-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="font-bold text-sm text-petrol-950 dark:text-white truncate">
+                        <p className="font-bold text-sm text-petrol-950 truncate">
                           {ad.title}
                         </p>
                         <ModerationStatusPill status={ad.status} />
                       </div>
-                      <p className="text-xs text-slate-600 dark:text-slate-300">
+                      <p className="text-xs text-slate-600">
                         {ad.advertiserName} ({ad.advertiserType}) · {ad.referenceCode} ·{' '}
                         {ad.clubId ? clubMap[ad.clubId] || ad.clubId : 'Tout le réseau'}
                       </p>
                       {(ad.moderationReason || ad.rejectionReason) && (
-                        <p className="text-[11px] text-rose-700 dark:text-rose-300">
+                        <p className="text-[11px] text-rose-700">
                           Motif : {ad.moderationReason || ad.rejectionReason}
                         </p>
                       )}
@@ -1208,17 +1208,17 @@ export function GovernanceView({
               </div>
             </div>
             {db.settings.lastGlobalWarningAt && (
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500">
                 Dernière campagne de rappel envoyée le : <strong>{formatDateShort(db.settings.lastGlobalWarningAt)}</strong>
               </p>
             )}
           </section>
 
           <section className="card-porcelain rounded-3xl p-5 space-y-3">
-            <h2 className="font-display text-lg font-extrabold text-petrol-950 dark:text-white">
+            <h2 className="font-display text-lg font-extrabold text-petrol-950">
               Suivi de fraîcheur · Clubs &amp; Coachs
             </h2>
-            <div className="divide-y divide-slate-100 dark:divide-white/10">
+            <div className="divide-y divide-slate-100">
               {summary.allFreshness.map((entry) => (
                 <div
                   key={`${entry.kind}-${entry.id}`}
@@ -1226,10 +1226,10 @@ export function GovernanceView({
                 >
                   <div className="space-y-1.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-petrol-100 px-2 py-0.5 text-[10px] font-bold uppercase text-petrol-800 dark:bg-white/10 dark:text-slate-200">
+                      <span className="rounded-full bg-petrol-100 px-2 py-0.5 text-[10px] font-bold uppercase text-petrol-800">
                         {entry.kind === 'club' ? 'Club' : 'Coach'}
                       </span>
-                      <p className="font-bold text-sm text-petrol-950 dark:text-white">{entry.name}</p>
+                      <p className="font-bold text-sm text-petrol-950">{entry.name}</p>
                       {entry.warningCount > 0 && (
                         <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
                           {entry.warningCount} mise(s) en garde
@@ -1255,7 +1255,7 @@ export function GovernanceView({
                       className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3.5 text-xs font-bold cursor-pointer ${
                         entry.isOverdue
                           ? 'bg-rose-600 text-white hover:bg-rose-700'
-                          : 'border border-petrol-200 bg-white text-petrol-900 hover:bg-petrol-50 dark:border-white/15 dark:bg-petrol-900 dark:text-white'
+                          : 'border border-petrol-200 bg-white text-petrol-900 hover:bg-petrol-50'
                       }`}
                     >
                       <BellRing className="h-3.5 w-3.5" />
@@ -1274,7 +1274,7 @@ export function GovernanceView({
         <div className="space-y-6">
           <section className="card-porcelain rounded-3xl p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-lg font-extrabold text-petrol-950 dark:text-white">
+              <h2 className="font-display text-lg font-extrabold text-petrol-950">
                 Coachs ({coaches.length})
               </h2>
               <span className="text-[11px] font-bold text-slate-500">
@@ -1285,14 +1285,14 @@ export function GovernanceView({
               {coaches.map((coach) => (
                 <div
                   key={coach.id}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between dark:border-white/10 dark:bg-white/5"
+                  className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
                 >
                   <div className="space-y-1.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-bold text-sm text-petrol-950 dark:text-white">{coach.name}</p>
+                      <p className="font-bold text-sm text-petrol-950">{coach.name}</p>
                       <ModerationStatusPill status={coach.status || 'valide'} />
                     </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-300">
+                    <p className="text-xs text-slate-600">
                       {coach.primaryClubId
                         ? clubMap[coach.primaryClubId] || coach.primaryClubId
                         : 'Coach Indépendant'}{' '}
@@ -1303,7 +1303,7 @@ export function GovernanceView({
                       <FreshnessBadge label="Planning" dateIso={coach.scheduleUpdatedAt || coach.lastUpdatedAt} thresholdDays={thresholdDays} />
                     </div>
                     {coach.moderationReason && (
-                      <p className="text-[11px] text-rose-700 dark:text-rose-300">
+                      <p className="text-[11px] text-rose-700">
                         Motif : {coach.moderationReason}
                       </p>
                     )}
@@ -1330,7 +1330,7 @@ export function GovernanceView({
 
           <section className="card-porcelain rounded-3xl p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-lg font-extrabold text-petrol-950 dark:text-white">
+              <h2 className="font-display text-lg font-extrabold text-petrol-950">
                 Adhérents ({db.members.length})
               </h2>
               <span className="text-[11px] font-bold text-slate-500">
@@ -1348,18 +1348,18 @@ export function GovernanceView({
                 return (
                   <div
                     key={m.id}
-                    className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between dark:border-white/10 dark:bg-white/5"
+                    className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
                   >
                     <div className="space-y-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="font-bold text-sm text-petrol-950 dark:text-white">{m.fullName}</p>
+                        <p className="font-bold text-sm text-petrol-950">{m.fullName}</p>
                         <ModerationStatusPill status={modStatus} />
                       </div>
-                      <p className="text-xs text-slate-600 dark:text-slate-300">
+                      <p className="text-xs text-slate-600">
                         {m.memberCode} · {clubMap[m.clubId] || m.clubId} · {m.phone} · Échéance : {formatDateShort(m.endDate)}
                       </p>
                       {m.moderationReason && (
-                        <p className="text-[11px] text-rose-700 dark:text-rose-300">
+                        <p className="text-[11px] text-rose-700">
                           Motif : {m.moderationReason}
                         </p>
                       )}
@@ -1391,7 +1391,7 @@ export function GovernanceView({
       {tab === 'content' && (
         <div className="space-y-6">
           <section className="card-porcelain rounded-3xl p-5 space-y-3">
-            <h2 className="font-display text-lg font-extrabold text-petrol-950 dark:text-white flex items-center gap-2">
+            <h2 className="font-display text-lg font-extrabold text-petrol-950 flex items-center gap-2">
               <CalendarClock className="h-5 w-5 text-apricot-600" />
               <span>Créneaux &amp; plannings ({db.events.length})</span>
             </h2>
@@ -1399,14 +1399,14 @@ export function GovernanceView({
               {db.events.map((ev) => (
                 <div
                   key={ev.id}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between dark:border-white/10 dark:bg-white/5"
+                  className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between"
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-bold text-sm text-petrol-950 dark:text-white truncate">{ev.title}</p>
+                      <p className="font-bold text-sm text-petrol-950 truncate">{ev.title}</p>
                       <ModerationStatusPill status={ev.status || 'actif'} />
                     </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-300">
+                    <p className="text-xs text-slate-600">
                       {clubMap[ev.clubId] || ev.clubId} · {ev.date} ({ev.startTime}–{ev.endTime}) · {ev.coach} · {ev.room}
                     </p>
                   </div>
@@ -1432,7 +1432,7 @@ export function GovernanceView({
 
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
             <section className="card-porcelain rounded-3xl p-5 space-y-3">
-              <h2 className="font-display text-lg font-extrabold text-petrol-950 dark:text-white flex items-center gap-2">
+              <h2 className="font-display text-lg font-extrabold text-petrol-950 flex items-center gap-2">
                 <Trophy className="h-5 w-5 text-apricot-600" />
                 <span>Tournois ({tournaments.length})</span>
               </h2>
@@ -1440,10 +1440,10 @@ export function GovernanceView({
                 {tournaments.map((t) => (
                   <div
                     key={t.id}
-                    className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2 dark:border-white/10 dark:bg-white/5"
+                    className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2"
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-bold text-sm text-petrol-950 dark:text-white">{t.title}</p>
+                      <p className="font-bold text-sm text-petrol-950">{t.title}</p>
                       <ModerationStatusPill status={t.moderationStatus || 'actif'} />
                     </div>
                     {renderModerationButtons('tournament', t.id, t.title, t.moderationStatus || 'actif', {
@@ -1465,7 +1465,7 @@ export function GovernanceView({
             </section>
 
             <section className="card-porcelain rounded-3xl p-5 space-y-3">
-              <h2 className="font-display text-lg font-extrabold text-petrol-950 dark:text-white flex items-center gap-2">
+              <h2 className="font-display text-lg font-extrabold text-petrol-950 flex items-center gap-2">
                 <UsersRound className="h-5 w-5 text-apricot-600" />
                 <span>Groupes &amp; cercles ({groups.length})</span>
               </h2>
@@ -1473,10 +1473,10 @@ export function GovernanceView({
                 {groups.map((g) => (
                   <div
                     key={g.id}
-                    className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2 dark:border-white/10 dark:bg-white/5"
+                    className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2"
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-bold text-sm text-petrol-950 dark:text-white">{g.name}</p>
+                      <p className="font-bold text-sm text-petrol-950">{g.name}</p>
                       <ModerationStatusPill status={g.moderationStatus || 'actif'} />
                     </div>
                     {renderModerationButtons('group', g.id, g.name, g.moderationStatus || 'actif', {
@@ -1499,7 +1499,7 @@ export function GovernanceView({
           </div>
 
           <section className="card-porcelain rounded-3xl p-5 space-y-3">
-            <h2 className="font-display text-lg font-extrabold text-petrol-950 dark:text-white flex items-center gap-2">
+            <h2 className="font-display text-lg font-extrabold text-petrol-950 flex items-center gap-2">
               <ShoppingBag className="h-5 w-5 text-apricot-600" />
               <span>Catalogue &amp; offres ({catalogItems.length})</span>
             </h2>
@@ -1510,11 +1510,11 @@ export function GovernanceView({
                 catalogItems.map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between dark:border-white/10 dark:bg-white/5"
+                    className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between"
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="font-bold text-sm text-petrol-950 dark:text-white">{item.title}</p>
+                        <p className="font-bold text-sm text-petrol-950">{item.title}</p>
                         <ModerationStatusPill status={item.moderationStatus || (item.isAvailable ? 'actif' : 'pause')} />
                       </div>
                       <p className="text-xs text-slate-500">
@@ -1595,7 +1595,7 @@ export function GovernanceView({
                 setPendingAction(null);
                 setActionReason('');
               }}
-              className="min-h-[40px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 cursor-pointer dark:border-white/15 dark:text-slate-200"
+              className="min-h-[40px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 cursor-pointer"
             >
               Annuler
             </button>
@@ -1671,7 +1671,7 @@ export function GovernanceView({
               <button
                 type="button"
                 onClick={() => setEditTarget(null)}
-                className="min-h-[40px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 cursor-pointer dark:border-white/15 dark:text-slate-200"
+                className="min-h-[40px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 cursor-pointer"
               >
                 Annuler
               </button>

@@ -445,10 +445,10 @@ export function PrintableListsView({
           <p className="text-xs font-semibold text-apricot-600">
             Centre d’édition &amp; export administratif A4
           </p>
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-petrol-900 dark:text-white leading-tight">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-petrol-900 leading-tight">
             Listes imprimables du <span className="text-apricot-600">club</span>
           </h1>
-          <p className="text-sm text-petrol-700/85 dark:text-slate-300 max-w-xl">
+          <p className="text-sm text-petrol-700/85 max-w-xl">
             {isClubLocked && selectedClub
               ? `Listes réservées à « ${selectedClub.name} » : adhérents, émargements, inscriptions, groupes, paiements, plannings et rôles liés à ce club uniquement.`
               : 'Générez des listes prêtes à imprimer ou à exporter en CSV selon vos besoins : émargements papier, adhérents, assurances, groupes, paiements, plannings ou rôles liés.'}
@@ -492,7 +492,7 @@ export function PrintableListsView({
               className={`flex flex-col items-start gap-1.5 rounded-2xl p-3.5 text-left transition-all cursor-pointer min-w-0 ${
                 active
                   ? 'card-petrol text-white'
-                  : 'card-porcelain text-petrol-900 hover:border-apricot-400 dark:text-white'
+                  : 'card-porcelain text-petrol-900 hover:border-apricot-400'
               }`}
             >
               <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-apricot-400' : 'text-petrol-600'}`} />
@@ -589,7 +589,7 @@ export function PrintableListsView({
         )}
 
         {(kind === 'members' || kind === 'attendance' || kind === 'roles') && (
-          <div className="flex flex-wrap items-center gap-4 pt-2 sm:col-span-2 lg:col-span-4 text-xs font-semibold text-petrol-800 dark:text-slate-200">
+          <div className="flex flex-wrap items-center gap-4 pt-2 sm:col-span-2 lg:col-span-4 text-xs font-semibold text-petrol-800">
             <label className="inline-flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
@@ -612,8 +612,8 @@ export function PrintableListsView({
             )}
           </div>
         )}
-        <div className="sm:col-span-2 lg:col-span-4 space-y-2 pt-2 border-t border-petrol-900/8 dark:border-white/10">
-          <p className="text-xs font-bold text-petrol-800 dark:text-slate-200">
+        <div className="sm:col-span-2 lg:col-span-4 space-y-2 pt-2 border-t border-petrol-900/8">
+          <p className="text-xs font-bold text-petrol-800">
             Colonnes à imprimer / exporter ({visibleHeaders.length}/{headers.length})
           </p>
           <div className="flex flex-wrap gap-2">
@@ -627,7 +627,7 @@ export function PrintableListsView({
                   className={`min-h-[34px] rounded-full px-3 text-xs font-semibold cursor-pointer transition-colors ${
                     checked
                       ? 'bg-petrol-800 text-white'
-                      : 'bg-petrol-50 text-petrol-600 line-through dark:bg-white/5 dark:text-slate-400'
+                      : 'bg-petrol-50 text-petrol-600 line-through'
                   }`}
                 >
                   {col}

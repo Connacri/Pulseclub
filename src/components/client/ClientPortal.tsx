@@ -362,7 +362,6 @@ export function ClientPortal({
         ? `Coach indépendant · ${personalCoach.name}`
         : 'PulseClub';
   const currency = db.settings.currency;
-  const dark = db.settings.darkMode;
 
   const clubMap = useMemo(
     () => Object.fromEntries(db.clubs.map((c) => [c.id, c.name])),
@@ -547,10 +546,10 @@ export function ClientPortal({
     }
     return (
       <div className="card-porcelain rounded-3xl p-6 text-center space-y-3">
-        <p className="text-sm font-bold text-petrol-900 dark:text-white">
+        <p className="text-sm font-bold text-petrol-900">
           Aucune fiche adhérent active pour le moment.
         </p>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-slate-500">
           Ouvrez votre profil pour gérer vos informations et votre statut.
         </p>
         <button
@@ -572,7 +571,7 @@ export function ClientPortal({
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between min-w-0">
           <nav
             aria-label="Navigation principale adhérent"
-            className="hidden md:flex items-center gap-1 rounded-2xl border border-petrol-900/10 bg-white p-1 shadow-xs dark:border-white/10 dark:bg-petrol-900"
+            className="hidden md:flex items-center gap-1 rounded-2xl border border-petrol-900/10 bg-white p-1 shadow-xs"
           >
             {hubs.map((hub) => {
               const Icon = hub.icon;
@@ -586,14 +585,14 @@ export function ClientPortal({
                   className={`relative inline-flex min-h-[40px] items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isHubActive
                       ? 'text-white'
-                      : 'text-petrol-700 hover:text-petrol-950 dark:text-slate-200 dark:hover:text-white'
+                      : 'text-petrol-700 hover:text-petrol-950'
                   }`}
                 >
                   {isHubActive && (
                     <motion.span
                       layoutId="client-hub-pill"
                       transition={{ duration: 0.22, ease: EASE_SMOOTH }}
-                      className="absolute inset-0 rounded-xl bg-petrol-800 dark:bg-apricot-500/25"
+                      className="absolute inset-0 rounded-xl bg-petrol-800"
                     />
                   )}
                   <Icon className={`relative z-10 h-4 w-4 shrink-0 ${isHubActive ? 'text-apricot-400' : ''}`} />
@@ -601,7 +600,7 @@ export function ClientPortal({
                 </button>
               );
             })}
-            <span className="mx-1 h-5 w-px bg-petrol-900/10 dark:bg-white/10" aria-hidden="true" />
+            <span className="mx-1 h-5 w-px bg-petrol-900/10" aria-hidden="true" />
             <button
               type="button"
               onClick={() => onChangeView('notifications')}
@@ -609,7 +608,7 @@ export function ClientPortal({
               className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeView === 'notifications'
                   ? 'bg-petrol-800 text-white'
-                  : 'text-petrol-700 hover:text-petrol-950 dark:text-slate-200 dark:hover:text-white'
+                  : 'text-petrol-700 hover:text-petrol-950'
               }`}
             >
               <Bell className={`h-4 w-4 shrink-0 ${activeView === 'notifications' ? 'text-apricot-400' : ''}`} />
@@ -637,7 +636,7 @@ export function ClientPortal({
                 value={member.id}
                 onChange={(e) => onChangeClientMember(e.target.value)}
                 aria-label="Choisir le profil adhérent affiché"
-                className="min-w-0 min-h-[44px] flex-1 sm:flex-none rounded-xl border border-petrol-900/15 bg-white px-3.5 py-2 text-sm font-medium text-petrol-900 dark:border-white/15 dark:bg-petrol-900 dark:text-slate-100"
+                className="min-w-0 min-h-[44px] flex-1 sm:flex-none rounded-xl border border-petrol-900/15 bg-white px-3.5 py-2 text-sm font-medium text-petrol-900"
               >
                 {selectableMembers.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -646,7 +645,7 @@ export function ClientPortal({
                 ))}
               </select>
             ) : (
-              <span className="inline-flex min-h-[44px] items-center rounded-xl border border-petrol-900/10 bg-petrol-50/70 px-3.5 text-sm font-semibold text-petrol-900 truncate dark:border-white/10 dark:bg-white/5 dark:text-slate-100">
+              <span className="inline-flex min-h-[44px] items-center rounded-xl border border-petrol-900/10 bg-petrol-50/70 px-3.5 text-sm font-semibold text-petrol-900 truncate">
                 {member.fullName}
               </span>
             )}
@@ -658,7 +657,7 @@ export function ClientPortal({
               className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors cursor-pointer shrink-0 ${
                 activeView === 'public_preview'
                   ? 'border-emerald-600 bg-emerald-600 text-white'
-                  : 'border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200'
+                  : 'border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
               }`}
             >
               <Eye className="h-4 w-4 shrink-0" />
@@ -672,7 +671,7 @@ export function ClientPortal({
               className={`md:hidden relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors cursor-pointer ${
                 activeView === 'notifications'
                   ? 'border-petrol-800 bg-petrol-800 text-apricot-400'
-                  : 'border-petrol-900/12 bg-white text-petrol-800 dark:border-white/12 dark:bg-petrol-900 dark:text-slate-200'
+                  : 'border-petrol-900/12 bg-white text-petrol-800'
               }`}
             >
               <Bell className="h-5 w-5" />
@@ -712,11 +711,11 @@ export function ClientPortal({
                   aria-current={active ? 'page' : undefined}
                   className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     active
-                      ? 'bg-petrol-800 text-white shadow-xs dark:bg-apricot-500 dark:text-petrol-950'
-                      : 'border border-petrol-900/10 bg-white text-petrol-800 hover:bg-petrol-50 dark:border-white/10 dark:bg-petrol-900 dark:text-slate-200 dark:hover:bg-white/10'
+                      ? 'bg-petrol-800 text-white shadow-xs'
+                      : 'border border-petrol-900/10 bg-white text-petrol-800 hover:bg-petrol-50'
                   }`}
                 >
-                  <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-apricot-400 dark:text-petrol-950' : 'text-apricot-600 dark:text-apricot-400'}`} />
+                  <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-apricot-400' : 'text-apricot-600'}`} />
                   <span>{item.label}</span>
                 </button>
               );
@@ -756,7 +755,7 @@ export function ClientPortal({
 
               {/* Hero Welcome Split */}
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
-                <div className="lg:col-span-7 relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 min-h-[280px] flex flex-col justify-between">
+                <div className="lg:col-span-7 relative overflow-hidden rounded-3xl border border-slate-200 min-h-[280px] flex flex-col justify-between">
                   <AutoImageCarousel
                     images={[club?.imageUrl || CLUB_IMAGES.centre, ...(club?.galleryUrls || [])]}
                     alt={club?.name || 'PulseClub'}
@@ -818,7 +817,7 @@ export function ClientPortal({
                 </div>
 
                 {/* Member Quick Summary */}
-                <div className="lg:col-span-5 overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 flex flex-col justify-between">
+                <div className="lg:col-span-5 overflow-hidden rounded-3xl border border-slate-200 bg-white flex flex-col justify-between">
                   <ProfileBanner
                     tone="client"
                     label="Adhérent"
@@ -849,7 +848,7 @@ export function ClientPortal({
                           />
                           <span
                             aria-hidden="true"
-                            className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-apricot-500 text-petrol-950 ring-2 ring-white dark:ring-slate-900 transition-transform group-hover:scale-110"
+                            className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-apricot-500 text-petrol-950 ring-2 ring-white transition-transform group-hover:scale-110"
                           >
                             <Camera className="h-3 w-3" />
                           </span>
@@ -863,12 +862,12 @@ export function ClientPortal({
                         />
                       )}
                       <div className="min-w-0">
-                        <p className="text-xs text-slate-500 dark:text-slate-400">Statut d’adhésion</p>
+                        <p className="text-xs text-slate-500">Statut d’adhésion</p>
                         <div className="mt-1">
                           <StatusText status={member.status} />
                         </div>
-                        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Code membre</p>
-                        <p className="font-mono text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+                        <p className="mt-2 text-xs text-slate-500">Code membre</p>
+                        <p className="font-mono text-sm font-semibold text-slate-900 truncate">
                           {member.memberCode}
                         </p>
                       </div>
@@ -876,22 +875,22 @@ export function ClientPortal({
                     <QrBadge code={member.memberCode} size={160} />
                   </div>
 
-                  <div className="flex flex-wrap items-end justify-between gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+                  <div className="flex flex-wrap items-end justify-between gap-4 pt-4 border-t border-slate-100">
                     <div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">Présence</p>
-                      <p className="font-display text-lg sm:text-xl font-bold tabular-nums whitespace-nowrap text-slate-900 dark:text-slate-100">
+                      <p className="text-xs text-slate-500">Présence</p>
+                      <p className="font-display text-lg sm:text-xl font-bold tabular-nums whitespace-nowrap text-slate-900">
                         {attendanceRate}%
                       </p>
                     </div>
                     <div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">Perf.</p>
-                      <p className="font-display text-lg sm:text-xl font-bold tabular-nums whitespace-nowrap text-petrol-800 dark:text-apricot-400">
+                      <p className="text-xs text-slate-500">Perf.</p>
+                      <p className="font-display text-lg sm:text-xl font-bold tabular-nums whitespace-nowrap text-petrol-800">
                         {member.performanceScore}
                       </p>
                     </div>
                     <div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">Prépayé</p>
-                      <p className="font-display text-lg sm:text-xl font-bold tabular-nums whitespace-nowrap text-slate-900 dark:text-slate-100">
+                      <p className="text-xs text-slate-500">Prépayé</p>
+                      <p className="font-display text-lg sm:text-xl font-bold tabular-nums whitespace-nowrap text-slate-900">
                         {card ? formatCurrency(card.balance, currency) : '—'}
                       </p>
                     </div>
@@ -943,15 +942,15 @@ export function ClientPortal({
 
               {/* Assigned Personal Coach Summary */}
               {personalCoach && (
-                <div className="rounded-3xl border border-emerald-200 bg-emerald-50/75 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 dark:border-emerald-500/30 dark:bg-emerald-950/25">
+                <div className="rounded-3xl border border-emerald-200 bg-emerald-50/75 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
                   <div className="space-y-0.5 min-w-0">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
                       Mon coach personnel
                     </p>
-                    <p className="font-display text-base font-bold text-petrol-950 dark:text-white truncate">
+                    <p className="font-display text-base font-bold text-petrol-950 truncate">
                       {personalCoach.name}
                     </p>
-                    <p className="text-xs text-emerald-900/80 dark:text-emerald-200/80">
+                    <p className="text-xs text-emerald-900/80">
                       {personalCoach.specialties.join(', ')}
                       {personalCoach.phone ? ` · ${personalCoach.phone}` : ''}
                     </p>
@@ -960,7 +959,7 @@ export function ClientPortal({
                     <button
                       type="button"
                       onClick={onOpenMembershipRequest}
-                      className="min-h-[38px] rounded-full border border-emerald-300 bg-white px-4 text-xs font-bold text-emerald-900 hover:bg-emerald-50 dark:border-emerald-500/40 dark:bg-slate-900 dark:text-emerald-200 cursor-pointer"
+                      className="min-h-[38px] rounded-full border border-emerald-300 bg-white px-4 text-xs font-bold text-emerald-900 hover:bg-emerald-50 cursor-pointer"
                     >
                       Gérer / nouvelle demande
                     </button>
@@ -1078,42 +1077,42 @@ export function ClientPortal({
                 </div>
 
                 {/* Next bookings */}
-                <div className="lg:col-span-12 rounded-3xl border border-petrol-900/8 bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-petrol-900">
+                <div className="lg:col-span-12 rounded-3xl border border-petrol-900/8 bg-white p-5 sm:p-6">
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between mb-4">
-                    <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+                    <h2 className="font-display text-base font-semibold text-slate-900">
                       Mes prochaines séances &amp; tournois ({myEvents.length})
                     </h2>
                     <button
                       type="button"
                       onClick={() => onChangeView('schedule')}
-                      className="self-start sm:self-auto text-xs font-medium text-petrol-800 hover:text-petrol-900 dark:text-apricot-400 whitespace-nowrap cursor-pointer"
+                      className="self-start sm:self-auto text-xs font-medium text-petrol-800 hover:text-petrol-900 whitespace-nowrap cursor-pointer"
                     >
                       Explorer le planning
                     </button>
                   </div>
                   {myEvents.length === 0 ? (
-                    <p className="py-6 text-sm text-slate-500 dark:text-slate-400">
+                    <p className="py-6 text-sm text-slate-500">
                       Aucune réservation active. Choisissez un créneau selon vos disciplines préférées.
                     </p>
                   ) : (
-                    <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <div className="divide-y divide-slate-100">
                       {myEvents.map((ev) => (
                         <div key={ev.id} className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                            <p className="text-xs text-slate-500">
                               {formatDateShort(ev.date)} · {ev.startTime} – {ev.endTime} · {ev.discipline}
                             </p>
-                            <p className="font-medium text-sm text-slate-900 dark:text-slate-100 mt-0.5">
+                            <p className="font-medium text-sm text-slate-900 mt-0.5">
                               {ev.title}
                             </p>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                            <p className="text-xs text-slate-500">
                               {(clubMap[ev.clubId] || '').replace('PulseClub ', '')} · {ev.room}
                             </p>
                           </div>
                           <button
                             type="button"
                             onClick={() => onToggleRegister(ev.id, member.id)}
-                            className="self-start sm:self-center min-h-[40px] rounded-full border border-slate-200 px-4 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 cursor-pointer"
+                            className="self-start sm:self-center min-h-[40px] rounded-full border border-slate-200 px-4 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
                           >
                             Annuler
                           </button>
@@ -1132,7 +1131,7 @@ export function ClientPortal({
               ).length > 0 && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="font-display text-base font-bold text-petrol-900 dark:text-white flex items-center gap-1.5">
+                    <h2 className="font-display text-base font-bold text-petrol-900 flex items-center gap-1.5">
                       <Sparkles className="h-4 w-4 text-apricot-500" />
                       Stages & Masterclasses suggérés pour vous
                     </h2>
@@ -1151,18 +1150,18 @@ export function ClientPortal({
                           <div
                             key={mc.id}
                             style={theme.borderLeftStyle}
-                            className="rounded-2xl border border-l-4 border-slate-200 bg-white p-4 space-y-2 dark:border-slate-700 dark:bg-petrol-900/70"
+                            className="rounded-2xl border border-l-4 border-slate-200 bg-white p-4 space-y-2"
                           >
                             <div className="flex items-center justify-between gap-2">
                               <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${theme.badgeClass}`}>
                                 {mc.format} · {mc.discipline}
                               </span>
-                              <span className="font-mono text-xs font-bold text-petrol-900 dark:text-apricot-400">
+                              <span className="font-mono text-xs font-bold text-petrol-900">
                                 {formatCurrency(mc.priceDzd, currency)}
                               </span>
                             </div>
-                            <p className="text-sm font-bold text-slate-900 dark:text-white">{mc.title}</p>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                            <p className="text-sm font-bold text-slate-900">{mc.title}</p>
+                            <p className="text-xs text-slate-500">
                               Coach {mc.coachName} · {formatDateShort(mc.date)} ({mc.startTime}–{mc.endTime})
                             </p>
                             <button
@@ -1206,22 +1205,22 @@ export function ClientPortal({
             <div className="space-y-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">
+                  <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
                     Choisir mes séances &amp; disciplines
                   </h1>
-                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-sm text-slate-500">
                     Calendrier interactif, jours fériés d’Algérie et places libres en direct.
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1 rounded-full border border-slate-200 bg-white p-1 w-fit dark:border-slate-800 dark:bg-slate-900">
+                <div className="flex items-center gap-1 rounded-full border border-slate-200 bg-white p-1 w-fit">
                   <button
                     type="button"
                     onClick={() => setScheduleMode('timeline')}
                     className={`min-h-[38px] rounded-full px-4 text-xs font-semibold cursor-pointer transition-colors ${
                       scheduleMode === 'timeline'
-                        ? 'bg-slate-900 text-white dark:bg-petrol-600'
-                        : 'text-slate-600 dark:text-slate-400'
+                        ? 'bg-slate-900 text-white'
+                        : 'text-slate-600'
                     }`}
                   >
                     Timeline
@@ -1231,8 +1230,8 @@ export function ClientPortal({
                     onClick={() => setScheduleMode('table')}
                     className={`min-h-[38px] rounded-full px-4 text-xs font-semibold cursor-pointer transition-colors ${
                       scheduleMode === 'table'
-                        ? 'bg-slate-900 text-white dark:bg-petrol-600'
-                        : 'text-slate-600 dark:text-slate-400'
+                        ? 'bg-slate-900 text-white'
+                        : 'text-slate-600'
                     }`}
                   >
                     Tableau des places
@@ -1262,7 +1261,7 @@ export function ClientPortal({
               />
 
               {selectedHoliday && (
-                <div className="rounded-3xl border border-amber-300 bg-amber-50/90 p-4 dark:border-amber-600/60 dark:bg-amber-950/35 flex items-start gap-2.5 text-xs text-amber-900 dark:text-amber-100">
+                <div className="rounded-3xl border border-amber-300 bg-amber-50/90 p-4 flex items-start gap-2.5 text-xs text-amber-900">
                   <Flag className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
                   <div>
                     <p className="font-bold">
@@ -1278,14 +1277,14 @@ export function ClientPortal({
               )}
 
               {/* Multi-Discipline Selector & Conflict-Free Auto-Composer */}
-              <div className="rounded-3xl border border-slate-200 bg-white p-4 sm:p-5 space-y-3 dark:border-slate-800 dark:bg-petrol-900/70">
+              <div className="rounded-3xl border border-slate-200 bg-white p-4 sm:p-5 space-y-3">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <p className="text-sm font-bold text-petrol-900 dark:text-white flex items-center gap-1.5">
+                    <p className="text-sm font-bold text-petrol-900 flex items-center gap-1.5">
                       <Sparkles className="h-4 w-4 text-apricot-500" />
                       Mes disciplines (multidiscipline sans chevauchement)
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-slate-500">
                       {member.disciplines.length} discipline(s) active(s) · {myEvents.length} séance(s) réservée(s) · Les conflits horaires sont bloqués automatiquement.
                     </p>
                   </div>
@@ -1295,8 +1294,8 @@ export function ClientPortal({
                       onClick={() => setOnlyMyDisciplines((v) => !v)}
                       className={`min-h-[36px] rounded-full border px-3.5 text-xs font-bold cursor-pointer transition ${
                         onlyMyDisciplines
-                          ? 'border-petrol-800 bg-petrol-800 text-white dark:border-apricot-500 dark:bg-apricot-500 dark:text-petrol-950'
-                          : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                          ? 'border-petrol-800 bg-petrol-800 text-white'
+                          : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
                       }`}
                     >
                       {onlyMyDisciplines ? 'Mes disciplines uniquement ✓' : 'Filtrer mes disciplines'}
@@ -1335,7 +1334,7 @@ export function ClientPortal({
                         className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                           active
                             ? theme.legendActiveClass
-                            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-700'
+                            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                         }`}
                       >
                         <span className={`h-2 w-2 rounded-full ${active ? 'bg-white' : theme.dotClass}`} />
@@ -1346,7 +1345,7 @@ export function ClientPortal({
                 </div>
 
                 {conflictFreePlan.skippedConflicts.length > 0 && (
-                  <p className="text-[11px] font-semibold text-amber-800 dark:text-amber-300">
+                  <p className="text-[11px] font-semibold text-amber-800">
                     {conflictFreePlan.skippedConflicts.length} séance(s) écartée(s) automatiquement pour éviter un chevauchement horaire.
                   </p>
                 )}
@@ -1386,10 +1385,10 @@ export function ClientPortal({
 
               <div className="space-y-4">
                 <div>
-                  <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
+                  <h2 className="font-display text-lg font-bold text-slate-900">
                     Inscriptions ouvertes aux compétitions
                   </h2>
-                  <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-sm text-slate-500">
                     Réservez votre place seul ou en équipe dans nos prochaines épreuves.
                   </p>
                 </div>
@@ -1399,7 +1398,7 @@ export function ClientPortal({
                     return (
                       <div
                         key={t.id}
-                        className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 flex flex-col"
+                        className="overflow-hidden rounded-2xl border border-slate-200 bg-white flex flex-col"
                       >
                         <div className="relative h-44 w-full">
                           <SafeImage
@@ -1414,16 +1413,16 @@ export function ClientPortal({
                           </div>
                         </div>
                         <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                          <div className="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+                          <div className="space-y-1.5 text-sm text-slate-600">
                             <p>{formatDateShort(t.date)} · {t.startTime} – {t.endTime}</p>
                             <p>{clubMap[t.clubId]} · {t.room}</p>
                             {t.prizePool && (
-                              <p className="text-xs font-medium text-amber-700 dark:text-amber-400">
+                              <p className="text-xs font-medium text-amber-700">
                                 Récompense : {t.prizePool}
                               </p>
                             )}
                           </div>
-                          <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+                          <div className="flex items-center justify-between pt-3 border-t border-slate-100">
                             <span className="font-mono text-xs tabular-nums text-slate-500">
                               {t.registeredMemberIds.length}/{t.capacity} inscrits · {formatCurrency(t.extraPrice, currency)}
                             </span>
@@ -1432,8 +1431,8 @@ export function ClientPortal({
                               onClick={() => onToggleRegister(t.id, member.id)}
                               className={`btn-ghibli rounded-lg px-4 py-2 text-xs font-medium cursor-pointer ${
                                 booked
-                                  ? 'border border-petrol-800 text-petrol-800 dark:text-apricot-400'
-                                  : 'bg-slate-900 text-white hover:bg-slate-800 dark:bg-petrol-600 dark:hover:bg-petrol-500'
+                                  ? 'border border-petrol-800 text-petrol-800'
+                                  : 'bg-slate-900 text-white hover:bg-slate-800'
                               }`}
                             >
                               {booked ? 'Inscrit · Se retirer' : 'Participer'}
@@ -1480,8 +1479,8 @@ export function ClientPortal({
                   </div>
 
                   {card && card.status === 'active' && (
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-                      <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">
+                    <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                      <h3 className="font-display text-sm font-semibold text-slate-900 mb-3">
                         Recharge rapide
                       </h3>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -1490,7 +1489,7 @@ export function ClientPortal({
                             key={amt}
                             type="button"
                             onClick={() => onRechargeSelf(card.id, amt)}
-                            className="min-h-[46px] rounded-xl border border-slate-300 text-sm font-mono font-semibold text-slate-800 hover:border-petrol-800 hover:text-petrol-800 dark:border-slate-700 dark:text-slate-200 cursor-pointer"
+                            className="min-h-[46px] rounded-xl border border-slate-300 text-sm font-mono font-semibold text-slate-800 hover:border-petrol-800 hover:text-petrol-800 cursor-pointer"
                           >
                             +{formatCurrency(amt, currency)}
                           </button>
@@ -1500,23 +1499,23 @@ export function ClientPortal({
                   )}
                 </div>
 
-                <div className="lg:col-span-6 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-                  <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100 mb-3">
+                <div className="lg:col-span-6 rounded-2xl border border-slate-200 bg-white p-5">
+                  <h3 className="font-display text-base font-semibold text-slate-900 mb-3">
                     Historique de mes paiements
                   </h3>
-                  <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <div className="divide-y divide-slate-100">
                     {db.payments
                       .filter((p) => p.memberId === member.id)
                       .sort((a, b) => b.date.localeCompare(a.date))
                       .map((p) => (
                         <div key={p.id} className="py-3 flex items-center justify-between gap-4 text-sm">
                           <div>
-                            <p className="font-medium text-slate-900 dark:text-slate-100">{p.description}</p>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                            <p className="font-medium text-slate-900">{p.description}</p>
+                            <p className="text-xs text-slate-500">
                               {formatDateTime(p.date)} · {p.method === 'cash' ? 'Espèces' : 'Prépayée'}
                             </p>
                           </div>
-                          <span className="font-mono font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                          <span className="font-mono font-semibold tabular-nums text-slate-900">
                             {formatCurrency(p.amount, currency)}
                           </span>
                         </div>
@@ -1554,27 +1553,27 @@ export function ClientPortal({
           {activeView === 'progress' && (
             <div className="space-y-5">
               <div>
-                <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+                <h1 className="font-display text-2xl font-bold text-slate-900">
                   Mes performances &amp; assiduité
                 </h1>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-sm text-slate-500">
                   Objectif : {member.sessionsGoalPerWeek} séances par semaine · Taux de présence : {attendanceRate}%
                 </p>
               </div>
               {myPerf.length > 0 && (
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
-                  <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100 mb-4">
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+                  <h2 className="font-display text-base font-semibold text-slate-900 mb-4">
                     Évolution du score performance
                   </h2>
                   <div className="h-60 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={myPerf}>
-                        <XAxis dataKey="date" stroke={dark ? '#94A3B8' : '#64748B'} fontSize={12} axisLine={false} tickLine={false} />
-                        <YAxis domain={[0, 100]} stroke={dark ? '#94A3B8' : '#64748B'} fontSize={12} axisLine={false} tickLine={false} />
+                        <XAxis dataKey="date" stroke="#64748B" fontSize={12} axisLine={false} tickLine={false} />
+                        <YAxis domain={[0, 100]} stroke="#64748B" fontSize={12} axisLine={false} tickLine={false} />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: dark ? '#0F172A' : '#FFFFFF',
-                            borderColor: dark ? '#334155' : '#E2E8F0',
+                            backgroundColor: '#FFFFFF',
+                            borderColor: '#E2E8F0',
                             borderRadius: '12px',
                             fontSize: '12px',
                           }}
@@ -1591,7 +1590,7 @@ export function ClientPortal({
           {activeView === 'notifications' && (
             <div className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+                <h1 className="font-display text-2xl font-bold text-slate-900">
                   Notifications &amp; Rappels intelligents
                 </h1>
                 <div className="flex flex-wrap items-center gap-2">
@@ -1609,8 +1608,8 @@ export function ClientPortal({
                       }}
                       className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold cursor-pointer ${
                         pushPerm === 'granted'
-                          ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-950/30 dark:text-emerald-200'
-                          : 'border-petrol-200 bg-white text-petrol-900 dark:border-white/15 dark:bg-white/5 dark:text-white'
+                          ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                          : 'border-petrol-200 bg-white text-petrol-900'
                       }`}
                     >
                       <BellRing className="h-3.5 w-3.5" />
@@ -1630,20 +1629,20 @@ export function ClientPortal({
                   <button
                     type="button"
                     onClick={onMarkAllNotificationsRead}
-                    className="text-xs font-medium text-petrol-800 dark:text-apricot-400 cursor-pointer px-2"
+                    className="text-xs font-medium text-petrol-800 cursor-pointer px-2"
                   >
                     Tout marquer lu
                   </button>
                 </div>
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-white divide-y divide-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:divide-slate-800">
+              <div className="rounded-2xl border border-slate-200 bg-white divide-y divide-slate-100">
                 {(() => {
                   const clientNotifications = [...(notifications ?? [])].sort((a, b) =>
                     b.createdAt.localeCompare(a.createdAt)
                   );
                   if (clientNotifications.length === 0) {
                     return (
-                      <div className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
+                      <div className="py-10 text-center text-sm text-slate-500">
                         <Bell className="h-6 w-6 mx-auto mb-2 opacity-40" />
                         Aucune notification pour votre espace adhérent.
                       </div>
@@ -1653,19 +1652,19 @@ export function ClientPortal({
                     <div
                       key={n.id}
                       className={`p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-                        n.read ? 'opacity-75' : 'bg-petrol-50/30 dark:bg-petrol-900/15'
+                        n.read ? 'opacity-75' : 'bg-petrol-50/30'
                       }`}
                     >
                       <div className="min-w-0">
                         <p className="text-xs text-slate-500 font-mono">{formatDateTime(n.createdAt)}</p>
-                        <p className="font-medium text-sm text-slate-900 dark:text-slate-100 mt-0.5">{n.title}</p>
-                        <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">{n.message}</p>
+                        <p className="font-medium text-sm text-slate-900 mt-0.5">{n.title}</p>
+                        <p className="text-xs text-slate-600 mt-1">{n.message}</p>
                       </div>
                       {!n.read && onMarkNotificationRead && (
                         <button
                           type="button"
                           onClick={() => onMarkNotificationRead(n.id)}
-                          className="shrink-0 self-start sm:self-center rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 cursor-pointer"
+                          className="shrink-0 self-start sm:self-center rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
                         >
                           Marquer lu
                         </button>
@@ -1899,7 +1898,7 @@ export function ClientPortal({
               setSelectedDay('all');
               setMonthPickerOpen(false);
             }}
-            className="w-full min-h-[42px] rounded-full border border-petrol-200 text-xs font-bold text-petrol-800 hover:bg-petrol-50 cursor-pointer dark:border-white/15 dark:text-slate-200"
+            className="w-full min-h-[42px] rounded-full border border-petrol-200 text-xs font-bold text-petrol-800 hover:bg-petrol-50 cursor-pointer"
           >
             Afficher toutes les dates
           </button>
@@ -1946,7 +1945,7 @@ export function ClientPortal({
               <button
                 type="button"
                 onClick={() => setAvatarModalOpen(false)}
-                className="min-h-[40px] rounded-full border border-slate-200 px-4 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer dark:border-white/15 dark:text-slate-300"
+                className="min-h-[40px] rounded-full border border-slate-200 px-4 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer"
               >
                 Annuler
               </button>

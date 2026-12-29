@@ -456,8 +456,8 @@ export function CreateTournamentModal({
                   active
                     ? 'border-petrol-800 bg-petrol-800 text-white'
                     : done
-                    ? 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-800/50 dark:bg-emerald-950/30 dark:text-emerald-200'
-                    : 'border-petrol-100 bg-white text-petrol-700 hover:bg-petrol-50 dark:border-white/10 dark:bg-white/5 dark:text-slate-300'
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                    : 'border-petrol-100 bg-white text-petrol-700 hover:bg-petrol-50'
                 }`}
               >
                 <span
@@ -466,7 +466,7 @@ export function CreateTournamentModal({
                       ? 'bg-apricot-500 text-petrol-950'
                       : done
                       ? 'bg-emerald-600 text-white'
-                      : 'bg-petrol-100 text-petrol-800 dark:bg-white/10 dark:text-slate-200'
+                      : 'bg-petrol-100 text-petrol-800'
                   }`}
                 >
                   {done ? <Check className="h-3.5 w-3.5" /> : item.id}
@@ -485,7 +485,7 @@ export function CreateTournamentModal({
         </div>
 
         {error && (
-          <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-medium text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-200">
+          <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-medium text-red-700">
             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
@@ -579,7 +579,7 @@ export function CreateTournamentModal({
                   ))}
                 </select>
                 {availableClubs.length === 0 && (
-                  <p className="mt-1 text-[11px] text-petrol-600 dark:text-slate-400">
+                  <p className="mt-1 text-[11px] text-petrol-600">
                     {loadingClubs
                       ? 'Chargement des clubs du réseau…'
                       : 'Aucun club validé disponible — indiquez un lieu ci-dessous.'}
@@ -677,7 +677,7 @@ export function CreateTournamentModal({
             </div>
 
             {/* Optional Venue & Map Picker */}
-            <div className="rounded-2xl border border-petrol-200/70 bg-petrol-50/50 p-3.5 space-y-2.5 dark:border-white/10 dark:bg-white/5">
+            <div className="rounded-2xl border border-petrol-200/70 bg-petrol-50/50 p-3.5 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <label className="field-label mb-0 flex items-center gap-1.5">
                   <MapPin className="h-3.5 w-3.5 text-apricot-600" />
@@ -688,7 +688,7 @@ export function CreateTournamentModal({
                     <button
                       type="button"
                       onClick={() => setVenuePoint(null)}
-                      className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-rose-600 border border-rose-200 cursor-pointer dark:bg-petrol-900"
+                      className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-rose-600 border border-rose-200 cursor-pointer"
                     >
                       <X className="h-3 w-3" />
                       <span>Retirer</span>
@@ -697,7 +697,7 @@ export function CreateTournamentModal({
                   <button
                     type="button"
                     onClick={() => setShowMap((v) => !v)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-petrol-800 border border-petrol-200 cursor-pointer dark:bg-petrol-900 dark:text-slate-100"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-petrol-800 border border-petrol-200 cursor-pointer"
                   >
                     <MapPin className="h-3.5 w-3.5 text-apricot-600" />
                     <span>{showMap ? 'Masquer la carte' : 'Localiser sur la carte'}</span>
@@ -713,10 +713,10 @@ export function CreateTournamentModal({
                     ? `Par défaut : ${selectedClub.name}${selectedClub.address ? ` (${selectedClub.address})` : ''}`
                     : 'Ex : Complexe sportif, stade, salle couverte…'
                 }
-                className="field-input bg-white dark:bg-petrol-950/60"
+                className="field-input bg-white"
               />
               {venuePoint && (
-                <p className="text-[11px] font-medium text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
+                <p className="text-[11px] font-medium text-emerald-700 flex items-center gap-1.5">
                   <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                   <span>
                     Position GPS : {venuePoint.lat.toFixed(5)}, {venuePoint.lng.toFixed(5)}
@@ -744,9 +744,9 @@ export function CreateTournamentModal({
         {/* STEP 2 — Format, Standards & Scheduling */}
         {step === 2 && (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-petrol-200/80 bg-petrol-50/80 p-4 space-y-2 dark:border-petrol-700/60 dark:bg-petrol-900/40">
+            <div className="rounded-2xl border border-petrol-200/80 bg-petrol-50/80 p-4 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-bold text-petrol-950 dark:text-apricot-200 flex items-center gap-1.5">
+                <p className="text-xs font-bold text-petrol-950 flex items-center gap-1.5">
                   <BookOpen className="h-4 w-4 text-apricot-600" />
                   Norme officielle · {liveRec.standard.body} ({liveRec.standard.code})
                 </p>
@@ -759,12 +759,12 @@ export function CreateTournamentModal({
                   <span>Appliquer la norme</span>
                 </button>
               </div>
-              <ul className="space-y-1 text-xs text-petrol-900/90 dark:text-slate-200">
+              <ul className="space-y-1 text-xs text-petrol-900/90">
                 {liveRec.advice.map((line, i) => (
                   <li key={i}>• {line}</li>
                 ))}
               </ul>
-              <p className="text-[11px] text-petrol-700 dark:text-apricot-300">
+              <p className="text-[11px] text-petrol-700">
                 Départage conseillé :{' '}
                 {liveRec.standard.tieBreakers.length > 0
                   ? liveRec.standard.tieBreakers.join(' → ')
@@ -867,7 +867,7 @@ export function CreateTournamentModal({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <label className="flex items-start gap-2.5 rounded-2xl border border-petrol-100 bg-white p-3 text-xs cursor-pointer dark:border-white/10 dark:bg-white/5">
+              <label className="flex items-start gap-2.5 rounded-2xl border border-petrol-100 bg-white p-3 text-xs cursor-pointer">
                 <input
                   type="checkbox"
                   checked={includeThirdPlace}
@@ -875,16 +875,16 @@ export function CreateTournamentModal({
                   className="mt-0.5 h-4 w-4 rounded border-slate-300 text-apricot-600"
                 />
                 <span>
-                  <strong className="block text-petrol-900 dark:text-white">
+                  <strong className="block text-petrol-900">
                     Petite finale (3e place)
                   </strong>
-                  <span className="text-petrol-600 dark:text-slate-300">
+                  <span className="text-petrol-600">
                     Recommandée par la FIP &amp; la FIBA pour un podium complet.
                   </span>
                 </span>
               </label>
 
-              <label className="flex items-start gap-2.5 rounded-2xl border border-petrol-100 bg-white p-3 text-xs cursor-pointer dark:border-white/10 dark:bg-white/5">
+              <label className="flex items-start gap-2.5 rounded-2xl border border-petrol-100 bg-white p-3 text-xs cursor-pointer">
                 <input
                   type="checkbox"
                   checked={consolationBracket}
@@ -892,10 +892,10 @@ export function CreateTournamentModal({
                   className="mt-0.5 h-4 w-4 rounded border-slate-300 text-apricot-600"
                 />
                 <span>
-                  <strong className="block text-petrol-900 dark:text-white">
+                  <strong className="block text-petrol-900">
                     Tableau consolante (matchs de classement)
                   </strong>
-                  <span className="text-petrol-600 dark:text-slate-300">
+                  <span className="text-petrol-600">
                     Garantit au moins 2 matchs aux éliminés du 1er tour.
                   </span>
                 </span>
@@ -942,11 +942,11 @@ export function CreateTournamentModal({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs dark:border-emerald-800/50 dark:bg-emerald-950/30">
-              <span className="text-emerald-900 dark:text-emerald-200">
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="text-emerald-900">
                 Recettes prévisionnelles ({parsedNames.length} inscrits × {formatCurrency(entryFee, currency)})
               </span>
-              <span className="font-mono text-sm font-extrabold tabular-nums text-emerald-800 dark:text-emerald-300">
+              <span className="font-mono text-sm font-extrabold tabular-nums text-emerald-800">
                 {formatCurrency(estimatedRevenue, currency)}
               </span>
             </div>
@@ -975,7 +975,7 @@ export function CreateTournamentModal({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <label className="flex items-center gap-2.5 rounded-2xl border border-petrol-100 bg-white p-3 text-xs font-medium cursor-pointer dark:border-white/10 dark:bg-white/5">
+              <label className="flex items-center gap-2.5 rounded-2xl border border-petrol-100 bg-white p-3 text-xs font-medium cursor-pointer">
                 <input
                   type="checkbox"
                   checked={medicalCertificateRequired}
@@ -986,7 +986,7 @@ export function CreateTournamentModal({
                 <span>Certificat médical d’aptitude obligatoire</span>
               </label>
 
-              <label className="flex items-center gap-2.5 rounded-2xl border border-petrol-100 bg-white p-3 text-xs font-medium cursor-pointer dark:border-white/10 dark:bg-white/5">
+              <label className="flex items-center gap-2.5 rounded-2xl border border-petrol-100 bg-white p-3 text-xs font-medium cursor-pointer">
                 <input
                   type="checkbox"
                   checked={insuranceRequired}
@@ -1004,7 +1004,7 @@ export function CreateTournamentModal({
                 <button
                   type="button"
                   onClick={() => applyOfficialStandard()}
-                  className="text-[11px] font-bold text-petrol-800 underline hover:text-apricot-600 cursor-pointer dark:text-apricot-300"
+                  className="text-[11px] font-bold text-petrol-800 underline hover:text-apricot-600 cursor-pointer"
                 >
                   Pré-remplir depuis la norme {liveRec.standard.code}
                 </button>
@@ -1019,16 +1019,16 @@ export function CreateTournamentModal({
             </div>
 
             {/* Expert Readiness Checklist */}
-            <div className="rounded-2xl border border-petrol-100 bg-petrol-50/60 p-4 space-y-2.5 dark:border-white/10 dark:bg-white/5">
+            <div className="rounded-2xl border border-petrol-100 bg-petrol-50/60 p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-bold text-petrol-900 dark:text-white">
+                <p className="text-xs font-bold text-petrol-900">
                   Checklist de préparation expert
                 </p>
-                <span className="font-mono text-xs font-extrabold tabular-nums text-petrol-800 dark:text-apricot-300">
+                <span className="font-mono text-xs font-extrabold tabular-nums text-petrol-800">
                   {readinessScore}% prêt
                 </span>
               </div>
-              <div className="h-1.5 w-full rounded-full bg-petrol-100 dark:bg-white/10 overflow-hidden">
+              <div className="h-1.5 w-full rounded-full bg-petrol-100 overflow-hidden">
                 <div
                   className="h-full rounded-full bg-emerald-500 transition-all duration-300"
                   style={{ width: `${readinessScore}%` }}
@@ -1040,8 +1040,8 @@ export function CreateTournamentModal({
                     key={item.label}
                     className={`flex items-center gap-1.5 ${
                       item.ok
-                        ? 'text-emerald-700 dark:text-emerald-300 font-medium'
-                        : 'text-amber-700 dark:text-amber-300'
+                        ? 'text-emerald-700 font-medium'
+                        : 'text-amber-700'
                     }`}
                   >
                     {item.ok ? (
@@ -1063,7 +1063,7 @@ export function CreateTournamentModal({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label
                 htmlFor="tr-participants"
-                className="text-xs font-bold text-petrol-900 dark:text-white flex items-center gap-1.5"
+                className="text-xs font-bold text-petrol-900 flex items-center gap-1.5"
               >
                 <Users className="h-4 w-4 text-apricot-600" />
                 <span>
@@ -1083,7 +1083,7 @@ export function CreateTournamentModal({
                         )
                       )
                     }
-                    className="rounded-lg border border-petrol-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-petrol-800 hover:bg-petrol-50 cursor-pointer dark:border-white/15 dark:bg-white/5 dark:text-slate-100"
+                    className="rounded-lg border border-petrol-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-petrol-800 hover:bg-petrol-50 cursor-pointer"
                   >
                     Remplir {sz}
                   </button>
@@ -1091,7 +1091,7 @@ export function CreateTournamentModal({
                 <button
                   type="button"
                   onClick={handleImportClubMembers}
-                  className="rounded-lg border border-petrol-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-petrol-800 hover:bg-petrol-50 cursor-pointer dark:border-white/15 dark:bg-white/5 dark:text-slate-100"
+                  className="rounded-lg border border-petrol-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-petrol-800 hover:bg-petrol-50 cursor-pointer"
                 >
                   Importer adhérents
                 </button>
@@ -1116,12 +1116,12 @@ export function CreateTournamentModal({
             />
 
             {/* First Round Protected Seeding Preview */}
-            <div className="rounded-2xl border border-petrol-100 bg-petrol-50/60 p-3.5 space-y-2.5 dark:border-white/10 dark:bg-white/5">
+            <div className="rounded-2xl border border-petrol-100 bg-petrol-50/60 p-3.5 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <p className="font-bold text-petrol-900 dark:text-white">
+                <p className="font-bold text-petrol-900">
                   Aperçu du 1er tour protégé ({liveRec.suggestedBracketSize} places · {liveRec.byesCount} BYE)
                 </p>
-                <span className="text-[11px] font-semibold text-petrol-600 dark:text-slate-300">
+                <span className="text-[11px] font-semibold text-petrol-600">
                   {liveRec.standard.code}
                 </span>
               </div>
@@ -1129,13 +1129,13 @@ export function CreateTournamentModal({
                 {firstRoundPreview.map((pair) => (
                   <div
                     key={pair.idx}
-                    className="flex items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 text-xs border border-petrol-100 dark:bg-petrol-900/70 dark:border-white/10"
+                    className="flex items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 text-xs border border-petrol-100"
                   >
-                    <span className="truncate font-semibold text-petrol-900 dark:text-white">
+                    <span className="truncate font-semibold text-petrol-900">
                       #{pair.seedA} {pair.nameA || 'BYE'}
                     </span>
                     <span className="text-[10px] font-bold text-apricot-600 shrink-0">VS</span>
-                    <span className="truncate text-right text-petrol-700 dark:text-slate-300">
+                    <span className="truncate text-right text-petrol-700">
                       #{pair.seedB} {pair.nameB || 'BYE'}
                     </span>
                   </div>
@@ -1174,7 +1174,7 @@ export function CreateTournamentModal({
                 href={`https://www.openstreetmap.org/?mlat=${venuePoint.lat}&mlon=${venuePoint.lng}#map=16/${venuePoint.lat}/${venuePoint.lng}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-petrol-800 hover:underline dark:text-apricot-300"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-petrol-800 hover:underline"
               >
                 <MapPin className="h-3.5 w-3.5" />
                 <span>Vérifier la localisation du tournoi sur OpenStreetMap</span>
@@ -1185,11 +1185,11 @@ export function CreateTournamentModal({
         )}
 
         {/* Footer Navigation */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-petrol-100 dark:border-white/10">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-petrol-100">
           <button
             type="button"
             onClick={() => (step === 1 ? onClose() : setStep((s) => Math.max(1, s - 1) as WizardStep))}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-petrol-200 px-5 text-sm font-semibold text-petrol-800 hover:bg-petrol-50 cursor-pointer dark:border-white/15 dark:text-slate-200"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-petrol-200 px-5 text-sm font-semibold text-petrol-800 hover:bg-petrol-50 cursor-pointer"
           >
             {step > 1 && <ChevronLeft className="h-4 w-4" />}
             <span>{step === 1 ? 'Annuler' : 'Précédent'}</span>

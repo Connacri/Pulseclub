@@ -26,12 +26,11 @@ const CATEGORY_OPTIONS: { id: OsmSportsCategory; label: string; desc: string }[]
 const RADIUS_OPTIONS = [1000, 3000, 5000, 10000, 25000, 50000];
 
 interface AdminPlacesDiscoveryViewProps {
-  darkMode?: boolean;
   onPrefillAddClub?: (payload: { lat: number; lng: number; googlePlaceId?: string }) => void;
 }
 
 /** Nearby sports facility discovery using OpenStreetMap data via Overpass API. */
-export function AdminPlacesDiscoveryView({ darkMode = false, onPrefillAddClub }: AdminPlacesDiscoveryViewProps) {
+export function AdminPlacesDiscoveryView({ onPrefillAddClub }: AdminPlacesDiscoveryViewProps) {
   const [center, setCenter] = useState<LatLngPoint>(DEFAULT_MAP_CENTER);
   const [centerLabel, setCenterLabel] = useState('Alger Centre (point de référence)');
   const [radiusMeters, setRadiusMeters] = useState(5000);
@@ -147,14 +146,14 @@ export function AdminPlacesDiscoveryView({ darkMode = false, onPrefillAddClub }:
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
           <div className="md:col-span-5 min-w-0">
             <label className="field-label">Zone / ville de recherche</label>
-            <PlaceSearchInput placeholder="Rechercher une ville, une wilaya ou un quartier…" darkMode={darkMode} onSelect={handlePlaceCenter} onError={setErrorMsg} />
+            <PlaceSearchInput placeholder="Rechercher une ville, une wilaya ou un quartier…" onSelect={handlePlaceCenter} onError={setErrorMsg} />
           </div>
           <div className="md:col-span-4 min-w-0">
             <label className="field-label">Mot-clé libre (optionnel)</label>
             <input type="text" value={customQuery} onChange={(e) => setCustomQuery(e.target.value)} placeholder="Ex. académie padel, boxe, piscine..." className="field-input" />
           </div>
           <div className="md:col-span-3 flex gap-2">
-            <button type="button" onClick={handleUseGps} disabled={locating} title="Utiliser ma position GPS" aria-label="Utiliser ma position GPS" className="inline-flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl border border-petrol-200 bg-white text-petrol-900 hover:border-apricot-500 cursor-pointer dark:bg-petrol-900 dark:text-white dark:border-white/15">
+            <button type="button" onClick={handleUseGps} disabled={locating} title="Utiliser ma position GPS" aria-label="Utiliser ma position GPS" className="inline-flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl border border-petrol-200 bg-white text-petrol-900 hover:border-apricot-500 cursor-pointer">
               <Crosshair className="h-4 w-4 text-apricot-600" />
             </button>
             <button type="button" onClick={() => void runSearch()} disabled={searching} className="btn-amber flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-apricot-500 px-4 text-xs sm:text-sm font-bold text-petrol-950 hover:bg-apricot-400 disabled:opacity-60 cursor-pointer whitespace-nowrap">
@@ -167,24 +166,24 @@ export function AdminPlacesDiscoveryView({ darkMode = false, onPrefillAddClub }:
         <div className="flex flex-wrap gap-2">
           {CATEGORY_OPTIONS.map((opt) => {
             const active = category === opt.id && !customQuery.trim();
-            return <button key={opt.id} type="button" onClick={() => { setCustomQuery(''); setCategory(opt.id); }} className={`min-h-[38px] rounded-full px-4 text-xs font-bold cursor-pointer transition-colors ${active ? 'bg-petrol-800 text-white' : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100 dark:bg-white/10 dark:text-slate-200'}`}>{opt.label}</button>;
+            return <button key={opt.id} type="button" onClick={() => { setCustomQuery(''); setCategory(opt.id); }} className={`min-h-[38px] rounded-full px-4 text-xs font-bold cursor-pointer transition-colors ${active ? 'bg-petrol-800 text-white' : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100'}`}>{opt.label}</button>;
           })}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-bold text-petrol-700 dark:text-slate-300 mr-1">Rayon :</span>
-            {RADIUS_OPTIONS.map((r) => <button key={r} type="button" onClick={() => setRadiusMeters(r)} className={`min-h-[32px] rounded-full px-3 text-xs font-bold cursor-pointer ${radiusMeters === r ? 'bg-apricot-500 text-petrol-950' : 'border border-petrol-200 bg-white text-petrol-800 dark:bg-petrol-900 dark:border-white/15 dark:text-slate-200'}`}>{r >= 1000 ? `${r / 1000} km` : `${r} m`}</button>)}
+            <span className="text-xs font-bold text-petrol-700 mr-1">Rayon :</span>
+            {RADIUS_OPTIONS.map((r) => <button key={r} type="button" onClick={() => setRadiusMeters(r)} className={`min-h-[32px] rounded-full px-3 text-xs font-bold cursor-pointer ${radiusMeters === r ? 'bg-apricot-500 text-petrol-950' : 'border border-petrol-200 bg-white text-petrol-800'}`}>{r >= 1000 ? `${r / 1000} km` : `${r} m`}</button>)}
           </div>
-          <p className="text-[11px] text-petrol-600 dark:text-slate-400 truncate max-w-full">Centre : {centerLabel} ({center.lat.toFixed(4)}, {center.lng.toFixed(4)})</p>
+          <p className="text-[11px] text-petrol-600 truncate max-w-full">Centre : {centerLabel} ({center.lat.toFixed(4)}, {center.lng.toFixed(4)})</p>
         </div>
 
-        {errorMsg && <div className="rounded-2xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-semibold text-rose-800 flex items-center gap-2 dark:bg-rose-950/40 dark:border-rose-500/30 dark:text-rose-200"><AlertCircle className="h-4 w-4 shrink-0" /><span>{errorMsg}</span></div>}
+        {errorMsg && <div className="rounded-2xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-semibold text-rose-800 flex items-center gap-2"><AlertCircle className="h-4 w-4 shrink-0" /><span>{errorMsg}</span></div>}
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start min-w-0">
         <div className="xl:col-span-7 min-w-0 space-y-2">
-          <div className="h-[400px] sm:h-[480px] lg:h-[540px] w-full overflow-hidden rounded-[26px] border border-petrol-900/10 dark:border-white/10">
+          <div className="h-[400px] sm:h-[480px] lg:h-[540px] w-full overflow-hidden rounded-[26px] border border-petrol-900/10">
             <iframe title="Carte OpenStreetMap — découverte sportive" src={mapUrl} className="h-full w-full border-0" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
           </div>
           <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500">
@@ -195,16 +194,16 @@ export function AdminPlacesDiscoveryView({ darkMode = false, onPrefillAddClub }:
 
         <div className="xl:col-span-5 space-y-3 xl:max-h-[560px] xl:overflow-y-auto xl:pr-1 min-w-0">
           {!hasSearched ? (
-            <div className="card-porcelain rounded-[24px] p-8 text-center space-y-2"><MapPin className="h-6 w-6 mx-auto text-apricot-600" /><p className="font-display text-sm font-bold text-petrol-900 dark:text-white">Prêt à explorer</p><p className="text-xs text-slate-500">Choisissez une zone, un rayon et une catégorie puis lancez la recherche.</p></div>
+            <div className="card-porcelain rounded-[24px] p-8 text-center space-y-2"><MapPin className="h-6 w-6 mx-auto text-apricot-600" /><p className="font-display text-sm font-bold text-petrol-900">Prêt à explorer</p><p className="text-xs text-slate-500">Choisissez une zone, un rayon et une catégorie puis lancez la recherche.</p></div>
           ) : results.length === 0 ? (
-            <div className="card-porcelain rounded-[24px] p-8 text-center space-y-2"><MapPin className="h-6 w-6 mx-auto text-apricot-600" /><p className="font-display text-sm font-bold text-petrol-900 dark:text-white">Aucun résultat</p><p className="text-xs text-slate-500">Les données dépendent de la couverture OpenStreetMap dans la zone.</p></div>
+            <div className="card-porcelain rounded-[24px] p-8 text-center space-y-2"><MapPin className="h-6 w-6 mx-auto text-apricot-600" /><p className="font-display text-sm font-bold text-petrol-900">Aucun résultat</p><p className="text-xs text-slate-500">Les données dépendent de la couverture OpenStreetMap dans la zone.</p></div>
           ) : results.map((place, index) => (
             <article key={place.id} onClick={() => setSelectedId(place.id)} className={`card-porcelain rounded-[20px] p-4 space-y-2 cursor-pointer transition-all ${selectedPlace?.id === place.id ? 'ring-2 ring-apricot-500' : 'hover:ring-1 hover:ring-petrol-300'}`}>
-              <div className="flex items-start justify-between gap-2"><div className="min-w-0"><p className="font-bold text-sm text-petrol-900 dark:text-white">{index + 1}. {place.name}</p><p className="text-[11px] text-slate-500 mt-1">{place.address}</p></div><span className="shrink-0 rounded-full bg-petrol-50 px-2 py-1 text-[10px] font-bold text-petrol-800 dark:bg-white/10 dark:text-slate-200">{formatDistance(place.distanceKm)}</span></div>
+              <div className="flex items-start justify-between gap-2"><div className="min-w-0"><p className="font-bold text-sm text-petrol-900">{index + 1}. {place.name}</p><p className="text-[11px] text-slate-500 mt-1">{place.address}</p></div><span className="shrink-0 rounded-full bg-petrol-50 px-2 py-1 text-[10px] font-bold text-petrol-800">{formatDistance(place.distanceKm)}</span></div>
               <p className="text-[10px] text-slate-500">{place.primaryType || 'Équipement sportif'}</p>
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={(e) => { e.stopPropagation(); setSelectedId(place.id); onPrefillAddClub?.({ lat: place.location.lat, lng: place.location.lng }); }} className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-petrol-800 px-3.5 text-[11px] font-bold text-white cursor-pointer"><Plus className="h-3.5 w-3.5" />Ajouter comme club</button>
-                <a href={`https://www.openstreetmap.org/?mlat=${place.location.lat}&mlon=${place.location.lng}#map=17/${place.location.lat}/${place.location.lng}`} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-petrol-200 px-3 text-[11px] font-bold text-petrol-800 dark:border-white/15 dark:text-slate-200"><ExternalLink className="h-3.5 w-3.5" />Voir OSM</a>
+                <a href={`https://www.openstreetmap.org/?mlat=${place.location.lat}&mlon=${place.location.lng}#map=17/${place.location.lat}/${place.location.lng}`} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-petrol-200 px-3 text-[11px] font-bold text-petrol-800"><ExternalLink className="h-3.5 w-3.5" />Voir OSM</a>
               </div>
             </article>
           ))}

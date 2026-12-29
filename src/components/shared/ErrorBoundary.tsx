@@ -46,15 +46,15 @@ export class ErrorBoundary extends React.Component<
     }
 
     return (
-      <div className="min-h-dvh flex items-center justify-center bg-[#F7F3EB] p-6 text-petrol-900 dark:bg-[#062328] dark:text-white">
-        <div className="max-w-md w-full rounded-[28px] bg-white p-6 shadow-xl border border-petrol-900/10 space-y-4 dark:bg-[#1A1E36] dark:border-white/10">
+      <div className="min-h-dvh flex items-center justify-center bg-[#F7F3EB] p-6 text-petrol-900">
+        <div className="max-w-md w-full rounded-[28px] bg-white p-6 shadow-xl border border-petrol-900/10 space-y-4">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-800">
             <AlertTriangle className="h-6 w-6" />
           </div>
           <h1 className="font-display text-xl font-extrabold">
             Oups, un incident est survenu
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-300 break-words">
+          <p className="text-sm text-slate-600 break-words">
             {friendly}
           </p>
           <button

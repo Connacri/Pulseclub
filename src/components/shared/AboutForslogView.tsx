@@ -223,43 +223,43 @@ export function AboutForslogView({ onNotify }: AboutForslogViewProps) {
       </section>
 
       {/* 2. Key Public Ledger (compact hairline strip) */}
-      <section aria-label="Repères publics" className="border-y border-petrol-900/10 py-4 dark:border-white/10">
+      <section aria-label="Repères publics" className="border-y border-petrol-900/10 py-4">
         <dl
           className={`grid grid-cols-2 gap-y-3 ${
             githubStats.publicGists > 0 ? 'sm:grid-cols-4' : 'sm:grid-cols-3'
-          } sm:gap-y-0 sm:divide-x sm:divide-petrol-900/10 dark:sm:divide-white/10 rtl:sm:divide-x-reverse`}
+          } sm:gap-y-0 sm:divide-x sm:divide-petrol-900/10 rtl:sm:divide-x-reverse`}
         >
           <div className="sm:pe-6">
-            <dt className="text-xs font-medium text-petrol-600 dark:text-slate-400">
+            <dt className="text-xs font-medium text-petrol-600">
               Actif depuis
             </dt>
-            <dd className="mt-1 font-mono text-2xl font-bold tabular-nums tracking-tight text-petrol-900 dark:text-white">
+            <dd className="mt-1 font-mono text-2xl font-bold tabular-nums tracking-tight text-petrol-900">
               {githubStats.sinceYear}
             </dd>
           </div>
           <div className="sm:px-6">
-            <dt className="text-xs font-medium text-petrol-600 dark:text-slate-400">
+            <dt className="text-xs font-medium text-petrol-600">
               Dépôts publics
             </dt>
-            <dd className="mt-1 font-mono text-2xl font-bold tabular-nums tracking-tight text-petrol-900 dark:text-white">
+            <dd className="mt-1 font-mono text-2xl font-bold tabular-nums tracking-tight text-petrol-900">
               {githubStats.publicRepos}
             </dd>
           </div>
           {githubStats.publicGists > 0 && (
             <div className="sm:px-6">
-              <dt className="text-xs font-medium text-petrol-600 dark:text-slate-400">
+              <dt className="text-xs font-medium text-petrol-600">
                 Gists publiés
               </dt>
-              <dd className="mt-1 font-mono text-2xl font-bold tabular-nums tracking-tight text-petrol-900 dark:text-white">
+              <dd className="mt-1 font-mono text-2xl font-bold tabular-nums tracking-tight text-petrol-900">
                 {githubStats.publicGists}
               </dd>
             </div>
           )}
           <div className="sm:ps-6">
-            <dt className="text-xs font-medium text-petrol-600 dark:text-slate-400">
+            <dt className="text-xs font-medium text-petrol-600">
               Apps Play Store
             </dt>
-            <dd className="mt-1 font-mono text-2xl font-bold tabular-nums tracking-tight text-petrol-900 dark:text-white">
+            <dd className="mt-1 font-mono text-2xl font-bold tabular-nums tracking-tight text-petrol-900">
               {FORSLOG_INFO.playStoreApps}
             </dd>
           </div>
@@ -269,28 +269,28 @@ export function AboutForslogView({ onNotify }: AboutForslogViewProps) {
       {/* 3. Editorial Identity & Engineering Pillars */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10 items-start min-w-0">
         <div className="space-y-2.5 lg:col-span-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-apricot-700 dark:text-apricot-300">
+          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-apricot-700">
             Notre approche
           </p>
-          <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-[-0.025em] text-petrol-900 dark:text-white leading-tight">
+          <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-[-0.025em] text-petrol-900 leading-tight">
             Conçu à Oran, pour le quotidien des clubs.
           </h3>
-          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="text-sm leading-relaxed text-slate-600">
             Forslog Ltd conçoit des outils sobres, rapides et durables pour les structures sportives, les coachs et leurs communautés. Chaque fonctionnalité privilégie la clarté opérationnelle et la maîtrise des données.
           </p>
         </div>
 
-        <ol className="divide-y divide-petrol-900/10 border-t border-petrol-900/10 lg:col-span-7 dark:divide-white/10 dark:border-white/10">
+        <ol className="divide-y divide-petrol-900/10 border-t border-petrol-900/10 lg:col-span-7">
           {PILLARS.map((pillar) => (
             <li key={pillar.num} className="grid grid-cols-12 gap-3 py-3.5 sm:py-4">
-              <span className="col-span-2 sm:col-span-1 font-mono text-xs font-semibold tabular-nums text-apricot-700 dark:text-apricot-300 pt-0.5">
+              <span className="col-span-2 sm:col-span-1 font-mono text-xs font-semibold tabular-nums text-apricot-700 pt-0.5">
                 {pillar.num}
               </span>
               <div className="col-span-10 sm:col-span-11 space-y-1">
-                <h4 className="font-display text-sm sm:text-base font-bold tracking-tight text-petrol-900 dark:text-white">
+                <h4 className="font-display text-sm sm:text-base font-bold tracking-tight text-petrol-900">
                   {pillar.title}
                 </h4>
-                <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="text-xs sm:text-sm leading-relaxed text-slate-600">
                   {pillar.description}
                 </p>
               </div>
@@ -300,12 +300,12 @@ export function AboutForslogView({ onNotify }: AboutForslogViewProps) {
       </section>
 
       {/* 4. Ecosystem Links (compact, forslog.dz hidden for now) */}
-      <section className="border-t border-petrol-900/10 pt-5 dark:border-white/10">
+      <section className="border-t border-petrol-900/10 pt-5">
         <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-apricot-700 dark:text-apricot-300">
+          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-apricot-700">
             Écosystème
           </p>
-          <span className="text-xs text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-slate-500">
             {FORSLOG_INFO.company}
           </span>
         </div>
@@ -316,17 +316,17 @@ export function AboutForslogView({ onNotify }: AboutForslogViewProps) {
               href={FORSLOG_INFO.websiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-3 rounded-2xl border border-petrol-900/10 bg-[#fffdf9] p-4 transition hover:border-petrol-900/25 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/25"
+              className="group flex items-center justify-between gap-3 rounded-2xl border border-petrol-900/10 bg-[#fffdf9] p-4 transition hover:border-petrol-900/25"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-petrol-50 text-petrol-900 dark:bg-white/10 dark:text-apricot-300">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-petrol-50 text-petrol-900">
                   <Globe className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="font-display text-sm font-bold text-petrol-900 dark:text-white">
+                  <p className="font-display text-sm font-bold text-petrol-900">
                     Site officiel
                   </p>
-                  <p dir="ltr" className="truncate text-xs text-slate-600 dark:text-slate-300">
+                  <p dir="ltr" className="truncate text-xs text-slate-600">
                     {FORSLOG_INFO.websiteLabel}
                   </p>
                 </div>
@@ -339,17 +339,17 @@ export function AboutForslogView({ onNotify }: AboutForslogViewProps) {
             href={FORSLOG_INFO.playStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between gap-3 rounded-2xl border border-petrol-900/10 bg-[#fffdf9] p-4 transition hover:border-petrol-900/25 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/25"
+            className="group flex items-center justify-between gap-3 rounded-2xl border border-petrol-900/10 bg-[#fffdf9] p-4 transition hover:border-petrol-900/25"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-petrol-50 dark:bg-white/10">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-petrol-50">
                 <PlayStoreIcon className="h-4 w-4" />
               </span>
               <div className="min-w-0">
-                <p className="font-display text-sm font-bold text-petrol-900 dark:text-white">
+                <p className="font-display text-sm font-bold text-petrol-900">
                   Google Play Store
                 </p>
-                <p className="truncate text-xs text-slate-600 dark:text-slate-300">
+                <p className="truncate text-xs text-slate-600">
                   {`Découvrir les ${FORSLOG_INFO.playStoreApps} applications Forslog`}
                 </p>
               </div>
@@ -361,17 +361,17 @@ export function AboutForslogView({ onNotify }: AboutForslogViewProps) {
             href={FORSLOG_INFO.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between gap-3 rounded-2xl border border-petrol-900/10 bg-[#fffdf9] p-4 transition hover:border-emerald-500/40 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-emerald-400/40"
+            className="group flex items-center justify-between gap-3 rounded-2xl border border-petrol-900/10 bg-[#fffdf9] p-4 transition hover:border-emerald-500/40"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
                 <MessageCircle className="h-4 w-4" />
               </span>
               <div className="min-w-0">
-                <p className="font-display text-sm font-bold text-petrol-900 dark:text-white">
+                <p className="font-display text-sm font-bold text-petrol-900">
                   WhatsApp direct
                 </p>
-                <p dir="ltr" className="truncate font-mono text-xs tabular-nums text-slate-600 dark:text-slate-300">
+                <p dir="ltr" className="truncate font-mono text-xs tabular-nums text-slate-600">
                   {FORSLOG_INFO.phoneDisplay}
                 </p>
               </div>
@@ -384,31 +384,31 @@ export function AboutForslogView({ onNotify }: AboutForslogViewProps) {
       {/* 5. Direct Contact & Inquiry Form */}
       <section
         id="forslog-contact-form"
-        className="grid grid-cols-1 gap-6 border-t border-petrol-900/10 pt-5 lg:grid-cols-12 lg:gap-8 dark:border-white/10 min-w-0 scroll-mt-4"
+        className="grid grid-cols-1 gap-6 border-t border-petrol-900/10 pt-5 lg:grid-cols-12 lg:gap-8 min-w-0 scroll-mt-4"
       >
         <aside className="space-y-4 lg:col-span-5 min-w-0">
           <div className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-apricot-700 dark:text-apricot-300">
+            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-apricot-700">
               Contact
             </p>
-            <h3 className="font-display text-xl font-extrabold tracking-tight text-petrol-900 dark:text-white">
+            <h3 className="font-display text-xl font-extrabold tracking-tight text-petrol-900">
               Coordonnées directes
             </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-300">
+            <p className="text-xs text-slate-600">
               {FORSLOG_INFO.legalNote}
             </p>
           </div>
 
-          <div className="divide-y divide-petrol-900/10 border-y border-petrol-900/10 dark:divide-white/10 dark:border-white/10">
+          <div className="divide-y divide-petrol-900/10 border-y border-petrol-900/10">
             {/* Email */}
             <div className="flex items-center justify-between gap-3 py-3 min-w-0">
               <a
                 href={`mailto:${FORSLOG_INFO.email}`}
-                className="group flex min-w-0 items-center gap-3 text-petrol-900 dark:text-white"
+                className="group flex min-w-0 items-center gap-3 text-petrol-900"
               >
-                <Mail className="h-4 w-4 shrink-0 text-petrol-600 dark:text-apricot-300" />
+                <Mail className="h-4 w-4 shrink-0 text-petrol-600" />
                 <span className="min-w-0">
-                  <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  <span className="block text-[11px] font-medium text-slate-500">
                     E-mail
                   </span>
                   <span dir="ltr" className="block truncate text-sm font-bold group-hover:underline">
@@ -420,7 +420,7 @@ export function AboutForslogView({ onNotify }: AboutForslogViewProps) {
                 type="button"
                 onClick={() => handleCopy('email', FORSLOG_INFO.email)}
                 aria-label="Copier l’e-mail"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-petrol-900/10 text-petrol-800 transition hover:bg-petrol-50 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/10 cursor-pointer"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-petrol-900/10 text-petrol-800 transition hover:bg-petrol-50 cursor-pointer"
               >
                 {copiedKey === 'email' ? (
                   <Check className="h-4 w-4 text-emerald-600" />
@@ -434,11 +434,11 @@ export function AboutForslogView({ onNotify }: AboutForslogViewProps) {
             <div className="flex items-center justify-between gap-3 py-3 min-w-0">
               <a
                 href={`tel:${FORSLOG_INFO.phoneHref}`}
-                className="group flex min-w-0 items-center gap-3 text-petrol-900 dark:text-white"
+                className="group flex min-w-0 items-center gap-3 text-petrol-900"
               >
-                <Phone className="h-4 w-4 shrink-0 text-petrol-600 dark:text-apricot-300" />
+                <Phone className="h-4 w-4 shrink-0 text-petrol-600" />
                 <span className="min-w-0">
-                  <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  <span className="block text-[11px] font-medium text-slate-500">
                     Téléphone / WhatsApp
                   </span>
                   <span
@@ -453,7 +453,7 @@ export function AboutForslogView({ onNotify }: AboutForslogViewProps) {
                 type="button"
                 onClick={() => handleCopy('phone', FORSLOG_INFO.phoneDisplay)}
                 aria-label="Copier le numéro de téléphone"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-petrol-900/10 text-petrol-800 transition hover:bg-petrol-50 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/10 cursor-pointer"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-petrol-900/10 text-petrol-800 transition hover:bg-petrol-50 cursor-pointer"
               >
                 {copiedKey === 'phone' ? (
                   <Check className="h-4 w-4 text-emerald-600" />
@@ -465,28 +465,28 @@ export function AboutForslogView({ onNotify }: AboutForslogViewProps) {
 
             {/* WhatsApp instant launch */}
             <div className="flex items-center gap-3 py-3 min-w-0">
-              <MessageCircle className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <MessageCircle className="h-4 w-4 shrink-0 text-emerald-600" />
               <a
                 href={FORSLOG_INFO.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex min-w-0 items-center justify-between flex-1 gap-2"
               >
-                <span className="text-sm font-bold text-emerald-700 dark:text-emerald-300 group-hover:underline">
+                <span className="text-sm font-bold text-emerald-700 group-hover:underline">
                   Ouvrir dans WhatsApp
                 </span>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-emerald-600" />
               </a>
             </div>
 
             {/* Address */}
             <div className="flex items-center gap-3 py-3 min-w-0">
-              <MapPin className="h-4 w-4 shrink-0 text-petrol-600 dark:text-apricot-300" />
+              <MapPin className="h-4 w-4 shrink-0 text-petrol-600" />
               <div className="min-w-0">
-                <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                <span className="block text-[11px] font-medium text-slate-500">
                   Siège
                 </span>
-                <span className="block text-sm font-bold leading-snug text-petrol-900 dark:text-white">
+                <span className="block text-sm font-bold leading-snug text-petrol-900">
                   {FORSLOG_INFO.address}
                 </span>
               </div>
@@ -497,13 +497,13 @@ export function AboutForslogView({ onNotify }: AboutForslogViewProps) {
         <form
           onSubmit={handleSendMail}
           noValidate
-          className="flex flex-col gap-3 rounded-2xl border border-petrol-900/10 bg-[#fffdf9] p-4 sm:p-5 lg:col-span-7 dark:border-white/10 dark:bg-white/[0.03] min-w-0"
+          className="flex flex-col gap-3 rounded-2xl border border-petrol-900/10 bg-[#fffdf9] p-4 sm:p-5 lg:col-span-7 min-w-0"
         >
           <div className="space-y-0.5">
-            <h3 className="font-display text-base sm:text-lg font-extrabold text-petrol-900 dark:text-white">
+            <h3 className="font-display text-base sm:text-lg font-extrabold text-petrol-900">
               Écrire à Forslog Ltd
             </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-300">
+            <p className="text-xs text-slate-600">
               Besoin d’un déploiement multi-clubs, d’une intégration sur mesure ou d’un support ?
             </p>
           </div>
@@ -568,15 +568,15 @@ export function AboutForslogView({ onNotify }: AboutForslogViewProps) {
           </div>
 
           {formError && (
-            <p role="alert" className="text-xs font-semibold text-rose-600 dark:text-rose-400">
+            <p role="alert" className="text-xs font-semibold text-rose-600">
               {formError}
             </p>
           )}
 
-          <div className="flex flex-col gap-2.5 border-t border-petrol-900/10 pt-3 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
-            <span className="text-xs text-slate-500 dark:text-slate-400">
+          <div className="flex flex-col gap-2.5 border-t border-petrol-900/10 pt-3 sm:flex-row sm:items-center sm:justify-between">
+            <span className="text-xs text-slate-500">
               Réponse directe via{' '}
-              <strong dir="ltr" className="font-semibold text-petrol-900 dark:text-slate-200">
+              <strong dir="ltr" className="font-semibold text-petrol-900">
                 {FORSLOG_INFO.email}
               </strong>
             </span>

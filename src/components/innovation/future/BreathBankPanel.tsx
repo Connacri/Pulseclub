@@ -104,7 +104,7 @@ export function BreathBankPanel({
 
       <div className="grid gap-5 lg:grid-cols-12">
         {/* Interactive breathing ring */}
-        <div className="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#073e46] flex flex-col items-center gap-6">
+        <div className="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col items-center gap-6">
           <div className="flex flex-wrap justify-center gap-2">
             {(Object.keys(PROTOCOLS) as ProtocolKey[]).map((key) => (
               <button
@@ -115,7 +115,7 @@ export function BreathBankPanel({
                 className={`rounded-full px-3.5 py-2 text-xs font-bold transition cursor-pointer disabled:opacity-60 ${
                   protocol === key
                     ? 'bg-[#073E46] text-white'
-                    : 'bg-slate-100 text-[#073E46] hover:bg-slate-200 dark:bg-white/5 dark:text-slate-200'
+                    : 'bg-slate-100 text-[#073E46] hover:bg-slate-200'
                 }`}
               >
                 {key}
@@ -123,7 +123,7 @@ export function BreathBankPanel({
             ))}
           </div>
 
-          <p className="text-xs text-center text-slate-500 dark:text-slate-400 max-w-sm">
+          <p className="text-xs text-center text-slate-500 max-w-sm">
             {spec.desc}
           </p>
 
@@ -174,7 +174,7 @@ export function BreathBankPanel({
           </div>
 
           {justLogged && (
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700">
               <CheckCircle2 className="h-4 w-4" />
               Contribution ajoutée au réservoir collectif !
             </p>
@@ -182,8 +182,8 @@ export function BreathBankPanel({
         </div>
 
         {/* Recent contributions */}
-        <div className="lg:col-span-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-3">
-          <h4 className="inline-flex items-center gap-2 font-display text-base font-bold text-[#073E46] dark:text-white">
+        <div className="lg:col-span-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
+          <h4 className="inline-flex items-center gap-2 font-display text-base font-bold text-[#073E46]">
             <HeartHandshake className="h-4 w-4 text-[#F88324]" />
             Derniers souffles offerts
           </h4>
@@ -191,17 +191,17 @@ export function BreathBankPanel({
             {logs.slice(0, 6).map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-2 rounded-2xl bg-slate-50 px-3.5 py-2.5 dark:bg-white/5"
+                className="flex items-center justify-between gap-2 rounded-2xl bg-slate-50 px-3.5 py-2.5"
               >
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#073E46] dark:text-white truncate">
+                  <p className="text-xs font-bold text-[#073E46] truncate">
                     {item.memberName}
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] text-slate-500">
                     {item.protocol}
                   </p>
                 </div>
-                <span className="font-mono text-xs font-extrabold text-[#073E46] dark:text-[#F88324] tabular-nums shrink-0">
+                <span className="font-mono text-xs font-extrabold text-[#073E46] tabular-nums shrink-0">
                   +{item.seconds}s
                 </span>
               </div>

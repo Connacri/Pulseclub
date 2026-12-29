@@ -94,14 +94,14 @@ export function OxytocinJukeboxPanel({
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* Jukebox d'Endorphines */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073E46]">
+        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center gap-2">
-            <Music className="h-5 w-5 text-apricot-600 dark:text-apricot-300" />
+            <Music className="h-5 w-5 text-apricot-600" />
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-apricot-700 dark:text-apricot-300">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-apricot-700">
                 Jukebox d’Endorphines (Live)
               </p>
-              <h4 className="font-display text-base font-extrabold text-petrol-950 dark:text-white">
+              <h4 className="font-display text-base font-extrabold text-petrol-950">
                 Choisis l’ambiance sonore des 15 prochaines minutes
               </h4>
             </div>
@@ -122,24 +122,24 @@ export function OxytocinJukeboxPanel({
                   }}
                   className={`relative w-full overflow-hidden rounded-2xl border p-3 text-start transition cursor-pointer ${
                     selected
-                      ? 'border-[#073E46] bg-[#073E46]/5 dark:border-[#F88324] dark:bg-[#F88324]/10'
-                      : 'border-slate-200 hover:bg-slate-50 dark:border-white/10 dark:hover:bg-white/5'
+                      ? 'border-[#073E46] bg-[#073E46]/5'
+                      : 'border-slate-200 hover:bg-slate-50'
                   }`}
                 >
                   <div
-                    className="pointer-events-none absolute inset-y-0 start-0 bg-apricot-200/35 dark:bg-apricot-500/15 transition-all duration-500"
+                    className="pointer-events-none absolute inset-y-0 start-0 bg-apricot-200/35 transition-all duration-500"
                     style={{ width: `${pct}%` }}
                   />
                   <div className="relative z-10 flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate text-xs sm:text-sm font-extrabold text-petrol-950 dark:text-white">
+                      <p className="truncate text-xs sm:text-sm font-extrabold text-petrol-950">
                         {track.title}
                       </p>
-                      <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                      <p className="text-[11px] text-slate-600">
                         {track.mood} · {track.bpm}
                       </p>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-extrabold tabular-nums text-petrol-900 shadow-sm dark:bg-[#073E46] dark:text-[#F88324]">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-extrabold tabular-nums text-petrol-900 shadow-sm">
                       <Vote className="h-3 w-3" />
                       {votes}
                     </span>
@@ -151,14 +151,14 @@ export function OxytocinJukeboxPanel({
         </div>
 
         {/* Effet IKEA · Co-création de saison */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073E46]">
+        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center gap-2">
-            <Palette className="h-5 w-5 text-petrol-700 dark:text-apricot-300" />
+            <Palette className="h-5 w-5 text-petrol-700" />
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-petrol-700 dark:text-apricot-300">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-petrol-700">
                 Effet IKEA · Sérotonine
               </p>
-              <h4 className="font-display text-base font-extrabold text-petrol-950 dark:text-white">
+              <h4 className="font-display text-base font-extrabold text-petrol-950">
                 Co-crée le thème du mois prochain
               </h4>
             </div>
@@ -179,8 +179,8 @@ export function OxytocinJukeboxPanel({
                   }}
                   className={`w-full rounded-2xl border p-3.5 text-start transition cursor-pointer ${
                     selected
-                      ? 'border-[#073E46] bg-[#073E46] text-white dark:border-[#F88324]'
-                      : 'border-slate-200 bg-slate-50/60 text-petrol-950 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-white'
+                      ? 'border-[#073E46] bg-[#073E46] text-white'
+                      : 'border-slate-200 bg-slate-50/60 text-petrol-950 hover:bg-white'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -196,7 +196,7 @@ export function OxytocinJukeboxPanel({
                       {pct}% ({votes})
                     </span>
                   </div>
-                  <p className={`mt-1 text-[11px] ${selected ? 'text-white/80' : 'text-slate-600 dark:text-slate-300'}`}>
+                  <p className={`mt-1 text-[11px] ${selected ? 'text-white/80' : 'text-slate-600'}`}>
                     {opt.tagline}
                   </p>
                 </button>

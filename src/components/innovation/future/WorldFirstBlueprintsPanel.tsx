@@ -73,30 +73,30 @@ export function WorldFirstBlueprintsPanel({
         {filtered.map((idea) => (
           <div
             key={idea.id}
-            className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] flex flex-col gap-3"
+            className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-3"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="rounded-lg bg-[#F4EAD7] px-2.5 py-0.5 text-[11px] font-bold text-[#073E46] dark:bg-[#F88324]/20 dark:text-[#F88324]">
+              <span className="rounded-lg bg-[#F4EAD7] px-2.5 py-0.5 text-[11px] font-bold text-[#073E46]">
                 {idea.category}
               </span>
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-semibold text-slate-500">
                 {idea.horizon}
               </span>
             </div>
             <div>
-              <h4 className="font-display text-base font-extrabold text-[#073E46] dark:text-white">
+              <h4 className="font-display text-base font-extrabold text-[#073E46]">
                 {idea.title}
               </h4>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">
                 {idea.tagline}
               </p>
             </div>
-            <p className="rounded-2xl bg-slate-50 p-2.5 text-[11px] text-slate-600 dark:bg-white/5 dark:text-slate-300">
+            <p className="rounded-2xl bg-slate-50 p-2.5 text-[11px] text-slate-600">
               <Sparkles className="inline h-3 w-3 text-[#F88324] mr-1" />
               {idea.worldFirstReason}
             </p>
             <div className="mt-auto pt-1 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 tabular-nums">
                 <Flame className="h-3.5 w-3.5 text-[#F88324]" />
                 {idea.votes} votes
               </span>
@@ -106,7 +106,7 @@ export function WorldFirstBlueprintsPanel({
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                   idea.votedByMe
                     ? 'bg-[#073E46] text-white'
-                    : 'border border-slate-200 bg-white text-[#073E46] hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-white'
+                    : 'border border-slate-200 bg-white text-[#073E46] hover:bg-slate-50'
                 }`}
               >
                 <ThumbsUp className={`h-3.5 w-3.5 ${idea.votedByMe ? 'text-[#F88324]' : ''}`} />
@@ -120,9 +120,9 @@ export function WorldFirstBlueprintsPanel({
       {/* Submit new idea */}
       <form
         onSubmit={handleSubmit}
-        className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-3"
+        className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-3"
       >
-        <h4 className="inline-flex items-center gap-2 font-display text-base font-bold text-[#073E46] dark:text-white">
+        <h4 className="inline-flex items-center gap-2 font-display text-base font-bold text-[#073E46]">
           <Plus className="h-4 w-4 text-[#F88324]" />
           Proposer une nouvelle idée inédite au monde
         </h4>

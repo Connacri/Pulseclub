@@ -48,7 +48,7 @@ export function ModerationStatusPill({
   const meta = getModerationBadgeMeta(status);
   const sizeCls =
     size === 'lg'
-      ? 'px-4 py-1.5 text-sm font-extrabold tracking-wide shadow-sm ring-1 ring-inset ring-black/5 dark:ring-white/10 gap-1.5'
+      ? 'px-4 py-1.5 text-sm font-extrabold tracking-wide shadow-sm ring-1 ring-inset ring-black/5 gap-1.5'
       : size === 'md'
       ? 'px-3 py-1 text-xs font-extrabold gap-1'
       : 'px-2.5 py-0.5 text-[11px] font-bold gap-1';
@@ -86,10 +86,10 @@ export function ClubVerificationBadge({
   if (verified) {
     return (
       <span
-        className={`inline-flex items-center rounded-full bg-emerald-600 text-white whitespace-nowrap dark:bg-emerald-500 dark:text-emerald-950 ${
+        className={`inline-flex items-center rounded-full bg-emerald-600 text-white whitespace-nowrap ${
           size === 'lg'
-            ? 'ring-emerald-300 dark:ring-emerald-300/60'
-            : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200'
+            ? 'ring-emerald-300'
+            : 'bg-emerald-100 text-emerald-800'
         } ${sizeCls}`}
         title="Dossier complet vérifié et validé par le Founder"
       >
@@ -100,12 +100,12 @@ export function ClubVerificationBadge({
   }
   return (
     <span
-      className={`inline-flex items-center rounded-full bg-slate-100 text-slate-600 whitespace-nowrap dark:bg-white/10 dark:text-slate-300 ${
+      className={`inline-flex items-center rounded-full bg-slate-100 text-slate-600 whitespace-nowrap ${
         size === 'lg' ? 'ring-amber-300/70' : ''
       } ${sizeCls}`}
       title="Dossier de vérification non fourni ou incomplet"
     >
-      <ShieldAlert className={`${iconCls} text-amber-600 dark:text-amber-400`} />
+      <ShieldAlert className={`${iconCls} text-amber-600`} />
       <span>Non vérifié</span>
     </span>
   );
@@ -126,14 +126,14 @@ export function ValidationHeroBadge({
       className={`flex items-center gap-3.5 rounded-2xl border-2 px-4 py-3 shadow-sm ${
         isVerified
           ? 'border-emerald-500 bg-gradient-to-r from-emerald-600 to-teal-600 text-white'
-          : 'border-emerald-400 bg-gradient-to-r from-emerald-500/15 to-teal-500/10 text-emerald-950 dark:border-emerald-500/60 dark:from-emerald-950/70 dark:to-teal-950/50 dark:text-emerald-100'
+          : 'border-emerald-400 bg-gradient-to-r from-emerald-500/15 to-teal-500/10 text-emerald-950'
       }`}
     >
       <div
         className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-inner ${
           isVerified
             ? 'bg-white/20 text-white'
-            : 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-emerald-950'
+            : 'bg-emerald-600 text-white'
         }`}
       >
         {isVerified ? (
@@ -149,7 +149,7 @@ export function ValidationHeroBadge({
         {subtitle && (
           <p
             className={`mt-0.5 text-xs leading-snug ${
-              isVerified ? 'text-emerald-50' : 'text-emerald-900/85 dark:text-emerald-200/90'
+              isVerified ? 'text-emerald-50' : 'text-emerald-900/85'
             }`}
           >
             {subtitle}

@@ -47,22 +47,22 @@ const KIND_META: Record<
   feedback: {
     label: 'Feedback',
     icon: ThumbsUp,
-    badge: 'bg-petrol-100 text-petrol-800 dark:bg-petrol-800/60 dark:text-petrol-100',
+    badge: 'bg-petrol-100 text-petrol-800',
   },
   signalement: {
     label: 'Signalement',
     icon: AlertTriangle,
-    badge: 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-200',
+    badge: 'bg-rose-100 text-rose-800',
   },
   recommandation: {
     label: 'Recommandation',
     icon: Star,
-    badge: 'bg-apricot-200/80 text-petrol-900 dark:bg-apricot-500/25 dark:text-apricot-200',
+    badge: 'bg-apricot-200/80 text-petrol-900',
   },
   suggestion: {
     label: 'Suggestion',
     icon: Lightbulb,
-    badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200',
+    badge: 'bg-emerald-100 text-emerald-800',
   },
 };
 
@@ -166,10 +166,10 @@ export function FeedbackView({
                 ? 'Espace Visiteur · Votes & Feedbacks'
                 : 'Écoute de tous les rôles · Client · Coach · Club · Admin'}
             </p>
-            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-petrol-900 dark:text-white leading-tight">
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-petrol-900 leading-tight">
               Feedbacks, signalements &amp; <span className="text-apricot-600">suggestions</span>
             </h1>
-            <p className="text-sm text-petrol-700/85 dark:text-slate-300 max-w-xl">
+            <p className="text-sm text-petrol-700/85 max-w-xl">
               {role === 'visiteur'
                 ? 'Partagez un avis, une suggestion ou un signalement directement avec l’équipe.'
                 : 'Remontez une amélioration, signalez un incident matériel ou proposez un nouveau groupe sportif.'}
@@ -197,8 +197,8 @@ referrerPolicy="no-referrer"             src={THEME_ASSETS.feedback}
       {/* KPI Summary */}
       <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
         <div className="card-porcelain rounded-2xl p-3.5 sm:p-4">
-          <p className="text-[11px] font-semibold text-petrol-600 dark:text-slate-400">Total</p>
-          <p className="mt-1 font-display text-xl sm:text-2xl font-extrabold tabular-nums text-petrol-900 dark:text-white">
+          <p className="text-[11px] font-semibold text-petrol-600">Total</p>
+          <p className="mt-1 font-display text-xl sm:text-2xl font-extrabold tabular-nums text-petrol-900">
             {feedbacks.length}
           </p>
         </div>
@@ -209,8 +209,8 @@ referrerPolicy="no-referrer"             src={THEME_ASSETS.feedback}
           </p>
         </div>
         <div className="card-peach rounded-2xl p-3.5 sm:p-4">
-          <p className="text-[11px] font-semibold text-petrol-700 dark:text-apricot-200">Signalements</p>
-          <p className="mt-1 font-display text-xl sm:text-2xl font-extrabold tabular-nums text-petrol-900 dark:text-white">
+          <p className="text-[11px] font-semibold text-petrol-700">Signalements</p>
+          <p className="mt-1 font-display text-xl sm:text-2xl font-extrabold tabular-nums text-petrol-900">
             {alertsCount}
           </p>
         </div>
@@ -227,7 +227,7 @@ referrerPolicy="no-referrer"             src={THEME_ASSETS.feedback}
               className={`min-h-[38px] rounded-full px-3.5 text-xs font-bold transition-colors cursor-pointer ${
                 kindFilter === k
                   ? 'bg-petrol-800 text-white'
-                  : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100 dark:bg-white/5 dark:text-slate-200'
+                  : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100'
               }`}
             >
               {k === 'all' ? 'Tout' : KIND_META[k].label}
@@ -277,7 +277,7 @@ referrerPolicy="no-referrer"             src={THEME_ASSETS.feedback}
       {/* Feedback Feed */}
       <div className="space-y-3.5 min-w-0">
         {filtered.length === 0 ? (
-          <div className="card-porcelain rounded-3xl p-8 text-center text-sm text-petrol-700/75 dark:text-slate-300">
+          <div className="card-porcelain rounded-3xl p-8 text-center text-sm text-petrol-700/75">
             Aucun retour ne correspond à vos filtres.
           </div>
         ) : (
@@ -310,11 +310,11 @@ referrerPolicy="no-referrer"                       src={
                       <KindIcon className="h-3.5 w-3.5" />
                       {meta.label}
                     </span>
-                    <span className="rounded-full bg-petrol-50 px-2.5 py-1 text-[11px] font-semibold text-petrol-800 dark:bg-white/10 dark:text-slate-200">
+                    <span className="rounded-full bg-petrol-50 px-2.5 py-1 text-[11px] font-semibold text-petrol-800">
                       {ROLE_LABELS[item.authorRole]} · {item.authorName}
                     </span>
                     {item.clubId && clubMap[item.clubId] && (
-                      <span className="text-[11px] text-petrol-600/80 dark:text-slate-400">
+                      <span className="text-[11px] text-petrol-600/80">
                         {clubMap[item.clubId].replace('PulseClub ', '')}
                       </span>
                     )}
@@ -326,13 +326,13 @@ referrerPolicy="no-referrer"                       src={
                 </div>
 
                 <div>
-                  <h3 className="font-display text-base font-bold text-petrol-900 dark:text-white">
+                  <h3 className="font-display text-base font-bold text-petrol-900">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-sm text-petrol-700/85 dark:text-slate-300 leading-relaxed">
+                  <p className="mt-1 text-sm text-petrol-700/85 leading-relaxed">
                     {item.message}
                   </p>
-                  <div className="mt-2 flex flex-wrap items-center gap-3 text-[11px] text-petrol-600/75 dark:text-slate-400">
+                  <div className="mt-2 flex flex-wrap items-center gap-3 text-[11px] text-petrol-600/75">
                     <span>{formatDateShort(item.createdAt.slice(0, 10))}</span>
                     {item.discipline && <span>• {item.discipline}</span>}
                     {item.rating && (
@@ -345,21 +345,21 @@ referrerPolicy="no-referrer"                       src={
                 </div>
 
                 {item.adminReply && (
-                  <div className="rounded-2xl bg-apricot-100/80 p-3 text-xs sm:text-sm text-petrol-900 dark:bg-apricot-500/15 dark:text-apricot-100">
+                  <div className="rounded-2xl bg-apricot-100/80 p-3 text-xs sm:text-sm text-petrol-900">
                     <span className="font-bold">Réponse direction : </span>
                     {item.adminReply}
                   </div>
                 )}
 
                 {isAdminOrClub && (
-                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-petrol-900/8 dark:border-white/10">
+                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-petrol-900/8">
                     <select
                       value={item.status}
                       onChange={(e) =>
                         onUpdateFeedback(item.id, { status: e.target.value as FeedbackStatus })
                       }
                       aria-label="Changer le statut"
-                      className="min-h-[38px] rounded-full border border-petrol-200 bg-white px-3 text-xs font-semibold text-petrol-900 dark:border-white/15 dark:bg-petrol-950 dark:text-white cursor-pointer"
+                      className="min-h-[38px] rounded-full border border-petrol-200 bg-white px-3 text-xs font-semibold text-petrol-900 cursor-pointer"
                     >
                       <option value="nouveau">Statut : Nouveau</option>
                       <option value="en_cours">Statut : En cours</option>
@@ -372,7 +372,7 @@ referrerPolicy="no-referrer"                       src={
                         setReplyTargetId(replyTargetId === item.id ? null : item.id);
                         setReplyText(item.adminReply || '');
                       }}
-                      className="min-h-[38px] rounded-full bg-petrol-50 px-3.5 text-xs font-bold text-petrol-800 hover:bg-petrol-100 dark:bg-white/10 dark:text-white cursor-pointer"
+                      className="min-h-[38px] rounded-full bg-petrol-50 px-3.5 text-xs font-bold text-petrol-800 hover:bg-petrol-100 cursor-pointer"
                     >
                       Répondre
                     </button>
@@ -538,7 +538,7 @@ referrerPolicy="no-referrer"                       src={
             </div>
           )}
 
-          <p className="flex items-start gap-2 rounded-2xl bg-petrol-50/70 p-3 text-xs text-petrol-800 dark:bg-white/5 dark:text-slate-300">
+          <p className="flex items-start gap-2 rounded-2xl bg-petrol-50/70 p-3 text-xs text-petrol-800">
             <Lock className="h-4 w-4 shrink-0 text-apricot-600 mt-0.5" />
             <span>
               Conformité confidentialité (Loi 18-07) : vos retours et signalements sont réservés à la direction et ne sont jamais partagés hors du réseau.

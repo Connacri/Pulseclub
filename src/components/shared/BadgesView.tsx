@@ -69,11 +69,11 @@ function StarRow({ stars }: { stars: number }) {
           className={`h-3.5 w-3.5 ${
             n <= Math.round(stars)
               ? 'fill-apricot-500 text-apricot-500'
-              : 'text-petrol-200 dark:text-white/20'
+              : 'text-petrol-200'
           }`}
         />
       ))}
-      <span className="ml-1 text-xs font-bold text-petrol-900 dark:text-white">
+      <span className="ml-1 text-xs font-bold text-petrol-900">
         {stars.toFixed(1)}
       </span>
     </span>
@@ -253,7 +253,7 @@ referrerPolicy="no-referrer"                     src={getMemberAvatar(focusedMem
               className={`inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-full px-4 text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
                 active
                   ? 'bg-petrol-800 text-white'
-                  : 'bg-white border border-petrol-200 text-petrol-800 hover:bg-petrol-50 dark:bg-petrol-900 dark:text-slate-200 dark:border-white/10'
+                  : 'bg-white border border-petrol-200 text-petrol-800 hover:bg-petrol-50'
               }`}
             >
               <Icon className={`h-4 w-4 ${active ? 'text-apricot-400' : ''}`} />
@@ -283,17 +283,17 @@ referrerPolicy="no-referrer"                     src={getMemberAvatar(focusedMem
                       <img
 referrerPolicy="no-referrer"                         src={getMemberAvatar(member)}
                         alt={member.fullName}
-                        className="h-12 w-12 rounded-full object-cover ring-2 ring-petrol-100 dark:ring-white/15"
+                        className="h-12 w-12 rounded-full object-cover ring-2 ring-petrol-100"
                       />
-                      <span className={`absolute -bottom-1 -right-1 flex h-5 min-w-[20px] items-center justify-center rounded-full px-1 font-display text-[11px] font-extrabold ring-2 ring-white dark:ring-petrol-900 ${tier.bg} ${tier.text}`}>
+                      <span className={`absolute -bottom-1 -right-1 flex h-5 min-w-[20px] items-center justify-center rounded-full px-1 font-display text-[11px] font-extrabold ring-2 ring-white ${tier.bg} ${tier.text}`}>
                         N{rank.level}
                       </span>
                     </div>
                     <div className="min-w-0">
-                      <p className="font-display text-base font-bold text-petrol-900 dark:text-white truncate">
+                      <p className="font-display text-base font-bold text-petrol-900 truncate">
                         {member.fullName}
                       </p>
-                      <p className="text-xs text-petrol-600 dark:text-slate-300 truncate">
+                      <p className="text-xs text-petrol-600 truncate">
                         {(clubMap[member.clubId] || '').replace('PulseClub ', '')} · {rank.levelTitle}
                       </p>
                     </div>
@@ -302,11 +302,11 @@ referrerPolicy="no-referrer"                         src={getMemberAvatar(member
                 </div>
 
                 <div className="space-y-1">
-                  <div className="flex justify-between text-[11px] font-semibold text-petrol-700 dark:text-slate-300 tabular-nums">
+                  <div className="flex justify-between text-[11px] font-semibold text-petrol-700 tabular-nums">
                     <span>{earned.length}/{rank.badges.length} badges débloqués</span>
                     <span>{rank.xp} XP</span>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-petrol-100 dark:bg-white/10 overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-petrol-100 overflow-hidden">
                     <div
                       className="h-full rounded-full bg-apricot-500"
                       style={{ width: `${rank.progressPercent}%` }}
@@ -324,7 +324,7 @@ referrerPolicy="no-referrer"                         src={getMemberAvatar(member
                         className={`flex items-center gap-2 rounded-xl px-2.5 py-2 text-[11px] min-w-0 ${
                           b.earned
                             ? `${bt.bg} ${bt.text} font-bold`
-                            : 'bg-slate-100/80 text-slate-400 dark:bg-white/5 dark:text-slate-500'
+                            : 'bg-slate-100/80 text-slate-400'
                         }`}
                       >
                         <BadgeIcon iconKey={b.iconKey} className="h-3.5 w-3.5 shrink-0" />
@@ -357,15 +357,15 @@ referrerPolicy="no-referrer"                         src={getCoachAvatar(coach)}
                         alt={coach.name}
                         className="h-12 w-12 rounded-full object-cover ring-2 ring-apricot-400/70"
                       />
-                      <span className={`absolute -bottom-1 -right-1 flex h-5 min-w-[20px] items-center justify-center rounded-full px-1 font-display text-[11px] font-extrabold ring-2 ring-white dark:ring-petrol-900 ${tier.bg} ${tier.text}`}>
+                      <span className={`absolute -bottom-1 -right-1 flex h-5 min-w-[20px] items-center justify-center rounded-full px-1 font-display text-[11px] font-extrabold ring-2 ring-white ${tier.bg} ${tier.text}`}>
                         N{rank.level}
                       </span>
                     </div>
                     <div className="min-w-0">
-                      <p className="font-display text-base font-bold text-petrol-900 dark:text-white truncate">
+                      <p className="font-display text-base font-bold text-petrol-900 truncate">
                         {coach.name}
                       </p>
-                      <p className="text-xs text-petrol-600 dark:text-slate-300 truncate">
+                      <p className="text-xs text-petrol-600 truncate">
                         {coach.specialties.join(' · ')}
                       </p>
                     </div>
@@ -381,7 +381,7 @@ referrerPolicy="no-referrer"                         src={getCoachAvatar(coach)}
                         key={b.id}
                         title={b.description}
                         className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[11px] font-bold ${
-                          b.earned ? `${bt.bg} ${bt.text}` : 'bg-slate-100 text-slate-400 dark:bg-white/5'
+                          b.earned ? `${bt.bg} ${bt.text}` : 'bg-slate-100 text-slate-400'
                         }`}
                       >
                         <BadgeIcon iconKey={b.iconKey} className="h-3.5 w-3.5 shrink-0" />
@@ -400,11 +400,11 @@ referrerPolicy="no-referrer"                         src={getCoachAvatar(coach)}
       {tab === 'clubs' && (
         clubRanks.length === 0 ? (
           <div className="card-porcelain rounded-[26px] p-8 text-center space-y-2">
-            <Building2 className="mx-auto h-9 w-9 text-petrol-300 dark:text-white/25" />
-            <p className="font-display text-base font-bold text-petrol-900 dark:text-white">
+            <Building2 className="mx-auto h-9 w-9 text-petrol-300" />
+            <p className="font-display text-base font-bold text-petrol-900">
               {clubsLoading ? 'Chargement des clubs du réseau…' : 'Aucun club affiché pour le moment'}
             </p>
-            <p className="text-xs text-petrol-600 dark:text-slate-300 max-w-md mx-auto">
+            <p className="text-xs text-petrol-600 max-w-md mx-auto">
               {clubsLoading
                 ? 'Récupération des clubs validés et de leurs badges.'
                 : 'Les clubs enregistrés et validés sur PulseClub apparaîtront ici avec leurs étoiles, niveaux et badges.'}
@@ -430,10 +430,10 @@ referrerPolicy="no-referrer"                       src={getClubLogo(club)}
                       <span className={`inline-block rounded-lg px-2 py-0.5 text-[11px] font-bold ${tier.bg} ${tier.text}`}>
                         Niveau {rank.level} · {rank.levelTitle}
                       </span>
-                      <h3 className="mt-1 font-display text-base font-bold text-petrol-900 dark:text-white truncate">
+                      <h3 className="mt-1 font-display text-base font-bold text-petrol-900 truncate">
                         {club.name}
                       </h3>
-                      <p className="text-xs text-petrol-600 dark:text-slate-300 truncate">{club.city}</p>
+                      <p className="text-xs text-petrol-600 truncate">{club.city}</p>
                     </div>
                   </div>
                   <StarRow stars={rank.stars} />
@@ -448,7 +448,7 @@ referrerPolicy="no-referrer"                       src={getClubLogo(club)}
                         className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs ${
                           b.earned
                             ? `${bt.bg} ${bt.text} font-bold`
-                            : 'bg-slate-100 text-slate-400 dark:bg-white/5'
+                            : 'bg-slate-100 text-slate-400'
                         }`}
                       >
                         <span className="flex items-center gap-2 min-w-0">

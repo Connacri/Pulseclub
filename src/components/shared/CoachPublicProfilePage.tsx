@@ -106,7 +106,7 @@ export function CoachPublicProfilePage({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3.5 text-xs font-bold text-petrol-900 hover:bg-petrol-50 dark:border-white/15 dark:bg-slate-900 dark:text-slate-100 cursor-pointer"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3.5 text-xs font-bold text-petrol-900 hover:bg-petrol-50 cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Retour</span>
@@ -118,7 +118,7 @@ export function CoachPublicProfilePage({
             <button
               type="button"
               onClick={() => void handleShare()}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-white/15 dark:bg-slate-900 dark:text-slate-200 cursor-pointer"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer"
             >
               <Share2 className="h-3.5 w-3.5" />
               <span>Partager la fiche</span>
@@ -253,8 +253,8 @@ export function CoachPublicProfilePage({
           device === 'mobile' ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-3'
         }`}
       >
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-2.5 dark:border-white/10 dark:bg-slate-900">
-          <h3 className="font-display text-sm font-bold text-petrol-950 dark:text-white">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-2.5">
+          <h3 className="font-display text-sm font-bold text-petrol-950">
             Disciplines encadrées
           </h3>
           <div className="flex flex-wrap gap-1.5">
@@ -277,8 +277,8 @@ export function CoachPublicProfilePage({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-2 text-xs text-slate-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200">
-          <h3 className="font-display text-sm font-bold text-petrol-950 dark:text-white">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-2 text-xs text-slate-700">
+          <h3 className="font-display text-sm font-bold text-petrol-950">
             Disponibilités &amp; Zone
           </h3>
           <p className="flex items-start gap-2">
@@ -301,8 +301,8 @@ export function CoachPublicProfilePage({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-2 text-xs text-slate-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200">
-          <h3 className="font-display text-sm font-bold text-petrol-950 dark:text-white">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-2 text-xs text-slate-700">
+          <h3 className="font-display text-sm font-bold text-petrol-950">
             Contact &amp; Langues
           </h3>
           {coach.phone && (
@@ -328,8 +328,8 @@ export function CoachPublicProfilePage({
 
       {/* Certifications & Diplomas */}
       {certifications.length > 0 && (
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 space-y-2.5 dark:border-white/10 dark:bg-slate-900">
-          <h3 className="font-display text-sm font-bold text-petrol-950 dark:text-white flex items-center gap-1.5">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 space-y-2.5">
+          <h3 className="font-display text-sm font-bold text-petrol-950 flex items-center gap-1.5">
             <Award className="h-4 w-4 text-apricot-500" />
             <span>Diplômes &amp; Certifications</span>
           </h3>
@@ -337,7 +337,7 @@ export function CoachPublicProfilePage({
             {certifications.map((cert, i) => (
               <span
                 key={`${cert}-${i}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-950/35 dark:text-emerald-200"
+                className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900"
               >
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                 <span>{cert}</span>
@@ -350,20 +350,20 @@ export function CoachPublicProfilePage({
       {/* Detailed Services & Pricing Catalog */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-display text-base sm:text-lg font-bold text-petrol-950 dark:text-white flex items-center gap-1.5">
+          <h3 className="font-display text-base sm:text-lg font-bold text-petrol-950 flex items-center gap-1.5">
             <Briefcase className="h-4 w-4 text-apricot-500" />
             <span>Services &amp; Prestations détaillés ({services.length})</span>
           </h3>
           {indep && (
-            <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900 dark:bg-amber-500/20 dark:text-amber-200">
+            <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
               Ouvert aux collaborations club &amp; suivi privé
             </span>
           )}
         </div>
 
         {services.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-5 text-xs text-slate-600 dark:border-white/15 dark:bg-slate-900 dark:text-slate-300 space-y-1">
-            <p className="font-bold text-petrol-950 dark:text-white">
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-5 text-xs text-slate-600 space-y-1">
+            <p className="font-bold text-petrol-950">
               Accompagnement personnalisé{' '}
               {coach.hourlyRateDzd
                 ? `— ${formatCurrency(coach.hourlyRateDzd, currency)} / heure`
@@ -385,14 +385,14 @@ export function CoachPublicProfilePage({
                 <article
                   key={srv.id}
                   style={discTheme ? discTheme.borderLeftStyle : undefined}
-                  className={`rounded-2xl border bg-white p-4 space-y-2 dark:bg-slate-900 dark:border-white/10 ${
+                  className={`rounded-2xl border bg-white p-4 space-y-2 ${
                     discTheme ? 'border-l-4 border-slate-200' : 'border-slate-200'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded-full bg-petrol-100 px-2.5 py-0.5 text-[10px] font-bold text-petrol-800 dark:bg-petrol-800/70 dark:text-petrol-100">
+                        <span className="rounded-full bg-petrol-100 px-2.5 py-0.5 text-[10px] font-bold text-petrol-800">
                           {formatCoachServiceFormat(srv.format)}
                         </span>
                         {srv.discipline && discTheme && (
@@ -403,21 +403,21 @@ export function CoachPublicProfilePage({
                           </span>
                         )}
                       </div>
-                      <h4 className="font-display text-sm sm:text-base font-bold text-petrol-950 dark:text-white">
+                      <h4 className="font-display text-sm sm:text-base font-bold text-petrol-950">
                         {srv.title}
                       </h4>
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="font-mono text-sm sm:text-base font-extrabold text-petrol-900 dark:text-apricot-400 tabular-nums">
+                      <p className="font-mono text-sm sm:text-base font-extrabold text-petrol-900 tabular-nums">
                         {formatCurrency(srv.priceDzd, currency)}
                       </p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      <p className="text-[11px] text-slate-500">
                         {srv.durationMinutes} min
                       </p>
                     </div>
                   </div>
                   {srv.description && (
-                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p className="text-xs text-slate-600 leading-relaxed">
                       {srv.description}
                     </p>
                   )}
@@ -431,7 +431,7 @@ export function CoachPublicProfilePage({
       {/* Published Independent Masterclasses / Stages */}
       {coachMasterclasses.length > 0 && (
         <div className="space-y-3">
-          <h3 className="font-display text-base font-bold text-petrol-950 dark:text-white flex items-center gap-1.5">
+          <h3 className="font-display text-base font-bold text-petrol-950 flex items-center gap-1.5">
             <Sparkles className="h-4 w-4 text-apricot-500" />
             <span>Stages &amp; Masterclasses ouverts ({coachMasterclasses.length})</span>
           </h3>
@@ -446,7 +446,7 @@ export function CoachPublicProfilePage({
                 <div
                   key={mc.id}
                   style={theme.borderLeftStyle}
-                  className="rounded-2xl border border-l-4 border-slate-200 bg-white p-4 space-y-1.5 dark:border-white/10 dark:bg-slate-900"
+                  className="rounded-2xl border border-l-4 border-slate-200 bg-white p-4 space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
@@ -454,12 +454,12 @@ export function CoachPublicProfilePage({
                     >
                       {mc.format} · {mc.discipline}
                     </span>
-                    <span className="font-mono text-xs font-bold text-petrol-900 dark:text-apricot-400">
+                    <span className="font-mono text-xs font-bold text-petrol-900">
                       {formatCurrency(mc.priceDzd, currency)}
                     </span>
                   </div>
-                  <p className="text-sm font-bold text-petrol-950 dark:text-white">{mc.title}</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-sm font-bold text-petrol-950">{mc.title}</p>
+                  <p className="text-xs text-slate-500">
                     {formatDateShort(mc.date)} · {mc.startTime}–{mc.endTime} · {mc.locationNote}
                   </p>
                 </div>
@@ -472,7 +472,7 @@ export function CoachPublicProfilePage({
       {/* Club Schedule Events (when linked / scheduled) */}
       {coachEvents.length > 0 && (
         <div className="space-y-3">
-          <h3 className="font-display text-base font-bold text-petrol-950 dark:text-white flex items-center gap-1.5">
+          <h3 className="font-display text-base font-bold text-petrol-950 flex items-center gap-1.5">
             <CalendarDays className="h-4 w-4 text-apricot-500" />
             <span>Cours &amp; créneaux publics ({coachEvents.length})</span>
           </h3>
@@ -483,17 +483,17 @@ export function CoachPublicProfilePage({
                 <div
                   key={ev.id}
                   style={theme.borderLeftStyle}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-l-4 border-slate-200 bg-white px-3.5 py-2.5 dark:border-white/10 dark:bg-slate-900"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-l-4 border-slate-200 bg-white px-3.5 py-2.5"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs sm:text-sm font-bold text-petrol-950 dark:text-white truncate">
+                    <p className="text-xs sm:text-sm font-bold text-petrol-950 truncate">
                       {ev.title}
                     </p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="text-[11px] text-slate-500">
                       {formatDateShort(ev.date)} · {ev.startTime}–{ev.endTime} · {ev.discipline} · {ev.room}
                     </p>
                   </div>
-                  <span className="font-mono text-xs font-bold text-petrol-800 dark:text-apricot-400 whitespace-nowrap">
+                  <span className="font-mono text-xs font-bold text-petrol-800 whitespace-nowrap">
                     {ev.registeredMemberIds.length}/{ev.capacity}
                   </span>
                 </div>

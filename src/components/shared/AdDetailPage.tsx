@@ -218,7 +218,7 @@ export function AdDetailPage({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-petrol-200 bg-white px-4 text-xs sm:text-sm font-bold text-petrol-900 hover:bg-petrol-50 transition-colors cursor-pointer dark:border-white/15 dark:bg-petrol-900 dark:text-white"
+          className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-petrol-200 bg-white px-4 text-xs sm:text-sm font-bold text-petrol-900 hover:bg-petrol-50 transition-colors cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Retour</span>
@@ -231,7 +231,7 @@ export function AdDetailPage({
             className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3.5 text-xs font-bold transition-colors cursor-pointer ${
               isSaved
                 ? 'bg-apricot-500 text-petrol-950'
-                : 'border border-petrol-200 bg-white text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:bg-petrol-900 dark:text-slate-200'
+                : 'border border-petrol-200 bg-white text-petrol-800 hover:bg-petrol-50'
             }`}
           >
             {isSaved ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
@@ -251,7 +251,7 @@ export function AdDetailPage({
             <button
               type="button"
               onClick={() => setReportOpen(true)}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3.5 text-xs font-bold text-rose-700 hover:bg-rose-100 transition-colors cursor-pointer dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-200"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3.5 text-xs font-bold text-rose-700 hover:bg-rose-100 transition-colors cursor-pointer"
             >
               <Flag className="h-3.5 w-3.5" />
               <span>Signaler</span>
@@ -261,7 +261,7 @@ export function AdDetailPage({
       </div>
 
       {/* Main Dedicated Hero Showcase */}
-      <article className="card-porcelain overflow-hidden rounded-[30px] border border-petrol-900/10 dark:border-white/10">
+      <article className="card-porcelain overflow-hidden rounded-[30px] border border-petrol-900/10">
         <div className="relative h-56 sm:h-72 md:h-80 w-full bg-petrol-950">
           <img
             src={ad.imageUrl || THEME_ASSETS.catalogDefault}
@@ -305,10 +305,10 @@ export function AdDetailPage({
           <div className="lg:col-span-8 space-y-6 min-w-0">
             {/* Full Description */}
             <section className="space-y-2.5">
-              <h2 className="font-display text-lg font-bold text-petrol-900 dark:text-white">
+              <h2 className="font-display text-lg font-bold text-petrol-900">
                 Présentation détaillée de l’offre
               </h2>
-              <p className="text-sm leading-relaxed text-petrol-800/90 dark:text-slate-200 whitespace-pre-line">
+              <p className="text-sm leading-relaxed text-petrol-800/90 whitespace-pre-line">
                 {ad.fullDescription?.trim() || ad.subtitle}
               </p>
             </section>
@@ -321,10 +321,10 @@ export function AdDetailPage({
                     <Tag className="h-3.5 w-3.5" />
                     <span>Code avantage partenaire</span>
                   </p>
-                  <p className="font-mono text-xl sm:text-2xl font-extrabold tracking-widest text-petrol-900 dark:text-white">
+                  <p className="font-mono text-xl sm:text-2xl font-extrabold tracking-widest text-petrol-900">
                     {ad.promoCode}
                   </p>
-                  <p className="text-xs text-petrol-700/80 dark:text-slate-300">
+                  <p className="text-xs text-petrol-700/80">
                     Présentez ou saisissez ce code lors de votre visite ou commande.
                   </p>
                 </div>
@@ -341,20 +341,20 @@ export function AdDetailPage({
 
             {/* Target Profiles & Club Coverage */}
             <section className="space-y-3">
-              <h2 className="font-display text-base font-bold text-petrol-900 dark:text-white">
+              <h2 className="font-display text-base font-bold text-petrol-900">
                 Diffusion &amp; profils ciblés
               </h2>
               <div className="flex flex-wrap gap-2">
                 {ad.targetAudience.map((aud) => (
                   <span
                     key={aud}
-                    className="inline-flex items-center rounded-full bg-petrol-100 px-3.5 py-1.5 text-xs font-bold text-petrol-900 dark:bg-white/10 dark:text-apricot-300"
+                    className="inline-flex items-center rounded-full bg-petrol-100 px-3.5 py-1.5 text-xs font-bold text-petrol-900"
                   >
                     {AD_AUDIENCE_META[aud]?.label || aud}
                   </span>
                 ))}
                 {targetClub ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3 py-1 text-xs font-semibold text-petrol-800 dark:border-white/15 dark:bg-petrol-950 dark:text-slate-200">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3 py-1 text-xs font-semibold text-petrol-800">
                     <img
 referrerPolicy="no-referrer"                       src={getClubLogo(targetClub)}
                       alt=""
@@ -363,7 +363,7 @@ referrerPolicy="no-referrer"                       src={getClubLogo(targetClub)}
                     <span>{targetClub.name}</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3.5 py-1 text-xs font-semibold text-petrol-800 dark:border-white/15 dark:bg-petrol-950 dark:text-slate-200">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3.5 py-1 text-xs font-semibold text-petrol-800">
                     <Building2 className="h-3.5 w-3.5 text-apricot-600" />
                     <span>Tous les clubs du réseau</span>
                   </span>
@@ -371,7 +371,7 @@ referrerPolicy="no-referrer"                       src={getClubLogo(targetClub)}
               </div>
 
               {ad.locationNote && (
-                <p className="text-xs sm:text-sm text-petrol-700 dark:text-slate-300 flex items-center gap-2 pt-1">
+                <p className="text-xs sm:text-sm text-petrol-700 flex items-center gap-2 pt-1">
                   <MapPin className="h-4 w-4 text-apricot-600 shrink-0" />
                   <span>{ad.locationNote}</span>
                 </p>
@@ -379,19 +379,19 @@ referrerPolicy="no-referrer"                       src={getClubLogo(targetClub)}
             </section>
 
             {/* Shareable Direct URL Preview */}
-            <div className="rounded-2xl border border-petrol-900/10 bg-petrol-50/70 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 dark:border-white/10 dark:bg-white/5">
+            <div className="rounded-2xl border border-petrol-900/10 bg-petrol-50/70 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-petrol-600 dark:text-apricot-400">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-petrol-600">
                   Lien direct de cette page dédiée
                 </p>
-                <p className="font-mono text-xs text-petrol-900 dark:text-slate-200 truncate">
+                <p className="font-mono text-xs text-petrol-900 truncate">
                   {shareUrl}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleCopyShareLink}
-                className="inline-flex min-h-[36px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-white px-3.5 text-xs font-bold text-petrol-900 border border-petrol-200 hover:border-apricot-500 cursor-pointer dark:bg-petrol-900 dark:text-white dark:border-white/15"
+                className="inline-flex min-h-[36px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-white px-3.5 text-xs font-bold text-petrol-900 border border-petrol-200 hover:border-apricot-500 cursor-pointer"
               >
                 <Copy className="h-3.5 w-3.5" />
                 <span>{copiedLink ? 'Copié' : 'Copier'}</span>
@@ -495,35 +495,35 @@ referrerPolicy="no-referrer"                       src={getClubLogo(targetClub)}
             </div>
 
             {/* Live Analytics */}
-            <div className="rounded-3xl border border-petrol-900/10 bg-white p-4 space-y-3 dark:border-white/10 dark:bg-petrol-900">
-              <p className="text-xs font-bold uppercase tracking-wider text-petrol-600 dark:text-apricot-400">
+            <div className="rounded-3xl border border-petrol-900/10 bg-white p-4 space-y-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-petrol-600">
                 Performances en direct
               </p>
               <div className="grid grid-cols-3 gap-2 text-center tabular-nums">
-                <div className="rounded-2xl bg-petrol-50 p-2.5 dark:bg-white/5">
-                  <Eye className="h-4 w-4 mx-auto text-petrol-700 dark:text-slate-300" />
-                  <p className="mt-1 font-display text-sm font-extrabold text-petrol-900 dark:text-white">
+                <div className="rounded-2xl bg-petrol-50 p-2.5">
+                  <Eye className="h-4 w-4 mx-auto text-petrol-700" />
+                  <p className="mt-1 font-display text-sm font-extrabold text-petrol-900">
                     {ad.impressions.toLocaleString('fr-FR')}
                   </p>
-                  <p className="text-[11px] text-petrol-600 dark:text-slate-400">Vues</p>
+                  <p className="text-[11px] text-petrol-600">Vues</p>
                 </div>
-                <div className="rounded-2xl bg-petrol-50 p-2.5 dark:bg-white/5">
+                <div className="rounded-2xl bg-petrol-50 p-2.5">
                   <MousePointerClick className="h-4 w-4 mx-auto text-apricot-600" />
-                  <p className="mt-1 font-display text-sm font-extrabold text-petrol-900 dark:text-white">
+                  <p className="mt-1 font-display text-sm font-extrabold text-petrol-900">
                     {ad.clicks}
                   </p>
-                  <p className="text-[11px] text-petrol-600 dark:text-slate-400">Clics</p>
+                  <p className="text-[11px] text-petrol-600">Clics</p>
                 </div>
-                <div className="rounded-2xl bg-petrol-50 p-2.5 dark:bg-white/5">
+                <div className="rounded-2xl bg-petrol-50 p-2.5">
                   <span className="text-[11px] font-bold text-apricot-600 block">CTR</span>
-                  <p className="mt-1 font-display text-sm font-extrabold text-petrol-900 dark:text-white">
+                  <p className="mt-1 font-display text-sm font-extrabold text-petrol-900">
                     {ctr}%
                   </p>
-                  <p className="text-[11px] text-petrol-600 dark:text-slate-400">Taux</p>
+                  <p className="text-[11px] text-petrol-600">Taux</p>
                 </div>
               </div>
 
-              <div className="text-[11px] text-petrol-700/85 dark:text-slate-300 space-y-1 pt-1 border-t border-petrol-900/8 dark:border-white/10">
+              <div className="text-[11px] text-petrol-700/85 space-y-1 pt-1 border-t border-petrol-900/8">
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-1">
                     <ImageIcon className="h-3.5 w-3.5" />
@@ -550,7 +550,7 @@ referrerPolicy="no-referrer"                       src={getClubLogo(targetClub)}
 
             {/* Rejection notice if any */}
             {ad.status === 'refusee' && ad.rejectionReason && (
-              <div className="rounded-2xl bg-rose-50 border border-rose-200 p-3.5 text-xs text-rose-800 dark:bg-rose-950/30 dark:border-rose-500/30 dark:text-rose-200">
+              <div className="rounded-2xl bg-rose-50 border border-rose-200 p-3.5 text-xs text-rose-800">
                 <p className="font-bold">Motif de refus :</p>
                 <p className="mt-0.5">{ad.rejectionReason}</p>
               </div>
@@ -558,8 +558,8 @@ referrerPolicy="no-referrer"                       src={getClubLogo(targetClub)}
 
             {/* Staff / Owner Management Actions */}
             {isStaff && (
-              <div className="rounded-3xl border border-petrol-900/10 bg-petrol-50/70 p-4 space-y-2.5 dark:border-white/10 dark:bg-white/5">
-                <p className="text-xs font-bold uppercase tracking-wider text-petrol-700 dark:text-apricot-400">
+              <div className="rounded-3xl border border-petrol-900/10 bg-petrol-50/70 p-4 space-y-2.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-petrol-700">
                   Gestion de la campagne
                 </p>
                 <div className="grid grid-cols-2 gap-2">
@@ -567,7 +567,7 @@ referrerPolicy="no-referrer"                       src={getClubLogo(targetClub)}
                     <button
                       type="button"
                       onClick={() => onEditAd(ad.id)}
-                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-white border border-petrol-200 px-3 text-xs font-bold text-petrol-900 hover:border-apricot-500 cursor-pointer dark:bg-petrol-900 dark:text-white dark:border-white/15"
+                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-white border border-petrol-200 px-3 text-xs font-bold text-petrol-900 hover:border-apricot-500 cursor-pointer"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                       <span>Modifier</span>
@@ -609,7 +609,7 @@ referrerPolicy="no-referrer"                       src={getClubLogo(targetClub)}
                     <button
                       type="button"
                       onClick={() => setDeleteOpen(true)}
-                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-rose-200 bg-white px-3 text-xs font-bold text-rose-700 hover:bg-rose-50 cursor-pointer dark:bg-petrol-900 dark:border-rose-500/30 dark:text-rose-300"
+                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-rose-200 bg-white px-3 text-xs font-bold text-rose-700 hover:bg-rose-50 cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       <span>Supprimer</span>
@@ -625,7 +625,7 @@ referrerPolicy="no-referrer"                       src={getClubLogo(targetClub)}
       {/* Related Active Ads */}
       {relatedAds.length > 0 && (
         <section className="space-y-3">
-          <h2 className="font-display text-lg font-bold text-petrol-900 dark:text-white">
+          <h2 className="font-display text-lg font-bold text-petrol-900">
             Autres annonces actives du réseau
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -648,10 +648,10 @@ referrerPolicy="no-referrer"                       src={getClubLogo(targetClub)}
                   <p className="text-[11px] font-bold text-apricot-600 truncate">
                     {other.advertiserName}
                   </p>
-                  <p className="font-display text-sm font-bold text-petrol-900 dark:text-white line-clamp-1">
+                  <p className="font-display text-sm font-bold text-petrol-900 line-clamp-1">
                     {other.title}
                   </p>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-petrol-700 dark:text-apricot-400">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-petrol-700">
                     Voir la page dédiée
                     <ArrowUpRight className="h-3 w-3" />
                   </span>
@@ -671,7 +671,7 @@ referrerPolicy="no-referrer"                       src={getClubLogo(targetClub)}
         maxWidth="max-w-md"
       >
         <form onSubmit={handleSubmitReport} className="space-y-4">
-          <p className="text-xs text-slate-600 dark:text-slate-300">
+          <p className="text-xs text-slate-600">
             Votre signalement est transmis directement à l’équipe de modération via le système de feedback sécurisé (Loi 18-07).
           </p>
           <div>
@@ -689,7 +689,7 @@ referrerPolicy="no-referrer"                       src={getClubLogo(targetClub)}
             <button
               type="button"
               onClick={() => setReportOpen(false)}
-              className="min-h-[42px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 cursor-pointer dark:border-white/15 dark:text-slate-200"
+              className="min-h-[42px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 cursor-pointer"
             >
               Annuler
             </button>
@@ -712,14 +712,14 @@ referrerPolicy="no-referrer"                       src={getClubLogo(targetClub)}
         maxWidth="max-w-sm"
       >
         <div className="space-y-4">
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+          <p className="text-xs sm:text-sm text-slate-600">
             Cette action est irréversible. L’annonce sera retirée de toutes les pages d’accueil ciblées.
           </p>
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setDeleteOpen(false)}
-              className="min-h-[42px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 cursor-pointer dark:border-white/15 dark:text-slate-200"
+              className="min-h-[42px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 cursor-pointer"
             >
               Annuler
             </button>

@@ -104,14 +104,14 @@ export function AdminAccessManager({ onToast }: AdminAccessManagerProps) {
     <section className="card-porcelain rounded-[28px] p-5 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1 min-w-0">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-apricot-100 px-3 py-1 text-[11px] font-bold text-petrol-900 dark:bg-apricot-500/20 dark:text-apricot-200">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-apricot-100 px-3 py-1 text-[11px] font-bold text-petrol-900">
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>Zone protégée · Admin automatique</span>
           </div>
-          <h2 className="font-display text-lg font-bold text-petrol-900 dark:text-white">
+          <h2 className="font-display text-lg font-bold text-petrol-900">
             Administrateurs Cloud
           </h2>
-          <p className="text-xs text-slate-600 dark:text-slate-300 max-w-2xl">
+          <p className="text-xs text-slate-600 max-w-2xl">
             Le rôle administrateur est masqué aux autres utilisateurs. L’accès principal est
             attribué automatiquement au compte vérifié <strong className="font-mono">{BOOTSTRAPPED_ADMIN_EMAIL}</strong>.
             Ajoutez ici l’UID Cloud d’autres responsables pour leur accorder les mêmes droits.
@@ -122,7 +122,7 @@ export function AdminAccessManager({ onToast }: AdminAccessManagerProps) {
           type="button"
           onClick={() => void loadAdmins()}
           disabled={loading}
-          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3.5 text-xs font-bold text-petrol-800 hover:bg-petrol-50 disabled:opacity-60 cursor-pointer dark:border-white/15 dark:bg-petrol-900 dark:text-white"
+          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3.5 text-xs font-bold text-petrol-800 hover:bg-petrol-50 disabled:opacity-60 cursor-pointer"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
           <span>Actualiser</span>
@@ -143,7 +143,7 @@ export function AdminAccessManager({ onToast }: AdminAccessManagerProps) {
       </div>
 
       {/* Add Delegated Admin Form */}
-      <form onSubmit={handleAdd} className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end rounded-2xl bg-petrol-50/70 p-4 dark:bg-white/5">
+      <form onSubmit={handleAdd} className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end rounded-2xl bg-petrol-50/70 p-4">
         <div className="md:col-span-4">
           <label className="field-label" htmlFor="new-admin-uid">
             UID Cloud *
@@ -198,27 +198,27 @@ export function AdminAccessManager({ onToast }: AdminAccessManagerProps) {
 
       {/* Delegated Admins List */}
       <div className="space-y-2">
-        <p className="text-xs font-bold uppercase tracking-wider text-petrol-700 dark:text-slate-300">
+        <p className="text-xs font-bold uppercase tracking-wider text-petrol-700">
           Administrateurs délégués ({admins.length})
         </p>
         {loading ? (
           <p className="text-xs text-slate-500 py-4">Chargement…</p>
         ) : admins.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-petrol-200 p-4 text-xs text-slate-500 dark:border-white/15 dark:text-slate-400">
+          <div className="rounded-2xl border border-dashed border-petrol-200 p-4 text-xs text-slate-500">
             Aucun administrateur délégué enregistré pour le moment dans <span className="font-mono">/admins</span>.
           </div>
         ) : (
-          <div className="divide-y divide-petrol-900/8 rounded-2xl border border-petrol-900/10 bg-white dark:divide-white/10 dark:border-white/10 dark:bg-petrol-950/50">
+          <div className="divide-y divide-petrol-900/8 rounded-2xl border border-petrol-900/10 bg-white">
             {admins.map((entry) => (
               <div
                 key={entry.uid}
                 className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-petrol-900 dark:text-white truncate">
+                  <p className="text-sm font-bold text-petrol-900 truncate">
                     {entry.label || entry.email || 'Admin délégué'}
                   </p>
-                  <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                  <p className="font-mono text-[11px] text-slate-500 truncate">
                     UID : {entry.uid}
                     {entry.email ? ` · ${entry.email}` : ''}
                   </p>
@@ -227,7 +227,7 @@ export function AdminAccessManager({ onToast }: AdminAccessManagerProps) {
                   <button
                     type="button"
                     onClick={() => setRevoking(entry)}
-                    className="inline-flex min-h-[34px] items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-3 text-xs font-bold text-rose-700 hover:bg-rose-100 cursor-pointer dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-200"
+                    className="inline-flex min-h-[34px] items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-3 text-xs font-bold text-rose-700 hover:bg-rose-100 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     <span>Révoquer</span>
@@ -247,14 +247,14 @@ export function AdminAccessManager({ onToast }: AdminAccessManagerProps) {
         maxWidth="max-w-sm"
       >
         <div className="space-y-4">
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+          <p className="text-xs sm:text-sm text-slate-600">
             Ce compte perdra immédiatement son accès administrateur et reviendra sur son espace standard.
           </p>
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setRevoking(null)}
-              className="min-h-[40px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 cursor-pointer dark:border-white/15 dark:text-slate-200"
+              className="min-h-[40px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 cursor-pointer"
             >
               Annuler
             </button>

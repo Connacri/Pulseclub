@@ -125,7 +125,6 @@ import {
   buildScopedSettingsPatch,
   resolveUnifiedSessionScope,
 } from './utils/identityModel';
-import { isAutoDarkMode } from './utils/theme';
 import {
   EASE_SMOOTH,
   Modal,
@@ -833,38 +832,18 @@ export default function App() {
     };
   }, [mobileHeaderMenuOpen]);
 
-  // Automatic dark/light theme based on local time (dark: 19:00–06:59)
-  const [autoDarkMode, setAutoDarkMode] = useState<boolean>(() => isAutoDarkMode());
-
+  // Light theme only: ensure .dark is never applied and normalize legacy persisted settings.
   useEffect(() => {
-    const syncTimeTheme = () => {
-      const next = isAutoDarkMode();
-      setAutoDarkMode((prev) => (prev === next ? prev : next));
-    };
-    syncTimeTheme();
-    const interval = window.setInterval(syncTimeTheme, 60_000);
-    const onVisibility = () => {
-      if (document.visibilityState === 'visible') syncTimeTheme();
-    };
-    document.addEventListener('visibilitychange', onVisibility);
-    return () => {
-      window.clearInterval(interval);
-      document.removeEventListener('visibilitychange', onVisibility);
-    };
-  }, []);
-
-  // Sync automatic time-based dark class onto <html> and keep db.settings.darkMode aligned
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', autoDarkMode);
+    document.documentElement.classList.remove('dark');
     applyCalmModeClass(isCalmModeEnabled());
-    if (db && db.settings.darkMode !== autoDarkMode) {
+    if (db && db.settings.darkMode) {
       setDb((prev) =>
-        prev && prev.settings.darkMode !== autoDarkMode
-          ? { ...prev, settings: { ...prev.settings, darkMode: autoDarkMode } }
+        prev && prev.settings.darkMode
+          ? { ...prev, settings: { ...prev.settings, darkMode: false } }
           : prev
       );
     }
-  }, [autoDarkMode, db?.settings.darkMode]);
+  }, [db?.settings.darkMode]);
 
   const [selectedAdId, setSelectedAdId] = useState<string | null>(null);
   const [pendingEditAdId, setPendingEditAdId] = useState<string | null>(null);
@@ -7496,11 +7475,11 @@ export default function App() {
 
   if (!db || !authReady) {
     return (
-      <div className="min-h-dvh flex items-center justify-center bg-[#F7F3EB] dark:bg-[#062328]">
+      <div className="min-h-dvh flex items-center justify-center bg-[#F7F3EB]">
         <div className="text-center space-y-3">
           <PulseClubLogo className="h-8 sm:h-10 lg:h-11 w-auto max-w-[78vw] mx-auto" />
           <div className="h-7 w-7 mx-auto rounded-full border-2 border-apricot-500 border-t-transparent animate-spin" />
-          <p className="text-sm text-petrol-700 dark:text-slate-300">
+          <p className="text-sm text-petrol-700">
             Chargement de PulseClub…
           </p>
         </div>
@@ -7907,22 +7886,22 @@ export default function App() {
   const renderFounderRolePreviewCard = (_compact = false) => {
     if (!isPrimaryAdmin) return null;
     return (
-      <div className="flex items-center gap-1.5 rounded-xl border border-petrol-900/10 bg-petrol-50/70 px-2 py-1 dark:border-white/10 dark:bg-white/5">
+      <div className="flex items-center gap-1.5 rounded-xl border border-petrol-900/10 bg-petrol-50/70 px-2 py-1">
         <ShieldCheck
-          className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400"
+          className="h-3.5 w-3.5 shrink-0 text-amber-600"
           aria-hidden="true"
         />
         <select
           aria-label="Aperçu rôle"
           value={mode}
           onChange={(e) => handleRoleSwitch(e.target.value as AppRole)}
-          className="min-w-0 flex-1 bg-transparent py-0.5 text-[11px] font-bold text-petrol-950 focus:outline-none cursor-pointer dark:text-white"
+          className="min-w-0 flex-1 bg-transparent py-0.5 text-[11px] font-bold text-petrol-950 focus:outline-none cursor-pointer"
         >
           {FOUNDER_PREVIEW_ROLES.map((entry) => (
             <option
               key={entry.role}
               value={entry.role}
-              className="bg-white text-petrol-950 dark:bg-[#073e46] dark:text-white"
+              className="bg-white text-petrol-950"
             >
               {entry.shortLabel}
             </option>
@@ -7938,7 +7917,7 @@ export default function App() {
           }}
           title="Ouvrir le panel Onglets & Features"
           aria-label="Ouvrir le panel Onglets & Features"
-          className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-petrol-700 hover:bg-petrol-900/10 hover:text-petrol-950 transition-colors cursor-pointer dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+          className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-petrol-700 hover:bg-petrol-900/10 hover:text-petrol-950 transition-colors cursor-pointer"
         >
           <SlidersHorizontal className="h-3.5 w-3.5" />
         </button>
@@ -7981,19 +7960,19 @@ export default function App() {
             active
               ? 'text-white'
               : isVisibilityItem
-              ? 'text-amber-950 bg-amber-50/70 hover:bg-amber-100/80 dark:text-amber-200 dark:bg-amber-500/12 dark:hover:bg-amber-500/20'
-              : 'text-petrol-700/90 hover:bg-petrol-50 hover:text-petrol-950 dark:text-slate-300 dark:hover:bg-white/6 dark:hover:text-white'
+              ? 'text-amber-950 bg-amber-50/70 hover:bg-amber-100/80'
+              : 'text-petrol-700/90 hover:bg-petrol-50 hover:text-petrol-950'
           }`}
         >
           {active && !isMobile && (
             <motion.span
               layoutId="admin-sidebar-active"
               transition={{ duration: 0.22, ease: EASE_SMOOTH }}
-              className="absolute inset-0 rounded-full bg-petrol-950 shadow-sm dark:bg-apricot-500/22"
+              className="absolute inset-0 rounded-full bg-petrol-950 shadow-sm"
             />
           )}
           {active && isMobile && (
-            <span className="absolute inset-0 rounded-full bg-petrol-950 shadow-sm dark:bg-apricot-500/22" />
+            <span className="absolute inset-0 rounded-full bg-petrol-950 shadow-sm" />
           )}
           <span className="relative z-10 flex items-center gap-2.5 truncate">
             <Icon
@@ -8001,7 +7980,7 @@ export default function App() {
                 active
                   ? 'text-apricot-400'
                   : isVisibilityItem
-                  ? 'text-amber-600 dark:text-amber-300'
+                  ? 'text-amber-600'
                   : ''
               }`}
             />
@@ -8015,8 +7994,8 @@ export default function App() {
                   : isUrgentGov
                   ? 'bg-rose-600 text-white'
                   : item.id === 'notifications' || item.id === 'feedback'
-                  ? 'bg-apricot-100 text-petrol-900 dark:bg-apricot-500/25 dark:text-apricot-200'
-                  : 'bg-rose-100 text-rose-800 dark:bg-rose-500/25 dark:text-rose-200'
+                  ? 'bg-apricot-100 text-petrol-900'
+                  : 'bg-rose-100 text-rose-800'
               }`}
             >
               {badgeCount}
@@ -8041,24 +8020,24 @@ export default function App() {
       return (
         <div
           key={g.key}
-          className={`space-y-1 ${idx > 0 ? 'pt-2 border-t border-petrol-900/6 dark:border-white/6' : ''}`}
+          className={`space-y-1 ${idx > 0 ? 'pt-2 border-t border-petrol-900/6' : ''}`}
         >
           <button
             type="button"
             onClick={() =>
               setOpenNavGroups((prev) => ({ ...prev, [g.key]: !isOpen }))
             }
-            className="w-full flex items-center justify-between gap-2 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-petrol-500 hover:text-petrol-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
+            className="w-full flex items-center justify-between gap-2 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-petrol-500 hover:text-petrol-900 cursor-pointer"
           >
             <span className="flex items-center gap-1.5 truncate">
               <span className="truncate">{g.label}</span>
-              <span className="font-mono text-[10px] font-semibold text-petrol-400 dark:text-slate-500">
+              <span className="font-mono text-[10px] font-semibold text-petrol-400">
                 {g.items.length}
               </span>
             </span>
             <span className="flex items-center gap-1.5 shrink-0">
               {!isOpen && groupBadge > 0 && (
-                <span className="rounded-full bg-rose-100 px-1.5 py-0.5 font-mono text-[9px] font-bold text-rose-800 dark:bg-rose-500/25 dark:text-rose-200">
+                <span className="rounded-full bg-rose-100 px-1.5 py-0.5 font-mono text-[9px] font-bold text-rose-800">
                   {groupBadge}
                 </span>
               )}
@@ -8091,14 +8070,14 @@ export default function App() {
   return (
 
       <MotionConfig reducedMotion="user">
-        <div className="min-h-dvh flex flex-col bg-[#F7F3EB] text-petrol-900 dark:bg-[#062328] dark:text-slate-100 transition-colors overflow-x-clip">
+        <div className="min-h-dvh flex flex-col bg-[#F7F3EB] text-petrol-900 transition-colors overflow-x-clip">
           <div className="relative flex-1 flex min-w-0">
-            <GhibliBackdrop enabled darkMode={db.settings.darkMode} />
+            <GhibliBackdrop enabled />
 
         {/* Desktop Sidebar for Admin / Club / Coach */}
         {mode !== 'client' && (
-          <aside className="relative z-20 hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col border-e border-petrol-900/8 bg-white/95 backdrop-blur-md dark:border-white/8 dark:bg-[#1A1E36]/95 sticky top-0 h-dvh">
-            <div className="flex items-center px-5 h-16 border-b border-petrol-900/8 dark:border-white/8 shrink-0">
+          <aside className="relative z-20 hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col border-e border-petrol-900/8 bg-white/95 backdrop-blur-md sticky top-0 h-dvh">
+            <div className="flex items-center px-5 h-16 border-b border-petrol-900/8 shrink-0">
               <PulseClubLogo className="h-[28px] w-auto" alt={db.settings.organizationName} />
             </div>
 
@@ -8110,8 +8089,8 @@ export default function App() {
                 onClick={handleTogglePublicPreview}
                 className={`w-full flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-bold transition-colors cursor-pointer ${
                   isPublicPreviewActive
-                    ? 'border-emerald-500/50 bg-emerald-50 text-emerald-900 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-200'
-                    : 'border-petrol-200/80 bg-white text-petrol-800 hover:bg-petrol-50 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10'
+                    ? 'border-emerald-500/50 bg-emerald-50 text-emerald-900'
+                    : 'border-petrol-200/80 bg-white text-petrol-800 hover:bg-petrol-50'
                 }`}
               >
                 <span className="flex items-center gap-2 truncate">
@@ -8122,8 +8101,8 @@ export default function App() {
                   aria-hidden="true"
                   className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors ${
                     isPublicPreviewActive
-                      ? 'bg-emerald-600 dark:bg-emerald-500'
-                      : 'bg-slate-300 dark:bg-slate-600'
+                      ? 'bg-emerald-600'
+                      : 'bg-slate-300'
                   }`}
                 >
                   <span
@@ -8151,10 +8130,10 @@ export default function App() {
                     return next;
                   });
                 }}
-                className="w-full flex items-center justify-between rounded-xl border border-petrol-200/80 bg-petrol-50/70 px-3 py-1.5 text-[11px] font-bold text-petrol-800 hover:bg-petrol-100 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 cursor-pointer"
+                className="w-full flex items-center justify-between rounded-xl border border-petrol-200/80 bg-petrol-50/70 px-3 py-1.5 text-[11px] font-bold text-petrol-800 hover:bg-petrol-100 cursor-pointer"
               >
                 <span>{essentialNavOnly ? 'Catégories : Compactes' : 'Catégories : Dépliées'}</span>
-                <span className="text-[11px] text-apricot-600 dark:text-apricot-300">
+                <span className="text-[11px] text-apricot-600">
                   {essentialNavOnly ? 'Plier' : 'Tout'}
                 </span>
               </button>
@@ -8164,7 +8143,7 @@ export default function App() {
               {renderDrawerNavGroups(false)}
             </nav>
 
-            <div className="p-4 border-t border-slate-100 dark:border-slate-800 space-y-2.5 shrink-0">
+            <div className="p-4 border-t border-slate-100 space-y-2.5 shrink-0">
               <div className="flex items-center gap-3">
                 {activeProfileIdentity.avatarUrl ? (
                   <SafeImage
@@ -8178,10 +8157,10 @@ export default function App() {
                   </div>
                 )}
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
+                  <p className="text-xs font-semibold text-slate-900 truncate">
                     {activeProfileIdentity.displayName}
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                  <p className="text-[11px] text-slate-500 truncate">
                     {activeProfileIdentity.subtitle}
                   </p>
                 </div>
@@ -8190,7 +8169,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setPrivacyModalOpen(true)}
-                className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-petrol-50 px-2.5 py-1.5 text-[11px] font-semibold text-petrol-800 hover:bg-petrol-100 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 cursor-pointer transition-colors"
+                className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-petrol-50 px-2.5 py-1.5 text-[11px] font-semibold text-petrol-800 hover:bg-petrol-100 cursor-pointer transition-colors"
               >
                 <Lock className="h-3 w-3 shrink-0" />
                 <span>Confidentialité (18-07 / RGPD)</span>
@@ -8215,17 +8194,17 @@ export default function App() {
                 animate={{ x: 0 }}
                 exit={{ x: isRtl ? '100%' : '-100%' }}
                 transition={{ duration: 0.25, ease: EASE_SMOOTH }}
-                className={`relative z-10 w-72 max-w-[85vw] bg-white dark:bg-slate-900 h-full flex flex-col border-slate-200 dark:border-slate-800 ${
+                className={`relative z-10 w-72 max-w-[85vw] bg-white h-full flex flex-col border-slate-200 ${
                   isRtl ? 'ms-auto border-s' : 'border-e'
                 }`}
               >
-                <div className="flex items-center justify-between px-5 h-16 border-b border-slate-100 dark:border-slate-800 shrink-0">
+                <div className="flex items-center justify-between px-5 h-16 border-b border-slate-100 shrink-0">
                   <PulseClubLogo className="h-[26px] w-auto" alt={db.settings.organizationName} />
                   <button
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}
                     aria-label="Fermer le menu"
-                    className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                    className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer"
                   >
                     <X className="h-5 w-5" />
                   </button>
@@ -8238,8 +8217,8 @@ export default function App() {
                     onClick={handleTogglePublicPreview}
                     className={`w-full flex min-h-[42px] items-center justify-between rounded-xl border px-3.5 text-xs font-bold transition-colors cursor-pointer ${
                       isPublicPreviewActive
-                        ? 'border-emerald-500/50 bg-emerald-50 text-emerald-900 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-200'
-                        : 'border-petrol-200/80 bg-white text-petrol-800 hover:bg-petrol-50 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10'
+                        ? 'border-emerald-500/50 bg-emerald-50 text-emerald-900'
+                        : 'border-petrol-200/80 bg-white text-petrol-800 hover:bg-petrol-50'
                     }`}
                   >
                     <span className="flex items-center gap-2 truncate">
@@ -8250,8 +8229,8 @@ export default function App() {
                       aria-hidden="true"
                       className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors ${
                         isPublicPreviewActive
-                          ? 'bg-emerald-600 dark:bg-emerald-500'
-                          : 'bg-slate-300 dark:bg-slate-600'
+                          ? 'bg-emerald-600'
+                          : 'bg-slate-300'
                       }`}
                     >
                       <span
@@ -8279,10 +8258,10 @@ export default function App() {
                         return next;
                       });
                     }}
-                    className="w-full flex items-center justify-between rounded-xl border border-petrol-200/80 bg-petrol-50/70 px-3 py-1.5 text-[11px] font-bold text-petrol-800 hover:bg-petrol-100 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 cursor-pointer"
+                    className="w-full flex items-center justify-between rounded-xl border border-petrol-200/80 bg-petrol-50/70 px-3 py-1.5 text-[11px] font-bold text-petrol-800 hover:bg-petrol-100 cursor-pointer"
                   >
                     <span>{essentialNavOnly ? 'Catégories : Compactes' : 'Catégories : Dépliées'}</span>
-                    <span className="text-[11px] text-apricot-600 dark:text-apricot-300">
+                    <span className="text-[11px] text-apricot-600">
                       {essentialNavOnly ? 'Plier' : 'Tout'}
                     </span>
                   </button>
@@ -8290,7 +8269,7 @@ export default function App() {
                 <nav className="flex-1 overflow-y-auto px-3 py-2 space-y-2" aria-label="Navigation mobile">
                   {renderDrawerNavGroups(true)}
                 </nav>
-                <div className="border-t border-slate-100 dark:border-slate-800 p-3 space-y-2.5 shrink-0 bg-slate-50/70 dark:bg-slate-900/80">
+                <div className="border-t border-slate-100 p-3 space-y-2.5 shrink-0 bg-slate-50/70">
                   <LanguageSwitcher placement="top" />
                   <button
                     type="button"
@@ -8312,7 +8291,7 @@ export default function App() {
                         handleRoleSwitch('admin');
                         setMobileMenuOpen(false);
                       }}
-                      className="w-full flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 text-xs font-bold text-amber-900 dark:border-amber-500/40 dark:bg-amber-950/40 dark:text-amber-200 cursor-pointer"
+                      className="w-full flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 text-xs font-bold text-amber-900 cursor-pointer"
                     >
                       <LayoutDashboard className="h-3.5 w-3.5 shrink-0" />
                       <span>Retour tableau de bord</span>
@@ -8324,7 +8303,7 @@ export default function App() {
                       setMobileMenuOpen(false);
                       setSyncModalOpen(true);
                     }}
-                    className="w-full flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
+                    className="w-full flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 cursor-pointer"
                   >
                     {isOnline ? <Wifi className="h-3.5 w-3.5 text-emerald-600" /> : <WifiOff className="h-3.5 w-3.5 text-amber-600" />}
                     <span>{isOnline ? 'En ligne' : 'Hors-ligne'}</span>
@@ -8338,7 +8317,7 @@ export default function App() {
         {/* Main Column */}
         <div className="relative z-10 flex-1 flex flex-col min-w-0">
           {/* Clean Top Bar (Single Row, uncluttered on mobile) */}
-          <header className="sticky top-0 z-30 h-14 sm:h-16 border-b border-petrol-900/8 bg-white/92 backdrop-blur-xl dark:border-white/10 dark:bg-[#1A1E36]/92 px-2.5 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 min-w-0 max-w-full">
+          <header className="sticky top-0 z-30 h-14 sm:h-16 border-b border-petrol-900/8 bg-white/92 backdrop-blur-xl px-2.5 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 min-w-0 max-w-full">
             <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 flex-1">
               {mode !== 'client' && (
                 <button
@@ -8348,7 +8327,7 @@ export default function App() {
                     setMobileMenuOpen(true);
                   }}
                   aria-label="Ouvrir le menu"
-                  className="lg:hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl text-petrol-800 hover:bg-petrol-50 dark:text-slate-200 dark:hover:bg-white/10 shrink-0 cursor-pointer"
+                  className="lg:hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl text-petrol-800 hover:bg-petrol-50 shrink-0 cursor-pointer"
                 >
                   <Menu className="h-5 w-5" />
                 </button>
@@ -8358,7 +8337,7 @@ export default function App() {
                   <PulseClubLogo className="h-[20px] min-[390px]:h-[22px] sm:h-[26px] lg:h-[28px] w-auto max-w-full" alt={db.settings.organizationName} />
                 </div>
               ) : (
-                <span className="text-xs sm:text-sm font-semibold text-petrol-800 dark:text-slate-200 truncate">
+                <span className="text-xs sm:text-sm font-semibold text-petrol-800 truncate">
                   {roleLabel} / {activeNav.find((n) => n.id === adminView)?.label || ''}
                 </span>
               )}
@@ -8370,7 +8349,7 @@ export default function App() {
                 onClick={() => setCommandPaletteOpen(true)}
                 aria-label="Recherche rapide (Ctrl+K)"
                 title="Recherche rapide (Ctrl+K)"
-                className="hidden sm:flex h-9 w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 rounded-xl border border-petrol-200 text-xs font-bold text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+                className="hidden sm:flex h-9 w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 rounded-xl border border-petrol-200 text-xs font-bold text-petrol-800 hover:bg-petrol-50 transition-colors cursor-pointer shrink-0"
               >
                 <Search className="h-3.5 w-3.5 shrink-0" />
                 <span className="hidden xl:inline text-[11px] opacity-65 font-mono">Ctrl+K</span>
@@ -8382,7 +8361,7 @@ export default function App() {
                   onClick={() => setAppearanceModalOpen(true)}
                   aria-label="Apparence des cards & profils"
                   title="Apparence des cards & profils"
-                  className="flex h-9 w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 rounded-xl border border-petrol-200 bg-apricot-50/70 text-xs font-bold text-petrol-900 hover:border-apricot-500 dark:border-[#E6D5B7]/18 dark:bg-white/8 dark:text-[#E6D5B7] transition-colors cursor-pointer shrink-0"
+                  className="flex h-9 w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 rounded-xl border border-petrol-200 bg-apricot-50/70 text-xs font-bold text-petrol-900 hover:border-apricot-500 transition-colors cursor-pointer shrink-0"
                 >
                   <Palette className="h-3.5 w-3.5 shrink-0 text-apricot-500" />
                   <span className="hidden xl:inline text-[11px] font-bold">Apparence</span>
@@ -8401,7 +8380,7 @@ export default function App() {
                 }}
                 aria-label="Comme le public me voit"
                 title="Comme le public me voit"
-                className="hidden md:flex h-9 w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200 transition-colors cursor-pointer shrink-0"
+                className="hidden md:flex h-9 w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition-colors cursor-pointer shrink-0"
               >
                 <Eye className="h-4 w-4 shrink-0" />
                 <span className="hidden xl:inline text-[11px] font-bold">Vue publique</span>
@@ -8417,7 +8396,7 @@ export default function App() {
                   onClick={() => setFullscreenQrOpen(true)}
                   aria-label="Afficher le Pass QR plein écran"
                   title="Pass QR tourniquet plein écran"
-                  className="hidden sm:flex h-9 w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 rounded-xl border border-petrol-200 bg-petrol-50/70 text-petrol-900 hover:border-apricot-500 dark:border-white/15 dark:bg-white/5 dark:text-apricot-300 transition-colors cursor-pointer shrink-0"
+                  className="hidden sm:flex h-9 w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 rounded-xl border border-petrol-200 bg-petrol-50/70 text-petrol-900 hover:border-apricot-500 transition-colors cursor-pointer shrink-0"
                 >
                   <QrCode className="h-4 w-4 shrink-0" />
                   <span className="hidden xl:inline text-[11px] font-bold">Pass</span>
@@ -8456,7 +8435,7 @@ export default function App() {
                       : 'En ligne'
                     : 'Hors-ligne'
                 }
-                className="hidden lg:flex h-9 w-9 items-center justify-center rounded-xl hover:bg-petrol-50 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+                className="hidden lg:flex h-9 w-9 items-center justify-center rounded-xl hover:bg-petrol-50 transition-colors cursor-pointer shrink-0"
               >
                 <span
                   className={`h-2.5 w-2.5 rounded-full ${
@@ -8474,7 +8453,7 @@ export default function App() {
                 onClick={() => setPrivacyModalOpen(true)}
                 aria-label="Clauses de confidentialité"
                 title="Confidentialité · Loi 18-07 & RGPD"
-                className="hidden lg:flex h-9 w-9 items-center justify-center rounded-xl border border-petrol-200 text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+                className="hidden lg:flex h-9 w-9 items-center justify-center rounded-xl border border-petrol-200 text-petrol-800 hover:bg-petrol-50 transition-colors cursor-pointer shrink-0"
               >
                 <Lock className="h-4 w-4" />
               </button>
@@ -8489,8 +8468,8 @@ export default function App() {
                 title={user ? `Connecté : ${user.email || user.displayName}` : 'Synchronisation Cloud'}
                 className={`flex h-9 w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 rounded-xl border text-xs font-bold transition-colors cursor-pointer shrink-0 ${
                   user
-                    ? 'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-500/40 dark:bg-emerald-950/40 dark:text-emerald-200'
-                    : 'border-petrol-200 text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/10'
+                    ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+                    : 'border-petrol-200 text-petrol-800 hover:bg-petrol-50'
                 }`}
               >
                 {user?.photoURL ? (
@@ -8509,7 +8488,7 @@ export default function App() {
                   onClick={() => handleRoleSwitch('admin')}
                   title="Revenir au tableau de bord principal"
                   aria-label="Revenir au tableau de bord principal"
-                  className="hidden md:flex h-9 w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 text-[11px] font-bold text-amber-900 hover:bg-amber-100 dark:border-amber-500/40 dark:bg-amber-950/40 dark:text-amber-200 transition-colors cursor-pointer shrink-0"
+                  className="hidden md:flex h-9 w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 text-[11px] font-bold text-amber-900 hover:bg-amber-100 transition-colors cursor-pointer shrink-0"
                 >
                   <LayoutDashboard className="h-3.5 w-3.5 shrink-0" />
                   <span className="hidden xl:inline">Tableau de bord</span>
@@ -8537,8 +8516,8 @@ export default function App() {
                   title="Plus d'actions"
                   className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-colors cursor-pointer ${
                     mobileHeaderMenuOpen
-                      ? 'border-petrol-800 bg-petrol-800 text-white dark:border-apricot-500 dark:bg-apricot-500 dark:text-petrol-950'
-                      : 'border-petrol-200 bg-white text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10'
+                      ? 'border-petrol-800 bg-petrol-800 text-white'
+                      : 'border-petrol-200 bg-white text-petrol-800 hover:bg-petrol-50'
                   }`}
                 >
                   {mobileHeaderMenuOpen ? <X className="h-4 w-4" /> : <MoreVertical className="h-4 w-4" />}
@@ -8553,24 +8532,24 @@ export default function App() {
                       transition={{ duration: 0.14, ease: EASE_SMOOTH }}
                       role="menu"
                       aria-label="Actions rapides"
-                      className="fixed inset-x-3 top-[60px] sm:top-[68px] z-50 rounded-2xl border border-petrol-900/12 bg-white p-3 shadow-2xl dark:border-white/12 dark:bg-[#1A1E36] space-y-2.5 max-w-[380px] ms-auto"
+                      className="fixed inset-x-3 top-[60px] sm:top-[68px] z-50 rounded-2xl border border-petrol-900/12 bg-white p-3 shadow-2xl space-y-2.5 max-w-[380px] ms-auto"
                     >
-                      <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5 dark:border-white/10">
+                      <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
                         <div className="min-w-0">
-                          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                             Actions rapides
                           </p>
-                          <p className="text-xs font-bold text-petrol-950 dark:text-white truncate">
+                          <p className="text-xs font-bold text-petrol-950 truncate">
                             {roleLabel}
                           </p>
                         </div>
                         <span
                           className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold shrink-0 ${
                             !isOnline
-                              ? 'bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-200'
+                              ? 'bg-amber-100 text-amber-900'
                               : (db.syncQueue?.length || 0) > 0
-                              ? 'bg-sky-100 text-sky-900 dark:bg-sky-500/20 dark:text-sky-200'
-                              : 'bg-emerald-100 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-200'
+                              ? 'bg-sky-100 text-sky-900'
+                              : 'bg-emerald-100 text-emerald-900'
                           }`}
                         >
                           <span
@@ -8598,9 +8577,9 @@ export default function App() {
                             setMobileHeaderMenuOpen(false);
                             setCommandPaletteOpen(true);
                           }}
-                          className="flex min-h-[42px] items-center gap-2 rounded-xl border border-petrol-200 bg-petrol-50/50 px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-100 dark:border-white/12 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10 cursor-pointer"
+                          className="flex min-h-[42px] items-center gap-2 rounded-xl border border-petrol-200 bg-petrol-50/50 px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-100 cursor-pointer"
                         >
-                          <Search className="h-4 w-4 shrink-0 text-petrol-700 dark:text-apricot-300" />
+                          <Search className="h-4 w-4 shrink-0 text-petrol-700" />
                           <span className="truncate">Recherche</span>
                         </button>
 
@@ -8616,7 +8595,7 @@ export default function App() {
                               setAdminView('public_preview');
                             }
                           }}
-                          className="flex min-h-[42px] items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 text-xs font-bold text-emerald-900 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200 cursor-pointer"
+                          className="flex min-h-[42px] items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 text-xs font-bold text-emerald-900 hover:bg-emerald-100 cursor-pointer"
                         >
                           <Eye className="h-4 w-4 shrink-0" />
                           <span className="truncate">Vue publique</span>
@@ -8630,7 +8609,7 @@ export default function App() {
                               setMobileHeaderMenuOpen(false);
                               setFullscreenQrOpen(true);
                             }}
-                            className="flex min-h-[42px] items-center gap-2 rounded-xl border border-petrol-200 bg-petrol-50/70 px-3 text-xs font-bold text-petrol-900 hover:border-apricot-500 dark:border-white/12 dark:bg-white/5 dark:text-apricot-300 cursor-pointer"
+                            className="flex min-h-[42px] items-center gap-2 rounded-xl border border-petrol-200 bg-petrol-50/70 px-3 text-xs font-bold text-petrol-900 hover:border-apricot-500 cursor-pointer"
                           >
                             <QrCode className="h-4 w-4 shrink-0" />
                             <span className="truncate">Pass QR</span>
@@ -8644,12 +8623,12 @@ export default function App() {
                             setMobileHeaderMenuOpen(false);
                             setSyncModalOpen(true);
                           }}
-                          className="flex min-h-[42px] items-center gap-2 rounded-xl border border-petrol-200 bg-white px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-50 dark:border-white/12 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10 cursor-pointer"
+                          className="flex min-h-[42px] items-center gap-2 rounded-xl border border-petrol-200 bg-white px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-50 cursor-pointer"
                         >
                           {isOnline ? (
-                            <Wifi className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                            <Wifi className="h-4 w-4 shrink-0 text-emerald-600" />
                           ) : (
-                            <WifiOff className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                            <WifiOff className="h-4 w-4 shrink-0 text-amber-600" />
                           )}
                           <span className="truncate">Synchronisation</span>
                         </button>
@@ -8661,7 +8640,7 @@ export default function App() {
                             setMobileHeaderMenuOpen(false);
                             setPrivacyModalOpen(true);
                           }}
-                          className="flex min-h-[42px] items-center gap-2 rounded-xl border border-petrol-200 bg-white px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-50 dark:border-white/12 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10 cursor-pointer"
+                          className="flex min-h-[42px] items-center gap-2 rounded-xl border border-petrol-200 bg-white px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-50 cursor-pointer"
                         >
                           <Lock className="h-4 w-4 shrink-0" />
                           <span className="truncate">Confidentialité</span>
@@ -8689,7 +8668,7 @@ export default function App() {
                             setMobileHeaderMenuOpen(false);
                             handleRoleSwitch('admin');
                           }}
-                          className="w-full flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 text-xs font-bold text-amber-900 hover:bg-amber-100 dark:border-amber-500/40 dark:bg-amber-950/40 dark:text-amber-200 cursor-pointer"
+                          className="w-full flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 text-xs font-bold text-amber-900 hover:bg-amber-100 cursor-pointer"
                         >
                           <LayoutDashboard className="h-4 w-4 shrink-0" />
                           <span>Revenir au tableau de bord</span>
@@ -8700,7 +8679,7 @@ export default function App() {
                         role="group"
                         aria-label="Langue"
                         data-no-translate="true"
-                        className="grid grid-cols-5 gap-1 rounded-xl bg-petrol-50 p-1 dark:bg-white/10"
+                        className="grid grid-cols-5 gap-1 rounded-xl bg-petrol-50 p-1"
                       >
                         {LOCALES.map((loc) => {
                           const active = locale === loc.code;
@@ -8714,8 +8693,8 @@ export default function App() {
                               }}
                               className={`min-h-[34px] rounded-lg text-[11px] font-extrabold transition-colors cursor-pointer ${
                                 active
-                                  ? 'bg-petrol-900 text-white dark:bg-apricot-500 dark:text-petrol-950'
-                                  : 'text-petrol-800 hover:bg-white dark:text-slate-200 dark:hover:bg-white/10'
+                                  ? 'bg-petrol-900 text-white'
+                                  : 'text-petrol-800 hover:bg-white'
                               }`}
                             >
                               {loc.shortLabel}
@@ -8741,17 +8720,17 @@ export default function App() {
                 return Boolean(normalizedEmail && r.email.trim().toLowerCase() === normalizedEmail);
               }).length;
               return (
-                <div className="mb-4 rounded-2xl border border-petrol-200/80 bg-white/90 px-4 py-3 text-xs sm:text-sm text-petrol-900 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-100">
+                <div className="mb-4 rounded-2xl border border-petrol-200/80 bg-white/90 px-4 py-3 text-xs sm:text-sm text-petrol-900 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-0.5 min-w-0">
                     <p className="font-display font-bold flex flex-wrap items-center gap-2">
                       <span>Statut actuel : Visiteur</span>
                       {pendingCount > 0 && (
-                        <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900 dark:bg-amber-500/20 dark:text-amber-200">
+                        <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
                           {pendingCount} demande{pendingCount > 1 ? 's' : ''} en attente
                         </span>
                       )}
                     </p>
-                    <p className="text-xs text-slate-600 dark:text-slate-300">
+                    <p className="text-xs text-slate-600">
                       En tant que visiteur, vous pouvez consulter les informations publiques, voter (si un vote est ouvert) et envoyer un feedback. Vous pouvez demander un autre rôle à tout moment.
                     </p>
                   </div>
@@ -8759,7 +8738,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setAdminView('feedback')}
-                      className="min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-full border border-petrol-200 bg-petrol-50 px-3.5 text-xs font-bold text-petrol-900 hover:bg-petrol-100 dark:border-white/15 dark:bg-white/10 dark:text-white cursor-pointer"
+                      className="min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-full border border-petrol-200 bg-petrol-50 px-3.5 text-xs font-bold text-petrol-900 hover:bg-petrol-100 cursor-pointer"
                     >
                       <MessageSquarePlus className="h-3.5 w-3.5 shrink-0 text-apricot-600" />
                       <span>Votes &amp; Feedbacks</span>
@@ -8767,7 +8746,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setMembershipModalOpen(true)}
-                      className="min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-full border border-apricot-300 bg-apricot-50 px-3.5 text-xs font-bold text-petrol-950 hover:bg-apricot-100 dark:border-apricot-500/40 dark:bg-apricot-500/15 dark:text-apricot-200 cursor-pointer"
+                      className="min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-full border border-apricot-300 bg-apricot-50 px-3.5 text-xs font-bold text-petrol-950 hover:bg-apricot-100 cursor-pointer"
                     >
                       <Sparkles className="h-3.5 w-3.5 shrink-0 text-apricot-600" />
                       <span>Adhésion &amp; Coach</span>
@@ -8811,7 +8790,7 @@ export default function App() {
                   ));
               if (!isHome || (!needsUpdate && !isClubPending)) return null;
               return (
-                <div className="mb-4 rounded-2xl border border-amber-300 bg-amber-50/95 px-4 py-3 text-xs sm:text-sm text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3 dark:border-amber-500/40 dark:bg-amber-950/35 dark:text-amber-100">
+                <div className="mb-4 rounded-2xl border border-amber-300 bg-amber-50/95 px-4 py-3 text-xs sm:text-sm text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-1 min-w-0">
                     {isClubPending && (
                       <p className="font-bold">
@@ -9333,7 +9312,6 @@ export default function App() {
                   )}
                   {adminView === 'map_discovery' && mode === 'admin' && isAdmin && (
                     <AdminPlacesDiscoveryView
-                      darkMode={db.settings.darkMode}
                       onPrefillAddClub={(coords) => {
                         setPendingClubCoords(coords);
                         setAdminView('clubs');
@@ -9686,9 +9664,9 @@ export default function App() {
                   className="space-y-4"
                 >
                   {isPrimaryAdmin && (
-                    <div className="rounded-2xl border border-amber-300 bg-amber-50/95 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm dark:border-amber-400/35 dark:bg-amber-950/40">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-950 dark:text-amber-200">
-                        <ShieldCheck className="h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300" />
+                    <div className="rounded-2xl border border-amber-300 bg-amber-50/95 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-950">
+                        <ShieldCheck className="h-4 w-4 shrink-0 text-amber-700" />
                         <span>Aperçu Fondateur : Adhérent (sans validation)</span>
                       </span>
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -9703,7 +9681,7 @@ export default function App() {
                               className={`min-h-[30px] rounded-full px-3 text-[11px] font-bold cursor-pointer transition-colors ${
                                 active
                                   ? 'bg-petrol-950 text-apricot-300'
-                                  : 'bg-white text-petrol-900 border border-amber-300/70 hover:bg-petrol-800 hover:text-white dark:bg-white/10 dark:text-amber-100'
+                                  : 'bg-white text-petrol-900 border border-amber-300/70 hover:bg-petrol-800 hover:text-white'
                               }`}
                             >
                               {entry.shortLabel}
@@ -9973,15 +9951,15 @@ export default function App() {
           maxWidth="max-w-md"
         >
           <div className="space-y-4">
-            <div className="flex items-center justify-between rounded-2xl bg-petrol-50 p-3.5 text-sm dark:bg-white/5">
-              <span className="font-semibold text-petrol-900 dark:text-white">
+            <div className="flex items-center justify-between rounded-2xl bg-petrol-50 p-3.5 text-sm">
+              <span className="font-semibold text-petrol-900">
                 {isOnline ? 'Connecté à Internet' : 'Aucune connexion réseau'}
               </span>
               <span
                 className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                   isOnline
-                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200'
-                    : 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200'
+                    ? 'bg-emerald-100 text-emerald-800'
+                    : 'bg-amber-100 text-amber-800'
                 }`}
               >
                 {isOnline ? 'En ligne' : 'Hors-ligne'}
@@ -10001,9 +9979,9 @@ export default function App() {
                   {(db.syncQueue || []).map((task) => (
                     <li
                       key={task.id}
-                      className="flex items-center justify-between rounded-xl border border-slate-200 px-3 py-2 text-xs dark:border-white/10"
+                      className="flex items-center justify-between rounded-xl border border-slate-200 px-3 py-2 text-xs"
                     >
-                      <span className="font-medium text-petrol-900 dark:text-white truncate">
+                      <span className="font-medium text-petrol-900 truncate">
                         {task.label}
                       </span>
                       <span className="ml-2 shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800">
@@ -10019,7 +9997,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setSyncModalOpen(false)}
-                className="min-h-[40px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 dark:border-white/15 dark:text-slate-200 cursor-pointer"
+                className="min-h-[40px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 cursor-pointer"
               >
                 Fermer
               </button>
@@ -10040,7 +10018,6 @@ export default function App() {
           visible={companionOn && adminView !== 'kiosk'}
           tip={companionTip}
           celebrationTrigger={celebrationTrigger}
-          darkMode={db.settings.darkMode}
           pillars={computeKiboPillars(
             db,
             mode === 'client' ? activeClientMember : undefined
@@ -10060,27 +10037,27 @@ export default function App() {
               {PRIVACY_CLAUSES.map((clause) => (
                 <div
                   key={clause.id}
-                  className="rounded-2xl border border-petrol-900/10 bg-petrol-50/50 p-4 dark:border-white/10 dark:bg-white/5 space-y-1"
+                  className="rounded-2xl border border-petrol-900/10 bg-petrol-50/50 p-4 space-y-1"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-display text-sm font-bold text-petrol-900 dark:text-white leading-snug">
+                    <h3 className="font-display text-sm font-bold text-petrol-900 leading-snug">
                       {clause.title}
                     </h3>
                     <span className="rounded-full bg-apricot-100 px-2.5 py-0.5 text-[11px] font-bold text-[#B04F07] shrink-0">
                       Obligatoire
                     </span>
                   </div>
-                  <p className="text-xs font-semibold text-petrol-700 dark:text-apricot-300">
+                  <p className="text-xs font-semibold text-petrol-700">
                     {clause.summary}
                   </p>
-                  <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="text-xs leading-relaxed text-slate-600">
                     {clause.detail}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="border-t border-petrol-900/10 pt-4 dark:border-white/10">
+            <div className="border-t border-petrol-900/10 pt-4">
               <AlgerianLawsSection />
             </div>
           </div>

@@ -254,7 +254,7 @@ export function UnifiedMembershipRequestModal({
     >
       <div className="space-y-5">
         {myCoach && (
-          <div className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-3.5 dark:border-emerald-500/30 dark:bg-emerald-950/30">
+          <div className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-3.5">
             <img
               referrerPolicy="no-referrer"
               src={getCoachAvatar(myCoach)}
@@ -262,13 +262,13 @@ export function UnifiedMembershipRequestModal({
               className="h-11 w-11 rounded-full object-cover ring-2 ring-emerald-500/40 shrink-0"
             />
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
                 Votre coach personnel actuel
               </p>
-              <p className="text-sm font-bold text-petrol-950 dark:text-white truncate">
+              <p className="text-sm font-bold text-petrol-950 truncate">
                 {myCoach.name}
               </p>
-              <p className="text-xs text-emerald-800/80 dark:text-emerald-200/80 truncate">
+              <p className="text-xs text-emerald-800/80 truncate">
                 {myCoach.specialties.join(', ')}
               </p>
             </div>
@@ -285,25 +285,25 @@ export function UnifiedMembershipRequestModal({
                     key={kind}
                     type="button"
                     onClick={() => handleOpenKind(kind)}
-                    className="group flex flex-col justify-between gap-3 rounded-2xl border border-petrol-900/10 bg-white p-4 text-left transition-all hover:border-apricot-500 hover:shadow-sm cursor-pointer dark:border-white/10 dark:bg-white/5 dark:hover:border-apricot-400"
+                    className="group flex flex-col justify-between gap-3 rounded-2xl border border-petrol-900/10 bg-white p-4 text-left transition-all hover:border-apricot-500 hover:shadow-sm cursor-pointer"
                   >
                     <div className="space-y-2.5">
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-petrol-800 text-apricot-400 shrink-0">
                           <Icon className="h-5 w-5" />
                         </div>
-                        <span className="rounded-full bg-petrol-50 px-2.5 py-0.5 text-[10px] font-bold text-petrol-800 dark:bg-white/10 dark:text-apricot-300">
+                        <span className="rounded-full bg-petrol-50 px-2.5 py-0.5 text-[10px] font-bold text-petrol-800">
                           {badge}
                         </span>
                       </div>
-                      <h3 className="font-display text-sm font-extrabold text-petrol-950 dark:text-white leading-snug">
+                      <h3 className="font-display text-sm font-extrabold text-petrol-950 leading-snug">
                         {meta.label}
                       </h3>
-                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <p className="text-xs text-slate-600 leading-relaxed">
                         {meta.description}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-apricot-600 dark:text-apricot-400">
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-apricot-600">
                       <span>Choisir ce parcours</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                     </span>
@@ -313,8 +313,8 @@ export function UnifiedMembershipRequestModal({
             </div>
 
             {myRequests.length > 0 && (
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5 dark:border-white/10 dark:bg-white/5">
-                <h3 className="font-display text-sm font-bold text-petrol-950 dark:text-white flex items-center gap-2">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
+                <h3 className="font-display text-sm font-bold text-petrol-950 flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-apricot-600" />
                   <span>Mes demandes ({myRequests.length})</span>
                 </h3>
@@ -328,22 +328,22 @@ export function UnifiedMembershipRequestModal({
                     return (
                       <div
                         key={req.id}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-100 bg-white px-3.5 py-2.5 text-xs dark:border-white/10 dark:bg-petrol-950/50"
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-100 bg-white px-3.5 py-2.5 text-xs"
                       >
                         <div className="min-w-0 space-y-0.5">
-                          <p className="font-bold text-petrol-950 dark:text-white">
+                          <p className="font-bold text-petrol-950">
                             {REQUEST_KIND_META[req.requestKind].shortLabel}
                             {req.clubId && clubMap[req.clubId] ? ` · ${clubMap[req.clubId]}` : ''}
                             {coachId && coachMap[coachId] ? ` · Coach ${coachMap[coachId]}` : ''}
                           </p>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                          <p className="text-[11px] text-slate-500">
                             {event
                               ? `${event.title} (${formatDateShort(event.date)} · ${event.startTime})`
                               : req.discipline || 'Demande enregistrée'}{' '}
                             · {formatDateShort(req.createdAt.slice(0, 10))}
                           </p>
                           {req.rejectionReason && (
-                            <p className="text-[11px] text-rose-700 dark:text-rose-300">
+                            <p className="text-[11px] text-rose-700">
                               Motif : {req.rejectionReason}
                             </p>
                           )}
@@ -372,7 +372,7 @@ export function UnifiedMembershipRequestModal({
             <button
               type="button"
               onClick={resetToPicker}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-petrol-700 hover:text-petrol-950 dark:text-apricot-300 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-petrol-700 hover:text-petrol-950 cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Changer de parcours</span>
@@ -391,7 +391,7 @@ export function UnifiedMembershipRequestModal({
             </div>
 
             {formError && (
-              <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-800 dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-200">
+              <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-800">
                 {formError}
               </p>
             )}
@@ -451,7 +451,7 @@ export function UnifiedMembershipRequestModal({
               <div className="space-y-2">
                 <p className="field-label">Créneau souhaité *</p>
                 {clubEvents.length === 0 ? (
-                  <p className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3.5 py-3 text-xs text-slate-600 dark:border-white/15 dark:bg-white/5 dark:text-slate-300">
+                  <p className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3.5 py-3 text-xs text-slate-600">
                     Aucun créneau planifié pour ce club / cette discipline pour le moment. Vous pouvez envoyer votre demande d’adhésion pour être contacté dès l’ouverture.
                   </p>
                 ) : (
@@ -466,28 +466,28 @@ export function UnifiedMembershipRequestModal({
                           onClick={() => setTargetEventId(ev.id)}
                           className={`rounded-xl border p-3 text-left text-xs transition cursor-pointer ${
                             active
-                              ? 'border-apricot-500 bg-apricot-50/80 dark:bg-apricot-500/15'
-                              : 'border-slate-200 bg-white hover:border-petrol-400 dark:border-white/10 dark:bg-white/5'
+                              ? 'border-apricot-500 bg-apricot-50/80'
+                              : 'border-slate-200 bg-white hover:border-petrol-400'
                           }`}
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <p className="font-bold text-petrol-950 dark:text-white leading-snug">
+                            <p className="font-bold text-petrol-950 leading-snug">
                               {ev.title}
                             </p>
                             <span
                               className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${
                                 seats > 0
-                                  ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200'
-                                  : 'bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-200'
+                                  ? 'bg-emerald-100 text-emerald-800'
+                                  : 'bg-amber-100 text-amber-900'
                               }`}
                             >
                               {seats > 0 ? `${seats} place${seats > 1 ? 's' : ''}` : 'Attente'}
                             </span>
                           </div>
-                          <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-300">
+                          <p className="mt-1 text-[11px] text-slate-600">
                             {formatDateShort(ev.date)} · {ev.startTime}–{ev.endTime} · {ev.discipline}
                           </p>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                          <p className="text-[11px] text-slate-500">
                             {ev.room} · Coach {ev.coach}
                           </p>
                         </button>
@@ -520,7 +520,7 @@ export function UnifiedMembershipRequestModal({
                 </div>
 
                 {filteredCoaches.length === 0 ? (
-                  <p className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3.5 py-3 text-xs text-slate-600 dark:border-white/15 dark:bg-white/5 dark:text-slate-300">
+                  <p className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3.5 py-3 text-xs text-slate-600">
                     Aucun coach personnel n’est encore enregistré. Vous pouvez utiliser le parcours « Demander un coach au club ».
                   </p>
                 ) : (
@@ -535,8 +535,8 @@ export function UnifiedMembershipRequestModal({
                           key={coach.id}
                           className={`flex flex-col gap-2 rounded-xl border p-3 transition ${
                             active
-                              ? 'border-apricot-500 bg-apricot-50/80 dark:bg-apricot-500/15'
-                              : 'border-slate-200 bg-white hover:border-petrol-400 dark:border-white/10 dark:bg-white/5'
+                              ? 'border-apricot-500 bg-apricot-50/80'
+                              : 'border-slate-200 bg-white hover:border-petrol-400'
                           }`}
                         >
                           <button
@@ -551,18 +551,18 @@ export function UnifiedMembershipRequestModal({
                               className="h-10 w-10 rounded-full object-cover shrink-0"
                             />
                             <div className="min-w-0 flex-1">
-                              <p className="text-xs font-bold text-petrol-950 dark:text-white truncate">
+                              <p className="text-xs font-bold text-petrol-950 truncate">
                                 {coach.name}
                               </p>
-                              <p className="text-[11px] text-slate-600 dark:text-slate-300 truncate">
+                              <p className="text-[11px] text-slate-600 truncate">
                                 {coach.specialties.join(', ') || 'Coaching général'}
                               </p>
                               <div className="mt-1 flex flex-wrap items-center gap-1.5">
                                 <span
                                   className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
                                     indep
-                                      ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-200'
-                                      : 'bg-petrol-100 text-petrol-800 dark:bg-white/10 dark:text-slate-200'
+                                      ? 'bg-emerald-100 text-emerald-900'
+                                      : 'bg-petrol-100 text-petrol-800'
                                   }`}
                                 >
                                   {indep ? (
@@ -573,7 +573,7 @@ export function UnifiedMembershipRequestModal({
                                   <span className="truncate max-w-[140px]">{affiliation}</span>
                                 </span>
                                 {startingPrice && (
-                                  <span className="font-mono text-[10px] font-bold text-petrol-900 dark:text-apricot-300">
+                                  <span className="font-mono text-[10px] font-bold text-petrol-900">
                                     dès {formatCurrency(startingPrice, db.settings.currency)}
                                   </span>
                                 )}
@@ -585,7 +585,7 @@ export function UnifiedMembershipRequestModal({
                             <button
                               type="button"
                               onClick={() => onOpenCoachPublicProfile(coach.id)}
-                              className="inline-flex items-center gap-1 self-end text-[11px] font-bold text-petrol-700 hover:text-apricot-600 dark:text-apricot-300 cursor-pointer"
+                              className="inline-flex items-center gap-1 self-end text-[11px] font-bold text-petrol-700 hover:text-apricot-600 cursor-pointer"
                             >
                               <ExternalLink className="h-3 w-3" />
                               <span>Voir sa fiche</span>
@@ -666,7 +666,7 @@ export function UnifiedMembershipRequestModal({
               <button
                 type="button"
                 onClick={resetToPicker}
-                className="min-h-[42px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 dark:border-white/15 dark:text-slate-200 cursor-pointer"
+                className="min-h-[42px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 cursor-pointer"
               >
                 Retour
               </button>

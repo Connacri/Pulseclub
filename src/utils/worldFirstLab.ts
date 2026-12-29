@@ -127,7 +127,7 @@ export const MOOD_META: Record<
     bpm: 138,
     kelvin: 5200,
     tip: 'Idéal pour fractionné HIIT, sparring Boxe et matchs Padel rythmés.',
-    accentClass: 'bg-amber-500/15 text-amber-800 border-amber-400/50 dark:text-amber-300',
+    accentClass: 'bg-amber-500/15 text-amber-800 border-amber-400/50',
   },
   calm: {
     label: 'Calme / Flow',
@@ -135,7 +135,7 @@ export const MOOD_META: Record<
     bpm: 84,
     kelvin: 3200,
     tip: 'Lumière chaude, coaching voix basse et mobilité longue amplitude.',
-    accentClass: 'bg-petrol-100/80 text-petrol-900 border-petrol-300/60 dark:bg-petrol-700/35 dark:text-apricot-300',
+    accentClass: 'bg-petrol-100/80 text-petrol-900 border-petrol-300/60',
   },
   tired: {
     label: 'Batterie basse',
@@ -143,7 +143,7 @@ export const MOOD_META: Record<
     bpm: 96,
     kelvin: 3600,
     tip: 'Privilégiez la récupération active, étirements et natation douce.',
-    accentClass: 'bg-slate-500/15 text-slate-700 border-slate-400/50 dark:text-slate-300',
+    accentClass: 'bg-slate-500/15 text-slate-700 border-slate-400/50',
   },
   curious: {
     label: 'Curieux',
@@ -151,7 +151,7 @@ export const MOOD_META: Record<
     bpm: 112,
     kelvin: 4400,
     tip: 'Parfait pour découvrir une nouvelle discipline ou un atelier technique.',
-    accentClass: 'bg-sky-500/15 text-sky-800 border-sky-400/50 dark:text-sky-300',
+    accentClass: 'bg-sky-500/15 text-sky-800 border-sky-400/50',
   },
   team: {
     label: 'Esprit d’équipe',
@@ -159,7 +159,7 @@ export const MOOD_META: Record<
     bpm: 124,
     kelvin: 4700,
     tip: 'Lancez un duo Padel, un relais fantôme ou un pacte de discipline.',
-    accentClass: 'bg-emerald-500/15 text-emerald-800 border-emerald-400/50 dark:text-emerald-300',
+    accentClass: 'bg-emerald-500/15 text-emerald-800 border-emerald-400/50',
   },
 };
 

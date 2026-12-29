@@ -102,9 +102,9 @@ export function MinuteMarketPanel({
         {/* Publish form */}
         <form
           onSubmit={handlePublish}
-          className="lg:col-span-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-4"
+          className="lg:col-span-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4"
         >
-          <div className="flex items-center gap-2 text-[#073E46] dark:text-white">
+          <div className="flex items-center gap-2 text-[#073E46]">
             <Plus className="h-4 w-4 text-[#F88324]" />
             <h4 className="font-display text-base font-bold">Céder un créneau dormant</h4>
           </div>
@@ -192,7 +192,7 @@ export function MinuteMarketPanel({
           <button
             type="button"
             onClick={onTickDutchAuction}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-2xl border border-[#F88324]/60 bg-[#F4EAD7] px-4 py-2.5 text-xs font-bold text-[#073E46] hover:bg-[#E6D5B7] dark:bg-[#F88324]/15 dark:text-[#F88324] cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-2xl border border-[#F88324]/60 bg-[#F4EAD7] px-4 py-2.5 text-xs font-bold text-[#073E46] hover:bg-[#E6D5B7] cursor-pointer"
           >
             <TrendingDown className="h-4 w-4" />
             Simuler +1h (baisse hollandaise -10%)
@@ -209,8 +209,8 @@ export function MinuteMarketPanel({
                 key={offer.id}
                 className={`rounded-3xl border p-4 sm:p-5 transition ${
                   isOpen
-                    ? 'border-slate-200 bg-white dark:border-white/10 dark:bg-[#073e46]'
-                    : 'border-emerald-200/70 bg-emerald-50/60 dark:border-emerald-500/20 dark:bg-emerald-950/20'
+                    ? 'border-slate-200 bg-white'
+                    : 'border-emerald-200/70 bg-emerald-50/60'
                 }`}
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -219,17 +219,17 @@ export function MinuteMarketPanel({
                       <span className="rounded-lg bg-[#073E46] px-2.5 py-0.5 text-[11px] font-bold text-white">
                         {offer.discipline}
                       </span>
-                      <span className="rounded-lg bg-[#F4EAD7] px-2 py-0.5 text-[11px] font-bold text-[#073E46] dark:bg-[#F88324]/20 dark:text-[#F88324]">
+                      <span className="rounded-lg bg-[#F4EAD7] px-2 py-0.5 text-[11px] font-bold text-[#073E46]">
                         {offer.minutes} min
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500">
                         <Clock className="h-3 w-3" />
                         Expire dans {offer.expiresInHours}h · {offer.reason}
                       </span>
                     </div>
-                    <p className="text-sm font-bold text-[#073E46] dark:text-white">
+                    <p className="text-sm font-bold text-[#073E46]">
                       {offer.sellerName}{' '}
-                      <span className="font-normal text-slate-500 dark:text-slate-400">
+                      <span className="font-normal text-slate-500">
                         · {clubName(offer.clubId)}
                       </span>
                     </p>
@@ -241,11 +241,11 @@ export function MinuteMarketPanel({
                         <span className="text-xs line-through text-slate-400 tabular-nums">
                           {offer.baseValueDzd} DZD
                         </span>
-                        <span className="inline-flex items-center gap-0.5 rounded-md bg-rose-500/15 px-1.5 py-0.5 text-[11px] font-bold text-rose-700 dark:text-rose-300 tabular-nums">
+                        <span className="inline-flex items-center gap-0.5 rounded-md bg-rose-500/15 px-1.5 py-0.5 text-[11px] font-bold text-rose-700 tabular-nums">
                           <ArrowDownRight className="h-3 w-3" />-{offer.decayPct}%
                         </span>
                       </div>
-                      <p className="font-display text-lg font-extrabold text-[#073E46] dark:text-[#F88324] tabular-nums">
+                      <p className="font-display text-lg font-extrabold text-[#073E46] tabular-nums">
                         {currentPrice} DZD
                       </p>
                     </div>
@@ -260,7 +260,7 @@ export function MinuteMarketPanel({
                         Sauver
                       </button>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 rounded-2xl bg-emerald-600/15 px-3 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-300 shrink-0">
+                      <span className="inline-flex items-center gap-1.5 rounded-2xl bg-emerald-600/15 px-3 py-2 text-xs font-bold text-emerald-700 shrink-0">
                         <CheckCircle2 className="h-4 w-4" />
                         Pris par {offer.claimedByName}
                       </span>

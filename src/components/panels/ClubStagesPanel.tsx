@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import type { User } from 'firebase/auth';
 import { applyToStage, archiveStage, decideApplication, publishStage, type ClubStage, type StageApplication } from '../../lib/clubExchange';
 
-const FIELD = 'min-h-[38px] rounded-lg border border-slate-200 bg-white px-2 text-sm dark:border-slate-700 dark:bg-slate-900';
+const FIELD = 'min-h-[38px] rounded-lg border border-slate-200 bg-white px-2 text-sm';
 const BUTTON = 'min-h-[38px] rounded-lg bg-petrol-800 px-3 text-sm text-white disabled:opacity-40';
 const STATUS = { en_attente: 'en attente', acceptee: 'acceptée', refusee: 'refusée' } as const;
 const EMPTY = { title: '', discipline: '', format: 'stage' as const, date: '', startTime: '09:00', endTime: '12:00', priceDzd: 0, capacity: 20, description: '' };
@@ -54,7 +54,7 @@ export function ClubStagesPanel({
     .sort((a, b) => a.date.localeCompare(b.date));
 
   return (
-    <section className="mb-5 space-y-4 rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
+    <section className="mb-5 space-y-4 rounded-2xl border border-slate-200 p-4">
       <h2 className="text-sm font-semibold">Stages et masterclass des clubs</h2>
       {failed && <p className="text-sm text-red-600">Synchronisation indisponible. Vérifiez que les règles Firestore sont déployées.</p>}
 
@@ -97,7 +97,7 @@ export function ClubStagesPanel({
         const sent = applications.find((a) => a.stageId === s.id && a.applicantUid === user.uid);
         const note = notes[s.id] || '';
         return (
-          <article key={s.id} className="space-y-2 border-t border-slate-200 pt-3 dark:border-slate-800">
+          <article key={s.id} className="space-y-2 border-t border-slate-200 pt-3">
             <p className="text-sm font-medium">{s.title} · {s.clubName}</p>
             <p className="text-xs text-slate-500">{s.discipline} · {s.date} {s.startTime}–{s.endTime} · {s.priceDzd} DZD · {s.capacity} places</p>
             {s.description && <p className="text-xs">{s.description}</p>}

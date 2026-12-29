@@ -135,7 +135,7 @@ interface BentoScheduleWidgetProps {
 export function BentoScheduleWidget({ heading, items }: BentoScheduleWidgetProps) {
   return (
     <div className="space-y-3 min-w-0">
-      <h3 className="font-display text-lg font-extrabold text-petrol-950 dark:text-slate-100">
+      <h3 className="font-display text-lg font-extrabold text-petrol-950">
         {heading}
       </h3>
       <div className="grid grid-cols-2 gap-3 sm:gap-4 min-w-0">
@@ -161,7 +161,7 @@ export function BentoScheduleWidget({ heading, items }: BentoScheduleWidgetProps
               <div className="min-w-0">
                 <p
                   className={`font-display text-sm sm:text-[15px] font-extrabold leading-snug ${
-                    item.tone === 'petrol' ? 'text-white' : 'text-petrol-950 dark:text-slate-100'
+                    item.tone === 'petrol' ? 'text-white' : 'text-petrol-950'
                   }`}
                 >
                   {item.title}
@@ -170,7 +170,7 @@ export function BentoScheduleWidget({ heading, items }: BentoScheduleWidgetProps
                   className={`mt-1 text-xs font-medium tabular-nums ${
                     item.tone === 'petrol'
                       ? 'text-apricot-300'
-                      : 'text-petrol-700/75 dark:text-slate-300'
+                      : 'text-petrol-700/75'
                   }`}
                 >
                   {item.meta}
@@ -179,7 +179,7 @@ export function BentoScheduleWidget({ heading, items }: BentoScheduleWidgetProps
               <span
                 aria-hidden="true"
                 className={`flex items-center gap-1 pt-1 shrink-0 ${
-                  item.tone === 'petrol' ? 'text-apricot-300' : 'text-petrol-900/50 dark:text-slate-400'
+                  item.tone === 'petrol' ? 'text-apricot-300' : 'text-petrol-900/50'
                 }`}
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-current" />

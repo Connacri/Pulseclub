@@ -60,11 +60,11 @@ export function AdSlotBanner({
       <button
         type="button"
         onClick={onOpenAdsSpace}
-        className="w-full rounded-2xl border border-dashed border-petrol-200 bg-petrol-50/60 px-4 py-3 text-left flex items-center justify-between gap-3 hover:border-apricot-500 transition-colors cursor-pointer dark:border-white/15 dark:bg-white/5"
+        className="w-full rounded-2xl border border-dashed border-petrol-200 bg-petrol-50/60 px-4 py-3 text-left flex items-center justify-between gap-3 hover:border-apricot-500 transition-colors cursor-pointer"
       >
         <div className="flex items-center gap-2.5 min-w-0">
           <Megaphone className="h-4 w-4 text-apricot-600 shrink-0" />
-          <span className="text-xs font-semibold text-petrol-800 dark:text-slate-200 truncate">
+          <span className="text-xs font-semibold text-petrol-800 truncate">
             Espace publicitaire disponible · Publiez votre annonce partenaire
           </span>
         </div>
@@ -82,7 +82,7 @@ export function AdSlotBanner({
           <span className="text-[11px] font-bold uppercase tracking-wider text-apricot-600 shrink-0">
             Sponsorisé
           </span>
-          <span className="text-xs font-bold text-petrol-900 dark:text-white truncate">
+          <span className="text-xs font-bold text-petrol-900 truncate">
             {ad.title} — {ad.advertiserName}
           </span>
         </div>
@@ -202,7 +202,7 @@ referrerPolicy="no-referrer"                   src={ad.imageUrl}
             <button
               type="button"
               onClick={onOpenAdsSpace}
-              className="text-[11px] font-semibold text-petrol-700 hover:text-apricot-600 hover:underline dark:text-[#E6D5B7]/80 cursor-pointer"
+              className="text-[11px] font-semibold text-petrol-700 hover:text-apricot-600 hover:underline cursor-pointer"
             >
               Annoncer ici
             </button>
@@ -272,11 +272,11 @@ export function ProfileHomeAds({
       <button
         type="button"
         onClick={onOpenAdsSpace}
-        className="w-full rounded-2xl border border-dashed border-petrol-200 bg-petrol-50/60 px-4 py-3 text-left flex items-center justify-between gap-3 hover:border-apricot-500 transition-colors cursor-pointer dark:border-white/15 dark:bg-white/5"
+        className="w-full rounded-2xl border border-dashed border-petrol-200 bg-petrol-50/60 px-4 py-3 text-left flex items-center justify-between gap-3 hover:border-apricot-500 transition-colors cursor-pointer"
       >
         <div className="flex items-center gap-2.5 min-w-0">
           <Megaphone className="h-4 w-4 text-apricot-600 shrink-0" />
-          <span data-no-translate="true" className="text-xs font-semibold text-petrol-800 dark:text-slate-200 truncate">
+          <span data-no-translate="true" className="text-xs font-semibold text-petrol-800 truncate">
             {t(`Aucune publicité active pour le profil ${AD_AUDIENCE_META[audience].shortLabel} · Publiez une campagne`)}
           </span>
         </div>
@@ -295,7 +295,7 @@ export function ProfileHomeAds({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <Megaphone className="h-4 w-4 text-apricot-600 shrink-0" />
-          <h2 data-no-translate="true" className="font-display text-sm sm:text-base font-bold text-petrol-900 dark:text-white truncate">
+          <h2 data-no-translate="true" className="font-display text-sm sm:text-base font-bold text-petrol-900 truncate">
             {heading ? t(heading) : t(`Partenaires & Annonces (${matchingAds.length})`)}
           </h2>
         </div>
@@ -347,10 +347,10 @@ referrerPolicy="no-referrer"                     src={ad.imageUrl}
                 <p className="text-[11px] font-bold text-apricot-600 truncate">
                   {getAdPlacementSpec(ad.placement).shortLabel} · {ad.advertiserName}
                 </p>
-                <p className="font-display text-xs sm:text-sm font-bold text-petrol-900 dark:text-white line-clamp-1">
+                <p className="font-display text-xs sm:text-sm font-bold text-petrol-900 line-clamp-1">
                   {ad.title}
                 </p>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-petrol-700 dark:text-apricot-400">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-petrol-700">
                   <span>{ad.promoCode ? `Code ${ad.promoCode}` : 'Voir la page dédiée'}</span>
                   <ArrowUpRight className="h-3 w-3 shrink-0" />
                 </span>

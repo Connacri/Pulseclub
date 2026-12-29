@@ -399,14 +399,14 @@ export function FounderDataManagerView({
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-6">
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm dark:border-white/10 dark:bg-[#073e46]">
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm">
         <button
           type="button"
           onClick={() => setActiveTab('referentiels')}
           className={`inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-xs font-extrabold transition sm:flex-none ${
             activeTab === 'referentiels'
               ? 'bg-[#073E46] text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/5'
+              : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
           <Database className="h-4 w-4" />
@@ -418,7 +418,7 @@ export function FounderDataManagerView({
           className={`inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-xs font-extrabold transition sm:flex-none ${
             activeTab === 'journal'
               ? 'bg-[#073E46] text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/5'
+              : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
           <ScrollText className="h-4 w-4" />
@@ -452,44 +452,44 @@ export function FounderDataManagerView({
       </header>
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <section className="min-w-0 space-y-4 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#073e46] sm:p-5">
+        <section className="min-w-0 space-y-4 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <label className="min-w-0 flex-1 space-y-1.5">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Famille de données</span>
-              <select value={categoryId} onChange={(event) => setCategoryId(event.target.value)} className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-semibold text-slate-800 outline-none focus:border-amber-400 dark:border-white/10 dark:bg-white/5 dark:text-white">
+              <select value={categoryId} onChange={(event) => setCategoryId(event.target.value)} className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-semibold text-slate-800 outline-none focus:border-amber-400">
                 {CATEGORIES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
               </select>
             </label>
-            <label className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+            <label className="flex items-center gap-2 text-xs font-semibold text-slate-600">
               <input type="checkbox" checked={showInactive} onChange={(event) => setShowInactive(event.target.checked)} />
               Inclure les éléments désactivés
             </label>
           </div>
           <div>
-            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{category.label}</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">{category.description}</p>
+            <h2 className="text-lg font-extrabold text-slate-900">{category.label}</h2>
+            <p className="text-xs text-slate-500">{category.description}</p>
           </div>
-          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Filtrer les éléments chargés…" className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-amber-400 dark:border-white/10 dark:bg-white/5 dark:text-white" />
+          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Filtrer les éléments chargés…" className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none focus:border-amber-400" />
           <div className="space-y-2">
             {visibleItems.map((entry) => (
-              <article key={entry.id} className="flex flex-col gap-3 rounded-2xl border border-slate-200 p-3 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
+              <article key={entry.id} className="flex flex-col gap-3 rounded-2xl border border-slate-200 p-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-bold text-slate-900 dark:text-white">{entry.label}</h3>
+                    <h3 className="font-bold text-slate-900">{entry.label}</h3>
                     <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${entry.active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}`}>{entry.active ? 'Actif' : 'Désactivé'}</span>
                   </div>
-                  {entry.description && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{entry.description}</p>}
+                  {entry.description && <p className="mt-1 text-xs text-slate-500">{entry.description}</p>}
                   <p className="mt-1 text-[10px] text-slate-400">ID : {entry.id} · Ordre : {entry.sortOrder}{entry.updatedAt ? ` · Modifié : ${entry.updatedAt}` : ''}</p>
                 </div>
                 <div className="flex shrink-0 gap-2">
-                  <button type="button" onClick={() => editEntry(entry)} className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/5">Modifier</button>
-                  <button type="button" onClick={() => void toggleActive(entry)} className="rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-200 dark:bg-white/10 dark:text-slate-200">{entry.active ? 'Désactiver' : 'Restaurer'}</button>
+                  <button type="button" onClick={() => editEntry(entry)} className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">Modifier</button>
+                  <button type="button" onClick={() => void toggleActive(entry)} className="rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-200">{entry.active ? 'Désactiver' : 'Restaurer'}</button>
                 </div>
               </article>
             ))}
-            {!loading && visibleItems.length === 0 && <p className="rounded-2xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500 dark:border-white/10">Aucun élément correspondant dans les lots chargés.</p>}
+            {!loading && visibleItems.length === 0 && <p className="rounded-2xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500">Aucun élément correspondant dans les lots chargés.</p>}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-white/10">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
             <p className="text-xs text-slate-500">{items.length} élément(s) chargé(s) · lots de {PAGE_SIZE}</p>
             <button type="button" disabled={!hasMore || loading} onClick={() => void loadPage(false)} className="min-h-10 rounded-full bg-[#095863] px-5 text-xs font-bold text-white disabled:opacity-40">{loading ? 'Chargement…' : hasMore ? 'Charger la suite' : 'Fin de la liste'}</button>
           </div>
@@ -497,15 +497,15 @@ export function FounderDataManagerView({
           {notice && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-xs font-semibold text-emerald-800">{notice}</p>}
         </section>
 
-        <aside className="h-fit rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#073e46] sm:p-5">
+        <aside className="h-fit rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <p className="text-xs font-bold uppercase tracking-wider text-amber-600">Éditeur</p>
-          <h2 className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">{editingId ? 'Modifier un élément' : 'Créer un élément'}</h2>
+          <h2 className="mt-1 text-lg font-extrabold text-slate-900">{editingId ? 'Modifier un élément' : 'Créer un élément'}</h2>
           <form onSubmit={(event) => void saveEntry(event)} className="mt-4 space-y-3">
-            <label className="block space-y-1"><span className="text-xs font-bold text-slate-600 dark:text-slate-300">Libellé *</span><input required maxLength={120} value={label} onChange={(event) => setLabel(event.target.value)} className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-white/10 dark:bg-white/5 dark:text-white" /></label>
-            <label className="block space-y-1"><span className="text-xs font-bold text-slate-600 dark:text-slate-300">Description</span><textarea rows={4} maxLength={500} value={description} onChange={(event) => setDescription(event.target.value)} className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm dark:border-white/10 dark:bg-white/5 dark:text-white" /></label>
-            <label className="block space-y-1"><span className="text-xs font-bold text-slate-600 dark:text-slate-300">Ordre d’affichage</span><input type="number" min="0" max="999999" value={sortOrder} onChange={(event) => setSortOrder(event.target.value)} className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm dark:border-white/10 dark:bg-white/5 dark:text-white" /></label>
+            <label className="block space-y-1"><span className="text-xs font-bold text-slate-600">Libellé *</span><input required maxLength={120} value={label} onChange={(event) => setLabel(event.target.value)} className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm" /></label>
+            <label className="block space-y-1"><span className="text-xs font-bold text-slate-600">Description</span><textarea rows={4} maxLength={500} value={description} onChange={(event) => setDescription(event.target.value)} className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm" /></label>
+            <label className="block space-y-1"><span className="text-xs font-bold text-slate-600">Ordre d’affichage</span><input type="number" min="0" max="999999" value={sortOrder} onChange={(event) => setSortOrder(event.target.value)} className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm" /></label>
             <button disabled={saving} type="submit" className="min-h-11 w-full rounded-xl bg-amber-400 px-4 text-sm font-extrabold text-slate-950 disabled:opacity-50">{saving ? 'Enregistrement…' : editingId ? 'Enregistrer les modifications' : 'Créer dans le Cloud'}</button>
-            {editingId && <button type="button" onClick={resetForm} className="min-h-10 w-full rounded-xl border border-slate-200 px-4 text-xs font-bold text-slate-600 dark:border-white/10 dark:text-slate-300">Annuler la modification</button>}
+            {editingId && <button type="button" onClick={resetForm} className="min-h-10 w-full rounded-xl border border-slate-200 px-4 text-xs font-bold text-slate-600">Annuler la modification</button>}
           </form>
           <p className="mt-4 text-[11px] leading-relaxed text-slate-500">Portée : globale PulseClub. Les données des clubs et les opérations financières ne sont pas modifiables depuis ce formulaire générique.</p>
         </aside>

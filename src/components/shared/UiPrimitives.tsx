@@ -54,23 +54,23 @@ export function ToastHost({
             transition={{ duration: 0.2, ease: EASE_SMOOTH }}
             className={`pointer-events-auto flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm shadow-lg backdrop-blur-md ${
               toast.tone === 'error'
-                ? 'border-red-200 bg-red-50/95 text-red-900 dark:border-red-900/60 dark:bg-red-950/90 dark:text-red-100'
+                ? 'border-red-200 bg-red-50/95 text-red-900'
                 : toast.tone === 'success'
-                ? 'border-petrol-100 bg-white/95 text-slate-900 dark:border-petrol-700/60 dark:bg-slate-900/95 dark:text-slate-100'
-                : 'border-slate-200 bg-white/95 text-slate-900 dark:border-slate-700 dark:bg-slate-900/95 dark:text-slate-100'
+                ? 'border-petrol-100 bg-white/95 text-slate-900'
+                : 'border-slate-200 bg-white/95 text-slate-900'
             }`}
           >
             {toast.tone === 'error' ? (
-              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-600 dark:text-red-400" />
+              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-600" />
             ) : (
-              <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-apricot-600 dark:text-apricot-400" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-apricot-600" />
             )}
             <span className="flex-1 leading-snug">{toast.text}</span>
             <button
               type="button"
               onClick={() => onDismiss(toast.id)}
               aria-label="Fermer la notification"
-              className="-m-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-slate-400 hover:bg-black/5 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-slate-200 transition-colors cursor-pointer"
+              className="-m-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-slate-400 hover:bg-black/5 hover:text-slate-700 transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -149,16 +149,16 @@ export function Modal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: 28 }}
             transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-            className={`relative z-10 w-full ${maxWidth} max-h-[calc(100dvh-max(0.75rem,env(safe-area-inset-top)))] sm:max-h-[90dvh] min-h-0 flex flex-col rounded-t-[28px] sm:rounded-[28px] border border-petrol-900/10 bg-white shadow-[0_24px_60px_-16px_rgba(13,15,17,0.45)] dark:border-white/12 dark:bg-[#1A1E36] overflow-hidden`}
+            className={`relative z-10 w-full ${maxWidth} max-h-[calc(100dvh-max(0.75rem,env(safe-area-inset-top)))] sm:max-h-[90dvh] min-h-0 flex flex-col rounded-t-[28px] sm:rounded-[28px] border border-petrol-900/10 bg-white shadow-[0_24px_60px_-16px_rgba(13,15,17,0.45)] overflow-hidden`}
           >
-            <div className="sm:hidden mx-auto mt-2.5 mb-0.5 h-1.5 w-11 rounded-full bg-petrol-900/15 dark:bg-white/25 shrink-0" />
-            <div className="relative z-10 flex items-start justify-between gap-3 border-b border-petrol-900/8 bg-white px-4 sm:px-6 py-3.5 sm:py-4 dark:border-white/10 dark:bg-[#1A1E36] shrink-0">
+            <div className="sm:hidden mx-auto mt-2.5 mb-0.5 h-1.5 w-11 rounded-full bg-petrol-900/15 shrink-0" />
+            <div className="relative z-10 flex items-start justify-between gap-3 border-b border-petrol-900/8 bg-white px-4 sm:px-6 py-3.5 sm:py-4 shrink-0">
               <div className="min-w-0">
-                <h2 id={titleId} className="font-display text-base sm:text-xl font-extrabold text-petrol-900 dark:text-white leading-snug">
+                <h2 id={titleId} className="font-display text-base sm:text-xl font-extrabold text-petrol-900 leading-snug">
                   {title}
                 </h2>
                 {subtitle && (
-                  <p className="mt-0.5 text-xs sm:text-sm text-petrol-600 dark:text-slate-300 leading-snug">{subtitle}</p>
+                  <p className="mt-0.5 text-xs sm:text-sm text-petrol-600 leading-snug">{subtitle}</p>
                 )}
               </div>
               <button
@@ -166,7 +166,7 @@ export function Modal({
                 type="button"
                 onClick={onClose}
                 aria-label="Fermer la fenêtre"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-petrol-50 text-petrol-700 hover:bg-petrol-100 hover:text-petrol-950 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/15 active:scale-95 transition cursor-pointer"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-petrol-50 text-petrol-700 hover:bg-petrol-100 hover:text-petrol-950 active:scale-95 transition cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -241,15 +241,15 @@ export function SlideOver({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.28, ease: EASE_SMOOTH }}
-            className="relative z-10 flex h-full w-full max-w-full sm:max-w-lg flex-col border-l border-petrol-900/10 bg-white shadow-2xl dark:border-white/10 dark:bg-[#1A1E36]"
+            className="relative z-10 flex h-full w-full max-w-full sm:max-w-lg flex-col border-l border-petrol-900/10 bg-white shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-3 border-b border-petrol-900/8 px-4 sm:px-6 py-4 pt-[max(1rem,env(safe-area-inset-top))] dark:border-white/10 shrink-0">
+            <div className="flex items-start justify-between gap-3 border-b border-petrol-900/8 px-4 sm:px-6 py-4 pt-[max(1rem,env(safe-area-inset-top))] shrink-0">
               <div className="min-w-0">
-                <h2 id={titleId} className="font-display text-lg font-bold text-petrol-900 dark:text-white truncate">
+                <h2 id={titleId} className="font-display text-lg font-bold text-petrol-900 truncate">
                   {title}
                 </h2>
                 {subtitle && (
-                  <p className="mt-0.5 text-sm text-petrol-600 dark:text-slate-300 truncate">
+                  <p className="mt-0.5 text-sm text-petrol-600 truncate">
                     {subtitle}
                   </p>
                 )}
@@ -259,7 +259,7 @@ export function SlideOver({
                 type="button"
                 onClick={onClose}
                 aria-label="Fermer le panneau"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100 active:scale-95 transition-colors cursor-pointer"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-slate-500 hover:bg-slate-100 hover:text-slate-900 active:scale-95 transition-colors cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -276,7 +276,7 @@ export function SlideOver({
 export function StatusText({ status }: { status: MemberStatus }) {
   if (status === 'actif') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-petrol-800 dark:text-apricot-400 whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-petrol-800 whitespace-nowrap">
         <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
         Actif
       </span>
@@ -284,7 +284,7 @@ export function StatusText({ status }: { status: MemberStatus }) {
   }
   if (status === 'expire_bientot') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 whitespace-nowrap">
         <Clock className="h-3.5 w-3.5 shrink-0" />
         Expire bientôt
       </span>
@@ -292,7 +292,7 @@ export function StatusText({ status }: { status: MemberStatus }) {
   }
   if (status === 'en_attente') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B04F07] dark:text-apricot-300 whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B04F07] whitespace-nowrap">
         <Clock className="h-3.5 w-3.5 shrink-0" />
         En attente club
       </span>
@@ -300,7 +300,7 @@ export function StatusText({ status }: { status: MemberStatus }) {
   }
   if (status === 'revoque') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-800 dark:text-rose-300 whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-800 whitespace-nowrap">
         <AlertCircle className="h-3.5 w-3.5 shrink-0" />
         Révoqué
       </span>
@@ -308,14 +308,14 @@ export function StatusText({ status }: { status: MemberStatus }) {
   }
   if (status === 'suspendu') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 whitespace-nowrap">
         <AlertCircle className="h-3.5 w-3.5 shrink-0" />
         Suspendu
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-red-700 dark:text-red-400 whitespace-nowrap">
+    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-red-700 whitespace-nowrap">
       <AlertCircle className="h-3.5 w-3.5 shrink-0" />
       Expiré
     </span>
@@ -340,7 +340,7 @@ export function SafeImage({
   if (!cachedSrc || failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 ${className}`}
+        className={`flex flex-col items-center justify-center bg-slate-100 text-slate-400 ${className}`}
         role="img"
         aria-label={alt}
       >
@@ -460,7 +460,7 @@ export function PWAInstallButton({
         onClick={handleClick}
         className={`inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
           compact
-            ? 'border border-petrol-200 bg-white px-3 py-1.5 text-xs text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:bg-petrol-900 dark:text-slate-200 dark:hover:bg-white/10'
+            ? 'border border-petrol-200 bg-white px-3 py-1.5 text-xs text-petrol-800 hover:bg-petrol-50'
             : 'bg-petrol-800 px-4 py-2 text-sm text-white hover:bg-petrol-700'
         }`}
       >
@@ -475,10 +475,10 @@ export function PWAInstallButton({
         subtitle="Accès rapide bureau Windows ou mobile avec base de données hors-ligne"
         maxWidth="max-w-md"
       >
-        <div className="space-y-4 text-sm text-slate-600 dark:text-slate-300">
+        <div className="space-y-4 text-sm text-slate-600">
           {isIOS ? (
             <div className="space-y-2">
-              <p className="font-medium text-slate-900 dark:text-slate-100">Sur iPhone / iPad (Safari)</p>
+              <p className="font-medium text-slate-900">Sur iPhone / iPad (Safari)</p>
               <ol className="list-decimal pl-5 space-y-1.5">
                 <li>Touchez le bouton <strong>Partager</strong> dans la barre Safari.</li>
                 <li>Sélectionnez <strong>Sur l’écran d’accueil</strong>.</li>
@@ -488,13 +488,13 @@ export function PWAInstallButton({
           ) : (
             <div className="space-y-3">
               <div>
-                <p className="font-medium text-slate-900 dark:text-slate-100">Windows (Chrome ou Edge)</p>
+                <p className="font-medium text-slate-900">Windows (Chrome ou Edge)</p>
                 <p className="mt-1">
                   Cliquez sur l’icône d’installation dans la barre d’adresse du navigateur ou ouvrez le menu <strong>Applications → Installer PulseClub</strong> pour créer le raccourci bureau Windows hors-ligne.
                 </p>
               </div>
-              <div className="border-t border-slate-100 pt-3 dark:border-slate-800">
-                <p className="font-medium text-slate-900 dark:text-slate-100">Android (Chrome)</p>
+              <div className="border-t border-slate-100 pt-3">
+                <p className="font-medium text-slate-900">Android (Chrome)</p>
                 <p className="mt-1">
                   Ouvrez le menu du navigateur puis touchez <strong>Ajouter à l’écran d’accueil</strong>.
                 </p>
@@ -505,7 +505,7 @@ export function PWAInstallButton({
             <button
               type="button"
               onClick={() => setShowGuide(false)}
-              className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 dark:bg-petrol-600 dark:hover:bg-petrol-500 cursor-pointer"
+              className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 cursor-pointer"
             >
               Compris
             </button>
@@ -533,21 +533,21 @@ export function EmptyState({
 }) {
   return (
     <div
-      className={`flex flex-col items-center justify-center rounded-2xl border border-dashed border-petrol-200 bg-petrol-50/40 px-6 py-10 text-center dark:border-white/15 dark:bg-white/[0.03] ${className}`}
+      className={`flex flex-col items-center justify-center rounded-2xl border border-dashed border-petrol-200 bg-petrol-50/40 px-6 py-10 text-center ${className}`}
     >
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-petrol-100 text-petrol-700 dark:bg-apricot-500/15 dark:text-apricot-300">
+      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-petrol-100 text-petrol-700">
         <Icon className="h-6 w-6" />
       </div>
-      <h3 className="mt-4 font-display text-base font-bold text-petrol-950 dark:text-white">
+      <h3 className="mt-4 font-display text-base font-bold text-petrol-950">
         {title}
       </h3>
-      <p className="mt-1.5 max-w-md text-sm text-slate-600 dark:text-slate-300">{description}</p>
+      <p className="mt-1.5 max-w-md text-sm text-slate-600">{description}</p>
       {actionLabel && onAction && (
         <button
           type="button"
           data-keep-label="true"
           onClick={onAction}
-          className="mt-5 inline-flex min-h-[42px] items-center justify-center rounded-full bg-petrol-800 px-5 text-sm font-bold text-white hover:bg-petrol-700 dark:bg-apricot-500 dark:text-petrol-950 dark:hover:bg-apricot-400 transition-colors cursor-pointer"
+          className="mt-5 inline-flex min-h-[42px] items-center justify-center rounded-full bg-petrol-800 px-5 text-sm font-bold text-white hover:bg-petrol-700 transition-colors cursor-pointer"
         >
           {actionLabel}
         </button>

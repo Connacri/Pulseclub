@@ -255,14 +255,14 @@ export function ScheduleView({
 
       {/* Algerian Holiday Availability Notice when a holiday is selected */}
       {selectedHoliday && (
-        <div className="rounded-3xl border border-amber-300 bg-amber-50/90 p-4 sm:p-5 dark:border-amber-600/60 dark:bg-amber-950/35 space-y-2.5">
+        <div className="rounded-3xl border border-amber-300 bg-amber-50/90 p-4 sm:p-5 space-y-2.5">
           <div className="flex items-start gap-2.5">
             <Flag className="h-4.5 w-4.5 text-amber-600 shrink-0 mt-0.5" />
             <div>
-              <p className="font-display text-sm font-bold text-amber-950 dark:text-amber-100">
+              <p className="font-display text-sm font-bold text-amber-950">
                 {selectedHoliday.title} · {selectedHoliday.scope === 'national' ? 'Jour férié Algérie' : 'Fermeture club'}
               </p>
-              <p className="text-xs text-amber-800 dark:text-amber-200 mt-0.5">
+              <p className="text-xs text-amber-800 mt-0.5">
                 {db.clubs
                   .map((c) => `${c.name.replace('PulseClub ', '')}: ${getClubHolidayStatus(c, selectedHoliday).label}`)
                   .join(' · ')}
@@ -273,8 +273,8 @@ export function ScheduleView({
       )}
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
+      <div className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-slate-200 bg-white p-4">
+        <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
           {[
             { id: 'all' as const, label: 'Tout' },
             { id: 'cours' as const, label: 'Cours' },
@@ -287,8 +287,8 @@ export function ScheduleView({
               onClick={() => setKindFilter(tab.id)}
               className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 kindFilter === tab.id
-                  ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-slate-100'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+                  ? 'bg-white text-slate-900 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               {tab.label}
@@ -301,7 +301,7 @@ export function ScheduleView({
             value={clubFilter}
             onChange={(e) => setClubFilter(e.target.value)}
             aria-label="Filtrer planning par club"
-            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700"
           >
             <option value="all">Tous les clubs</option>
             {availableClubs.map((c) => (
@@ -316,7 +316,7 @@ export function ScheduleView({
           value={disciplineFilter}
           onChange={(e) => setDisciplineFilter(e.target.value)}
           aria-label="Filtrer planning par discipline"
-          className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700"
         >
           <option value="all">Toutes disciplines</option>
           {disciplineOptions.map((d) => (
@@ -326,14 +326,14 @@ export function ScheduleView({
           ))}
         </select>
 
-        <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1 ml-auto dark:bg-slate-800">
+        <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1 ml-auto">
           <button
             type="button"
             onClick={() => setDisplayMode('timeline')}
             className={`rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer ${
               displayMode === 'timeline'
-                ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-slate-100'
-                : 'text-slate-600 dark:text-slate-400'
+                ? 'bg-white text-slate-900 shadow-sm'
+                : 'text-slate-600'
             }`}
           >
             Timeline
@@ -343,8 +343,8 @@ export function ScheduleView({
             onClick={() => setDisplayMode('cards')}
             className={`rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer ${
               displayMode === 'cards'
-                ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-slate-100'
-                : 'text-slate-600 dark:text-slate-400'
+                ? 'bg-white text-slate-900 shadow-sm'
+                : 'text-slate-600'
             }`}
           >
             Cartes
@@ -401,7 +401,7 @@ export function ScheduleView({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.24, ease: EASE_SMOOTH }}
                 style={theme.borderLeftStyle}
-                className="overflow-hidden rounded-2xl border border-l-4 border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 flex flex-col"
+                className="overflow-hidden rounded-2xl border border-l-4 border-slate-200 bg-white flex flex-col"
               >
                 {(isTournament || ev.imageUrl || (ev.imageUrls && ev.imageUrls.length > 0)) && (
                   <div className="relative h-36 w-full">
@@ -430,7 +430,7 @@ export function ScheduleView({
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                        <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
                           <span
                             className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${theme.badgeClass}`}
                           >
@@ -441,28 +441,28 @@ export function ScheduleView({
                             {ev.kind === 'tournoi' ? 'Tournoi' : ev.kind === 'libre' ? 'Séance libre' : 'Cours collectif'} · {ev.level}
                           </span>
                         </div>
-                        <h3 className="mt-1.5 font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+                        <h3 className="mt-1.5 font-display text-base font-semibold text-slate-900">
                           {ev.title}
                         </h3>
                       </div>
-                      <span className="font-mono text-xs font-semibold tabular-nums text-petrol-800 dark:text-apricot-400 whitespace-nowrap">
+                      <span className="font-mono text-xs font-semibold tabular-nums text-petrol-800 whitespace-nowrap">
                         {ev.startTime} – {ev.endTime}
                       </span>
                     </div>
 
-                    <div className="mt-2.5 flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+                    <div className="mt-2.5 flex items-center gap-2 text-xs text-slate-600">
                       <img
                         referrerPolicy="no-referrer"
                         src={getCoachAvatar(coachObj)}
                         alt={ev.coach}
-                        className="h-6 w-6 rounded-full object-cover ring-2 ring-white shadow-xs dark:ring-slate-800 shrink-0 bg-white"
+                        className="h-6 w-6 rounded-full object-cover ring-2 ring-white shadow-xs shrink-0 bg-white"
                       />
                       <span className="truncate">
                         {formatDateShort(ev.date)} · {(clubMap[ev.clubId] || '').replace('PulseClub ', '')} · {ev.room} · Coach {ev.coach}
                       </span>
                     </div>
                     {ev.prizePool && (
-                      <p className="mt-1.5 text-xs text-amber-700 dark:text-amber-400">
+                      <p className="mt-1.5 text-xs text-amber-700">
                         Dotation : {ev.prizePool}
                       </p>
                     )}
@@ -470,7 +470,7 @@ export function ScheduleView({
 
                   <div className="space-y-3">
                     <div>
-                      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
+                      <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
                         <span className="inline-flex items-center gap-1.5">
                           <span className="font-mono tabular-nums">
                             {ev.registeredMemberIds.length}/{ev.capacity} inscrits
@@ -480,7 +480,7 @@ export function ScheduleView({
                           Extra : {formatCurrency(ev.extraPrice, currency)}
                         </span>
                       </div>
-                      <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                      <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
                         <div
                           className={`h-full rounded-full ${isTournament ? 'bg-amber-500' : theme.barClass}`}
                           style={{ width: `${fillPct}%` }}
@@ -493,7 +493,7 @@ export function ScheduleView({
                         <button
                           type="button"
                           onClick={() => setManageEventId(ev.id)}
-                          className="rounded-lg border border-slate-200 px-3.5 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                          className="rounded-lg border border-slate-200 px-3.5 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50 transition-colors cursor-pointer"
                         >
                           Gérer les inscrits
                         </button>
@@ -525,7 +525,7 @@ export function ScheduleView({
                 value={selectedMemberToAdd}
                 onChange={(e) => setSelectedMemberToAdd(e.target.value)}
                 aria-label="Choisir un adhérent à inscrire"
-                className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
               >
                 {availableMembers.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -544,7 +544,7 @@ export function ScheduleView({
               )}
             </div>
 
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-slate-100">
               {managedEvent.registeredMemberIds.length === 0 ? (
                 <p className="py-6 text-center text-sm text-slate-500">
                   Aucun participant inscrit pour l’instant.
@@ -556,9 +556,9 @@ export function ScheduleView({
                   return (
                     <div key={mid} className="flex items-center justify-between py-2.5 text-sm">
                       <div>
-                        <p className="font-medium text-slate-900 dark:text-slate-100">{member.fullName}</p>
+                        <p className="font-medium text-slate-900">{member.fullName}</p>
                         {!readOnly && (
-                          <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                          <p className="text-xs font-mono text-slate-500">
                             {member.memberCode} · {member.phone}
                           </p>
                         )}
@@ -567,7 +567,7 @@ export function ScheduleView({
                         <button
                           type="button"
                           onClick={() => onToggleRegister(managedEvent.id, mid)}
-                          className="text-xs font-medium text-red-600 hover:text-red-700 dark:text-red-400 cursor-pointer"
+                          className="text-xs font-medium text-red-600 hover:text-red-700 cursor-pointer"
                         >
                           Désinscrire
                         </button>
@@ -590,12 +590,12 @@ export function ScheduleView({
       >
         <form onSubmit={handleCreate} className="space-y-4">
           {formError && (
-            <div className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-200">
+            <div className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
               {formError}
             </div>
           )}
           {!formError && liveConflicts.length > 0 && (
-            <div className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-200">
+            <div className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">
               Chevauchement détecté : {liveConflicts[0].message}
             </div>
           )}
@@ -607,8 +607,8 @@ export function ScheduleView({
                 onClick={() => setKind(k)}
                 className={`min-h-[44px] rounded-xl border px-3 text-xs sm:text-sm font-semibold cursor-pointer ${
                   kind === k
-                    ? 'border-slate-900 bg-slate-900 text-white dark:border-apricot-500 dark:bg-petrol-600'
-                    : 'border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300'
+                    ? 'border-slate-900 bg-slate-900 text-white'
+                    : 'border-slate-200 text-slate-700 hover:bg-slate-50'
                 }`}
               >
                 {k === 'cours' ? 'Cours collectif' : k === 'libre' ? 'Séance libre' : 'Tournoi'}
@@ -671,7 +671,7 @@ export function ScheduleView({
           />
 
           {createDateHoliday && (
-            <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-600/60 dark:bg-amber-950/40 dark:text-amber-200 flex items-start gap-2">
+            <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 flex items-start gap-2">
               <Flag className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
               <div>
                 <p className="font-semibold">
@@ -816,7 +816,7 @@ export function ScheduleView({
             <button
               type="button"
               onClick={() => setShowCreateModal(false)}
-              className="min-h-[46px] rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 cursor-pointer"
+              className="min-h-[46px] rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
             >
               Annuler
             </button>

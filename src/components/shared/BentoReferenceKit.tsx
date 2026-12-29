@@ -37,7 +37,7 @@ export function GreetingPillBar({
 }) {
   return (
     <div className="flex items-center gap-3 min-w-0">
-      <div className="relative h-12 w-12 sm:h-14 sm:w-14 shrink-0 overflow-hidden rounded-full bg-petrol-100 ring-2 ring-white shadow-sm dark:bg-petrol-800 dark:ring-[#073e46]">
+      <div className="relative h-12 w-12 sm:h-14 sm:w-14 shrink-0 overflow-hidden rounded-full bg-petrol-100 ring-2 ring-white shadow-sm">
         {avatarUrl ? (
           <img
             src={avatarUrl}
@@ -46,7 +46,7 @@ export function GreetingPillBar({
             className="h-full w-full object-cover"
           />
         ) : (
-          <span className="flex h-full w-full items-center justify-center font-display text-base font-extrabold text-petrol-900 dark:text-apricot-300">
+          <span className="flex h-full w-full items-center justify-center font-display text-base font-extrabold text-petrol-900">
             {avatarFallback}
           </span>
         )}
@@ -132,14 +132,14 @@ export function ArcGaugeCard({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-petrol-50 text-petrol-900 dark:bg-white/8 dark:text-apricot-300">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-petrol-50 text-petrol-900">
             <Icon className="h-5 w-5" />
           </div>
           <div className="min-w-0">
-            <h3 className="font-display text-sm sm:text-base font-extrabold text-petrol-950 dark:text-white truncate">
+            <h3 className="font-display text-sm sm:text-base font-extrabold text-petrol-950 truncate">
               {title}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{subtitle}</p>
+            <p className="text-xs text-slate-500 truncate">{subtitle}</p>
           </div>
         </div>
 
@@ -149,7 +149,7 @@ export function ArcGaugeCard({
             role="switch"
             aria-checked={toggleActive}
             onClick={onToggle}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-petrol-50 p-1 ps-3 text-xs font-bold text-petrol-900 transition-colors hover:bg-petrol-100 dark:bg-white/8 dark:text-slate-200 cursor-pointer"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-petrol-50 p-1 ps-3 text-xs font-bold text-petrol-900 transition-colors hover:bg-petrol-100 cursor-pointer"
           >
             <span className="whitespace-nowrap">
               {toggleActive ? toggleOnLabel : toggleOffLabel}
@@ -157,8 +157,8 @@ export function ArcGaugeCard({
             <span
               className={`flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
                 toggleActive
-                  ? 'bg-petrol-950 text-white dark:bg-apricot-500 dark:text-petrol-950'
-                  : 'bg-slate-300 text-slate-700 dark:bg-slate-600 dark:text-slate-200'
+                  ? 'bg-petrol-950 text-white'
+                  : 'bg-slate-300 text-slate-700'
               }`}
             >
               <Power className="h-3.5 w-3.5" />
@@ -169,7 +169,7 @@ export function ArcGaugeCard({
 
       {badgeText && (
         <div className="mt-3">
-          <span className="inline-flex items-center rounded-full bg-petrol-100/90 px-3 py-1 text-[11px] font-bold text-petrol-900 dark:bg-apricot-500/20 dark:text-apricot-200">
+          <span className="inline-flex items-center rounded-full bg-petrol-100/90 px-3 py-1 text-[11px] font-bold text-petrol-900">
             {badgeText}
           </span>
         </div>
@@ -184,7 +184,7 @@ export function ArcGaugeCard({
             stroke="currentColor"
             strokeWidth="1.5"
             strokeDasharray="2 6"
-            className="text-petrol-200 dark:text-white/15"
+            className="text-petrol-200"
           />
           {Array.from({ length: totalTicks + 1 }).map((_, idx) => {
             const angle = Math.PI + (idx / totalTicks) * Math.PI;
@@ -206,8 +206,8 @@ export function ArcGaugeCard({
                   filled
                     ? idx > activeCount - 6
                       ? 'stroke-apricot-500'
-                      : 'stroke-petrol-700 dark:stroke-petrol-300'
-                    : 'stroke-slate-200 dark:stroke-white/12'
+                      : 'stroke-petrol-700'
+                    : 'stroke-slate-200'
                 }
               />
             );
@@ -231,7 +231,7 @@ export function ArcGaugeCard({
             x={cx}
             y={cy - 44}
             textAnchor="middle"
-            className="fill-petrol-700 dark:fill-apricot-300 text-[10px] font-bold"
+            className="fill-petrol-700 text-[10px] font-bold"
           >
             {markerLabel}
           </text>
@@ -239,7 +239,7 @@ export function ArcGaugeCard({
             x="56"
             y={cy + 6}
             textAnchor="middle"
-            className="fill-slate-400 dark:fill-slate-400 text-[10px] font-semibold"
+            className="fill-slate-400 text-[10px] font-semibold"
           >
             {minLabel}
           </text>
@@ -247,17 +247,17 @@ export function ArcGaugeCard({
             x="244"
             y={cy + 6}
             textAnchor="middle"
-            className="fill-slate-400 dark:fill-slate-400 text-[10px] font-semibold"
+            className="fill-slate-400 text-[10px] font-semibold"
           >
             {maxLabel}
           </text>
         </svg>
 
         <div className="pointer-events-none absolute inset-x-0 bottom-2 text-center">
-          <p className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-petrol-950 dark:text-white tabular-nums leading-none">
+          <p className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-petrol-950 tabular-nums leading-none">
             {valueLabel}
           </p>
-          <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs font-medium text-slate-500">
             {valueCaption}
           </p>
         </div>
@@ -303,14 +303,14 @@ export function PillAnalyticsListCard({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-petrol-50 text-petrol-900 dark:bg-white/8 dark:text-apricot-300">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-petrol-50 text-petrol-900">
             <HeaderIcon className="h-5 w-5" />
           </div>
           <div className="min-w-0">
-            <h3 className="font-display text-sm sm:text-base font-extrabold text-petrol-950 dark:text-white truncate">
+            <h3 className="font-display text-sm sm:text-base font-extrabold text-petrol-950 truncate">
               {title}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{subtitle}</p>
+            <p className="text-xs text-slate-500 truncate">{subtitle}</p>
           </div>
         </div>
         {onHeaderAction && (
@@ -318,7 +318,7 @@ export function PillAnalyticsListCard({
             type="button"
             onClick={onHeaderAction}
             aria-label={headerActionLabel}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-petrol-950 text-white hover:bg-petrol-800 dark:bg-apricot-500 dark:text-petrol-950 transition-colors cursor-pointer"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-petrol-950 text-white hover:bg-petrol-800 transition-colors cursor-pointer"
           >
             <ArrowUpRight className="h-4 w-4" />
           </button>
@@ -338,21 +338,21 @@ export function PillAnalyticsListCard({
               }`}
             >
               <span className="flex items-center gap-3 min-w-0">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-petrol-900 shadow-xs dark:bg-[#072c32] dark:text-apricot-300">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-petrol-900 shadow-xs">
                   <RowIcon className="h-4 w-4" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm font-bold text-petrol-950 dark:text-white truncate">
+                  <span className="block text-sm font-bold text-petrol-950 truncate">
                     {item.title}
                   </span>
-                  <span className="block text-xs text-slate-500 dark:text-slate-400 truncate tabular-nums">
+                  <span className="block text-xs text-slate-500 truncate tabular-nums">
                     {item.meta}
                     {item.value ? `  |  ${item.value}` : ''}
                   </span>
                 </span>
               </span>
               {item.onClick && (
-                <ChevronRight className="h-4 w-4 shrink-0 text-petrol-900/70 dark:text-slate-300 rtl:rotate-180" />
+                <ChevronRight className="h-4 w-4 shrink-0 text-petrol-900/70 rtl:rotate-180" />
               )}
             </Tag>
           );
@@ -380,17 +380,17 @@ export function SceneQuickTile({
 }) {
   const surfaceClass =
     tone === 'petrol'
-      ? 'bg-petrol-100/90 text-petrol-950 hover:bg-petrol-200/80 dark:bg-petrol-800/80 dark:text-white dark:hover:bg-petrol-700/80'
+      ? 'bg-petrol-100/90 text-petrol-950 hover:bg-petrol-200/80'
       : tone === 'apricot'
       ? 'bento-accent-card text-petrol-950'
-      : 'bento-surface text-petrol-950 dark:text-white hover:border-apricot-400';
+      : 'bento-surface text-petrol-950 hover:border-apricot-400';
 
   const iconBubble =
     tone === 'petrol'
-      ? 'bg-white text-petrol-900 dark:bg-petrol-950/50 dark:text-apricot-300'
+      ? 'bg-white text-petrol-900'
       : tone === 'apricot'
       ? 'bg-white text-petrol-950'
-      : 'bg-apricot-100 text-petrol-950 dark:bg-apricot-500/20 dark:text-apricot-200';
+      : 'bg-apricot-100 text-petrol-950';
 
   return (
     <motion.button
@@ -444,15 +444,15 @@ export function SummaryActionPillBar({
           type="button"
           onClick={onAdd || onAction}
           aria-label={addLabel}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-petrol-50 text-petrol-900 hover:bg-petrol-100 dark:bg-white/8 dark:text-apricot-300 transition-colors cursor-pointer"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-petrol-50 text-petrol-900 hover:bg-petrol-100 transition-colors cursor-pointer"
         >
           <Plus className="h-5 w-5" />
         </button>
         <div className="min-w-0">
-          <p className="font-display text-sm font-extrabold text-petrol-950 dark:text-white truncate">
+          <p className="font-display text-sm font-extrabold text-petrol-950 truncate">
             {title}
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400 truncate tabular-nums">
+          <p className="text-xs text-slate-500 truncate tabular-nums">
             {subtitle}
           </p>
         </div>
@@ -460,7 +460,7 @@ export function SummaryActionPillBar({
       <button
         type="button"
         onClick={onAction}
-        className="min-h-[40px] shrink-0 rounded-full bg-petrol-950 px-5 text-xs font-bold text-white hover:bg-petrol-800 dark:bg-apricot-500 dark:text-petrol-950 transition-colors whitespace-nowrap cursor-pointer"
+        className="min-h-[40px] shrink-0 rounded-full bg-petrol-950 px-5 text-xs font-bold text-white hover:bg-petrol-800 transition-colors whitespace-nowrap cursor-pointer"
       >
         {actionLabel}
       </button>
@@ -515,8 +515,8 @@ export function WalletAuraCard({
         <div className="bento-aura-plate rounded-[22px] p-5 flex flex-col justify-between gap-5">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="text-xs font-medium text-petrol-700/75 dark:text-slate-300">{label}</p>
-              <p className="mt-0.5 font-mono text-xs sm:text-sm font-bold text-petrol-950 dark:text-white truncate">
+              <p className="text-xs font-medium text-petrol-700/75">{label}</p>
+              <p className="mt-0.5 font-mono text-xs sm:text-sm font-bold text-petrol-950 truncate">
                 {code}
               </p>
             </div>
@@ -524,13 +524,13 @@ export function WalletAuraCard({
               type="button"
               onClick={handleCopy}
               aria-label="Copier l'identifiant"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/80 text-petrol-900 hover:bg-white dark:bg-white/10 dark:text-white transition-colors cursor-pointer"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/80 text-petrol-900 hover:bg-white transition-colors cursor-pointer"
             >
               {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
             </button>
           </div>
 
-          <p className="font-display text-3xl sm:text-[40px] font-extrabold tracking-tight text-petrol-950 dark:text-white tabular-nums leading-none truncate">
+          <p className="font-display text-3xl sm:text-[40px] font-extrabold tracking-tight text-petrol-950 tabular-nums leading-none truncate">
             {balance}
           </p>
 
@@ -539,16 +539,16 @@ export function WalletAuraCard({
               {icons.slice(0, 3).map((IconComp, idx) => (
                 <span
                   key={idx}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-petrol-800/85 text-white ring-2 ring-white dark:bg-petrol-600 dark:ring-[#072c32]"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-petrol-800/85 text-white ring-2 ring-white"
                 >
                   <IconComp className="h-3.5 w-3.5" />
                 </span>
               ))}
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-petrol-900 ring-2 ring-petrol-100 text-xs font-bold dark:bg-white/15 dark:text-white dark:ring-[#072c32]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-petrol-900 ring-2 ring-petrol-100 text-xs font-bold">
                 +
               </span>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100/95 px-3 py-1 text-xs font-extrabold text-emerald-800 tabular-nums dark:bg-emerald-500/20 dark:text-emerald-200">
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100/95 px-3 py-1 text-xs font-extrabold text-emerald-800 tabular-nums">
               {deltaLabel}
             </span>
           </div>
@@ -558,9 +558,9 @@ export function WalletAuraCard({
           <button
             type="button"
             onClick={primaryAction.onClick}
-            className="bento-pill-row inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full px-3 text-xs sm:text-sm font-bold text-petrol-950 dark:text-white cursor-pointer"
+            className="bento-pill-row inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full px-3 text-xs sm:text-sm font-bold text-petrol-950 cursor-pointer"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-petrol-800 shadow-xs dark:bg-[#072c32] dark:text-apricot-300">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-petrol-800 shadow-xs">
               <PrimaryIcon className="h-4 w-4" />
             </span>
             <span className="truncate">{primaryAction.label}</span>
@@ -568,9 +568,9 @@ export function WalletAuraCard({
           <button
             type="button"
             onClick={secondaryAction.onClick}
-            className="bento-pill-row inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full px-3 text-xs sm:text-sm font-bold text-petrol-950 dark:text-white cursor-pointer"
+            className="bento-pill-row inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full px-3 text-xs sm:text-sm font-bold text-petrol-950 cursor-pointer"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-petrol-800 shadow-xs dark:bg-[#072c32] dark:text-apricot-300">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-petrol-800 shadow-xs">
               <SecondaryIcon className="h-4 w-4" />
             </span>
             <span className="truncate">{secondaryAction.label}</span>
@@ -628,21 +628,21 @@ export function AllocationRingCard({
       {/* Subtle bottom atmospheric glow matching Ref Image 3 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-petrol-100/70 via-apricot-50/35 to-transparent dark:from-petrol-800/30 dark:via-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-petrol-100/70 via-apricot-50/35 to-transparent"
       />
 
       <div className="relative z-10 flex items-center justify-between gap-4">
         <div className="min-w-0 space-y-2">
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-300">{label}</p>
-          <p className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-petrol-950 dark:text-white tabular-nums leading-none truncate">
+          <p className="text-xs font-semibold text-slate-500">{label}</p>
+          <p className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-petrol-950 tabular-nums leading-none truncate">
             {value}
           </p>
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+            <span className="text-xs font-medium text-slate-500 tabular-nums">
               {subValue}
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-petrol-900 shadow-xs ring-1 ring-petrol-900/6 dark:bg-white/10 dark:text-apricot-300 tabular-nums">
-              <TrendingUp className="h-3 w-3 text-emerald-600 dark:text-emerald-300" />
+            <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-petrol-900 shadow-xs ring-1 ring-petrol-900/6 tabular-nums">
+              <TrendingUp className="h-3 w-3 text-emerald-600" />
               {trendLabel}
             </span>
           </div>
@@ -664,7 +664,7 @@ export function AllocationRingCard({
               fill="none"
               stroke="currentColor"
               strokeWidth="9"
-              className="text-petrol-100 dark:text-white/10"
+              className="text-petrol-100"
             />
             {clamped > 0 && (
               <motion.circle
@@ -683,10 +683,10 @@ export function AllocationRingCard({
             )}
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
-            <span className="font-display text-base sm:text-lg font-extrabold text-petrol-950 dark:text-white tabular-nums leading-tight">
+            <span className="font-display text-base sm:text-lg font-extrabold text-petrol-950 tabular-nums leading-tight">
               {ringValue}
             </span>
-            <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+            <span className="text-[10px] font-semibold text-slate-500">
               {ringCaption}
             </span>
           </div>
@@ -705,13 +705,13 @@ export function AllocationRingCard({
             <Tag
               key={alloc.id}
               {...(alloc.onClick ? { type: 'button' as const, onClick: alloc.onClick } : {})}
-              className={`flex shrink-0 items-center gap-2.5 rounded-full bg-white/95 px-2.5 py-2 pe-4 shadow-xs ring-1 ring-petrol-900/6 dark:bg-[#072c32]/90 dark:ring-white/10 ${
+              className={`flex shrink-0 items-center gap-2.5 rounded-full bg-white/95 px-2.5 py-2 pe-4 shadow-xs ring-1 ring-petrol-900/6 ${
                 alloc.onClick ? 'hover:ring-apricot-400 cursor-pointer' : ''
               }`}
             >
               <span className="relative flex h-9 w-9 items-center justify-center shrink-0">
                 <svg viewBox="0 0 40 40" className="h-full w-full -rotate-90" aria-hidden="true">
-                  <circle cx="20" cy="20" r={r} fill="none" stroke="currentColor" strokeWidth="3" className="text-petrol-100 dark:text-white/10" />
+                  <circle cx="20" cy="20" r={r} fill="none" stroke="currentColor" strokeWidth="3" className="text-petrol-100" />
                   {allocClamped > 0 && (
                     <circle
                       cx="20"
@@ -726,13 +726,13 @@ export function AllocationRingCard({
                     />
                   )}
                 </svg>
-                <AllocIcon className="absolute h-3.5 w-3.5 text-petrol-900 dark:text-apricot-300" />
+                <AllocIcon className="absolute h-3.5 w-3.5 text-petrol-900" />
               </span>
               <span className="text-start">
-                <span className="block text-xs font-bold text-petrol-950 dark:text-white leading-tight whitespace-nowrap">
+                <span className="block text-xs font-bold text-petrol-950 leading-tight whitespace-nowrap">
                   {alloc.label}
                 </span>
-                <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight tabular-nums whitespace-nowrap">
+                <span className="block text-[11px] font-medium text-slate-500 leading-tight tabular-nums whitespace-nowrap">
                   {alloc.meta}
                 </span>
               </span>
@@ -777,7 +777,7 @@ export function NotchedDarkOfferCard({
       className="relative pt-2 min-w-0 flex flex-col h-full"
     >
       {/* Top-right notched floating tab badge matching Ref Image 4 */}
-      <div className="absolute end-0 top-0 z-10 inline-flex items-center gap-1.5 rounded-full bg-petrol-950 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-md ring-4 ring-[#F7F3EB] dark:ring-[#062328]">
+      <div className="absolute end-0 top-0 z-10 inline-flex items-center gap-1.5 rounded-full bg-petrol-950 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-md ring-4 ring-[#F7F3EB]">
         <Crown className="h-3.5 w-3.5 text-apricot-400" />
         <span>{categoryLabel}</span>
       </div>
@@ -876,7 +876,7 @@ export function NotchedHeroProgressCard({
       className="relative min-w-0 flex flex-col h-full"
     >
       {cornerButtons && cornerButtons.length > 0 && (
-        <div className="absolute end-0 top-0 z-10 flex items-center gap-1.5 rounded-bl-[24px] bg-[#F7F3EB] pb-2 ps-2 dark:bg-[#062328]">
+        <div className="absolute end-0 top-0 z-10 flex items-center gap-1.5 rounded-bl-[24px] bg-[#F7F3EB] pb-2 ps-2">
           {cornerButtons.slice(0, 2).map((btn) => {
             const BtnIcon = btn.icon;
             return (
@@ -885,7 +885,7 @@ export function NotchedHeroProgressCard({
                 type="button"
                 aria-label={btn.label}
                 onClick={btn.onClick}
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-petrol-900 shadow-xs hover:bg-petrol-50 dark:bg-[#073e46] dark:text-slate-100 cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-petrol-900 shadow-xs hover:bg-petrol-50 cursor-pointer"
               >
                 <BtnIcon className="h-4 w-4" />
               </button>
@@ -1006,13 +1006,13 @@ export function RoadmapProgressCard({
       className="bento-surface rounded-[30px] p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0"
     >
       <div className="flex items-center justify-between gap-3">
-        <h3 className="font-display text-lg sm:text-xl font-extrabold text-petrol-950 dark:text-white leading-tight">
+        <h3 className="font-display text-lg sm:text-xl font-extrabold text-petrol-950 leading-tight">
           {title}
         </h3>
         <button
           type="button"
           onClick={onCta}
-          className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full bg-petrol-950 px-4 text-xs font-bold text-white hover:bg-petrol-800 dark:bg-apricot-500 dark:text-petrol-950 transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full bg-petrol-950 px-4 text-xs font-bold text-white hover:bg-petrol-800 transition-colors cursor-pointer whitespace-nowrap"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>{ctaLabel}</span>
@@ -1025,8 +1025,8 @@ export function RoadmapProgressCard({
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 start-[68%] flex flex-col items-center z-10"
         >
-          <span className="h-2.5 w-2.5 rounded-full border-2 border-petrol-950 bg-white dark:border-apricot-400 dark:bg-[#073e46]" />
-          <span className="w-px flex-1 bg-petrol-950/75 dark:bg-apricot-400/75" />
+          <span className="h-2.5 w-2.5 rounded-full border-2 border-petrol-950 bg-white" />
+          <span className="w-px flex-1 bg-petrol-950/75" />
         </div>
 
         {items.map((item) => {
@@ -1035,7 +1035,7 @@ export function RoadmapProgressCard({
               ? 'bg-apricot-400 text-petrol-950'
               : item.tone === 'petrol'
               ? 'bg-petrol-700 text-white'
-              : 'bg-petrol-100 text-petrol-950 dark:bg-white/12 dark:text-white';
+              : 'bg-petrol-100 text-petrol-950';
           const Tag = item.onClick ? 'button' : 'div';
           return (
             <div key={item.id} className="relative h-10 w-full rounded-full bento-hatched overflow-hidden">
@@ -1073,11 +1073,11 @@ export function RoadmapProgressCard({
           );
         })}
 
-        <div className="grid grid-cols-5 pt-2 text-center text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+        <div className="grid grid-cols-5 pt-2 text-center text-[11px] font-semibold text-slate-500 tabular-nums">
           {axisLabels.slice(0, 5).map((lbl, idx) => (
             <span
               key={lbl}
-              className={idx === 3 ? 'font-extrabold text-petrol-950 dark:text-apricot-300' : ''}
+              className={idx === 3 ? 'font-extrabold text-petrol-950' : ''}
             >
               {lbl}
             </span>
@@ -1188,14 +1188,14 @@ export function DatePillBadge({
 }) {
   return (
     <div className="bento-surface inline-flex items-center gap-3 rounded-full p-1.5 pe-5 shrink-0">
-      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-petrol-950 font-display text-base font-extrabold text-white tabular-nums dark:bg-apricot-500 dark:text-petrol-950">
+      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-petrol-950 font-display text-base font-extrabold text-white tabular-nums">
         {dayNumber}
       </span>
       <div className="leading-tight">
-        <p className="text-xs font-extrabold text-petrol-950 dark:text-white capitalize">
+        <p className="text-xs font-extrabold text-petrol-950 capitalize">
           {weekday},
         </p>
-        <p className="text-xs font-medium text-slate-500 dark:text-slate-400 capitalize">
+        <p className="text-xs font-medium text-slate-500 capitalize">
           {monthLabel}
         </p>
       </div>
@@ -1215,16 +1215,16 @@ export function SoftMetricTile({
   icon: React.ComponentType<{ className?: string }>;
 }) {
   return (
-    <div className="rounded-[28px] bg-petrol-800/12 p-5 flex flex-col justify-between gap-4 dark:bg-white/8 min-w-0">
+    <div className="rounded-[28px] bg-petrol-800/12 p-5 flex flex-col justify-between gap-4 min-w-0">
       <div className="flex items-center gap-3 min-w-0">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-petrol-900 shadow-xs dark:bg-[#072c32] dark:text-apricot-300">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-petrol-900 shadow-xs">
           <Icon className="h-4 w-4" />
         </span>
-        <p className="text-xs font-semibold leading-snug text-petrol-900/80 dark:text-slate-200 line-clamp-2">
+        <p className="text-xs font-semibold leading-snug text-petrol-900/80 line-clamp-2">
           {label}
         </p>
       </div>
-      <p className="font-display text-3xl sm:text-4xl font-light tracking-tight text-petrol-950 dark:text-white tabular-nums leading-none truncate">
+      <p className="font-display text-3xl sm:text-4xl font-light tracking-tight text-petrol-950 tabular-nums leading-none truncate">
         {value}
         {unit && <span className="ms-1 text-lg font-medium opacity-70">{unit}</span>}
       </p>

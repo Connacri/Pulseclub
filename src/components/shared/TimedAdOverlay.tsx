@@ -227,10 +227,10 @@ export function TimedAdOverlay({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.24, ease: EASE_SMOOTH }}
-              className="relative w-full max-w-lg overflow-hidden rounded-[28px] bg-white shadow-2xl dark:bg-[#1A1E36] border border-petrol-900/10 dark:border-white/15"
+              className="relative w-full max-w-lg overflow-hidden rounded-[28px] bg-white shadow-2xl border border-petrol-900/10"
             >
               {/* Auto-close timer bar */}
-              <div className="h-1.5 w-full bg-petrol-100 dark:bg-white/10">
+              <div className="h-1.5 w-full bg-petrol-100">
                 <div
                   className="h-full bg-apricot-500 transition-all duration-1000 ease-linear"
                   style={{ width: `${progressPct}%` }}
@@ -274,10 +274,10 @@ export function TimedAdOverlay({
                     Code : {activeAd.promoCode}
                   </span>
                 )}
-                <h3 className="font-display text-lg font-extrabold text-petrol-950 dark:text-white leading-snug">
+                <h3 className="font-display text-lg font-extrabold text-petrol-950 leading-snug">
                   {activeAd.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
                   {activeAd.subtitle}
                 </p>
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -292,7 +292,7 @@ export function TimedAdOverlay({
                   <button
                     type="button"
                     onClick={dismiss}
-                    className="min-h-[44px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:text-slate-200 cursor-pointer"
+                    className="min-h-[44px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 hover:bg-petrol-50 cursor-pointer"
                   >
                     Fermer
                   </button>

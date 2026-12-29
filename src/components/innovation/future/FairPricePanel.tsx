@@ -67,8 +67,8 @@ export function FairPricePanel({
 
       <div className="grid gap-5 lg:grid-cols-12">
         {/* Simulator */}
-        <div className="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-4">
-          <h4 className="inline-flex items-center gap-2 font-display text-base font-bold text-[#073E46] dark:text-white">
+        <div className="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
+          <h4 className="inline-flex items-center gap-2 font-display text-base font-bold text-[#073E46]">
             <Scale className="h-4 w-4 text-[#F88324]" />
             Simulateur transparent de remise équitable
           </h4>
@@ -107,8 +107,8 @@ export function FairPricePanel({
               onClick={() => setOffPeak((v) => !v)}
               className={`flex items-center justify-between rounded-2xl border p-3.5 text-xs font-bold transition cursor-pointer ${
                 offPeak
-                  ? 'border-emerald-400 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200'
-                  : 'border-slate-200 bg-slate-50 text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300'
+                  ? 'border-emerald-400 bg-emerald-50 text-emerald-900'
+                  : 'border-slate-200 bg-slate-50 text-slate-600'
               }`}
             >
               <span>Heures creuses solidaires</span>
@@ -119,8 +119,8 @@ export function FairPricePanel({
               onClick={() => setStudentOrSenior((v) => !v)}
               className={`flex items-center justify-between rounded-2xl border p-3.5 text-xs font-bold transition cursor-pointer ${
                 studentOrSenior
-                  ? 'border-emerald-400 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200'
-                  : 'border-slate-200 bg-slate-50 text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300'
+                  ? 'border-emerald-400 bg-emerald-50 text-emerald-900'
+                  : 'border-slate-200 bg-slate-50 text-slate-600'
               }`}
             >
               <span>Profil étudiant / senior</span>
@@ -128,19 +128,19 @@ export function FairPricePanel({
             </button>
           </div>
 
-          <div className="rounded-2xl bg-[#FAF5EB] border border-[#F88324]/35 p-4 dark:bg-[#F88324]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="rounded-2xl bg-[#FAF5EB] border border-[#F88324]/35 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+              <p className="text-xs font-semibold text-slate-600">
                 Tarif solidaire appliqué (plafonné à -45%)
               </p>
               <div className="flex items-baseline gap-2 mt-0.5">
-                <span className="font-display text-3xl font-extrabold text-[#073E46] dark:text-[#F88324] font-mono tabular-nums">
+                <span className="font-display text-3xl font-extrabold text-[#073E46] font-mono tabular-nums">
                   {calc.finalPriceDzd} DZD
                 </span>
                 <span className="text-xs line-through text-slate-400 tabular-nums">
                   {basePrice} DZD
                 </span>
-                <span className="inline-flex items-center gap-0.5 text-xs font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums">
+                <span className="inline-flex items-center gap-0.5 text-xs font-extrabold text-emerald-700 tabular-nums">
                   <TrendingDown className="h-3.5 w-3.5" />-{calc.pct}%
                 </span>
               </div>
@@ -163,7 +163,7 @@ export function FairPricePanel({
             </button>
           </div>
 
-          <ul className="space-y-1 text-xs text-slate-600 dark:text-slate-300">
+          <ul className="space-y-1 text-xs text-slate-600">
             {calc.reasons.map((r, i) => (
               <li key={i} className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
@@ -174,25 +174,25 @@ export function FairPricePanel({
         </div>
 
         {/* History */}
-        <div className="lg:col-span-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-3">
-          <h4 className="font-display text-base font-bold text-[#073E46] dark:text-white">
+        <div className="lg:col-span-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
+          <h4 className="font-display text-base font-bold text-[#073E46]">
             Sessions équitables récentes
           </h4>
           <div className="space-y-2.5">
             {logs.slice(0, 6).map((l) => (
               <div
                 key={l.id}
-                className="flex items-center justify-between gap-2 rounded-2xl bg-slate-50 px-3.5 py-2.5 dark:bg-white/5"
+                className="flex items-center justify-between gap-2 rounded-2xl bg-slate-50 px-3.5 py-2.5"
               >
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#073E46] dark:text-white truncate">
+                  <p className="text-xs font-bold text-[#073E46] truncate">
                     {l.mentorName} · {l.partnerType}
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] text-slate-500">
                     Remise -{l.discountEarnedPct}%
                   </p>
                 </div>
-                <span className="font-mono text-xs font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums shrink-0">
+                <span className="font-mono text-xs font-extrabold text-emerald-700 tabular-nums shrink-0">
                   -{l.savingsDzd} DZD
                 </span>
               </div>

@@ -25,17 +25,17 @@ import { EASE_SMOOTH } from './UiPrimitives';
 function getDisciplineStyle(discipline: Discipline) {
   switch (discipline) {
     case 'Natation':
-      return { icon: Waves, bg: 'bg-petrol-100 text-petrol-800 dark:bg-petrol-800/60 dark:text-petrol-100' };
+      return { icon: Waves, bg: 'bg-petrol-100 text-petrol-800' };
     case 'CrossFit':
-      return { icon: Flame, bg: 'bg-apricot-200/70 text-petrol-900 dark:bg-apricot-500/20 dark:text-apricot-400' };
+      return { icon: Flame, bg: 'bg-apricot-200/70 text-petrol-900' };
     case 'Musculation':
-      return { icon: Dumbbell, bg: 'bg-petrol-100 text-petrol-800 dark:bg-petrol-800/60 dark:text-petrol-100' };
+      return { icon: Dumbbell, bg: 'bg-petrol-100 text-petrol-800' };
     case 'Boxe & MMA':
-      return { icon: Swords, bg: 'bg-apricot-200/70 text-petrol-900 dark:bg-apricot-500/20 dark:text-apricot-400' };
+      return { icon: Swords, bg: 'bg-apricot-200/70 text-petrol-900' };
     case 'Yoga & Pilates':
-      return { icon: Wind, bg: 'bg-emerald-50 text-petrol-800 dark:bg-emerald-950/60 dark:text-emerald-200' };
+      return { icon: Wind, bg: 'bg-emerald-50 text-petrol-800' };
     default:
-      return { icon: Activity, bg: 'bg-petrol-100 text-petrol-800 dark:bg-petrol-800/60 dark:text-petrol-100' };
+      return { icon: Activity, bg: 'bg-petrol-100 text-petrol-800' };
   }
 }
 
@@ -80,8 +80,8 @@ export function AnimatedSessionTimeline({
 
   if (events.length === 0) {
     return (
-      <div className="rounded-3xl border border-dashed border-petrol-600/30 bg-white/80 p-8 text-center dark:border-petrol-600/40 dark:bg-petrol-900/40">
-        <p className="text-sm font-medium text-petrol-800 dark:text-slate-200">
+      <div className="rounded-3xl border border-dashed border-petrol-600/30 bg-white/80 p-8 text-center">
+        <p className="text-sm font-medium text-petrol-800">
           Aucun créneau programmé sur cette journée.
         </p>
         {onAddOpenSlot && (
@@ -128,10 +128,10 @@ export function AnimatedSessionTimeline({
             >
               {/* Left-rail time */}
               <div className="pt-3 text-right shrink-0">
-                <p className="font-mono text-xs sm:text-sm font-bold tabular-nums text-petrol-900 dark:text-slate-100 leading-none">
+                <p className="font-mono text-xs sm:text-sm font-bold tabular-nums text-petrol-900 leading-none">
                   {ev.startTime}
                 </p>
-                <p className="font-mono text-[11px] tabular-nums text-petrol-600/70 dark:text-slate-400 mt-1">
+                <p className="font-mono text-[11px] tabular-nums text-petrol-600/70 mt-1">
                   {ev.endTime}
                 </p>
               </div>
@@ -165,14 +165,14 @@ export function AnimatedSessionTimeline({
                           <span className={`h-1.5 w-1.5 rounded-full ${discTheme.dotClass}`} />
                           {ev.discipline}
                         </span>
-                        <h3 className="font-display text-sm sm:text-base font-bold text-petrol-900 dark:text-slate-100 leading-snug">
+                        <h3 className="font-display text-sm sm:text-base font-bold text-petrol-900 leading-snug">
                           {ev.title}
                         </h3>
-                        <p className="mt-0.5 text-xs text-petrol-700/80 dark:text-slate-300 truncate">
+                        <p className="mt-0.5 text-xs text-petrol-700/80 truncate">
                           {ev.startTime} – {ev.endTime} · {(clubMap[ev.clubId] || '').replace('PulseClub ', '')} · {ev.room}
                         </p>
                       </div>
-                      <span className="font-mono text-xs font-bold tabular-nums text-petrol-900 dark:text-apricot-400 whitespace-nowrap shrink-0">
+                      <span className="font-mono text-xs font-bold tabular-nums text-petrol-900 whitespace-nowrap shrink-0">
                         {formatCurrency(ev.extraPrice, currency as 'DZD')}
                       </span>
                     </div>
@@ -180,14 +180,14 @@ export function AnimatedSessionTimeline({
                     {/* Progress bar */}
                     <div className="mt-3">
                       <div className="flex items-center justify-between text-[11px] mb-1">
-                        <span className={`font-semibold ${isFull ? 'text-rose-600' : 'text-petrol-800 dark:text-apricot-400'}`}>
+                        <span className={`font-semibold ${isFull ? 'text-rose-600' : 'text-petrol-800'}`}>
                           {isFull ? 'Complet' : `${remaining} place${remaining > 1 ? 's' : ''} libre${remaining > 1 ? 's' : ''}`}
                         </span>
-                        <span className="font-mono tabular-nums text-petrol-600 dark:text-slate-400">
+                        <span className="font-mono tabular-nums text-petrol-600">
                           {booked}/{ev.capacity}
                         </span>
                       </div>
-                      <div className="h-1.5 w-full rounded-full overflow-hidden bg-petrol-900/10 dark:bg-white/10">
+                      <div className="h-1.5 w-full rounded-full overflow-hidden bg-petrol-900/10">
                         <motion.div
                           initial={{ width: 0 }}
                           animate={{ width: `${fillPct}%` }}
@@ -200,7 +200,7 @@ export function AnimatedSessionTimeline({
                     </div>
 
                     {hasConflict && (
-                      <div className="mt-2.5 flex items-start gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[11px] font-semibold text-rose-800 dark:border-rose-800 dark:bg-rose-950/45 dark:text-rose-200">
+                      <div className="mt-2.5 flex items-start gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[11px] font-semibold text-rose-800">
                         <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
                         <span>
                           Chevauchement avec « {conflicts[0].title} » ({conflicts[0].discipline}, {conflicts[0].startTime}–{conflicts[0].endTime})
@@ -217,7 +217,7 @@ export function AnimatedSessionTimeline({
                               <span
                                 key={`${ev.id}-av-${i}`}
                                 title={n}
-                                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-petrol-800 text-[11px] font-bold text-white ring-2 ring-[#f4ead7] dark:bg-apricot-500 dark:text-petrol-950 dark:ring-petrol-900"
+                                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-petrol-800 text-[11px] font-bold text-white ring-2 ring-[#f4ead7]"
                               >
                                 {getInitials(n)}
                               </span>
@@ -233,7 +233,7 @@ export function AnimatedSessionTimeline({
                             </span>
                           )}
                         </div>
-                        <span className="text-[11px] font-medium text-petrol-700/80 dark:text-slate-300 truncate">
+                        <span className="text-[11px] font-medium text-petrol-700/80 truncate">
                           Coach {ev.coach}
                         </span>
                       </div>
@@ -275,13 +275,13 @@ export function AnimatedSessionTimeline({
             {/* Amber horizontal timeline divider matching reference right screen */}
             {idx === 0 && (
               <div className="flex items-center gap-2 py-0.5 min-w-0">
-                <span className="h-3 w-3 shrink-0 rounded-full border-2 border-apricot-500 bg-white dark:bg-petrol-950" />
+                <span className="h-3 w-3 shrink-0 rounded-full border-2 border-apricot-500 bg-white" />
                 <span className="h-[2px] flex-1 rounded-full bg-apricot-400/70" />
                 {onAddOpenSlot && (
                   <button
                     type="button"
                     onClick={onAddOpenSlot}
-                    className="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-full border border-dashed border-apricot-500 bg-apricot-50 px-3 text-[11px] font-bold text-petrol-900 hover:bg-apricot-200/70 dark:bg-petrol-900 dark:text-apricot-400 cursor-pointer"
+                    className="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-full border border-dashed border-apricot-500 bg-apricot-50 px-3 text-[11px] font-bold text-petrol-900 hover:bg-apricot-200/70 cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Créneau libre</span>

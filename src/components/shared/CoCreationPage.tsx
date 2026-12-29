@@ -383,15 +383,15 @@ export function CoCreationPage({
     <div
       dir={dir}
       data-no-translate="true"
-      className="min-h-dvh bg-[#F6F7F5] text-petrol-950 dark:bg-[#062328] dark:text-slate-100"
+      className="min-h-dvh bg-[#F6F7F5] text-petrol-950"
     >
       {/* Clean Sticky Navigation Header */}
-      <header className="sticky top-0 z-40 border-b border-petrol-900/10 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#1A1E36]/95">
+      <header className="sticky top-0 z-40 border-b border-petrol-900/10 bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6 lg:px-8">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex h-9 sm:min-h-[40px] items-center gap-1.5 sm:gap-2 rounded-lg px-2 text-xs sm:text-sm font-semibold text-petrol-900 hover:bg-petrol-50 dark:text-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0 max-w-[42vw] sm:max-w-none"
+            className="inline-flex h-9 sm:min-h-[40px] items-center gap-1.5 sm:gap-2 rounded-lg px-2 text-xs sm:text-sm font-semibold text-petrol-900 hover:bg-petrol-50 transition-colors cursor-pointer shrink-0 max-w-[42vw] sm:max-w-none"
           >
             <ArrowLeft className={`h-4 w-4 shrink-0 ${isRtl ? 'rotate-180' : ''}`} />
             <span className="truncate">{content.nav.back}</span>
@@ -401,7 +401,7 @@ export function CoCreationPage({
           <div
             role="group"
             aria-label="Language"
-            className="hidden md:flex items-center gap-0.5 rounded-lg bg-petrol-50 p-1 dark:bg-white/10 overflow-x-auto no-scrollbar"
+            className="hidden md:flex items-center gap-0.5 rounded-lg bg-petrol-50 p-1 overflow-x-auto no-scrollbar"
           >
             {LOCALES.map((loc) => {
               const active = locale === loc.code;
@@ -412,8 +412,8 @@ export function CoCreationPage({
                   onClick={() => setLocale(loc.code)}
                   className={`min-h-[32px] rounded-md px-2.5 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'bg-petrol-900 text-white dark:bg-apricot-500 dark:text-petrol-950'
-                      : 'text-petrol-800 hover:bg-white/80 dark:text-slate-200 dark:hover:bg-white/10'
+                      ? 'bg-petrol-900 text-white'
+                      : 'text-petrol-800 hover:bg-white/80'
                   }`}
                 >
                   {loc.shortLabel}
@@ -428,7 +428,7 @@ export function CoCreationPage({
               onClick={handleShare}
               aria-label={copied ? content.nav.copied : content.nav.share}
               title={copied ? content.nav.copied : content.nav.share}
-              className="inline-flex h-9 w-9 sm:h-10 sm:w-auto sm:px-3.5 items-center justify-center gap-2 rounded-lg border border-petrol-200 text-xs font-bold text-petrol-900 hover:bg-petrol-50 dark:border-white/15 dark:text-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+              className="inline-flex h-9 w-9 sm:h-10 sm:w-auto sm:px-3.5 items-center justify-center gap-2 rounded-lg border border-petrol-200 text-xs font-bold text-petrol-900 hover:bg-petrol-50 transition-colors cursor-pointer shrink-0"
             >
               {copied ? <Check className="h-3.5 w-3.5 text-emerald-600 shrink-0" /> : <Copy className="h-3.5 w-3.5 shrink-0" />}
               <span className="hidden sm:inline">{copied ? content.nav.copied : content.nav.share}</span>
@@ -447,9 +447,9 @@ export function CoCreationPage({
         <div
           role="group"
           aria-label="Language"
-          className="md:hidden border-t border-petrol-900/8 dark:border-white/10 px-3 py-1.5 bg-white/80 dark:bg-[#1A1E36]/80"
+          className="md:hidden border-t border-petrol-900/8 px-3 py-1.5 bg-white/80"
         >
-          <div className="mx-auto grid max-w-md grid-cols-5 gap-1 rounded-lg bg-petrol-50 p-0.5 dark:bg-white/10">
+          <div className="mx-auto grid max-w-md grid-cols-5 gap-1 rounded-lg bg-petrol-50 p-0.5">
             {LOCALES.map((loc) => {
               const active = locale === loc.code;
               return (
@@ -459,8 +459,8 @@ export function CoCreationPage({
                   onClick={() => setLocale(loc.code)}
                   className={`min-h-[30px] rounded-md px-1 text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'bg-petrol-900 text-white dark:bg-apricot-500 dark:text-petrol-950'
-                      : 'text-petrol-800 hover:bg-white/80 dark:text-slate-200 dark:hover:bg-white/10'
+                      ? 'bg-petrol-900 text-white'
+                      : 'text-petrol-800 hover:bg-white/80'
                   }`}
                 >
                   {loc.shortLabel}
@@ -528,45 +528,45 @@ export function CoCreationPage({
         </motion.section>
 
         {/* Quarterly Idea Challenge Strip with Live Countdown */}
-        <section className="rounded-3xl border border-apricot-400/50 bg-[#FFF9F0] p-6 sm:p-8 dark:border-apricot-500/30 dark:bg-[#132C35]">
+        <section className="rounded-3xl border border-apricot-400/50 bg-[#FFF9F0] p-6 sm:p-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-2 max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-apricot-700 dark:text-apricot-300">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-apricot-700">
                 {extras.challenge.kicker}
               </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950 dark:text-white leading-tight">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950 leading-tight">
                 {extras.challenge.title}
               </h2>
-              <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+              <p className="text-sm sm:text-base leading-relaxed text-slate-700">
                 {extras.challenge.subtitle}
               </p>
-              <p className="pt-1 text-xs font-semibold text-petrol-800 dark:text-slate-300">
+              <p className="pt-1 text-xs font-semibold text-petrol-800">
                 {extras.challenge.stageLabel} :{' '}
                 {extras.challenge.stages.received} → {extras.challenge.stages.review} →{' '}
                 {extras.challenge.stages.pilot} → {extras.challenge.stages.launched}
               </p>
             </div>
             <div className="flex flex-col items-start lg:items-end gap-3 shrink-0">
-              <div className="flex items-center gap-2 text-petrol-900 dark:text-apricot-300">
+              <div className="flex items-center gap-2 text-petrol-900">
                 <Timer className="h-4 w-4 shrink-0" />
                 <span className="text-xs font-semibold uppercase tracking-wide">
                   {extras.challenge.countdownLabel}
                 </span>
               </div>
-              <p className="font-display text-3xl sm:text-4xl font-extrabold tabular-nums text-petrol-950 dark:text-white">
+              <p className="font-display text-3xl sm:text-4xl font-extrabold tabular-nums text-petrol-950">
                 {countdown.days}
-                <span className="text-lg font-bold text-apricot-600 dark:text-apricot-300 ms-0.5 me-2">
+                <span className="text-lg font-bold text-apricot-600 ms-0.5 me-2">
                   {extras.challenge.daysUnit}
                 </span>
                 {String(countdown.hours).padStart(2, '0')}
-                <span className="text-lg font-bold text-apricot-600 dark:text-apricot-300 ms-0.5">
+                <span className="text-lg font-bold text-apricot-600 ms-0.5">
                   {extras.challenge.hoursUnit}
                 </span>
               </p>
               <button
                 type="button"
                 onClick={() => scrollToForm('culture')}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-petrol-900 px-5 text-xs sm:text-sm font-bold text-white hover:bg-petrol-800 dark:bg-apricot-500 dark:text-petrol-950 dark:hover:bg-apricot-400 transition-colors cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-petrol-900 px-5 text-xs sm:text-sm font-bold text-white hover:bg-petrol-800 transition-colors cursor-pointer"
               >
                 <Sparkles className="h-4 w-4" />
                 <span>{extras.challenge.cta}</span>
@@ -578,10 +578,10 @@ export function CoCreationPage({
         {/* Chapter 01 — Manifesto */}
         <section className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 items-start">
           <div className="lg:col-span-4 space-y-2">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-apricot-600 dark:text-apricot-300">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-apricot-600">
               {content.manifesto.chapter}
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950 dark:text-white leading-tight">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950 leading-tight">
               {content.manifesto.title}
             </h2>
           </div>
@@ -589,16 +589,16 @@ export function CoCreationPage({
             {content.manifesto.paragraphs.map((p, i) => (
               <p
                 key={i}
-                className="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300"
+                className="text-base sm:text-lg leading-relaxed text-slate-700"
               >
                 {p}
               </p>
             ))}
             <blockquote className="mt-6 border-s-4 border-apricot-500 ps-5 py-1">
-              <p className="font-display text-lg sm:text-xl font-bold text-petrol-900 dark:text-white leading-snug">
+              <p className="font-display text-lg sm:text-xl font-bold text-petrol-900 leading-snug">
                 « {content.manifesto.quote} »
               </p>
-              <footer className="mt-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <footer className="mt-2 text-xs font-semibold text-slate-500">
                 {content.manifesto.quoteAuthor}
               </footer>
             </blockquote>
@@ -607,7 +607,7 @@ export function CoCreationPage({
 
         {/* Chapter 02 — Who We Seek + Illustration */}
         <section className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-6 overflow-hidden rounded-3xl bg-white shadow-sm dark:bg-petrol-900">
+          <div className="lg:col-span-6 overflow-hidden rounded-3xl bg-white shadow-sm">
             <img
               src={mindsIllustration}
               alt={content.who.title}
@@ -616,23 +616,23 @@ export function CoCreationPage({
           </div>
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-2">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-apricot-600 dark:text-apricot-300">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-apricot-600">
                 {content.who.chapter}
               </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950 dark:text-white">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950">
                 {content.who.title}
               </h2>
-              <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="text-sm sm:text-base leading-relaxed text-slate-600">
                 {content.who.intro}
               </p>
             </div>
-            <div className="divide-y divide-petrol-900/10 dark:divide-white/10">
+            <div className="divide-y divide-petrol-900/10">
               {content.who.pillars.map((pillar, i) => (
                 <div key={i} className="py-3.5 first:pt-0 last:pb-0 space-y-1">
-                  <h3 className="font-display text-sm sm:text-base font-bold text-petrol-950 dark:text-white">
+                  <h3 className="font-display text-sm sm:text-base font-bold text-petrol-950">
                     {pillar.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="text-sm leading-relaxed text-slate-600">
                     {pillar.text}
                   </p>
                 </div>
@@ -644,13 +644,13 @@ export function CoCreationPage({
         {/* Chapter 03 — Five Collaboration Tracks */}
         <section ref={tracksRef} className="scroll-mt-24 space-y-8">
           <div className="max-w-2xl space-y-2">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-apricot-600 dark:text-apricot-300">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-apricot-600">
               {content.tracks.chapter}
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950 dark:text-white">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950">
               {content.tracks.title}
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+            <p className="text-sm sm:text-base text-slate-600">
               {content.tracks.intro}
             </p>
           </div>
@@ -660,20 +660,20 @@ export function CoCreationPage({
                 key={track.id}
                 type="button"
                 onClick={() => scrollToForm(track.id)}
-                className="group text-start rounded-2xl bg-white p-6 border border-petrol-900/8 hover:border-apricot-400 transition-colors dark:bg-[#073e46] dark:border-white/10 dark:hover:border-apricot-400 cursor-pointer flex flex-col justify-between gap-4"
+                className="group text-start rounded-2xl bg-white p-6 border border-petrol-900/8 hover:border-apricot-400 transition-colors cursor-pointer flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2.5">
-                  <p className="font-mono text-xs font-bold text-apricot-600 dark:text-apricot-300">
+                  <p className="font-mono text-xs font-bold text-apricot-600">
                     {track.num} · {track.roleLine}
                   </p>
-                  <h3 className="font-display text-lg font-extrabold text-petrol-950 dark:text-white leading-snug">
+                  <h3 className="font-display text-lg font-extrabold text-petrol-950 leading-snug">
                     {track.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="text-sm leading-relaxed text-slate-600">
                     {track.description}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-petrol-800 group-hover:text-apricot-700 dark:text-apricot-300 dark:group-hover:text-apricot-200 transition-colors">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-petrol-800 group-hover:text-apricot-700 transition-colors">
                   <span>{content.nav.scrollToForm}</span>
                   <ArrowRight className={`h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 ${isRtl ? 'rotate-180 group-hover:-translate-x-0.5' : ''}`} />
                 </span>
@@ -683,17 +683,17 @@ export function CoCreationPage({
         </section>
 
         {/* Interactive 3-Question Orientation Quiz */}
-        <section className="rounded-3xl border border-petrol-900/10 bg-white p-6 sm:p-10 dark:border-white/10 dark:bg-[#073e46]">
+        <section className="rounded-3xl border border-petrol-900/10 bg-white p-6 sm:p-10">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
             <div className="lg:col-span-5 space-y-2.5">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-apricot-600 dark:text-apricot-300">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-apricot-600">
                 <Compass className="h-4 w-4" />
                 <span>{extras.quiz.chapter}</span>
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950 dark:text-white leading-tight">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950 leading-tight">
                 {extras.quiz.title}
               </h2>
-              <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="text-sm sm:text-base leading-relaxed text-slate-600">
                 {extras.quiz.intro}
               </p>
             </div>
@@ -702,12 +702,12 @@ export function CoCreationPage({
               {!quizDone ? (
                 <div className="space-y-5">
                   <div className="flex items-center justify-between gap-4">
-                    <span className="text-xs font-bold text-petrol-800 dark:text-slate-300 tabular-nums">
+                    <span className="text-xs font-bold text-petrol-800 tabular-nums">
                       {extras.quiz.stepLabel
                         .replace('{current}', String(quizStep + 1))
                         .replace('{total}', String(extras.quiz.questions.length))}
                     </span>
-                    <div className="h-1.5 flex-1 max-w-[180px] overflow-hidden rounded-full bg-petrol-100 dark:bg-white/10">
+                    <div className="h-1.5 flex-1 max-w-[180px] overflow-hidden rounded-full bg-petrol-100">
                       <div
                         className="h-full bg-apricot-500 transition-all duration-300"
                         style={{
@@ -716,7 +716,7 @@ export function CoCreationPage({
                       />
                     </div>
                   </div>
-                  <h3 className="font-display text-lg sm:text-xl font-bold text-petrol-950 dark:text-white">
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-petrol-950">
                     {extras.quiz.questions[quizStep].prompt}
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -725,7 +725,7 @@ export function CoCreationPage({
                         key={idx}
                         type="button"
                         onClick={() => handleQuizAnswer(opt.track)}
-                        className="text-start min-h-[56px] rounded-2xl border border-petrol-900/12 bg-petrol-50/50 px-4 py-3 text-sm font-semibold text-petrol-950 hover:border-apricot-500 hover:bg-apricot-50/60 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:hover:border-apricot-400 transition-colors cursor-pointer"
+                        className="text-start min-h-[56px] rounded-2xl border border-petrol-900/12 bg-petrol-50/50 px-4 py-3 text-sm font-semibold text-petrol-950 hover:border-apricot-500 hover:bg-apricot-50/60 transition-colors cursor-pointer"
                       >
                         {opt.label}
                       </button>
@@ -733,18 +733,18 @@ export function CoCreationPage({
                   </div>
                 </div>
               ) : (
-                <div className="rounded-2xl border border-apricot-400/60 bg-apricot-50/60 p-6 space-y-4 dark:border-apricot-500/35 dark:bg-apricot-500/10">
-                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-apricot-700 dark:text-apricot-300">
+                <div className="rounded-2xl border border-apricot-400/60 bg-apricot-50/60 p-6 space-y-4">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-apricot-700">
                     {extras.quiz.resultKicker}
                   </p>
                   <div className="space-y-1.5">
-                    <h3 className="font-display text-xl sm:text-2xl font-extrabold text-petrol-950 dark:text-white">
+                    <h3 className="font-display text-xl sm:text-2xl font-extrabold text-petrol-950">
                       {recommendedTrack.num} · {recommendedTrack.title}
                     </h3>
-                    <p className="text-xs font-semibold text-petrol-700 dark:text-apricot-300">
+                    <p className="text-xs font-semibold text-petrol-700">
                       {recommendedTrack.roleLine}
                     </p>
-                    <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                    <p className="text-sm leading-relaxed text-slate-700">
                       {extras.quiz.resultIntro}
                     </p>
                   </div>
@@ -752,7 +752,7 @@ export function CoCreationPage({
                     <button
                       type="button"
                       onClick={() => scrollToForm(recommendedTrack.id)}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-petrol-900 px-5 text-sm font-bold text-white hover:bg-petrol-800 dark:bg-apricot-500 dark:text-petrol-950 dark:hover:bg-apricot-400 transition-colors cursor-pointer"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-petrol-900 px-5 text-sm font-bold text-white hover:bg-petrol-800 transition-colors cursor-pointer"
                     >
                       <span>{extras.quiz.chooseTrackBtn}</span>
                       <ArrowRight className={`h-4 w-4 ${isRtl ? 'rotate-180' : ''}`} />
@@ -760,7 +760,7 @@ export function CoCreationPage({
                     <button
                       type="button"
                       onClick={handleRestartQuiz}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-petrol-300 bg-white px-4 text-xs font-bold text-petrol-900 hover:border-apricot-500 dark:border-white/20 dark:bg-white/5 dark:text-slate-100 cursor-pointer"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-petrol-300 bg-white px-4 text-xs font-bold text-petrol-900 hover:border-apricot-500 cursor-pointer"
                     >
                       <RefreshCw className="h-3.5 w-3.5" />
                       <span>{extras.quiz.restartBtn}</span>
@@ -818,30 +818,30 @@ export function CoCreationPage({
         <section className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
           <div className="lg:col-span-5 space-y-6 order-2 lg:order-1">
             <div className="space-y-2">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-apricot-600 dark:text-apricot-300">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-apricot-600">
                 {content.impact.chapter}
               </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950 dark:text-white">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950">
                 {content.impact.title}
               </h2>
-              <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="text-sm sm:text-base leading-relaxed text-slate-600">
                 {content.impact.intro}
               </p>
             </div>
-            <div className="grid grid-cols-3 gap-4 border-t border-petrol-900/10 pt-5 dark:border-white/10">
+            <div className="grid grid-cols-3 gap-4 border-t border-petrol-900/10 pt-5">
               {content.impact.metrics.map((m, i) => (
                 <div key={i} className="space-y-1">
-                  <p className="font-display text-2xl sm:text-3xl font-extrabold text-petrol-900 dark:text-apricot-300 tabular-nums">
+                  <p className="font-display text-2xl sm:text-3xl font-extrabold text-petrol-900 tabular-nums">
                     {m.value}
                   </p>
-                  <p className="text-xs leading-snug text-slate-600 dark:text-slate-400">
+                  <p className="text-xs leading-snug text-slate-600">
                     {m.label}
                   </p>
                 </div>
               ))}
             </div>
           </div>
-          <div className="lg:col-span-7 overflow-hidden rounded-3xl bg-white shadow-sm dark:bg-petrol-900 order-1 lg:order-2">
+          <div className="lg:col-span-7 overflow-hidden rounded-3xl bg-white shadow-sm order-1 lg:order-2">
             <img
               src={impactIllustration}
               alt={content.impact.title}
@@ -854,20 +854,20 @@ export function CoCreationPage({
         <section className="space-y-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl space-y-2">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-apricot-600 dark:text-apricot-300">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-apricot-600">
                 {content.ideasWall.chapter}
               </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950 dark:text-white">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950">
                 {content.ideasWall.title}
               </h2>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              <p className="text-sm sm:text-base text-slate-600">
                 {content.ideasWall.intro}
               </p>
             </div>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-petrol-800 dark:text-slate-300 shrink-0">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-petrol-800 shrink-0">
               {cloudConnected && cloudUser ? (
                 <>
-                  <Cloud className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                  <Cloud className="h-4 w-4 text-emerald-600" />
                   <span>{extras.cloud.liveLabel}</span>
                 </>
               ) : (
@@ -888,16 +888,16 @@ export function CoCreationPage({
               return (
                 <div
                   key={seed.id}
-                  className="rounded-2xl border border-petrol-900/10 bg-white p-5 flex items-start justify-between gap-4 dark:border-white/10 dark:bg-[#073e46]"
+                  className="rounded-2xl border border-petrol-900/10 bg-white p-5 flex items-start justify-between gap-4"
                 >
                   <div className="space-y-1.5 min-w-0">
-                    <p className="text-xs font-semibold text-apricot-600 dark:text-apricot-300">
+                    <p className="text-xs font-semibold text-apricot-600">
                       {seed.category} · {extras.challenge.stages[stage]}
                     </p>
-                    <h3 className="font-display text-base font-extrabold text-petrol-950 dark:text-white">
+                    <h3 className="font-display text-base font-extrabold text-petrol-950">
                       {seed.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    <p className="text-sm leading-relaxed text-slate-600">
                       {seed.summary}
                     </p>
                   </div>
@@ -907,8 +907,8 @@ export function CoCreationPage({
                     aria-pressed={voted}
                     className={`shrink-0 inline-flex min-h-[44px] min-w-[48px] flex-col items-center justify-center rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                       voted
-                        ? 'border-petrol-900 bg-petrol-900 text-white dark:border-apricot-500 dark:bg-apricot-500 dark:text-petrol-950'
-                        : 'border-petrol-200 bg-petrol-50/70 text-petrol-900 hover:border-apricot-500 dark:border-white/15 dark:bg-white/5 dark:text-slate-100'
+                        ? 'border-petrol-900 bg-petrol-900 text-white'
+                        : 'border-petrol-200 bg-petrol-50/70 text-petrol-900 hover:border-apricot-500'
                     }`}
                   >
                     <ThumbsUp className="h-3.5 w-3.5 mb-0.5" />
@@ -921,7 +921,7 @@ export function CoCreationPage({
 
           {cloudIdeas.length > 0 && (
             <div className="pt-4 space-y-3">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-petrol-700 dark:text-apricot-300">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-petrol-700">
                 {extras.cloud.syncedCount.replace('{count}', String(cloudIdeas.length))}
               </p>
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -931,18 +931,18 @@ export function CoCreationPage({
                   return (
                     <div
                       key={idea.id}
-                      className="rounded-2xl border border-petrol-300/70 bg-white p-4 flex items-start justify-between gap-4 dark:border-apricot-500/30 dark:bg-[#073e46]"
+                      className="rounded-2xl border border-petrol-300/70 bg-white p-4 flex items-start justify-between gap-4"
                     >
                       <div className="space-y-1 min-w-0">
-                        <p className="text-xs font-semibold text-petrol-700 dark:text-apricot-300">
+                        <p className="text-xs font-semibold text-petrol-700">
                           {extras.cloud.cloudTag}
                           {parsed.trackLabel ? ` · ${parsed.trackLabel}` : ''} ·{' '}
                           {extras.challenge.stages.received}
                         </p>
-                        <p className="font-display text-sm sm:text-base font-extrabold text-petrol-950 dark:text-white">
+                        <p className="font-display text-sm sm:text-base font-extrabold text-petrol-950">
                           {idea.title}
                         </p>
-                        <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                        <p className="text-xs sm:text-sm leading-relaxed text-slate-600">
                           {parsed.summary}
                         </p>
                       </div>
@@ -952,8 +952,8 @@ export function CoCreationPage({
                         aria-pressed={voted}
                         className={`shrink-0 inline-flex min-h-[44px] min-w-[48px] flex-col items-center justify-center rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                           voted
-                            ? 'border-petrol-900 bg-petrol-900 text-white dark:border-apricot-500 dark:bg-apricot-500 dark:text-petrol-950'
-                            : 'border-petrol-200 bg-petrol-50/70 text-petrol-900 hover:border-apricot-500 dark:border-white/15 dark:bg-white/5 dark:text-slate-100'
+                            ? 'border-petrol-900 bg-petrol-900 text-white'
+                            : 'border-petrol-200 bg-petrol-50/70 text-petrol-900 hover:border-apricot-500'
                         }`}
                       >
                         <ThumbsUp className="h-3.5 w-3.5 mb-0.5" />
@@ -968,23 +968,23 @@ export function CoCreationPage({
 
           {communityIdeas.length > 0 && (
             <div className="pt-4 space-y-3">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
                 {content.form.recentTitle}
               </p>
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 {communityIdeas.slice(0, 4).map((idea) => (
                   <div
                     key={idea.id}
-                    className="rounded-2xl border border-apricot-300/60 bg-apricot-50/60 p-4 space-y-1 dark:border-apricot-500/30 dark:bg-apricot-500/10"
+                    className="rounded-2xl border border-apricot-300/60 bg-apricot-50/60 p-4 space-y-1"
                   >
-                    <p className="text-xs text-slate-600 dark:text-slate-300">
+                    <p className="text-xs text-slate-600">
                       {content.ideasWall.communityLabel} · {idea.trackTitle} ·{' '}
                       {extras.challenge.stages.received} · {idea.authorName}
                     </p>
-                    <p className="font-display text-sm font-extrabold text-petrol-950 dark:text-white">
+                    <p className="font-display text-sm font-extrabold text-petrol-950">
                       {idea.title}
                     </p>
-                    <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                    <p className="text-xs leading-relaxed text-slate-700">
                       {idea.summary}
                     </p>
                   </div>
@@ -998,18 +998,18 @@ export function CoCreationPage({
         <section className="space-y-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-apricot-600 dark:text-apricot-300">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-apricot-600">
                 <Award className="h-4 w-4" />
                 <span>{extras.badges.chapter}</span>
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950 dark:text-white">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950">
                 {extras.badges.title}
               </h2>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              <p className="text-sm sm:text-base text-slate-600">
                 {extras.badges.intro}
               </p>
             </div>
-            <p className="font-mono text-xs font-bold text-petrol-800 dark:text-apricot-300 tabular-nums shrink-0">
+            <p className="font-mono text-xs font-bold text-petrol-800 tabular-nums shrink-0">
               {extras.badges.progressLabel
                 .replace('{done}', String(unlockedBadgesCount))
                 .replace('{total}', String(extras.badges.items.length))}
@@ -1023,29 +1023,29 @@ export function CoCreationPage({
                   key={badge.id}
                   className={`rounded-2xl border p-5 space-y-2 transition-colors ${
                     unlocked
-                      ? 'border-apricot-400 bg-apricot-50/70 dark:border-apricot-500/50 dark:bg-apricot-500/12'
-                      : 'border-petrol-900/10 bg-white dark:border-white/10 dark:bg-[#073e46]'
+                      ? 'border-apricot-400 bg-apricot-50/70'
+                      : 'border-petrol-900/10 bg-white'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <Award
                       className={`h-5 w-5 ${
                         unlocked
-                          ? 'text-apricot-600 dark:text-apricot-300'
-                          : 'text-slate-400 dark:text-slate-500'
+                          ? 'text-apricot-600'
+                          : 'text-slate-400'
                       }`}
                     />
-                    <span className="text-[11px] font-bold text-petrol-800 dark:text-slate-300">
+                    <span className="text-[11px] font-bold text-petrol-800">
                       {unlocked ? extras.badges.unlocked : extras.badges.locked}
                     </span>
                   </div>
-                  <h3 className="font-display text-base font-extrabold text-petrol-950 dark:text-white">
+                  <h3 className="font-display text-base font-extrabold text-petrol-950">
                     {badge.title}
                   </h3>
-                  <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="text-xs leading-relaxed text-slate-600">
                     {badge.description}
                   </p>
-                  <p className="font-mono text-[11px] font-semibold text-apricot-700 dark:text-apricot-300">
+                  <p className="font-mono text-[11px] font-semibold text-apricot-700">
                     {badge.ruleLabel}
                   </p>
                 </div>
@@ -1055,16 +1055,16 @@ export function CoCreationPage({
         </section>
 
         {/* Contribution & Recognition Charter */}
-        <section className="border-t border-petrol-900/10 pt-12 space-y-8 dark:border-white/10">
+        <section className="border-t border-petrol-900/10 pt-12 space-y-8">
           <div className="max-w-2xl space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-apricot-600 dark:text-apricot-300">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-apricot-600">
               <ShieldCheck className="h-4 w-4" />
               <span>{extras.charter.chapter}</span>
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950 dark:text-white">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950">
               {extras.charter.title}
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+            <p className="text-sm sm:text-base text-slate-600">
               {extras.charter.intro}
             </p>
           </div>
@@ -1074,13 +1074,13 @@ export function CoCreationPage({
                 key={item.num}
                 className="border-s-2 border-apricot-500 ps-5 space-y-1.5"
               >
-                <p className="font-mono text-xs font-bold text-apricot-600 dark:text-apricot-300">
+                <p className="font-mono text-xs font-bold text-apricot-600">
                   {item.num}
                 </p>
-                <h3 className="font-display text-base sm:text-lg font-extrabold text-petrol-950 dark:text-white">
+                <h3 className="font-display text-base sm:text-lg font-extrabold text-petrol-950">
                   {item.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="text-sm leading-relaxed text-slate-600">
                   {item.text}
                 </p>
               </div>
@@ -1091,24 +1091,24 @@ export function CoCreationPage({
         {/* Chapter 07 — Collaborator & Idea Submission Form */}
         <section
           ref={formRef}
-          className="scroll-mt-24 rounded-3xl border border-petrol-900/10 bg-white p-6 sm:p-10 dark:border-white/10 dark:bg-[#073e46]"
+          className="scroll-mt-24 rounded-3xl border border-petrol-900/10 bg-white p-6 sm:p-10"
         >
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4 space-y-3">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-apricot-700 dark:text-apricot-300">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-apricot-700">
                 {content.form.chapter}
               </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950 dark:text-white">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-petrol-950">
                 {content.form.title}
               </h2>
-              <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="text-sm sm:text-base leading-relaxed text-slate-600">
                 {content.form.intro}
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="lg:col-span-8 space-y-4">
               {submitted && (
-                <div className="rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-950 flex items-start gap-3 dark:border-emerald-500/40 dark:bg-emerald-950/40 dark:text-emerald-100">
+                <div className="rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-950 flex items-start gap-3">
                   <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600 mt-0.5" />
                   <div>
                     <p className="font-bold">{content.form.successTitle}</p>
@@ -1118,7 +1118,7 @@ export function CoCreationPage({
               )}
 
               {formError && (
-                <p className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-semibold text-rose-800 dark:bg-rose-950/40 dark:border-rose-500/30 dark:text-rose-200">
+                <p className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-semibold text-rose-800">
                   {formError}
                 </p>
               )}
@@ -1235,7 +1235,7 @@ export function CoCreationPage({
               </div>
 
               {!cloudUser && (
-                <p className="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2">
+                <p className="text-xs text-slate-600 flex items-center gap-2">
                   <CloudOff className="h-3.5 w-3.5 shrink-0" />
                   <span>{extras.cloud.signInHint}</span>
                 </p>
@@ -1245,7 +1245,7 @@ export function CoCreationPage({
                 type="submit"
                 data-keep-label="true"
                 disabled={submitting}
-                className="btn-amber inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-petrol-900 px-7 text-sm font-extrabold text-white hover:bg-petrol-800 disabled:opacity-60 dark:bg-apricot-500 dark:text-petrol-950 dark:hover:bg-apricot-400 transition-colors cursor-pointer"
+                className="btn-amber inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-petrol-900 px-7 text-sm font-extrabold text-white hover:bg-petrol-800 disabled:opacity-60 transition-colors cursor-pointer"
               >
                 <Send className="h-4 w-4 shrink-0" />
                 <span>{content.form.submitBtn}</span>
@@ -1255,19 +1255,19 @@ export function CoCreationPage({
         </section>
 
         {/* Closing Share Invite */}
-        <section className="border-t border-petrol-900/10 pt-10 pb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
+        <section className="border-t border-petrol-900/10 pt-10 pb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1 max-w-xl">
-            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-petrol-950 dark:text-white">
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-petrol-950">
               {content.closing.title}
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300">
+            <p className="text-sm text-slate-600">
               {content.closing.text}
             </p>
           </div>
           <button
             type="button"
             onClick={handleShare}
-            className="self-start sm:self-center inline-flex min-h-[44px] items-center gap-2 rounded-full border border-petrol-300 bg-white px-5 text-sm font-bold text-petrol-900 hover:border-apricot-500 dark:border-white/20 dark:bg-white/5 dark:text-white transition-colors cursor-pointer"
+            className="self-start sm:self-center inline-flex min-h-[44px] items-center gap-2 rounded-full border border-petrol-300 bg-white px-5 text-sm font-bold text-petrol-900 hover:border-apricot-500 transition-colors cursor-pointer"
           >
             {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
             <span>{copied ? content.nav.copied : content.closing.button}</span>

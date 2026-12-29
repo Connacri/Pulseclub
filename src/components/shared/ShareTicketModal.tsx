@@ -354,7 +354,7 @@ export function ShareTicketModal({ ticket, onClose, onToast }: ShareTicketModalP
     >
       <div className="space-y-5">
         {/* Live Boarding-Pass Ticket Preview */}
-        <div className="mx-auto max-w-md rounded-[28px] overflow-hidden bg-white dark:bg-[#073e46] shadow-[0_24px_60px_-20px_rgba(7, 62, 70,0.45)] border border-petrol-900/12 dark:border-white/15">
+        <div className="mx-auto max-w-md rounded-[28px] overflow-hidden bg-white shadow-[0_24px_60px_-20px_rgba(7, 62, 70,0.45)] border border-petrol-900/12">
           {/* Upper ticket section */}
           <div className="relative bg-gradient-to-br from-petrol-900 via-petrol-800 to-petrol-700 p-5 text-white overflow-hidden">
             {ticket.imageUrl && (
@@ -381,11 +381,11 @@ export function ShareTicketModal({ ticket, onClose, onToast }: ShareTicketModalP
 
           {/* Ticket body */}
           <div className="p-5 space-y-3">
-            <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               {ticket.subtitle}
             </p>
             {ticket.metaLine && (
-              <p className="text-xs font-bold text-petrol-900 dark:text-apricot-300">
+              <p className="text-xs font-bold text-petrol-900">
                 {ticket.metaLine}
               </p>
             )}
@@ -408,13 +408,13 @@ export function ShareTicketModal({ ticket, onClose, onToast }: ShareTicketModalP
 
           {/* Perforated tear divider with side notches */}
           <div className="relative flex items-center py-1">
-            <span className="absolute -start-3 h-6 w-6 rounded-full bg-[#F7F3EB] dark:bg-[#062328] border border-petrol-900/10 dark:border-white/15" />
-            <div className="w-full border-t-2 border-dashed border-slate-200 dark:border-white/15 mx-4" />
-            <span className="absolute -end-3 h-6 w-6 rounded-full bg-[#F7F3EB] dark:bg-[#062328] border border-petrol-900/10 dark:border-white/15" />
+            <span className="absolute -start-3 h-6 w-6 rounded-full bg-[#F7F3EB] border border-petrol-900/10" />
+            <div className="w-full border-t-2 border-dashed border-slate-200 mx-4" />
+            <span className="absolute -end-3 h-6 w-6 rounded-full bg-[#F7F3EB] border border-petrol-900/10" />
           </div>
 
           {/* Lower stub with QR & install/register CTA */}
-          <div className="p-4 sm:p-5 bg-slate-50/80 dark:bg-white/5 flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-4">
+          <div className="p-4 sm:p-5 bg-slate-50/80 flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-4">
             <div className="h-28 w-28 sm:h-24 sm:w-24 shrink-0 rounded-2xl bg-white p-1.5 shadow-sm border border-slate-200 flex items-center justify-center">
               {qrUrl ? (
                 <img referrerPolicy="no-referrer" src={qrUrl} alt="QR Code PulseClub" className="h-full w-full rounded-lg" />
@@ -423,10 +423,10 @@ export function ShareTicketModal({ ticket, onClose, onToast }: ShareTicketModalP
               )}
             </div>
             <div className="min-w-0 space-y-1">
-              <p className="font-display text-sm font-extrabold text-petrol-950 dark:text-white leading-snug">
+              <p className="font-display text-sm font-extrabold text-petrol-950 leading-snug">
                 Scannez pour télécharger l’app &amp; vous inscrire
               </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-300 leading-relaxed">
+              <p className="text-[11px] text-slate-500 leading-relaxed">
                 Accédez au site PulseClub pour voir tous les détails et réserver votre place.
               </p>
               {ticket.code && (
@@ -472,14 +472,14 @@ export function ShareTicketModal({ ticket, onClose, onToast }: ShareTicketModalP
           <button
             type="button"
             onClick={() => void handleCopyLink()}
-            className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-2xl border border-petrol-200 bg-white px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-50 dark:border-white/15 dark:bg-white/5 dark:text-white cursor-pointer"
+            className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-2xl border border-petrol-200 bg-white px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-50 cursor-pointer"
           >
             {copied ? <Check className="h-4 w-4 text-emerald-600 shrink-0" /> : <Copy className="h-4 w-4 shrink-0" />}
             <span>{copied ? 'Copié' : 'Copier lien'}</span>
           </button>
         </div>
 
-        <p className="text-center text-[11px] text-slate-500 dark:text-slate-400 inline-flex items-center justify-center gap-1 w-full">
+        <p className="text-center text-[11px] text-slate-500 inline-flex items-center justify-center gap-1 w-full">
           <ExternalLink className="h-3 w-3 shrink-0" />
           <span className="truncate font-mono">{ticket.shareUrl}</span>
         </p>

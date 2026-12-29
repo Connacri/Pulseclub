@@ -84,10 +84,10 @@ export function MembershipRequestsQueue({
   ).length;
 
   return (
-    <section className="space-y-3 rounded-3xl border border-petrol-900/10 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-slate-900">
+    <section className="space-y-3 rounded-3xl border border-petrol-900/10 bg-white p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="space-y-0.5">
-          <h2 className="font-display text-base sm:text-lg font-bold text-petrol-950 dark:text-white flex items-center gap-2">
+          <h2 className="font-display text-base sm:text-lg font-bold text-petrol-950 flex items-center gap-2">
             {scope === 'coach' ? (
               <Dumbbell className="h-4 w-4 text-apricot-500" />
             ) : (
@@ -101,21 +101,21 @@ export function MembershipRequestsQueue({
                 : 'Supervision des demandes Adhésion & Coach'}
             </span>
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500">
             {scope === 'coach'
               ? 'Validez les demandes directes et les attributions proposées par les clubs.'
               : 'Validez les intégrations de créneaux ou attribuez un coach personnel (avec double confirmation optionnelle).'}
           </p>
         </div>
         {pendingCount > 0 && (
-          <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900 dark:bg-amber-500/20 dark:text-amber-200">
+          <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
             {pendingCount} à traiter
           </span>
         )}
       </div>
 
       {items.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
+        <div className="rounded-2xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500">
           Aucune demande reçue pour le moment.
         </div>
       ) : (
@@ -155,24 +155,24 @@ export function MembershipRequestsQueue({
             return (
               <article
                 key={req.id}
-                className="rounded-2xl border border-slate-200/80 bg-slate-50/60 p-4 space-y-3 dark:border-white/10 dark:bg-white/5"
+                className="rounded-2xl border border-slate-200/80 bg-slate-50/60 p-4 space-y-3"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                   <div className="space-y-0.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-sm font-bold text-petrol-950 dark:text-white">
+                      <p className="text-sm font-bold text-petrol-950">
                         {req.applicantName}
                       </p>
-                      <span className="rounded-full bg-petrol-100 px-2.5 py-0.5 text-[10px] font-bold text-petrol-800 dark:bg-petrol-800/70 dark:text-petrol-100">
+                      <span className="rounded-full bg-petrol-100 px-2.5 py-0.5 text-[10px] font-bold text-petrol-800">
                         {REQUEST_KIND_META[req.requestKind].shortLabel}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-700 dark:text-slate-200">
+                    <p className="text-xs text-slate-700">
                       <strong>De :</strong> {req.applicantName}
                       {req.email ? ` · ${req.email}` : ''}
                       {req.phone ? ` · ${req.phone}` : ''}
                     </p>
-                    <p className="text-xs text-slate-700 dark:text-slate-200">
+                    <p className="text-xs text-slate-700">
                       <strong>À :</strong>{' '}
                       {req.clubId && (clubMap[req.clubId] || req.clubName)
                         ? `Club : ${clubMap[req.clubId] || req.clubName}`
@@ -187,7 +187,7 @@ export function MembershipRequestsQueue({
                         ? ` · Créneau : ${req.targetEventTitle}`
                         : ''}
                     </p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="text-[11px] text-slate-500">
                       {formatDateShort(req.createdAt.slice(0, 10))}
                       {req.discipline ? ` · Discipline : ${req.discipline}` : ''}
                       {(requestedCoachName || req.requestedCoachName)
@@ -213,7 +213,7 @@ export function MembershipRequestsQueue({
                 </div>
 
                 {(req.goalNote || req.availabilityNote) && (
-                  <div className="flex flex-wrap gap-3 text-xs text-slate-700 dark:text-slate-200 rounded-xl bg-white/80 px-3 py-2 dark:bg-petrol-950/50">
+                  <div className="flex flex-wrap gap-3 text-xs text-slate-700 rounded-xl bg-white/80 px-3 py-2">
                     {req.goalNote && (
                       <span>
                         <strong>Objectif :</strong> {req.goalNote}
@@ -228,14 +228,14 @@ export function MembershipRequestsQueue({
                 )}
 
                 {req.rejectionReason && (
-                  <p className="text-xs text-rose-700 dark:text-rose-300">
+                  <p className="text-xs text-rose-700">
                     Motif du refus : {req.rejectionReason}
                   </p>
                 )}
 
                 {/* Club Validation Actions */}
                 {canClubAct && (
-                  <div className="space-y-2.5 pt-2 border-t border-slate-200/70 dark:border-white/10">
+                  <div className="space-y-2.5 pt-2 border-t border-slate-200/70">
                     {req.requestKind === 'club_assigned_coach' && (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
                         <div>
@@ -261,7 +261,7 @@ export function MembershipRequestsQueue({
                             )}
                           </select>
                         </div>
-                        <label className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-petrol-900 dark:border-white/15 dark:bg-slate-900 dark:text-slate-100 cursor-pointer">
+                        <label className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-petrol-900 cursor-pointer">
                           <input
                             type="checkbox"
                             checked={requireConfirm}
@@ -334,7 +334,7 @@ export function MembershipRequestsQueue({
 
                 {/* Coach Validation Actions */}
                 {canCoachAct && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-white/10">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
                     <input
                       type="text"
                       value={rejectNote}

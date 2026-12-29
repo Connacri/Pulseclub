@@ -90,17 +90,17 @@ export function FounderFeatureVisibilityPanel({
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <SlidersHorizontal className="h-5 w-5 text-apricot-600" />
-              <h2 className="font-display text-lg font-extrabold text-petrol-950 dark:text-white">
+              <h2 className="font-display text-lg font-extrabold text-petrol-950">
                 Visibilité des onglets &amp; fonctionnalités par rôle
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
+            <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
               Activez ou masquez instantanément chaque onglet pour les différents rôles.
               Le compte Fondateur conserve toujours l’accès complet à tous les modules.
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-petrol-100 px-3 py-1.5 text-xs font-extrabold text-petrol-900 dark:bg-white/10 dark:text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-petrol-100 px-3 py-1.5 text-xs font-extrabold text-petrol-900">
               <EyeOff className="h-3.5 w-3.5 text-apricot-600" />
               {totalHidden} masqué{totalHidden > 1 ? 's' : ''} au total
             </span>
@@ -108,7 +108,7 @@ export function FounderFeatureVisibilityPanel({
               <button
                 type="button"
                 onClick={() => commit(createEmptyFeatureVisibility())}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3.5 text-xs font-bold text-petrol-800 hover:bg-petrol-50 cursor-pointer dark:border-white/15 dark:bg-slate-900 dark:text-slate-200"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3.5 text-xs font-bold text-petrol-800 hover:bg-petrol-50 cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Tout réinitialiser
@@ -129,8 +129,8 @@ export function FounderFeatureVisibilityPanel({
                 onClick={() => setActiveRole(r.id)}
                 className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-xs sm:text-sm font-bold transition cursor-pointer ${
                   active
-                    ? 'bg-petrol-900 text-white shadow-sm dark:bg-apricot-500 dark:text-petrol-950'
-                    : 'border border-petrol-200 bg-white text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:bg-slate-900 dark:text-slate-200'
+                    ? 'bg-petrol-900 text-white shadow-sm'
+                    : 'border border-petrol-200 bg-white text-petrol-800 hover:bg-petrol-50'
                 }`}
               >
                 <span>{r.shortLabel}</span>
@@ -138,8 +138,8 @@ export function FounderFeatureVisibilityPanel({
                   <span
                     className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold tabular-nums ${
                       active
-                        ? 'bg-apricot-400 text-petrol-950 dark:bg-petrol-950 dark:text-white'
-                        : 'bg-rose-100 text-rose-800 dark:bg-rose-500/25 dark:text-rose-200'
+                        ? 'bg-apricot-400 text-petrol-950'
+                        : 'bg-rose-100 text-rose-800'
                     }`}
                   >
                     -{hiddenCount}
@@ -155,10 +155,10 @@ export function FounderFeatureVisibilityPanel({
       <section className="card-porcelain rounded-3xl p-5 space-y-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="font-display text-base font-extrabold text-petrol-950 dark:text-white">
+            <h3 className="font-display text-base font-extrabold text-petrol-950">
               {roleMeta.label} · {roleVisibleCount}/{roleFeatures.length} affichés
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500">
               {roleMeta.subtitle}
             </p>
           </div>
@@ -166,7 +166,7 @@ export function FounderFeatureVisibilityPanel({
             <button
               type="button"
               onClick={() => commit(setAllFeaturesForRole(safeConfig, activeRole, true))}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100 cursor-pointer dark:border-emerald-500/40 dark:bg-emerald-950/35 dark:text-emerald-200"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100 cursor-pointer"
             >
               <Eye className="h-3.5 w-3.5" />
               Tout afficher
@@ -174,7 +174,7 @@ export function FounderFeatureVisibilityPanel({
             <button
               type="button"
               onClick={() => commit(setAllFeaturesForRole(safeConfig, activeRole, false))}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-rose-300 bg-rose-50 px-3.5 text-xs font-bold text-rose-900 hover:bg-rose-100 cursor-pointer dark:border-rose-500/40 dark:bg-rose-950/35 dark:text-rose-200"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-rose-300 bg-rose-50 px-3.5 text-xs font-bold text-rose-900 hover:bg-rose-100 cursor-pointer"
             >
               <EyeOff className="h-3.5 w-3.5" />
               Tout masquer (hors essentiels)
@@ -201,7 +201,7 @@ export function FounderFeatureVisibilityPanel({
             if (!items.length) return null;
             return (
               <div key={category} className="space-y-2.5">
-                <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-petrol-600 dark:text-apricot-300">
+                <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-petrol-600">
                   {category}
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -213,25 +213,25 @@ export function FounderFeatureVisibilityPanel({
                         key={`${activeRole}-${item.id}`}
                         className={`rounded-2xl border p-3.5 flex items-center justify-between gap-3 transition ${
                           locked
-                            ? 'border-petrol-200/80 bg-petrol-50/60 dark:border-white/10 dark:bg-white/5'
+                            ? 'border-petrol-200/80 bg-petrol-50/60'
                             : isVisible
-                            ? 'border-slate-200 bg-white dark:border-white/12 dark:bg-slate-900/70'
-                            : 'border-rose-200 bg-rose-50/70 dark:border-rose-500/30 dark:bg-rose-950/25'
+                            ? 'border-slate-200 bg-white'
+                            : 'border-rose-200 bg-rose-50/70'
                         }`}
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <p className="font-bold text-sm text-petrol-950 dark:text-white truncate">
+                            <p className="font-bold text-sm text-petrol-950 truncate">
                               {item.label}
                             </p>
                             {locked && (
                               <Lock
-                                className="h-3.5 w-3.5 shrink-0 text-petrol-500 dark:text-slate-400"
+                                className="h-3.5 w-3.5 shrink-0 text-petrol-500"
                                 aria-label="Onglet essentiel protégé"
                               />
                             )}
                           </div>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
+                          <p className="text-[11px] text-slate-500 line-clamp-1">
                             {locked ? 'Essentiel — toujours visible' : item.description}
                           </p>
                         </div>
@@ -249,10 +249,10 @@ export function FounderFeatureVisibilityPanel({
                           }
                           className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${
                             locked
-                              ? 'bg-petrol-300 cursor-not-allowed opacity-70 dark:bg-white/20'
+                              ? 'bg-petrol-300 cursor-not-allowed opacity-70'
                               : isVisible
                               ? 'bg-emerald-600 cursor-pointer hover:bg-emerald-700'
-                              : 'bg-slate-300 cursor-pointer hover:bg-slate-400 dark:bg-slate-700'
+                              : 'bg-slate-300 cursor-pointer hover:bg-slate-400'
                           }`}
                         >
                           <span
@@ -270,14 +270,14 @@ export function FounderFeatureVisibilityPanel({
           })}
 
           {filteredFeatures.length === 0 && (
-            <p className="rounded-2xl border border-dashed border-petrol-200 p-4 text-center text-xs text-slate-500 dark:border-white/15">
+            <p className="rounded-2xl border border-dashed border-petrol-200 p-4 text-center text-xs text-slate-500">
               Aucun onglet ne correspond à « {query} ».
             </p>
           )}
         </div>
 
-        <div className="rounded-2xl border border-petrol-200/80 bg-petrol-50/70 px-3.5 py-2.5 text-[11px] text-petrol-900 flex items-center gap-2 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+        <div className="rounded-2xl border border-petrol-200/80 bg-petrol-50/70 px-3.5 py-2.5 text-[11px] text-petrol-900 flex items-center gap-2">
+          <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
           <span>
             Application immédiate en local et synchronisation Cloud pour tous les utilisateurs connectés.
             {safeConfig.updatedAt

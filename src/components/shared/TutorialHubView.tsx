@@ -823,7 +823,7 @@ const TUTORIALS: TutorialEntry[] = [
   {
     id: 'shortcuts_kibo',
     title: 'Raccourcis, Palette Ctrl+K & Kibo 3D',
-    shortDesc: 'Maîtrisez les outils de productivité : recherche instantanée, mode sombre et compagnon.',
+    shortDesc: 'Maîtrisez les outils de productivité : recherche instantanée, dock mobile et compagnon.',
     category: 'innovation',
     roles: ['admin', 'club', 'coach', 'client', 'visiteur'],
     durationMin: 1,
@@ -832,7 +832,7 @@ const TUTORIALS: TutorialEntry[] = [
     clientTarget: 'home',
     steps: [
       'Appuyez sur Ctrl+K (ou Cmd+K sur Mac) pour ouvrir la palette de commandes.',
-      'Basculez le thème clair/sombre depuis l’icône Soleil/Lune du bandeau supérieur.',
+      'Personnalisez le style des cartes et les animations depuis vos paramètres d’apparence.',
       'Sur mobile, utilisez la barre dock flottante en bas pour accéder aux vues clés.',
       'Interagissez avec l’assistant intuitif en haut de page pour des actions contextuelles.',
     ],
@@ -1060,7 +1060,7 @@ export function TutorialHubView({
       </div>
 
       {/* Filters */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-3">
+      <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
         <div className="grid gap-3 md:grid-cols-3">
           <div className="relative md:col-span-2">
             <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -1098,7 +1098,7 @@ export function TutorialHubView({
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                   active
                     ? 'bg-[#073E46] text-white'
-                    : 'bg-slate-100 text-[#073E46] hover:bg-slate-200 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10'
+                    : 'bg-slate-100 text-[#073E46] hover:bg-slate-200'
                 }`}
               >
                 {CATEGORY_LABELS[cat]}
@@ -1119,12 +1119,12 @@ export function TutorialHubView({
           return (
             <div
               key={t.id}
-              className={`rounded-3xl border bg-white dark:bg-[#073e46] shadow-sm transition ${
+              className={`rounded-3xl border bg-white shadow-sm transition ${
                 isMastered
-                  ? 'border-emerald-300 dark:border-emerald-500/40'
+                  ? 'border-emerald-300'
                   : expanded
-                  ? 'border-[#073E46]/50 dark:border-[#F88324]/40'
-                  : 'border-slate-200 dark:border-white/10'
+                  ? 'border-[#073E46]/50'
+                  : 'border-slate-200'
               }`}
             >
               <button
@@ -1135,25 +1135,25 @@ export function TutorialHubView({
                 <div
                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${
                     isMastered
-                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                      : 'bg-[#F4EAD7] text-[#073E46] dark:bg-[#F88324]/20 dark:text-[#F88324]'
+                      ? 'bg-emerald-500/15 text-emerald-700'
+                      : 'bg-[#F4EAD7] text-[#073E46]'
                   }`}
                 >
                   {isMastered ? <CheckCircle2 className="h-5 w-5" /> : <Icon className="h-5 w-5" />}
                 </div>
                 <div className="flex-1 min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600 dark:bg-white/10 dark:text-slate-300">
+                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600">
                       {CATEGORY_LABELS[t.category]}
                     </span>
-                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                    <span className="text-[11px] font-semibold text-slate-500">
                       {t.durationMin} min · {doneList.length}/{t.steps.length} étapes
                     </span>
                   </div>
-                  <h3 className="font-display text-base font-extrabold text-[#073E46] dark:text-white">
+                  <h3 className="font-display text-base font-extrabold text-[#073E46]">
                     {t.title}
                   </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-300">{t.shortDesc}</p>
+                  <p className="text-xs text-slate-600">{t.shortDesc}</p>
                 </div>
                 <span className="text-slate-400 mt-1 shrink-0">
                   {expanded ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
@@ -1161,11 +1161,11 @@ export function TutorialHubView({
               </button>
 
               {expanded && (
-                <div className="border-t border-slate-100 dark:border-white/10 px-5 pb-5 pt-4 space-y-4">
+                <div className="border-t border-slate-100 px-5 pb-5 pt-4 space-y-4">
                   {/* Steps checklist */}
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#073E46] dark:text-[#F88324]">
+                      <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#073E46]">
                         <BookOpen className="h-3.5 w-3.5" />
                         Étapes pas-à-pas
                       </p>
@@ -1173,7 +1173,7 @@ export function TutorialHubView({
                         <button
                           type="button"
                           onClick={() => markAllDone(t)}
-                          className="text-[11px] font-bold text-apricot-700 hover:underline dark:text-apricot-400 cursor-pointer"
+                          className="text-[11px] font-bold text-apricot-700 hover:underline cursor-pointer"
                         >
                           Tout cocher
                         </button>
@@ -1188,8 +1188,8 @@ export function TutorialHubView({
                           onClick={() => toggleStep(t.id, idx)}
                           className={`w-full text-left flex items-start gap-2.5 rounded-2xl border p-2.5 text-xs transition cursor-pointer ${
                             checked
-                              ? 'border-emerald-200 bg-emerald-50/70 text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-950/20 dark:text-emerald-200'
-                              : 'border-slate-200/80 bg-slate-50/60 text-slate-700 hover:bg-slate-100 dark:border-white/10 dark:bg-white/5 dark:text-slate-200'
+                              ? 'border-emerald-200 bg-emerald-50/70 text-emerald-900'
+                              : 'border-slate-200/80 bg-slate-50/60 text-slate-700 hover:bg-slate-100'
                           }`}
                         >
                           {checked ? (
@@ -1207,14 +1207,14 @@ export function TutorialHubView({
 
                   {/* Tip & Pitfall */}
                   <div className="grid gap-2.5 sm:grid-cols-2">
-                    <div className="rounded-2xl bg-[#FAF5EB] border border-[#F88324]/30 p-3 text-xs text-[#073E46] dark:bg-[#F88324]/10 dark:text-[#FCE7CB]">
+                    <div className="rounded-2xl bg-[#FAF5EB] border border-[#F88324]/30 p-3 text-xs text-[#073E46]">
                       <p className="inline-flex items-center gap-1 font-extrabold mb-1">
                         <Lightbulb className="h-3.5 w-3.5 text-[#F88324]" />
                         Astuce pro
                       </p>
                       <p className="leading-relaxed">{t.proTip}</p>
                     </div>
-                    <div className="rounded-2xl bg-rose-50/70 border border-rose-200/70 p-3 text-xs text-rose-900 dark:bg-rose-950/25 dark:border-rose-500/25 dark:text-rose-200">
+                    <div className="rounded-2xl bg-rose-50/70 border border-rose-200/70 p-3 text-xs text-rose-900">
                       <p className="inline-flex items-center gap-1 font-extrabold mb-1">
                         <AlertTriangle className="h-3.5 w-3.5 text-rose-500" />
                         À éviter
@@ -1229,7 +1229,7 @@ export function TutorialHubView({
                       {t.roles.map((r) => (
                         <span
                           key={r}
-                          className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600 dark:bg-white/10 dark:text-slate-300"
+                          className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600"
                         >
                           {ROLE_LABELS[r]}
                         </span>
@@ -1254,7 +1254,7 @@ export function TutorialHubView({
       </div>
 
       {filtered.length === 0 && (
-        <div className="rounded-3xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500 dark:border-white/15 dark:text-slate-400">
+        <div className="rounded-3xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">
           Aucun tutoriel ne correspond à cette recherche. Essayez un autre mot-clé.
         </div>
       )}
@@ -1268,7 +1268,7 @@ export function TutorialHubView({
         maxWidth="max-w-lg"
       >
         <div className="space-y-5">
-          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="text-sm leading-relaxed text-slate-600">
             {GUIDED_TOUR_STEPS[tourIndex].desc}
           </p>
 
@@ -1281,7 +1281,7 @@ export function TutorialHubView({
                 onClick={() => setTourIndex(idx)}
                 aria-label={`Aller à l’étape ${idx + 1}`}
                 className={`h-2 rounded-full transition-all cursor-pointer ${
-                  idx === tourIndex ? 'w-8 bg-[#F88324]' : 'w-2 bg-slate-200 dark:bg-white/20'
+                  idx === tourIndex ? 'w-8 bg-[#F88324]' : 'w-2 bg-slate-200'
                 }`}
               />
             ))}
@@ -1292,7 +1292,7 @@ export function TutorialHubView({
               type="button"
               disabled={tourIndex === 0}
               onClick={() => setTourIndex((i) => Math.max(0, i - 1))}
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-slate-200 px-3.5 text-xs font-bold text-slate-700 disabled:opacity-40 hover:bg-slate-50 dark:border-white/15 dark:text-slate-200 cursor-pointer"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-slate-200 px-3.5 text-xs font-bold text-slate-700 disabled:opacity-40 hover:bg-slate-50 cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
               Précédent
@@ -1306,7 +1306,7 @@ export function TutorialHubView({
                     onNavigateAdmin(GUIDED_TOUR_STEPS[tourIndex].target);
                     setTourOpen(false);
                   }}
-                  className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-[#F4EAD7] px-3.5 text-xs font-bold text-[#073E46] hover:bg-[#E6D5B7] dark:bg-[#F88324]/20 dark:text-[#F88324] cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-[#F4EAD7] px-3.5 text-xs font-bold text-[#073E46] hover:bg-[#E6D5B7] cursor-pointer"
                 >
                   Voir l’écran
                   <ArrowRight className="h-3.5 w-3.5" />

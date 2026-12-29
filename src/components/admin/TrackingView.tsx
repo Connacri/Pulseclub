@@ -84,7 +84,6 @@ export function TrackingView({
   const [coachName, setCoachName] = useState('Coach PulseClub');
   const [comment, setComment] = useState('');
 
-  const dark = db.settings.darkMode;
   const globalRate = calculateAttendanceRate(visibleAttendance);
 
   const absenceAlerts = useMemo(
@@ -150,14 +149,14 @@ export function TrackingView({
           </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1">
             <button
               type="button"
               onClick={() => setSelectedTab('attendance')}
               className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 selectedTab === 'attendance'
-                  ? 'bg-slate-900 text-white dark:bg-petrol-600'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400'
+                  ? 'bg-slate-900 text-white'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Présences &amp; Absences
@@ -167,8 +166,8 @@ export function TrackingView({
               onClick={() => setSelectedTab('performance')}
               className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 selectedTab === 'performance'
-                  ? 'bg-slate-900 text-white dark:bg-petrol-600'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400'
+                  ? 'bg-slate-900 text-white'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Performances
@@ -188,34 +187,34 @@ export function TrackingView({
 
       {/* Absence Warning Banner if needed */}
       {absenceAlerts.length > 0 && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 px-5 py-3.5 dark:border-amber-900/50 dark:bg-amber-950/30">
-          <div className="flex items-start gap-2.5 text-sm text-amber-900 dark:text-amber-200">
-            <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 px-5 py-3.5">
+          <div className="flex items-start gap-2.5 text-sm text-amber-900">
+            <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
             <div>
               <strong>{absenceAlerts.length} alerte(s) d’absences consécutives</strong> :{' '}
               {absenceAlerts.map((a) => `${a.member.fullName} (${a.streak} absences)`).join(', ')}.
             </div>
           </div>
-          <span className="text-xs font-mono tabular-nums text-amber-800 dark:text-amber-300 whitespace-nowrap">
+          <span className="text-xs font-mono tabular-nums text-amber-800 whitespace-nowrap">
             Taux global : {globalRate}%
           </span>
         </div>
       )}
 
       {selectedTab === 'attendance' ? (
-        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden dark:border-slate-800 dark:bg-slate-900">
-          <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h2 className="font-display text-base font-semibold text-slate-900">
               Feuille d’appel du jour
             </h2>
-            <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-mono tabular-nums text-slate-500">
               {db.attendance.length} pointages enregistrés
             </span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-100 bg-slate-50/70 text-xs font-medium text-slate-500 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-400">
+                <tr className="border-b border-slate-100 bg-slate-50/70 text-xs font-medium text-slate-500">
                   <th className="px-4 py-3">Adhérent</th>
                   <th className="px-4 py-3">Discipline</th>
                   <th className="px-4 py-3 text-right">Taux</th>
@@ -223,13 +222,13 @@ export function TrackingView({
                   <th className="px-4 py-3 text-right">Pointage rapide</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+              <tbody className="divide-y divide-slate-100 text-sm">
                 {visibleMembers.map((m) => {
                   const rate = calculateAttendanceRate(visibleAttendance, m.id);
                   const streak = countConsecutiveAbsences(visibleAttendance, m.id);
                   const primaryDisc = m.disciplines[0] || '—';
                   return (
-                    <tr key={m.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                    <tr key={m.id} className="hover:bg-slate-50/70 transition-colors">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2.5 min-w-0">
                           <img
@@ -238,18 +237,18 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
                             className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-apricot-400/70"
                           />
                           <div className="min-w-0">
-                            <div className="font-medium text-slate-900 dark:text-slate-100 truncate">{m.fullName}</div>
-                            <div className="text-xs font-mono text-slate-500 dark:text-slate-400">{m.memberCode}</div>
+                            <div className="font-medium text-slate-900 truncate">{m.fullName}</div>
+                            <div className="text-xs font-mono text-slate-500">{m.memberCode}</div>
                           </div>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-slate-700 dark:text-slate-300">{primaryDisc}</td>
-                      <td className="px-4 py-3 text-right font-mono text-xs tabular-nums text-slate-800 dark:text-slate-200">
+                      <td className="px-4 py-3 text-slate-700">{primaryDisc}</td>
+                      <td className="px-4 py-3 text-right font-mono text-xs tabular-nums text-slate-800">
                         {rate}%
                       </td>
                       <td
                         className={`px-4 py-3 text-right font-mono text-xs tabular-nums ${
-                          streak >= 2 ? 'text-red-600 dark:text-red-400 font-semibold' : 'text-slate-500 dark:text-slate-400'
+                          streak >= 2 ? 'text-red-600 font-semibold' : 'text-slate-500'
                         }`}
                       >
                         {streak}
@@ -259,7 +258,7 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
                           <button
                             type="button"
                             onClick={() => onMarkAttendance(m.id, primaryDisc, 'present')}
-                            className="inline-flex items-center gap-1 rounded-lg border border-petrol-100 bg-petrol-50 px-2.5 py-1.5 text-xs font-medium text-petrol-900 hover:bg-petrol-100 dark:border-petrol-700 dark:bg-petrol-900/50 dark:text-apricot-300 cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-lg border border-petrol-100 bg-petrol-50 px-2.5 py-1.5 text-xs font-medium text-petrol-900 hover:bg-petrol-100 cursor-pointer"
                             aria-label={`Marquer ${m.fullName} présent`}
                           >
                             <Check className="h-3.5 w-3.5" />
@@ -268,7 +267,7 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
                           <button
                             type="button"
                             onClick={() => onMarkAttendance(m.id, primaryDisc, 'absent')}
-                            className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-medium text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300 cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-medium text-red-700 hover:bg-red-100 cursor-pointer"
                             aria-label={`Marquer ${m.fullName} absent`}
                           >
                             <X className="h-3.5 w-3.5" />
@@ -277,7 +276,7 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
                           <button
                             type="button"
                             onClick={() => onMarkAttendance(m.id, primaryDisc, 'excuse')}
-                            className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+                            className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 cursor-pointer"
                             aria-label={`Marquer ${m.fullName} excusé`}
                           >
                             Excusé
@@ -293,8 +292,8 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-          <div className="xl:col-span-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 space-y-2">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100 mb-3">
+          <div className="xl:col-span-4 rounded-2xl border border-slate-200 bg-white p-5 space-y-2">
+            <h2 className="font-display text-base font-semibold text-slate-900 mb-3">
               Sélectionner un athlète
             </h2>
             {visibleMembers.map((m) => {
@@ -306,8 +305,8 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
                   onClick={() => setSelectedMemberId(m.id)}
                   className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm transition-colors cursor-pointer ${
                     active
-                      ? 'bg-petrol-50 text-petrol-950 font-medium dark:bg-petrol-900/50 dark:text-apricot-200'
-                      : 'text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/50'
+                      ? 'bg-petrol-50 text-petrol-950 font-medium'
+                      : 'text-slate-700 hover:bg-slate-50'
                   }`}
                 >
                   <span className="truncate">{m.fullName}</span>
@@ -319,13 +318,13 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
 
           <div className="xl:col-span-8 space-y-6">
             {memberPerfHistory.length > 0 && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+                    <h2 className="font-display text-base font-semibold text-slate-900">
                       Courbe de progression
                     </h2>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-slate-500">
                       {visibleMembers.find((m) => m.id === selectedMemberId)?.fullName}
                     </p>
                   </div>
@@ -334,13 +333,13 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
                 <div className="h-60 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={memberPerfHistory}>
-                      <CartesianGrid strokeDasharray="3 3" stroke={dark ? '#1E293B' : '#E2E8F0'} vertical={false} />
-                      <XAxis dataKey="date" stroke={dark ? '#94A3B8' : '#64748B'} fontSize={12} tickLine={false} axisLine={false} />
-                      <YAxis domain={[0, 100]} stroke={dark ? '#94A3B8' : '#64748B'} fontSize={12} tickLine={false} axisLine={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+                      <XAxis dataKey="date" stroke="#64748B" fontSize={12} tickLine={false} axisLine={false} />
+                      <YAxis domain={[0, 100]} stroke="#64748B" fontSize={12} tickLine={false} axisLine={false} />
                       <Tooltip
                         contentStyle={{
-                          backgroundColor: dark ? '#0F172A' : '#FFFFFF',
-                          borderColor: dark ? '#334155' : '#E2E8F0',
+                          backgroundColor: '#FFFFFF',
+                          borderColor: '#E2E8F0',
                           borderRadius: '12px',
                           fontSize: '12px',
                         }}
@@ -352,32 +351,32 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
               </div>
             )}
 
-            <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden dark:border-slate-800 dark:bg-slate-900">
-              <div className="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800">
-                <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-slate-100">
+                <h3 className="font-display text-sm font-semibold text-slate-900">
                   Historique des évaluations
                 </h3>
               </div>
-              <div className="divide-y divide-slate-100 dark:divide-slate-800">
+              <div className="divide-y divide-slate-100">
                 {db.performances
                   .filter((p) => p.memberId === selectedMemberId)
                   .sort((a, b) => b.date.localeCompare(a.date))
                   .map((p) => (
                     <div key={p.id} className="px-5 py-3.5 flex items-center justify-between gap-4 text-sm">
                       <div>
-                        <p className="font-medium text-slate-900 dark:text-slate-100">
+                        <p className="font-medium text-slate-900">
                           {p.metricName} · {p.discipline}
                         </p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                        <p className="text-xs text-slate-500">
                           {formatDateShort(p.date)} · Coach {p.coachName}
                           {p.comment ? ` — ${p.comment}` : ''}
                         </p>
                       </div>
                       <div className="text-right shrink-0">
-                        <p className="font-mono font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                        <p className="font-mono font-semibold tabular-nums text-slate-900">
                           {p.value} {p.unit}
                         </p>
-                        <p className="text-xs font-mono tabular-nums text-petrol-800 dark:text-apricot-400">
+                        <p className="text-xs font-mono tabular-nums text-petrol-800">
                           Score {p.score}/100
                         </p>
                       </div>
@@ -399,14 +398,14 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
         <form onSubmit={handleAddPerf} className="space-y-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="pf-member" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label htmlFor="pf-member" className="block text-xs font-medium text-slate-700 mb-1">
                 Adhérent
               </label>
               <select
                 id="pf-member"
                 value={selectedMemberId}
                 onChange={(e) => setSelectedMemberId(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
               >
                 {visibleMembers.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -416,14 +415,14 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
               </select>
             </div>
             <div>
-              <label htmlFor="pf-disc" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label htmlFor="pf-disc" className="block text-xs font-medium text-slate-700 mb-1">
                 Discipline
               </label>
               <select
                 id="pf-disc"
                 value={discipline}
                 onChange={(e) => setDiscipline(e.target.value as Discipline)}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
               >
                 {disciplineOptions.map((d) => (
                   <option key={d} value={d}>
@@ -435,7 +434,7 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
           </div>
 
           <div>
-            <label htmlFor="pf-metric" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+            <label htmlFor="pf-metric" className="block text-xs font-medium text-slate-700 mb-1">
               Indicateur / Épreuve
             </label>
             <input
@@ -443,13 +442,13 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
               type="text"
               value={metricName}
               onChange={(e) => setMetricName(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
             />
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label htmlFor="pf-val" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label htmlFor="pf-val" className="block text-xs font-medium text-slate-700 mb-1">
                 Résultat
               </label>
               <input
@@ -458,11 +457,11 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
                 step="0.1"
                 value={value}
                 onChange={(e) => setValue(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-mono dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-mono"
               />
             </div>
             <div>
-              <label htmlFor="pf-unit" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label htmlFor="pf-unit" className="block text-xs font-medium text-slate-700 mb-1">
                 Unité
               </label>
               <input
@@ -470,11 +469,11 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
                 type="text"
                 value={unit}
                 onChange={(e) => setUnit(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label htmlFor="pf-score" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label htmlFor="pf-score" className="block text-xs font-medium text-slate-700 mb-1">
                 Score (/100)
               </label>
               <input
@@ -484,14 +483,14 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
                 max={100}
                 value={score}
                 onChange={(e) => setScore(Number(e.target.value) || 0)}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-mono dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-mono"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="pf-coach" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label htmlFor="pf-coach" className="block text-xs font-medium text-slate-700 mb-1">
                 Coach
               </label>
               <input
@@ -499,11 +498,11 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
                 type="text"
                 value={coachName}
                 onChange={(e) => setCoachName(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label htmlFor="pf-comment" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label htmlFor="pf-comment" className="block text-xs font-medium text-slate-700 mb-1">
                 Commentaire
               </label>
               <input
@@ -512,7 +511,7 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 placeholder="Ex: Record battu"
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
               />
             </div>
           </div>
@@ -521,7 +520,7 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
             <button
               type="button"
               onClick={() => setShowPerfModal(false)}
-              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 dark:border-slate-700 dark:text-slate-300 cursor-pointer"
+              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 cursor-pointer"
             >
               Annuler
             </button>

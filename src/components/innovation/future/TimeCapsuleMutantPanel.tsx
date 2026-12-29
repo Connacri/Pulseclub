@@ -51,13 +51,13 @@ export function TimeCapsuleMutantPanel({
   return (
     <div className="space-y-6">
       {/* Capsule temporelle sportive */}
-      <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-5 dark:border-white/10 dark:bg-[#1A1E36]">
+      <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-5">
         <div>
-          <h3 className="font-display text-lg font-bold text-[#073E46] dark:text-white flex items-center gap-2">
+          <h3 className="font-display text-lg font-bold text-[#073E46] flex items-center gap-2">
             <TimerReset className="h-5 w-5 text-[#F88324]" />
             Capsule temporelle sportive (« Moi dans 6 mois »)
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500">
             Scellez un message et vos statistiques du jour pour découvrir votre duel Avant / Après à l’ouverture.
           </p>
         </div>
@@ -70,7 +70,7 @@ export function TimeCapsuleMutantPanel({
             setMessage('');
             setTargetGoal('');
           }}
-          className="rounded-2xl bg-slate-50 p-4 space-y-3 dark:bg-white/5"
+          className="rounded-2xl bg-slate-50 p-4 space-y-3"
         >
           <div className="grid gap-3 sm:grid-cols-2">
             <input
@@ -78,7 +78,7 @@ export function TimeCapsuleMutantPanel({
               value={targetGoal}
               onChange={(e) => setTargetGoal(e.target.value)}
               placeholder="Objectif (ex : 100 kg squat, finale Padel…)"
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-[#073E46] outline-none dark:border-white/15 dark:bg-slate-900 dark:text-white"
+              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-[#073E46] outline-none"
             />
             <div className="flex items-center gap-2">
               {([90, 180] as const).map((d) => (
@@ -89,7 +89,7 @@ export function TimeCapsuleMutantPanel({
                   className={`flex-1 rounded-xl py-2 text-xs font-bold cursor-pointer transition ${
                     lockDays === d
                       ? 'bg-[#073E46] text-white'
-                      : 'border border-slate-200 bg-white text-[#073E46] dark:border-white/15 dark:bg-slate-900 dark:text-slate-200'
+                      : 'border border-slate-200 bg-white text-[#073E46]'
                   }`}
                 >
                   Sceller {d} jours
@@ -102,7 +102,7 @@ export function TimeCapsuleMutantPanel({
             onChange={(e) => setMessage(e.target.value)}
             rows={2}
             placeholder="Lettre à votre futur vous…"
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-[#073E46] outline-none dark:border-white/15 dark:bg-slate-900 dark:text-white"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-[#073E46] outline-none"
           />
           <button
             type="submit"
@@ -114,7 +114,7 @@ export function TimeCapsuleMutantPanel({
         </form>
 
         {capsules.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-slate-200 py-8 text-center text-xs text-slate-500 dark:border-white/15">
+          <p className="rounded-2xl border border-dashed border-slate-200 py-8 text-center text-xs text-slate-500">
             Aucune capsule scellée pour {me?.fullName || 'ce membre'}.
           </p>
         ) : (
@@ -128,13 +128,13 @@ export function TimeCapsuleMutantPanel({
                   key={cap.id}
                   className={`rounded-2xl border p-4 space-y-3 ${
                     isOpen
-                      ? 'border-emerald-300 bg-emerald-50/50 dark:border-emerald-500/40 dark:bg-emerald-950/20'
-                      : 'border-slate-200 bg-white dark:border-white/10 dark:bg-white/5'
+                      ? 'border-emerald-300 bg-emerald-50/50'
+                      : 'border-slate-200 bg-white'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-xs font-bold text-[#073E46] dark:text-white flex items-center gap-1.5">
+                      <p className="text-xs font-bold text-[#073E46] flex items-center gap-1.5">
                         {isOpen ? (
                           <LockOpen className="h-4 w-4 text-emerald-600" />
                         ) : (
@@ -159,31 +159,31 @@ export function TimeCapsuleMutantPanel({
 
                   {isOpen ? (
                     <div className="space-y-2.5 text-xs">
-                      <p className="italic text-slate-700 dark:text-slate-200">
+                      <p className="italic text-slate-700">
                         « {cap.message} »
                       </p>
                       <div className="grid grid-cols-3 gap-2 text-center">
-                        <div className="rounded-xl bg-white p-2 dark:bg-white/10">
+                        <div className="rounded-xl bg-white p-2">
                           <p className="text-[11px] text-slate-500">Score Perf.</p>
-                          <p className="font-mono font-extrabold text-[#073E46] dark:text-white">
+                          <p className="font-mono font-extrabold text-[#073E46]">
                             {cap.snapshotScore} → {me?.performanceScore ?? cap.snapshotScore}
                           </p>
                           <p className="text-[11px] font-bold text-emerald-600">
                             {scoreDelta >= 0 ? `+${scoreDelta}` : scoreDelta}
                           </p>
                         </div>
-                        <div className="rounded-xl bg-white p-2 dark:bg-white/10">
+                        <div className="rounded-xl bg-white p-2">
                           <p className="text-[11px] text-slate-500">Séances</p>
-                          <p className="font-mono font-extrabold text-[#073E46] dark:text-white">
+                          <p className="font-mono font-extrabold text-[#073E46]">
                             {cap.snapshotSessions} → {currentSessions}
                           </p>
                           <p className="text-[11px] font-bold text-emerald-600">
                             {sessDelta >= 0 ? `+${sessDelta}` : sessDelta}
                           </p>
                         </div>
-                        <div className="rounded-xl bg-white p-2 dark:bg-white/10">
+                        <div className="rounded-xl bg-white p-2">
                           <p className="text-[11px] text-slate-500">Records</p>
-                          <p className="font-mono font-extrabold text-[#073E46] dark:text-white">
+                          <p className="font-mono font-extrabold text-[#073E46]">
                             {cap.snapshotPrCount} → {currentPrCount}
                           </p>
                         </div>

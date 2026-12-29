@@ -32,10 +32,10 @@ export function SeasonBanner({ activeTheme = 'auto', onChangeTheme }: SeasonBann
               <CalendarHeart className="h-3.5 w-3.5 shrink-0" />
               <span>{resolved.badgeText}</span>
             </p>
-            <h2 className="font-display text-base sm:text-lg font-extrabold text-petrol-900 dark:text-white leading-snug">
+            <h2 className="font-display text-base sm:text-lg font-extrabold text-petrol-900 leading-snug">
               {resolved.headline}
             </h2>
-            <p className="text-xs text-petrol-700/80 dark:text-slate-300">
+            <p className="text-xs text-petrol-700/80">
               {resolved.subtitle}
             </p>
           </div>
@@ -51,7 +51,7 @@ export function SeasonBanner({ activeTheme = 'auto', onChangeTheme }: SeasonBann
                   className={`min-h-[30px] shrink-0 rounded-full px-3 text-[11px] font-bold whitespace-nowrap cursor-pointer transition-colors ${
                     selected
                       ? 'bg-petrol-800 text-white'
-                      : 'bg-white/85 text-petrol-800 hover:bg-white dark:bg-white/10 dark:text-slate-200'
+                      : 'bg-white/85 text-petrol-800 hover:bg-white'
                   }`}
                 >
                   {c.label}

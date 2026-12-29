@@ -166,28 +166,28 @@ export function ExtrasView({
 
       {/* Summary Bar */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Revenus extras</p>
-          <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+          <p className="text-xs font-medium text-slate-500">Revenus extras</p>
+          <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-slate-900">
             {formatCurrency(totalExtrasRev, currency)}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Pass en cours</p>
-          <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+          <p className="text-xs font-medium text-slate-500">Pass en cours</p>
+          <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-slate-900">
             {activePassCount}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Total unités vendues</p>
-          <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+          <p className="text-xs font-medium text-slate-500">Total unités vendues</p>
+          <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-slate-900">
             {visibleExtras.reduce((sum, e) => sum + e.quantity, 0)}
           </p>
         </div>
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 w-fit dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 w-fit">
         {[
           { id: 'all' as const, label: 'Tous' },
           { id: 'actif' as const, label: 'Avec solde restant' },
@@ -199,8 +199,8 @@ export function ExtrasView({
             onClick={() => setFilter(tab.id)}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               filter === tab.id
-                ? 'bg-slate-900 text-white dark:bg-petrol-600'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+                ? 'bg-slate-900 text-white'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             {tab.label}
@@ -227,33 +227,33 @@ export function ExtrasView({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.24, ease: EASE_SMOOTH }}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+                      <h3 className="font-display text-base font-semibold text-slate-900">
                         {ex.guestName}
                       </h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      <p className="text-xs text-slate-500 mt-0.5">
                         {ex.discipline} · {(clubMap[ex.clubId] || '').replace('PulseClub ', '')}
                       </p>
                     </div>
-                    <span className="font-mono text-sm font-semibold tabular-nums text-petrol-800 dark:text-apricot-400">
+                    <span className="font-mono text-sm font-semibold tabular-nums text-petrol-800">
                       {formatCurrency(ex.totalPrice, currency)}
                     </span>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
+                  <div className="mt-4 flex items-center justify-between text-xs text-slate-600">
                     <span>
                       Utilisé : <strong className="font-mono tabular-nums">{ex.usedQuantity}/{ex.quantity}</strong> {unitLabel}
                     </span>
-                    <span className="text-slate-500 dark:text-slate-400">
+                    <span className="text-slate-500">
                       {ex.paymentMethod === 'cash' ? 'Espèces' : 'Carte prépayée'}
                     </span>
                   </div>
 
-                  <div className="mt-2 h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div className="mt-2 h-2 w-full rounded-full bg-slate-100 overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all duration-300 ${
                         ex.status === 'consomme' ? 'bg-slate-400' : 'bg-petrol-800'
@@ -262,18 +262,18 @@ export function ExtrasView({
                     />
                   </div>
 
-                  <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-3 text-xs text-slate-500">
                     {ex.phone} · {formatDateTime(ex.purchasedAt)}
                   </p>
                   {ex.notes && (
-                    <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">{ex.notes}</p>
+                    <p className="mt-1.5 text-xs text-slate-500">{ex.notes}</p>
                   )}
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
                   <span
                     className={`text-xs font-medium ${
-                      remaining > 0 ? 'text-petrol-800 dark:text-apricot-400' : 'text-slate-500 dark:text-slate-400'
+                      remaining > 0 ? 'text-petrol-800' : 'text-slate-500'
                     }`}
                   >
                     {remaining > 0
@@ -284,7 +284,7 @@ export function ExtrasView({
                     <button
                       type="button"
                       onClick={() => onConsumeExtra(ex.id)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800 dark:bg-petrol-600 dark:hover:bg-petrol-500 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800 transition-colors cursor-pointer"
                     >
                       <Check className="h-3.5 w-3.5" />
                       <span>Valider 1 {ex.unit === 'heure' ? 'h' : 'séance'}</span>
@@ -306,7 +306,7 @@ export function ExtrasView({
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/60 dark:text-red-200">
+            <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
               {error}
             </div>
           )}
@@ -411,8 +411,8 @@ export function ExtrasView({
               onClick={() => setPaymentMethod('cash')}
               className={`min-h-[46px] rounded-xl border px-3 text-sm font-semibold cursor-pointer ${
                 paymentMethod === 'cash'
-                  ? 'border-slate-900 bg-slate-900 text-white dark:border-apricot-500 dark:bg-petrol-600'
-                  : 'border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300'
+                  ? 'border-slate-900 bg-slate-900 text-white'
+                  : 'border-slate-300 text-slate-700'
               }`}
             >
               Paiement Cash
@@ -422,8 +422,8 @@ export function ExtrasView({
               onClick={() => setPaymentMethod('carte_prepayee')}
               className={`min-h-[46px] rounded-xl border px-3 text-sm font-semibold cursor-pointer ${
                 paymentMethod === 'carte_prepayee'
-                  ? 'border-slate-900 bg-slate-900 text-white dark:border-apricot-500 dark:bg-petrol-600'
-                  : 'border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300'
+                  ? 'border-slate-900 bg-slate-900 text-white'
+                  : 'border-slate-300 text-slate-700'
               }`}
             >
               Carte prépayée
@@ -459,10 +459,10 @@ export function ExtrasView({
             />
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100">
             <div>
-              <span className="text-xs text-slate-500 dark:text-slate-400">Total à encaisser</span>
-              <p className="font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
+              <span className="text-xs text-slate-500">Total à encaisser</span>
+              <p className="font-display text-2xl font-bold tabular-nums text-slate-900">
                 {formatCurrency(previewTotal, currency)}
               </p>
             </div>

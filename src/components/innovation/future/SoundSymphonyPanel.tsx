@@ -133,14 +133,14 @@ export function SoundSymphonyPanel({
       </div>
 
       <div className="grid gap-5 lg:grid-cols-12">
-        <div className="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-5">
+        <div className="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h4 className="inline-flex items-center gap-2 font-display text-base font-bold text-[#073E46] dark:text-white">
+              <h4 className="inline-flex items-center gap-2 font-display text-base font-bold text-[#073E46]">
                 <AudioWaveform className="h-4 w-4 text-[#F88324]" />
                 Console harmonique
               </h4>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500">
                 {spec.baseHz} Hz · {spec.bpm} BPM · {selectedClubName}
               </p>
             </div>
@@ -171,11 +171,11 @@ export function SoundSymphonyPanel({
                   className={`rounded-2xl border p-3.5 text-left transition cursor-pointer ${
                     active
                       ? 'border-[#073E46] bg-[#073E46] text-white shadow-sm'
-                      : 'border-slate-200 bg-slate-50 text-[#073E46] hover:bg-slate-100 dark:border-white/10 dark:bg-white/5 dark:text-white'
+                      : 'border-slate-200 bg-slate-50 text-[#073E46] hover:bg-slate-100'
                   }`}
                 >
                   <p className="text-xs font-extrabold">{PRESETS[key].label}</p>
-                  <p className={`text-[11px] tabular-nums mt-0.5 ${active ? 'text-[#F88324]' : 'text-slate-500 dark:text-slate-400'}`}>
+                  <p className={`text-[11px] tabular-nums mt-0.5 ${active ? 'text-[#F88324]' : 'text-slate-500'}`}>
                     {PRESETS[key].bpm} BPM · {PRESETS[key].baseHz} Hz
                   </p>
                 </button>
@@ -183,10 +183,10 @@ export function SoundSymphonyPanel({
             })}
           </div>
 
-          <p className="text-xs text-slate-600 dark:text-slate-300">{spec.desc}</p>
+          <p className="text-xs text-slate-600">{spec.desc}</p>
 
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs font-bold text-[#073E46] dark:text-slate-200">
+            <div className="flex items-center justify-between text-xs font-bold text-[#073E46]">
               <span className="inline-flex items-center gap-1.5">
                 <Volume2 className="h-4 w-4 text-[#F88324]" />
                 Volume ambiant
@@ -235,7 +235,7 @@ export function SoundSymphonyPanel({
                   clubName: selectedClubName,
                 })
               }
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-2xl border border-slate-200 px-4 text-xs font-bold text-[#073E46] hover:bg-slate-50 dark:border-white/15 dark:text-slate-200 cursor-pointer"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-2xl border border-slate-200 px-4 text-xs font-bold text-[#073E46] hover:bg-slate-50 cursor-pointer"
             >
               <BookmarkPlus className="h-4 w-4 text-[#F88324]" />
               Sauvegarder la signature
@@ -244,23 +244,23 @@ export function SoundSymphonyPanel({
         </div>
 
         {/* Saved signatures */}
-        <div className="lg:col-span-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-3">
-          <h4 className="font-display text-base font-bold text-[#073E46] dark:text-white">
+        <div className="lg:col-span-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
+          <h4 className="font-display text-base font-bold text-[#073E46]">
             Signatures sonores archivées
           </h4>
           <div className="space-y-2.5">
             {signatures.map((s) => (
               <div
                 key={s.id}
-                className="rounded-2xl bg-slate-50 px-3.5 py-3 dark:bg-white/5 flex items-center justify-between gap-2"
+                className="rounded-2xl bg-slate-50 px-3.5 py-3 flex items-center justify-between gap-2"
               >
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#073E46] dark:text-white truncate">{s.title}</p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                  <p className="text-xs font-bold text-[#073E46] truncate">{s.title}</p>
+                  <p className="text-[11px] text-slate-500 truncate">
                     {s.clubName} · {PRESETS[s.preset]?.label || s.preset}
                   </p>
                 </div>
-                <span className="font-mono text-[11px] font-bold text-[#073E46] dark:text-[#F88324] tabular-nums shrink-0">
+                <span className="font-mono text-[11px] font-bold text-[#073E46] tabular-nums shrink-0">
                   {s.bpm} BPM
                 </span>
               </div>

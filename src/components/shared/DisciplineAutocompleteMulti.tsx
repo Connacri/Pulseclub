@@ -157,7 +157,7 @@ export function DisciplineAutocompleteMulti({
         </label>
       )}
       {helperText && (
-        <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+        <p className="text-[11px] text-slate-600 leading-snug">
           {helperText}
         </p>
       )}
@@ -171,7 +171,7 @@ export function DisciplineAutocompleteMulti({
           {values.map((disc) => (
             <span
               key={disc}
-              className="inline-flex items-center gap-1.5 rounded-full bg-petrol-800 px-3 py-1 text-xs font-semibold text-white dark:bg-apricot-500 dark:text-petrol-950"
+              className="inline-flex items-center gap-1.5 rounded-full bg-petrol-800 px-3 py-1 text-xs font-semibold text-white"
             >
               <span>{disc}</span>
               <button
@@ -179,7 +179,7 @@ export function DisciplineAutocompleteMulti({
                 disabled={disabled}
                 onClick={() => handleRemove(disc)}
                 aria-label={`Retirer la discipline ${disc}`}
-                className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-white/20 hover:bg-white/35 transition cursor-pointer disabled:opacity-50 dark:bg-petrol-950/15 dark:hover:bg-petrol-950/30"
+                className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-white/20 hover:bg-white/35 transition cursor-pointer disabled:opacity-50"
               >
                 <X className="h-3 w-3" />
               </button>
@@ -243,7 +243,7 @@ export function DisciplineAutocompleteMulti({
             type="button"
             disabled={disabled || cleanQuery.length < 2 || values.length >= maxSelections}
             onClick={() => commitValue(cleanQuery)}
-            className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-full bg-petrol-900 px-4 text-xs font-bold text-white transition hover:bg-petrol-800 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer dark:bg-apricot-500 dark:text-petrol-950 dark:hover:bg-apricot-400"
+            className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-full bg-petrol-900 px-4 text-xs font-bold text-white transition hover:bg-petrol-800 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>{canCreate ? 'Créer' : 'Ajouter'}</span>
@@ -255,7 +255,7 @@ export function DisciplineAutocompleteMulti({
           <ul
             id={listboxId}
             role="listbox"
-            className="absolute left-0 right-0 z-30 mt-1.5 max-h-56 overflow-y-auto rounded-2xl border border-petrol-200 bg-white p-1.5 shadow-lg dark:border-white/15 dark:bg-petrol-950"
+            className="absolute left-0 right-0 z-30 mt-1.5 max-h-56 overflow-y-auto rounded-2xl border border-petrol-200 bg-white p-1.5 shadow-lg"
           >
             {dropdownItems.map((item, idx) => {
               const isActive = idx === activeIndex;
@@ -276,16 +276,16 @@ export function DisciplineAutocompleteMulti({
                     className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold transition cursor-pointer ${
                       isActive
                         ? item.kind === 'create'
-                          ? 'bg-apricot-100 text-petrol-950 dark:bg-apricot-500/25 dark:text-apricot-200'
-                          : 'bg-petrol-100 text-petrol-950 dark:bg-white/15 dark:text-white'
-                        : 'text-slate-700 hover:bg-petrol-50 dark:text-slate-200 dark:hover:bg-white/10'
+                          ? 'bg-apricot-100 text-petrol-950'
+                          : 'bg-petrol-100 text-petrol-950'
+                        : 'text-slate-700 hover:bg-petrol-50'
                     }`}
                   >
                     <span className="flex items-center gap-2 min-w-0">
                       {item.kind === 'create' ? (
-                        <Sparkles className="h-3.5 w-3.5 shrink-0 text-apricot-600 dark:text-apricot-400" />
+                        <Sparkles className="h-3.5 w-3.5 shrink-0 text-apricot-600" />
                       ) : (
-                        <Plus className="h-3.5 w-3.5 shrink-0 text-petrol-500 dark:text-slate-400" />
+                        <Plus className="h-3.5 w-3.5 shrink-0 text-petrol-500" />
                       )}
                       <span className="truncate">
                         {item.kind === 'create'
@@ -296,8 +296,8 @@ export function DisciplineAutocompleteMulti({
                     <span
                       className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${
                         item.kind === 'create'
-                          ? 'bg-apricot-500/20 text-apricot-900 dark:text-apricot-200'
-                          : 'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300'
+                          ? 'bg-apricot-500/20 text-apricot-900'
+                          : 'bg-slate-100 text-slate-600'
                       }`}
                     >
                       {item.kind === 'create' ? 'Nouvelle' : 'Existante'}
@@ -313,7 +313,7 @@ export function DisciplineAutocompleteMulti({
       {/* Quick suggestions row when closed and input empty */}
       {!open && !query && quickPickChips.length > 0 && values.length < maxSelections && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 mr-0.5">
+          <span className="text-[10px] font-semibold text-slate-500 mr-0.5">
             Suggestions :
           </span>
           {quickPickChips.map((disc) => (
@@ -322,7 +322,7 @@ export function DisciplineAutocompleteMulti({
               type="button"
               disabled={disabled}
               onClick={() => commitValue(disc)}
-              className="rounded-full bg-petrol-50 px-2.5 py-1 text-[11px] font-semibold text-petrol-800 hover:bg-petrol-100 transition cursor-pointer dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20"
+              className="rounded-full bg-petrol-50 px-2.5 py-1 text-[11px] font-semibold text-petrol-800 hover:bg-petrol-100 transition cursor-pointer"
             >
               + {disc}
             </button>
@@ -331,7 +331,7 @@ export function DisciplineAutocompleteMulti({
       )}
 
       {notice && (
-        <p role="status" className="text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+        <p role="status" className="text-[11px] font-semibold text-amber-700">
           {notice}
         </p>
       )}

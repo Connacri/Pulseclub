@@ -70,8 +70,8 @@ export function MobileDock({
                 title={item.label}
                 className={`relative flex min-h-[46px] items-center justify-center gap-2 rounded-full transition-colors cursor-pointer select-none ${
                   active
-                    ? 'px-4 bg-petrol-100/95 text-petrol-950 dark:bg-white/14 dark:text-white shrink-0'
-                    : 'flex-1 min-w-[44px] px-2 text-petrol-600/70 hover:text-petrol-950 dark:text-slate-400 dark:hover:text-white'
+                    ? 'px-4 bg-petrol-100/95 text-petrol-950 shrink-0'
+                    : 'flex-1 min-w-[44px] px-2 text-petrol-600/70 hover:text-petrol-950'
                 }`}
               >
                 <span className="relative flex items-center justify-center shrink-0">
@@ -81,7 +81,7 @@ export function MobileDock({
                     }`}
                   />
                   {item.badgeCount && item.badgeCount > 0 ? (
-                    <span className="absolute -right-2 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-extrabold text-white ring-2 ring-white dark:ring-[#072C32] tabular-nums">
+                    <span className="absolute -right-2 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-extrabold text-white ring-2 ring-white tabular-nums">
                       {item.badgeCount > 9 ? '9+' : item.badgeCount}
                     </span>
                   ) : null}
@@ -118,13 +118,13 @@ export function MobileDock({
               }}
               aria-label={centerActionLabel}
               title={centerActionLabel}
-              className="bento-dock-glass relative flex h-[58px] w-[58px] items-center justify-center rounded-full text-petrol-950 dark:text-white cursor-pointer"
+              className="bento-dock-glass relative flex h-[58px] w-[58px] items-center justify-center rounded-full text-petrol-950 cursor-pointer"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#FA9D52] to-[#E56F14] text-petrol-950 shadow-sm">
                 <ActionIcon className="h-5 w-5 stroke-[2.3]" />
               </span>
               {totalBadges > 0 && (
-                <span className="absolute right-0.5 top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-petrol-950 px-1 text-[10px] font-extrabold text-white ring-2 ring-white dark:bg-apricot-500 dark:text-petrol-950 dark:ring-[#072C32] tabular-nums">
+                <span className="absolute right-0.5 top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-petrol-950 px-1 text-[10px] font-extrabold text-white ring-2 ring-white tabular-nums">
                   {totalBadges > 9 ? '9+' : totalBadges}
                 </span>
               )}

@@ -73,7 +73,7 @@ export function getFreshnessMeta(
       daysAgo: null,
       label: 'Jamais mis à jour',
       shortLabel: 'À renseigner',
-      badgeCls: 'bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-200',
+      badgeCls: 'bg-rose-100 text-rose-800',
     };
   }
   if (days >= thresholdDays) {
@@ -82,7 +82,7 @@ export function getFreshnessMeta(
       daysAgo: days,
       label: `Mise à jour requise (${days} j)`,
       shortLabel: `En retard (${days} j)`,
-      badgeCls: 'bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-200',
+      badgeCls: 'bg-rose-100 text-rose-800',
     };
   }
   const warnFrom = Math.max(1, thresholdDays - 7);
@@ -92,7 +92,7 @@ export function getFreshnessMeta(
       daysAgo: days,
       label: `À actualiser bientôt (${days} j)`,
       shortLabel: `Bientôt (${days} j)`,
-      badgeCls: 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200',
+      badgeCls: 'bg-amber-100 text-amber-800',
     };
   }
   return {
@@ -100,7 +100,7 @@ export function getFreshnessMeta(
     daysAgo: days,
     label: days === 0 ? "À jour aujourd'hui" : `À jour (${days} j)`,
     shortLabel: days === 0 ? "Aujourd'hui" : `Il y a ${days} j`,
-    badgeCls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200',
+    badgeCls: 'bg-emerald-100 text-emerald-800',
   };
 }
 
@@ -109,27 +109,27 @@ export function getModerationBadgeMeta(status?: string): { label: string; cls: s
     case 'en_attente':
       return {
         label: 'En attente de validation',
-        cls: 'bg-apricot-100 text-[#B04F07] dark:bg-apricot-500/20 dark:text-apricot-200',
+        cls: 'bg-apricot-100 text-[#B04F07]',
       };
     case 'pause':
       return {
         label: 'En pause',
-        cls: 'bg-slate-200 text-slate-700 dark:bg-slate-700/60 dark:text-slate-200',
+        cls: 'bg-slate-200 text-slate-700',
       };
     case 'suspendu':
       return {
         label: 'Suspendu',
-        cls: 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200',
+        cls: 'bg-amber-100 text-amber-800',
       };
     case 'revoque':
       return {
         label: 'Révoqué',
-        cls: 'bg-rose-200 text-rose-900 dark:bg-rose-500/25 dark:text-rose-200',
+        cls: 'bg-rose-200 text-rose-900',
       };
     case 'refusee':
       return {
         label: 'Refusé',
-        cls: 'bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-200',
+        cls: 'bg-rose-100 text-rose-800',
       };
     case 'active':
     case 'valide':
@@ -137,7 +137,7 @@ export function getModerationBadgeMeta(status?: string): { label: string; cls: s
     default:
       return {
         label: 'Validé & Public',
-        cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200',
+        cls: 'bg-emerald-100 text-emerald-800',
       };
   }
 }

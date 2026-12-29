@@ -18,7 +18,7 @@ export const LIFE_STATES: LifeStateMeta[] = [
     shortLabel: 'Normal',
     description: 'Rappels doux et encouragements adaptés à vos séances.',
     toneClass:
-      'border-petrol-900/15 bg-white text-petrol-800 dark:border-white/15 dark:bg-petrol-900 dark:text-slate-100',
+      'border-petrol-900/15 bg-white text-petrol-800',
   },
   {
     id: 'busy',
@@ -26,7 +26,7 @@ export const LIFE_STATES: LifeStateMeta[] = [
     shortLabel: 'Chargé',
     description: 'Micro-objectifs légers (15 min suffisent), zéro pression.',
     toneClass:
-      'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-200',
+      'border-amber-300 bg-amber-50 text-amber-900',
   },
   {
     id: 'recovery',
@@ -34,7 +34,7 @@ export const LIFE_STATES: LifeStateMeta[] = [
     shortLabel: 'Récup.',
     description: 'Priorité à la mobilité, au souffle et à l’écoute du corps.',
     toneClass:
-      'border-petrol-200 bg-petrol-50 text-petrol-900 dark:border-petrol-400/40 dark:bg-petrol-700/30 dark:text-apricot-300',
+      'border-petrol-200 bg-petrol-50 text-petrol-900',
   },
   {
     id: 'dignity_pause',
@@ -42,7 +42,7 @@ export const LIFE_STATES: LifeStateMeta[] = [
     shortLabel: 'Pause',
     description: 'Relances suspendues, ton bienveillant garanti sans justificatif.',
     toneClass:
-      'border-indigo-300 bg-indigo-50 text-indigo-900 dark:border-indigo-400/40 dark:bg-indigo-500/15 dark:text-indigo-200',
+      'border-indigo-300 bg-indigo-50 text-indigo-900',
   },
 ];
 

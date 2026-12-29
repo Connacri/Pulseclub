@@ -69,14 +69,14 @@ export function FlashCourtsAudioPanel({
   return (
     <div className="space-y-6">
       {/* Alertes Flash Terrain Libre 10 min */}
-      <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-4 dark:border-white/10 dark:bg-[#1A1E36]">
+      <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="font-display text-lg font-bold text-[#073E46] dark:text-white flex items-center gap-2">
+            <h3 className="font-display text-lg font-bold text-[#073E46] flex items-center gap-2">
               <Zap className="h-5 w-5 text-[#F88324]" />
               Alertes « Flash Terrain Libre · 10 min »
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500">
               Désistements de dernière minute proposés en priorité aux membres déjà sur place ou à proximité.
             </p>
           </div>
@@ -91,7 +91,7 @@ export function FlashCourtsAudioPanel({
         </div>
 
         {slots.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-slate-200 py-8 text-center text-xs text-slate-500 dark:border-white/15">
+          <p className="rounded-2xl border border-dashed border-slate-200 py-8 text-center text-xs text-slate-500">
             Cliquez sur « Simuler un désistement » pour recevoir les créneaux flash disponibles à proximité.
           </p>
         ) : (
@@ -104,8 +104,8 @@ export function FlashCourtsAudioPanel({
                   key={slot.id}
                   className={`rounded-2xl border p-4 flex flex-col justify-between gap-3 ${
                     claimedByMe
-                      ? 'border-emerald-300 bg-emerald-50/70 dark:border-emerald-500/40 dark:bg-emerald-950/25'
-                      : 'border-slate-200 bg-white dark:border-white/10 dark:bg-white/5'
+                      ? 'border-emerald-300 bg-emerald-50/70'
+                      : 'border-slate-200 bg-white'
                   }`}
                 >
                   <div className="space-y-1.5">
@@ -118,10 +118,10 @@ export function FlashCourtsAudioPanel({
                         {slot.distanceMeters} m
                       </span>
                     </div>
-                    <p className="font-display text-sm font-bold text-[#073E46] dark:text-white">
+                    <p className="font-display text-sm font-bold text-[#073E46]">
                       {slot.spaceName}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-slate-500">
                       {(clubMap[slot.clubId] || '').replace('PulseClub ', '')} · {slot.startTime} ({slot.durationMin} min)
                     </p>
                   </div>

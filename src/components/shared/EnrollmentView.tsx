@@ -147,8 +147,8 @@ function AttestationModal({
     >
       <div className="space-y-4">
         {/* Action bar (hidden on print) */}
-        <div className="no-print flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-petrol-50 p-3 dark:bg-white/5">
-          <p className="text-xs font-medium text-petrol-800 dark:text-slate-200">
+        <div className="no-print flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-petrol-50 p-3">
+          <p className="text-xs font-medium text-petrol-800">
             Format A4 prêt pour impression ou enregistrement PDF haute qualité.
           </p>
           <button
@@ -819,8 +819,8 @@ export function EnrollmentView({
                     active
                       ? 'bg-petrol-800 text-white'
                       : done
-                      ? 'bg-apricot-100 text-petrol-900 dark:bg-apricot-500/20 dark:text-apricot-200'
-                      : 'bg-petrol-50 text-petrol-600 dark:bg-white/5 dark:text-slate-400'
+                      ? 'bg-apricot-100 text-petrol-900'
+                      : 'bg-petrol-50 text-petrol-600'
                   }`}
                 >
                   {done ? (
@@ -969,7 +969,7 @@ export function EnrollmentView({
                         className={`min-h-[38px] rounded-full px-3.5 text-xs font-bold cursor-pointer transition-colors ${
                           active
                             ? 'bg-petrol-800 text-white'
-                            : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100 dark:bg-white/10 dark:text-slate-200'
+                            : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100'
                         }`}
                       >
                         {d}
@@ -980,17 +980,17 @@ export function EnrollmentView({
               </div>
 
               {/* Insurance Selector */}
-              <div className="rounded-3xl bg-[#F4EAD7] p-4 sm:p-5 space-y-3 dark:bg-apricot-500/12">
+              <div className="rounded-3xl bg-[#F4EAD7] p-4 sm:p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h3 className="font-display text-sm sm:text-base font-bold text-petrol-900 dark:text-white">
+                    <h3 className="font-display text-sm sm:text-base font-bold text-petrol-900">
                       Assurance sportive (RC &amp; Accidents corporels)
                     </h3>
-                    <p className="text-xs text-petrol-700/80 dark:text-slate-300">
+                    <p className="text-xs text-petrol-700/80">
                       Protège l’adhérent pendant les entraînements et tournois officiels.
                     </p>
                   </div>
-                  <label className="inline-flex items-center gap-2 text-xs font-bold text-petrol-900 dark:text-white cursor-pointer">
+                  <label className="inline-flex items-center gap-2 text-xs font-bold text-petrol-900 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={insuranceIncluded}
@@ -1013,7 +1013,7 @@ export function EnrollmentView({
                           className={`rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
                             active
                               ? 'border-petrol-800 bg-petrol-800 text-white shadow-sm'
-                              : 'border-petrol-200 bg-white text-petrol-900 hover:border-apricot-500 dark:bg-petrol-900 dark:text-white dark:border-white/15'
+                              : 'border-petrol-200 bg-white text-petrol-900 hover:border-apricot-500'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -1022,7 +1022,7 @@ export function EnrollmentView({
                               {formatCurrency(ins.annualPriceDzd, db.settings.currency)}/an
                             </span>
                           </div>
-                          <p className={`mt-1 text-[11px] ${active ? 'text-white/80' : 'text-petrol-600 dark:text-slate-300'}`}>
+                          <p className={`mt-1 text-[11px] ${active ? 'text-white/80' : 'text-petrol-600'}`}>
                             {ins.coverageSummary}
                           </p>
                         </button>
@@ -1032,24 +1032,24 @@ export function EnrollmentView({
                 )}
 
                 <div className="flex items-center justify-between pt-2 border-t border-petrol-900/10 text-xs sm:text-sm">
-                  <span className="font-medium text-petrol-800 dark:text-slate-200">
+                  <span className="font-medium text-petrol-800">
                     Estimation totale dossier (abonnement {insuranceIncluded ? '+ assurance' : 'seul'})
                   </span>
-                  <span className="font-mono font-extrabold tabular-nums text-petrol-900 dark:text-apricot-400">
+                  <span className="font-mono font-extrabold tabular-nums text-petrol-900">
                     {formatCurrency(estimatedTotal, db.settings.currency)}
                   </span>
                 </div>
               </div>
 
-              <details className="group rounded-2xl border border-petrol-200 bg-petrol-50/40 dark:border-white/12 dark:bg-white/4 overflow-hidden">
+              <details className="group rounded-2xl border border-petrol-200 bg-petrol-50/40 overflow-hidden">
                 <summary className="flex items-center justify-between gap-3 px-4 py-3 cursor-pointer list-none">
-                  <span className="flex items-center gap-2 text-xs font-bold text-petrol-900 dark:text-white min-w-0">
-                    <Scale className="h-4 w-4 shrink-0 text-apricot-600 dark:text-apricot-300" aria-hidden="true" />
+                  <span className="flex items-center gap-2 text-xs font-bold text-petrol-900 min-w-0">
+                    <Scale className="h-4 w-4 shrink-0 text-apricot-600" aria-hidden="true" />
                     <span className="truncate">Cadre légal algérien applicable</span>
                   </span>
-                  <ChevronDown className="h-4 w-4 shrink-0 text-petrol-500 transition-transform group-open:rotate-180 dark:text-slate-400" aria-hidden="true" />
+                  <ChevronDown className="h-4 w-4 shrink-0 text-petrol-500 transition-transform group-open:rotate-180" aria-hidden="true" />
                 </summary>
-                <div className="border-t border-petrol-200/70 p-3 dark:border-white/10">
+                <div className="border-t border-petrol-200/70 p-3">
                   <AlgerianLawsSection compact />
                 </div>
               </details>
@@ -1065,10 +1065,10 @@ export function EnrollmentView({
               className="space-y-4"
             >
               <div>
-                <h2 className="font-display text-lg font-bold text-petrol-900 dark:text-white">
+                <h2 className="font-display text-lg font-bold text-petrol-900">
                   Dépôt des pièces justificatives
                 </h2>
-                <p className="text-xs sm:text-sm text-petrol-700/80 dark:text-slate-300">
+                <p className="text-xs sm:text-sm text-petrol-700/80">
                   Importez vos documents directement depuis votre appareil (PDF, JPG ou PNG). Les 3 premiers documents sont obligatoires.
                 </p>
               </div>
@@ -1081,8 +1081,8 @@ export function EnrollmentView({
                       key={slot.kind}
                       className={`group flex flex-col justify-between gap-3 rounded-2xl border-2 border-dashed p-4 transition-colors cursor-pointer ${
                         uploaded
-                          ? 'border-emerald-500/60 bg-emerald-50/70 dark:bg-emerald-950/25'
-                          : 'border-petrol-200 bg-petrol-50/50 hover:border-apricot-500 dark:border-white/15 dark:bg-white/5'
+                          ? 'border-emerald-500/60 bg-emerald-50/70'
+                          : 'border-petrol-200 bg-petrol-50/50 hover:border-apricot-500'
                       }`}
                     >
                       <input
@@ -1096,7 +1096,7 @@ export function EnrollmentView({
                           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                             uploaded
                               ? 'bg-emerald-600 text-white'
-                              : 'bg-white text-petrol-800 shadow-xs dark:bg-petrol-900 dark:text-apricot-400'
+                              : 'bg-white text-petrol-800 shadow-xs'
                           }`}
                         >
                           {uploaded ? (
@@ -1106,10 +1106,10 @@ export function EnrollmentView({
                           )}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-bold text-petrol-900 dark:text-white leading-snug">
+                          <p className="text-sm font-bold text-petrol-900 leading-snug">
                             {slot.label} {slot.required ? '*' : ''}
                           </p>
-                          <p className="text-xs text-petrol-600 dark:text-slate-300 mt-0.5">
+                          <p className="text-xs text-petrol-600 mt-0.5">
                             {uploaded
                               ? `${uploaded.fileName} (${uploaded.fileSizeKb} Ko)`
                               : slot.description}
@@ -1142,10 +1142,10 @@ referrerPolicy="no-referrer"                           src={uploaded.dataUrl}
               className="space-y-4"
             >
               <div>
-                <h2 className="font-display text-lg font-bold text-petrol-900 dark:text-white">
+                <h2 className="font-display text-lg font-bold text-petrol-900">
                   Vérification d’identité par selfie
                 </h2>
-                <p className="text-xs sm:text-sm text-petrol-700/80 dark:text-slate-300">
+                <p className="text-xs sm:text-sm text-petrol-700/80">
                   Placez votre visage dans le cadre ovale puis capturez un selfie net, ou importez une photo de face depuis votre galerie.
                 </p>
               </div>
@@ -1208,7 +1208,7 @@ referrerPolicy="no-referrer"                       src={selfieDataUrl}
                     </button>
                   )}
 
-                  <label className="w-full inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-petrol-300 bg-white px-5 text-sm font-bold text-petrol-900 hover:bg-petrol-50 cursor-pointer dark:bg-white/10 dark:text-white dark:border-white/20">
+                  <label className="w-full inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-petrol-300 bg-white px-5 text-sm font-bold text-petrol-900 hover:bg-petrol-50 cursor-pointer">
                     <Upload className="h-4 w-4" />
                     <span>Importer un selfie depuis l’appareil</span>
                     <input
@@ -1222,7 +1222,7 @@ referrerPolicy="no-referrer"                       src={selfieDataUrl}
 
                   {selfieDataUrl && (
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                      <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                      <div className="flex items-center gap-2 text-xs font-bold text-emerald-700">
                         <CheckCircle2 className="h-4 w-4 shrink-0" />
                         <span>
                           Selfie enregistré ({selfieMethod === 'camera' ? 'caméra directe' : 'import fichier'}) — prêt pour l’étape finale.
@@ -1237,7 +1237,7 @@ referrerPolicy="no-referrer"                       src={selfieDataUrl}
                             isObjectUrl: false,
                           })
                         }
-                        className="inline-flex items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3 py-1.5 text-xs font-bold text-petrol-900 hover:bg-petrol-50 cursor-pointer dark:border-white/15 dark:bg-petrol-900 dark:text-white"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3 py-1.5 text-xs font-bold text-petrol-900 hover:bg-petrol-50 cursor-pointer"
                       >
                         <Crop className="h-3.5 w-3.5 text-apricot-600" />
                         <span>Recadrer / Ajuster</span>
@@ -1283,10 +1283,10 @@ referrerPolicy="no-referrer"                       src={selfieDataUrl}
               className="space-y-4"
             >
               <div>
-                <h2 className="font-display text-lg font-bold text-petrol-900 dark:text-white">
+                <h2 className="font-display text-lg font-bold text-petrol-900">
                   Clauses de confidentialité &amp; validation finale
                 </h2>
-                <p className="text-xs sm:text-sm text-petrol-700/80 dark:text-slate-300">
+                <p className="text-xs sm:text-sm text-petrol-700/80">
                   Veuillez lire et accepter chaque clause obligatoire avant de transmettre votre dossier à la direction du club.
                 </p>
               </div>
@@ -1300,8 +1300,8 @@ referrerPolicy="no-referrer"                       src={selfieDataUrl}
                       key={clause.id}
                       className={`rounded-2xl border p-4 transition-colors ${
                         checked
-                          ? 'border-petrol-800 bg-petrol-50/70 dark:border-apricot-400/50 dark:bg-white/8'
-                          : 'border-petrol-200 bg-white dark:border-white/15 dark:bg-petrol-950/60'
+                          ? 'border-petrol-800 bg-petrol-50/70'
+                          : 'border-petrol-200 bg-white'
                       }`}
                     >
                       <div className="flex items-start gap-3">
@@ -1320,11 +1320,11 @@ referrerPolicy="no-referrer"                       src={selfieDataUrl}
                         <div className="min-w-0 flex-1">
                           <label
                             htmlFor={`clause-${clause.id}`}
-                            className="block text-sm font-bold text-petrol-900 dark:text-white cursor-pointer"
+                            className="block text-sm font-bold text-petrol-900 cursor-pointer"
                           >
                             {clause.title}
                           </label>
-                          <p className="text-xs text-petrol-600 dark:text-slate-300 mt-0.5">
+                          <p className="text-xs text-petrol-600 mt-0.5">
                             {clause.summary}
                           </p>
                           <button
@@ -1337,7 +1337,7 @@ referrerPolicy="no-referrer"                       src={selfieDataUrl}
                             {expanded ? 'Masquer le détail légal' : 'Lire la clause complète'}
                           </button>
                           {expanded && (
-                            <p className="mt-2 rounded-xl bg-white/80 dark:bg-black/20 p-3 text-xs leading-relaxed text-petrol-800 dark:text-slate-200">
+                            <p className="mt-2 rounded-xl bg-white/80 p-3 text-xs leading-relaxed text-petrol-800">
                               {clause.detail}
                             </p>
                           )}
@@ -1351,12 +1351,12 @@ referrerPolicy="no-referrer"                       src={selfieDataUrl}
           )}
 
           {/* Stepper Navigation Footer */}
-          <div className="flex items-center justify-between gap-3 pt-4 border-t border-petrol-900/10 dark:border-white/10">
+          <div className="flex items-center justify-between gap-3 pt-4 border-t border-petrol-900/10">
             <button
               type="button"
               disabled={step === 1}
               onClick={() => setStep((s) => (s > 1 ? ((s - 1) as 1 | 2 | 3 | 4) : s))}
-              className="inline-flex min-h-[46px] items-center gap-1.5 rounded-full border border-petrol-200 px-4 text-xs sm:text-sm font-bold text-petrol-800 disabled:opacity-40 cursor-pointer dark:border-white/15 dark:text-white"
+              className="inline-flex min-h-[46px] items-center gap-1.5 rounded-full border border-petrol-200 px-4 text-xs sm:text-sm font-bold text-petrol-800 disabled:opacity-40 cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
               <span>Précédent</span>
@@ -1402,7 +1402,7 @@ referrerPolicy="no-referrer"                       src={selfieDataUrl}
                 className={`min-h-[38px] rounded-full px-4 text-xs font-bold cursor-pointer transition-colors ${
                   statusFilter === st
                     ? 'bg-petrol-800 text-white'
-                    : 'bg-white border border-petrol-200 text-petrol-800 hover:bg-petrol-50 dark:bg-petrol-900 dark:text-slate-200 dark:border-white/10'
+                    : 'bg-white border border-petrol-200 text-petrol-800 hover:bg-petrol-50'
                 }`}
               >
                 {st === 'all' ? 'Tous' : STATUS_STYLE[st].label}
@@ -1435,10 +1435,10 @@ referrerPolicy="no-referrer"                           src={
                           className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-apricot-400/70"
                         />
                         <div className="min-w-0">
-                          <h3 className="font-display text-base font-bold text-petrol-900 dark:text-white truncate">
+                          <h3 className="font-display text-base font-bold text-petrol-900 truncate">
                             {item.fullName}
                           </h3>
-                          <p className="text-xs text-petrol-600 dark:text-slate-300 truncate">
+                          <p className="text-xs text-petrol-600 truncate">
                             {item.referenceCode} · {(clubMap[item.clubId] || '').replace('PulseClub ', '')}
                           </p>
                         </div>
@@ -1449,19 +1449,19 @@ referrerPolicy="no-referrer"                           src={
                     </div>
 
                     <div className="grid grid-cols-2 gap-2.5 text-xs">
-                      <div className="rounded-xl bg-petrol-50 p-2.5 dark:bg-white/5">
-                        <p className="text-[11px] font-semibold text-petrol-600 dark:text-slate-400">
+                      <div className="rounded-xl bg-petrol-50 p-2.5">
+                        <p className="text-[11px] font-semibold text-petrol-600">
                           Pièces &amp; Selfie
                         </p>
-                        <p className="font-bold text-petrol-900 dark:text-white mt-0.5">
+                        <p className="font-bold text-petrol-900 mt-0.5">
                           {item.documents.length} doc(s) · {item.selfieVerifiedAt ? 'Selfie OK' : 'Manquant'}
                         </p>
                       </div>
-                      <div className="rounded-xl bg-[#F4EAD7] p-2.5 dark:bg-apricot-500/12">
-                        <p className="text-[11px] font-semibold text-petrol-700 dark:text-apricot-200">
+                      <div className="rounded-xl bg-[#F4EAD7] p-2.5">
+                        <p className="text-[11px] font-semibold text-petrol-700">
                           Assurance
                         </p>
-                        <p className="font-bold text-petrol-900 dark:text-white mt-0.5 truncate">
+                        <p className="font-bold text-petrol-900 mt-0.5 truncate">
                           {item.insuranceIncluded ? ins?.label || 'Active' : 'Non souscrite'}
                         </p>
                       </div>
@@ -1473,8 +1473,8 @@ referrerPolicy="no-referrer"                           src={
                       </p>
                     )}
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-petrol-900/8 dark:border-white/10">
-                      <span className="inline-flex items-center gap-1 text-[11px] text-petrol-600 dark:text-slate-400">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-petrol-900/8">
+                      <span className="inline-flex items-center gap-1 text-[11px] text-petrol-600">
                         <Clock className="h-3.5 w-3.5" />
                         Déposé le {formatDateShort(item.submittedAt.slice(0, 10))}
                       </span>
@@ -1541,13 +1541,13 @@ referrerPolicy="no-referrer"                     src={reviewTarget.selfieDataUrl
                 </p>
               </div>
               <div className="sm:col-span-2 space-y-2 text-xs">
-                <p className="font-bold text-petrol-900 dark:text-white">
+                <p className="font-bold text-petrol-900">
                   Pièces jointes ({reviewTarget.documents.length})
                 </p>
                 {reviewTarget.documents.map((doc) => (
                   <div
                     key={doc.kind}
-                    className="flex items-center justify-between gap-2 rounded-xl bg-petrol-50 px-3 py-2 dark:bg-white/5"
+                    className="flex items-center justify-between gap-2 rounded-xl bg-petrol-50 px-3 py-2"
                   >
                     <span className="font-medium truncate">{doc.label}</span>
                     <span className="font-mono text-[11px] text-petrol-600 shrink-0">

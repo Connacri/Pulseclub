@@ -191,13 +191,13 @@ export function CoachServicesEditor({
 
   return (
     <form onSubmit={handleSave} className="space-y-5">
-      <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="font-display text-lg font-bold text-petrol-950 dark:text-white">
+            <h2 className="font-display text-lg font-bold text-petrol-950">
               Ma fiche publique de services
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500">
               Précisez si vous êtes indépendant free-lance ou rattaché à un club, ainsi que vos disciplines, tarifs et prestations visibles par le public.
             </p>
           </div>
@@ -205,7 +205,7 @@ export function CoachServicesEditor({
             <button
               type="button"
               onClick={() => onOpenPublicProfile(coach.id)}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-petrol-200 bg-petrol-50 px-4 text-xs font-bold text-petrol-900 hover:bg-petrol-100 dark:border-white/15 dark:bg-white/10 dark:text-white cursor-pointer shrink-0 self-start sm:self-auto"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-petrol-200 bg-petrol-50 px-4 text-xs font-bold text-petrol-900 hover:bg-petrol-100 cursor-pointer shrink-0 self-start sm:self-auto"
             >
               <Eye className="h-4 w-4 text-apricot-600" />
               <span>Voir ma fiche publique</span>
@@ -217,8 +217,8 @@ export function CoachServicesEditor({
           <div
             className={`rounded-2xl border px-4 py-3 text-xs font-semibold flex items-center gap-2 ${
               feedback.tone === 'ok'
-                ? 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200'
-                : 'border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200'
+                ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                : 'border-rose-200 bg-rose-50 text-rose-900'
             }`}
           >
             <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -248,15 +248,15 @@ export function CoachServicesEditor({
               onClick={() => setAffiliationType('independant')}
               className={`rounded-2xl border p-4 text-left transition cursor-pointer ${
                 affiliationType === 'independant'
-                  ? 'border-apricot-500 bg-apricot-50/70 dark:bg-apricot-500/15'
-                  : 'border-slate-200 bg-slate-50/60 hover:border-petrol-300 dark:border-white/10 dark:bg-white/5'
+                  ? 'border-apricot-500 bg-apricot-50/70'
+                  : 'border-slate-200 bg-slate-50/60 hover:border-petrol-300'
               }`}
             >
-              <div className="flex items-center gap-2 text-sm font-bold text-petrol-950 dark:text-white">
+              <div className="flex items-center gap-2 text-sm font-bold text-petrol-950">
                 <Briefcase className="h-4 w-4 text-apricot-600" />
                 <span>Indépendant · Free-lance</span>
               </div>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-xs text-slate-600">
                 Vous proposez vos services en autonomie, pouvez publier des stages et demander à intégrer un club.
               </p>
             </button>
@@ -266,15 +266,15 @@ export function CoachServicesEditor({
               onClick={() => setAffiliationType('club')}
               className={`rounded-2xl border p-4 text-left transition cursor-pointer ${
                 affiliationType === 'club'
-                  ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/35'
-                  : 'border-slate-200 bg-slate-50/60 hover:border-petrol-300 dark:border-white/10 dark:bg-white/5'
+                  ? 'border-emerald-500 bg-emerald-50/70'
+                  : 'border-slate-200 bg-slate-50/60 hover:border-petrol-300'
               }`}
             >
-              <div className="flex items-center gap-2 text-sm font-bold text-petrol-950 dark:text-white">
+              <div className="flex items-center gap-2 text-sm font-bold text-petrol-950">
                 <Building2 className="h-4 w-4 text-emerald-600" />
                 <span>Rattaché à un ou plusieurs clubs</span>
               </div>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-xs text-slate-600">
                 Sélectionnez les clubs partenaires auxquels vous êtes rattaché, tout en conservant votre profil unique et vos adhérents.
               </p>
             </button>
@@ -297,8 +297,8 @@ export function CoachServicesEditor({
                       onClick={() => toggleClubAttachment(c.id)}
                       className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-colors cursor-pointer ${
                         active
-                          ? 'bg-petrol-800 text-white dark:bg-apricot-500 dark:text-petrol-950'
-                          : 'border border-slate-200 bg-slate-50 text-slate-700 hover:border-petrol-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                          ? 'bg-petrol-800 text-white'
+                          : 'border border-slate-200 bg-slate-50 text-slate-700 hover:border-petrol-400'
                       }`}
                     >
                       {active && <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />}
@@ -400,19 +400,18 @@ export function CoachServicesEditor({
         </div>
 
         {/* Interactive OSM Location Picker for Coaches */}
-        <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-4 space-y-2.5 dark:border-emerald-500/25 dark:bg-emerald-950/20">
+        <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-4 space-y-2.5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <label className="field-label flex items-center gap-1.5 text-emerald-950 dark:text-emerald-200 mb-0">
+            <label className="field-label flex items-center gap-1.5 text-emerald-950 mb-0">
               <MapPin className="h-3.5 w-3.5 text-apricot-600 shrink-0" />
               <span>Localisation exacte sur la carte OpenStreetMap</span>
             </label>
-            <span className="text-[11px] text-emerald-800/80 dark:text-emerald-300/80">
+            <span className="text-[11px] text-emerald-800/80">
               Glissez le pointeur pour aider les adhérents à vous trouver.
             </span>
           </div>
           <ClubLocationPicker
             value={coords}
-            darkMode={Boolean(db.settings.darkMode)}
             entityLabel="du coach"
             searchPlaceholder="Rechercher votre quartier, salle habituelle ou ville…"
             heightClass="h-[250px] sm:h-[280px]"
@@ -451,7 +450,7 @@ export function CoachServicesEditor({
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                     active
                       ? theme.legendActiveClass
-                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700'
+                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                   }`}
                 >
                   <span className={`h-2 w-2 rounded-full ${active ? 'bg-white' : theme.dotClass}`} />
@@ -511,7 +510,7 @@ export function CoachServicesEditor({
         </div>
 
         <div className="flex flex-wrap gap-4">
-          <label className="inline-flex items-center gap-2 text-xs font-semibold text-petrol-900 dark:text-slate-200 cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-xs font-semibold text-petrol-900 cursor-pointer">
             <input
               type="checkbox"
               checked={acceptsNewClients}
@@ -520,7 +519,7 @@ export function CoachServicesEditor({
             />
             <span>J’accepte de nouveaux clients / adhérents</span>
           </label>
-          <label className="inline-flex items-center gap-2 text-xs font-semibold text-petrol-900 dark:text-slate-200 cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-xs font-semibold text-petrol-900 cursor-pointer">
             <input
               type="checkbox"
               checked={worksOnHolidays}
@@ -533,12 +532,12 @@ export function CoachServicesEditor({
       </div>
 
       {/* Detailed Services & Packages Builder */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4">
         <div>
-          <h3 className="font-display text-base font-bold text-petrol-950 dark:text-white">
+          <h3 className="font-display text-base font-bold text-petrol-950">
             Catalogue de mes services &amp; tarifs ({services.length})
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500">
             Ajoutez vos prestations détaillées (séance individuelle, duo, petit groupe, suivi en ligne, à domicile…).
           </p>
         </div>
@@ -548,21 +547,21 @@ export function CoachServicesEditor({
             {services.map((srv) => (
               <div
                 key={srv.id}
-                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 flex items-start justify-between gap-3 dark:border-white/10 dark:bg-white/5"
+                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 flex items-start justify-between gap-3"
               >
                 <div className="min-w-0 space-y-0.5">
-                  <p className="text-xs sm:text-sm font-bold text-petrol-950 dark:text-white truncate">
+                  <p className="text-xs sm:text-sm font-bold text-petrol-950 truncate">
                     {srv.title}
                   </p>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                  <p className="text-[11px] text-slate-600">
                     {formatCoachServiceFormat(srv.format)}
                     {srv.discipline ? ` · ${srv.discipline}` : ''} · {srv.durationMinutes} min ·{' '}
-                    <span className="font-mono font-bold text-petrol-900 dark:text-apricot-300">
+                    <span className="font-mono font-bold text-petrol-900">
                       {formatCurrency(srv.priceDzd, db.settings.currency)}
                     </span>
                   </p>
                   {srv.description && (
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2">
+                    <p className="text-[11px] text-slate-500 line-clamp-2">
                       {srv.description}
                     </p>
                   )}
@@ -580,8 +579,8 @@ export function CoachServicesEditor({
           </div>
         )}
 
-        <div className="rounded-2xl border border-dashed border-petrol-300/80 bg-petrol-50/40 p-4 space-y-3 dark:border-white/15 dark:bg-white/5">
-          <p className="text-xs font-bold text-petrol-900 dark:text-white">
+        <div className="rounded-2xl border border-dashed border-petrol-300/80 bg-petrol-50/40 p-4 space-y-3">
+          <p className="text-xs font-bold text-petrol-900">
             Ajouter une prestation
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -670,7 +669,7 @@ export function CoachServicesEditor({
           <button
             type="button"
             onClick={handleAddService}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-petrol-300 bg-white px-4 text-xs font-bold text-petrol-900 hover:bg-petrol-50 dark:border-white/20 dark:bg-slate-900 dark:text-slate-100 cursor-pointer"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-petrol-300 bg-white px-4 text-xs font-bold text-petrol-900 hover:bg-petrol-50 cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Ajouter ce service</span>

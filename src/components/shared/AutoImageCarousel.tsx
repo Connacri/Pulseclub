@@ -103,7 +103,7 @@ export function AutoImageCarousel({
           return (
             <div
               key={`${i}-${src.length}-${src.slice(-20)}`}
-              className={`absolute inset-0 flex flex-col items-center justify-center gap-1 bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300 transition-opacity duration-500 ${
+              className={`absolute inset-0 flex flex-col items-center justify-center gap-1 bg-slate-100 text-slate-500 transition-opacity duration-500 ${
                 isActive ? 'opacity-100' : 'opacity-0 pointer-events-none'
               }`}
             >

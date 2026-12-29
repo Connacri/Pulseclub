@@ -50,9 +50,9 @@ interface GroupsViewProps {
 }
 
 const GENDER_BADGE: Record<GroupGenderPolicy, { label: string; cls: string }> = {
-  mixte: { label: 'Mixte', cls: 'bg-petrol-100 text-petrol-800 dark:bg-petrol-800/60 dark:text-petrol-100' },
-  hommes: { label: 'Hommes', cls: 'bg-sky-100 text-sky-900 dark:bg-sky-950/60 dark:text-sky-200' },
-  femmes: { label: 'Femmes', cls: 'bg-apricot-200/80 text-petrol-900 dark:bg-apricot-500/25 dark:text-apricot-200' },
+  mixte: { label: 'Mixte', cls: 'bg-petrol-100 text-petrol-800' },
+  hommes: { label: 'Hommes', cls: 'bg-sky-100 text-sky-900' },
+  femmes: { label: 'Femmes', cls: 'bg-apricot-200/80 text-petrol-900' },
 };
 
 const COVER_CHOICES = [
@@ -300,7 +300,7 @@ referrerPolicy="no-referrer"             src={THEME_ASSETS.groups}
         <section className="card-peach rounded-[28px] p-4 sm:p-5 space-y-3 min-w-0">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-apricot-600 shrink-0" />
-            <h2 className="font-display text-base font-bold text-petrol-900 dark:text-white">
+            <h2 className="font-display text-base font-bold text-petrol-900">
               Assemblage intelligent suggéré (par âge &amp; genre)
             </h2>
           </div>
@@ -310,18 +310,18 @@ referrerPolicy="no-referrer"             src={THEME_ASSETS.groups}
                 key={b.key}
                 type="button"
                 onClick={() => openFromBucket(b)}
-                className="flex min-w-[210px] shrink-0 flex-col justify-between rounded-2xl border border-apricot-400/40 bg-white p-3.5 text-left shadow-xs hover:border-petrol-800 transition-colors cursor-pointer dark:bg-petrol-900"
+                className="flex min-w-[210px] shrink-0 flex-col justify-between rounded-2xl border border-apricot-400/40 bg-white p-3.5 text-left shadow-xs hover:border-petrol-800 transition-colors cursor-pointer"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${GENDER_BADGE[b.genderPolicy].cls}`}>
                       {b.genderLabel}
                     </span>
-                    <span className="font-mono text-[11px] font-bold text-petrol-700 dark:text-apricot-400">
+                    <span className="font-mono text-[11px] font-bold text-petrol-700">
                       {b.ageBucket}
                     </span>
                   </div>
-                  <p className="mt-2 font-display text-sm font-bold text-petrol-900 dark:text-white">
+                  <p className="mt-2 font-display text-sm font-bold text-petrol-900">
                     {b.topDiscipline}
                   </p>
                   <div className="mt-1.5 flex items-center gap-2">
@@ -331,11 +331,11 @@ referrerPolicy="no-referrer"             src={THEME_ASSETS.groups}
 referrerPolicy="no-referrer"                           key={m.id}
                           src={getMemberAvatar(m)}
                           alt={m.fullName}
-                          className="h-6 w-6 rounded-full object-cover ring-2 ring-white dark:ring-petrol-900"
+                          className="h-6 w-6 rounded-full object-cover ring-2 ring-white"
                         />
                       ))}
                     </div>
-                    <p className="text-xs text-petrol-600 dark:text-slate-300">
+                    <p className="text-xs text-petrol-600">
                       {b.members.length} adhérent{b.members.length > 1 ? 's' : ''}
                     </p>
                   </div>
@@ -360,7 +360,7 @@ referrerPolicy="no-referrer"                           key={m.id}
             className={`min-h-[40px] rounded-full px-4 text-xs font-bold transition-colors cursor-pointer ${
               genderFilter === g
                 ? 'bg-petrol-800 text-white'
-                : 'bg-white border border-petrol-200/70 text-petrol-800 hover:bg-petrol-50 dark:bg-petrol-900 dark:text-slate-200'
+                : 'bg-white border border-petrol-200/70 text-petrol-800 hover:bg-petrol-50'
             }`}
           >
             {g === 'all' ? 'Tous les groupes' : GENDER_BADGE[g].label}
@@ -412,17 +412,17 @@ referrerPolicy="no-referrer"                   src={group.imageUrl || THEME_ASSE
                       {group.level}
                     </span>
                   </div>
-                  <h3 className="font-display text-base font-bold text-petrol-900 dark:text-white leading-snug">
+                  <h3 className="font-display text-base font-bold text-petrol-900 leading-snug">
                     {group.name}
                   </h3>
-                  <p className="text-xs text-petrol-700/80 dark:text-slate-300 line-clamp-2">
+                  <p className="text-xs text-petrol-700/80 line-clamp-2">
                     {group.description}
                   </p>
                 </div>
               </div>
 
               <div className="px-4 sm:px-5 pb-4 sm:pb-5 mt-auto space-y-3">
-                <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-petrol-800 dark:text-slate-200">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-petrol-800">
                   <div className="flex items-center gap-2 min-w-0">
                     <img
 referrerPolicy="no-referrer"                       src={getClubLogo(availableClubs.find((c) => c.id === group.clubId))}
@@ -448,7 +448,7 @@ referrerPolicy="no-referrer"                             key={id}
                             src={getMemberAvatar(m)}
                             alt={m.fullName}
                             title={m.fullName}
-                            className="h-6 w-6 rounded-full object-cover ring-2 ring-white dark:ring-petrol-900"
+                            className="h-6 w-6 rounded-full object-cover ring-2 ring-white"
                           />
                         );
                       })}
@@ -459,7 +459,7 @@ referrerPolicy="no-referrer"                             key={id}
                 {(group.meetingPlace ||
                   (typeof group.meetingLat === 'number' &&
                     typeof group.meetingLng === 'number')) && (
-                  <div className="flex items-center justify-between gap-2 rounded-xl bg-petrol-50/80 px-2.5 py-1.5 text-[11px] text-petrol-700 dark:bg-white/5 dark:text-slate-300">
+                  <div className="flex items-center justify-between gap-2 rounded-xl bg-petrol-50/80 px-2.5 py-1.5 text-[11px] text-petrol-700">
                     <span className="flex items-center gap-1.5 min-w-0">
                       <MapPin className="h-3.5 w-3.5 shrink-0 text-apricot-600" />
                       <span className="truncate">
@@ -473,7 +473,7 @@ referrerPolicy="no-referrer"                             key={id}
                           href={`https://www.openstreetmap.org/?mlat=${group.meetingLat}&mlon=${group.meetingLng}#map=16/${group.meetingLat}/${group.meetingLng}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex shrink-0 items-center gap-1 font-bold text-petrol-800 hover:underline dark:text-apricot-400"
+                          className="inline-flex shrink-0 items-center gap-1 font-bold text-petrol-800 hover:underline"
                         >
                           <span>Carte</span>
                           <ExternalLink className="h-3 w-3" />
@@ -485,14 +485,14 @@ referrerPolicy="no-referrer"                             key={id}
                 {/* Progress bar */}
                 <div>
                   <div className="flex items-center justify-between text-xs mb-1">
-                    <span className="font-semibold text-petrol-800 dark:text-apricot-400">
+                    <span className="font-semibold text-petrol-800">
                       {seatsLeft > 0 ? `${seatsLeft} place${seatsLeft > 1 ? 's' : ''} dispo` : 'Complet'}
                     </span>
-                    <span className="font-mono tabular-nums text-petrol-600 dark:text-slate-400">
+                    <span className="font-mono tabular-nums text-petrol-600">
                       {group.memberIds.length}/{group.maxCapacity}
                     </span>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-petrol-100 dark:bg-white/10 overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-petrol-100 overflow-hidden">
                     <div
                       className="h-full rounded-full bg-apricot-500 transition-all duration-300"
                       style={{ width: `${pct}%` }}
@@ -505,7 +505,7 @@ referrerPolicy="no-referrer"                             key={id}
                     {group.disciplines.map((d) => (
                       <span
                         key={d}
-                        className="rounded-lg bg-petrol-50 px-2 py-0.5 text-[11px] font-medium text-petrol-700 dark:bg-white/10 dark:text-slate-200"
+                        className="rounded-lg bg-petrol-50 px-2 py-0.5 text-[11px] font-medium text-petrol-700"
                       >
                         {d}
                       </span>
@@ -593,7 +593,7 @@ referrerPolicy="no-referrer"                             key={id}
                 ))}
               </select>
               {selectableClubs.length === 0 && (
-                <p className="mt-1 text-[11px] text-petrol-600 dark:text-slate-400">
+                <p className="mt-1 text-[11px] text-petrol-600">
                   {loadingClubs
                     ? 'Chargement des clubs du réseau…'
                     : 'Aucun club disponible pour le moment. Vous pouvez créer un groupe libre.'}
@@ -614,7 +614,7 @@ referrerPolicy="no-referrer"                             key={id}
           </div>
 
           {/* Optional Meeting Place & Map Location */}
-          <div className="rounded-2xl border border-petrol-200/70 bg-petrol-50/50 p-3.5 space-y-2.5 dark:border-white/10 dark:bg-white/5">
+          <div className="rounded-2xl border border-petrol-200/70 bg-petrol-50/50 p-3.5 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label className="field-label mb-0 flex items-center gap-1.5">
                 <MapPin className="h-3.5 w-3.5 text-apricot-600" />
@@ -625,7 +625,7 @@ referrerPolicy="no-referrer"                             key={id}
                   <button
                     type="button"
                     onClick={() => setMeetingPoint(null)}
-                    className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-rose-600 border border-rose-200 hover:bg-rose-50 cursor-pointer dark:bg-petrol-900 dark:border-rose-500/30"
+                    className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-rose-600 border border-rose-200 hover:bg-rose-50 cursor-pointer"
                   >
                     <X className="h-3 w-3" />
                     <span>Retirer la position</span>
@@ -634,7 +634,7 @@ referrerPolicy="no-referrer"                             key={id}
                 <button
                   type="button"
                   onClick={() => setShowLocationPicker((v) => !v)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-petrol-800 border border-petrol-200 hover:bg-petrol-50 cursor-pointer dark:bg-petrol-900 dark:text-slate-100 dark:border-white/15"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-petrol-800 border border-petrol-200 hover:bg-petrol-50 cursor-pointer"
                 >
                   <MapPin className="h-3.5 w-3.5 text-apricot-600" />
                   <span>{showLocationPicker ? 'Masquer la carte' : 'Choisir sur la carte'}</span>
@@ -647,11 +647,11 @@ referrerPolicy="no-referrer"                             key={id}
               value={meetingPlace}
               onChange={(e) => setMeetingPlace(e.target.value)}
               placeholder="Ex. Stade du 5 Juillet, café du parc, salle principale…"
-              className="field-input bg-white dark:bg-petrol-950/60"
+              className="field-input bg-white"
             />
 
             {meetingPoint && (
-              <p className="text-[11px] font-medium text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
+              <p className="text-[11px] font-medium text-emerald-700 flex items-center gap-1.5">
                 <Check className="h-3.5 w-3.5 shrink-0" />
                 <span>
                   Position enregistrée ({meetingPoint.lat.toFixed(5)}, {meetingPoint.lng.toFixed(5)})

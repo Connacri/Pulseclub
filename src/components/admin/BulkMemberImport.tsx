@@ -8,7 +8,7 @@ const COLUMNS: Array<[keyof ImportedMemberRow, string]> = [
   ['email', 'Email'],
   ['discipline', 'Discipline'],
 ];
-const FIELD = 'min-h-[38px] w-full rounded-lg border border-slate-200 bg-white px-2 text-sm dark:border-slate-700 dark:bg-slate-900';
+const FIELD = 'min-h-[38px] w-full rounded-lg border border-slate-200 bg-white px-2 text-sm';
 
 export function BulkMemberImport({
   disciplines,
@@ -45,7 +45,7 @@ export function BulkMemberImport({
   };
 
   return (
-    <details className="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
+    <details className="rounded-2xl border border-slate-200 p-4">
       <summary className="cursor-pointer text-sm font-semibold">Ajouter une liste d’adhérents</summary>
       <div className="mt-3 space-y-3">
         <p className="text-xs text-slate-500">
@@ -62,7 +62,7 @@ export function BulkMemberImport({
           }}
         />
         {fileError && (
-          <p role="alert" className="text-xs text-red-600 dark:text-red-400">
+          <p role="alert" className="text-xs text-red-600">
             {fileError}
           </p>
         )}

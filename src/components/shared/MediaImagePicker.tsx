@@ -200,7 +200,7 @@ export function MediaImagePicker({
 
   return (
     <div
-      className={`rounded-2xl border border-petrol-200/70 bg-petrol-50/60 p-3 dark:border-white/15 dark:bg-white/5 ${className}`}
+      className={`rounded-2xl border border-petrol-200/70 bg-petrol-50/60 p-3 ${className}`}
     >
       <div className="flex flex-wrap items-center gap-3">
         <label
@@ -217,7 +217,7 @@ export function MediaImagePicker({
             />
           ) : (
             <div
-              className={`${previewClass} flex items-center justify-center bg-petrol-800/90 text-apricot-400 dark:bg-petrol-900`}
+              className={`${previewClass} flex items-center justify-center bg-petrol-800/90 text-apricot-400`}
             >
               {fallbackIcon || <ImagePlus className="h-5 w-5" />}
             </div>
@@ -237,11 +237,11 @@ export function MediaImagePicker({
         </label>
 
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold text-petrol-900 dark:text-white leading-snug">
+          <p className="text-xs font-bold text-petrol-900 leading-snug">
             {label}
           </p>
           {helperText && (
-            <p className="text-[11px] text-petrol-600 dark:text-slate-300 mt-0.5 leading-snug">
+            <p className="text-[11px] text-petrol-600 mt-0.5 leading-snug">
               {helperText}
             </p>
           )}
@@ -259,10 +259,10 @@ export function MediaImagePicker({
           />
           <label
             htmlFor={inputId}
-            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3.5 text-xs font-bold text-petrol-900 transition dark:border-white/15 dark:bg-petrol-900 dark:text-white ${
+            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3.5 text-xs font-bold text-petrol-900 transition ${
               uploading
                 ? 'opacity-70 cursor-wait'
-                : 'hover:bg-petrol-50 dark:hover:bg-petrol-800 cursor-pointer'
+                : 'hover:bg-petrol-50 cursor-pointer'
             }`}
           >
             {uploading ? (
@@ -281,7 +281,7 @@ export function MediaImagePicker({
               onClick={handleOpenCropExisting}
               aria-label="Recadrer ou ajuster l’image"
               title="Recadrer, glisser ou zoomer l’image"
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3 text-xs font-bold text-petrol-800 hover:bg-petrol-50 transition cursor-pointer dark:border-white/15 dark:bg-petrol-900 dark:text-slate-200 dark:hover:bg-petrol-800"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3 text-xs font-bold text-petrol-800 hover:bg-petrol-50 transition cursor-pointer"
             >
               <Crop className="h-3.5 w-3.5 text-apricot-600" />
               <span>Recadrer</span>
@@ -295,8 +295,8 @@ export function MediaImagePicker({
               aria-expanded={urlOpen}
               className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 text-xs font-bold transition cursor-pointer ${
                 urlOpen
-                  ? 'border-petrol-800 bg-petrol-800 text-white dark:border-apricot-400 dark:bg-apricot-500 dark:text-petrol-950'
-                  : 'border-petrol-200 bg-white text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:bg-petrol-900 dark:text-slate-200'
+                  ? 'border-petrol-800 bg-petrol-800 text-white'
+                  : 'border-petrol-200 bg-white text-petrol-800 hover:bg-petrol-50'
               }`}
               title={urlLabel}
             >
@@ -316,7 +316,7 @@ export function MediaImagePicker({
               }}
               aria-label="Retirer l’image"
               title="Retirer l’image"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rose-200 bg-white text-rose-600 hover:bg-rose-50 transition cursor-pointer dark:border-rose-500/30 dark:bg-petrol-900 dark:text-rose-300"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rose-200 bg-white text-rose-600 hover:bg-rose-50 transition cursor-pointer"
             >
               <Trash2 className="h-3.5 w-3.5" />
             </button>
@@ -325,10 +325,10 @@ export function MediaImagePicker({
       </div>
 
       {showUrlInput && urlOpen && (
-        <div className="mt-3 pt-2.5 border-t border-petrol-200/60 dark:border-white/10 space-y-1.5">
+        <div className="mt-3 pt-2.5 border-t border-petrol-200/60 space-y-1.5">
           <label
             htmlFor={urlInputId}
-            className="block text-[11px] font-semibold text-petrol-800 dark:text-slate-200"
+            className="block text-[11px] font-semibold text-petrol-800"
           >
             {urlLabel}
           </label>
@@ -358,7 +358,7 @@ export function MediaImagePicker({
             <button
               type="button"
               onClick={handleApplyUrl}
-              className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full bg-petrol-800 px-3 text-xs font-bold text-white hover:bg-petrol-700 cursor-pointer dark:bg-apricot-500 dark:text-petrol-950"
+              className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full bg-petrol-800 px-3 text-xs font-bold text-white hover:bg-petrol-700 cursor-pointer"
             >
               <Check className="h-3.5 w-3.5" />
               <span>OK</span>
@@ -368,13 +368,13 @@ export function MediaImagePicker({
       )}
 
       {usedLocalFallback && showUrlInput && (
-        <p className="mt-2 rounded-xl bg-amber-50 px-2.5 py-1.5 text-[11px] font-medium text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+        <p className="mt-2 rounded-xl bg-amber-50 px-2.5 py-1.5 text-[11px] font-medium text-amber-800">
           Aperçu enregistré localement (Supabase Storage non configuré). Pour synchroniser sur le Cloud, utilisez une URL https://….
         </p>
       )}
 
       {error && (
-        <p className="mt-2 rounded-xl bg-rose-50 px-2.5 py-1.5 text-[11px] font-semibold text-rose-700 dark:bg-rose-950/40 dark:text-rose-200">
+        <p className="mt-2 rounded-xl bg-rose-50 px-2.5 py-1.5 text-[11px] font-semibold text-rose-700">
           {error}
         </p>
       )}

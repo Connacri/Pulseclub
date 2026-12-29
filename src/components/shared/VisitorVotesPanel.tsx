@@ -152,30 +152,30 @@ export function VisitorVotesPanel({
             <Vote className="h-4.5 w-4.5" />
           </div>
           <div>
-            <h2 className="font-display text-base sm:text-lg font-extrabold text-petrol-950 dark:text-white">
+            <h2 className="font-display text-base sm:text-lg font-extrabold text-petrol-950">
               Votes ouverts
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500">
               En tant que visiteur, vous pouvez uniquement voter et envoyer un feedback.
             </p>
           </div>
         </div>
         {hasAnyVotes && (
-          <span className="rounded-full bg-apricot-100 px-2.5 py-0.5 text-[11px] font-bold text-[#B04F07] dark:bg-apricot-500/20 dark:text-apricot-300">
+          <span className="rounded-full bg-apricot-100 px-2.5 py-0.5 text-[11px] font-bold text-[#B04F07]">
             Participation ouverte
           </span>
         )}
       </div>
 
       {!hasAnyVotes ? (
-        <p className="rounded-2xl border border-dashed border-petrol-200/80 bg-petrol-50/50 px-4 py-3 text-xs text-petrol-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+        <p className="rounded-2xl border border-dashed border-petrol-200/80 bg-petrol-50/50 px-4 py-3 text-xs text-petrol-700">
           Aucun vote ouvert pour le moment. Vous pouvez tout de même partager vos remarques via le formulaire de feedback ci-dessous.
         </p>
       ) : (
         <div className="space-y-4">
           {moonshots.length > 0 && (
             <div className="space-y-2.5">
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-petrol-700 dark:text-apricot-300">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-petrol-700">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Idées de la communauté</span>
               </p>
@@ -185,14 +185,14 @@ export function VisitorVotesPanel({
                   return (
                     <div
                       key={idea.id}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-petrol-200/70 bg-white p-3.5 dark:border-white/10 dark:bg-petrol-950/40"
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-petrol-200/70 bg-white p-3.5"
                     >
                       <div className="min-w-0">
-                        <p className="font-display text-sm font-bold text-petrol-950 dark:text-white truncate">
+                        <p className="font-display text-sm font-bold text-petrol-950 truncate">
                           {idea.title}
                         </p>
                         {idea.tagline && (
-                          <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-0.5">
+                          <p className="text-xs text-slate-500 line-clamp-2 mt-0.5">
                             {idea.tagline}
                           </p>
                         )}
@@ -203,8 +203,8 @@ export function VisitorVotesPanel({
                         onClick={() => void handleVoteMoonshot(idea.id)}
                         className={`shrink-0 inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 text-xs font-bold transition-colors cursor-pointer disabled:cursor-default ${
                           hasVoted
-                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200'
-                            : 'bg-petrol-800 text-white hover:bg-petrol-700 dark:bg-apricot-500 dark:text-petrol-950'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-petrol-800 text-white hover:bg-petrol-700'
                         }`}
                       >
                         {hasVoted ? <CheckCircle2 className="h-3.5 w-3.5" /> : <ThumbsUp className="h-3.5 w-3.5" />}
@@ -219,7 +219,7 @@ export function VisitorVotesPanel({
 
           {activeJukeboxOptions.length > 0 && (
             <div className="space-y-2">
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-petrol-700 dark:text-apricot-300">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-petrol-700">
                 <Music className="h-3.5 w-3.5" />
                 <span>Vote ambiance Jukebox</span>
               </p>
@@ -234,19 +234,19 @@ export function VisitorVotesPanel({
                       onClick={() => void handleVoteClubOption('jukebox', opt.id)}
                       className={`flex items-center justify-between gap-2 rounded-2xl border px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
                         isMine
-                          ? 'border-apricot-500 bg-apricot-50/70 dark:bg-apricot-500/15'
-                          : 'border-petrol-200/70 bg-white hover:bg-petrol-50/60 dark:border-white/10 dark:bg-petrol-950/40'
+                          ? 'border-apricot-500 bg-apricot-50/70'
+                          : 'border-petrol-200/70 bg-white hover:bg-petrol-50/60'
                       }`}
                     >
                       <span className="min-w-0">
-                        <span className="block text-xs font-bold text-petrol-950 dark:text-white truncate">
+                        <span className="block text-xs font-bold text-petrol-950 truncate">
                           {opt.title}
                         </span>
-                        <span className="block text-[11px] text-slate-500 dark:text-slate-400">
+                        <span className="block text-[11px] text-slate-500">
                           {opt.mood}
                         </span>
                       </span>
-                      <span className="shrink-0 font-mono text-xs font-bold tabular-nums text-petrol-800 dark:text-apricot-300">
+                      <span className="shrink-0 font-mono text-xs font-bold tabular-nums text-petrol-800">
                         {clubVotes[opt.id] || 0}
                       </span>
                     </button>
@@ -258,7 +258,7 @@ export function VisitorVotesPanel({
 
           {activeSeasonOptions.length > 0 && (
             <div className="space-y-2">
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-petrol-700 dark:text-apricot-300">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-petrol-700">
                 <Palette className="h-3.5 w-3.5" />
                 <span>Vote thème de saison</span>
               </p>
@@ -273,14 +273,14 @@ export function VisitorVotesPanel({
                       onClick={() => void handleVoteClubOption('season', opt.id)}
                       className={`flex items-center justify-between gap-2 rounded-2xl border px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
                         isMine
-                          ? 'border-apricot-500 bg-apricot-50/70 dark:bg-apricot-500/15'
-                          : 'border-petrol-200/70 bg-white hover:bg-petrol-50/60 dark:border-white/10 dark:bg-petrol-950/40'
+                          ? 'border-apricot-500 bg-apricot-50/70'
+                          : 'border-petrol-200/70 bg-white hover:bg-petrol-50/60'
                       }`}
                     >
-                      <span className="text-xs font-bold text-petrol-950 dark:text-white truncate">
+                      <span className="text-xs font-bold text-petrol-950 truncate">
                         {opt.name}
                       </span>
-                      <span className="shrink-0 font-mono text-xs font-bold tabular-nums text-petrol-800 dark:text-apricot-300">
+                      <span className="shrink-0 font-mono text-xs font-bold tabular-nums text-petrol-800">
                         {clubVotes[opt.id] || 0}
                       </span>
                     </button>

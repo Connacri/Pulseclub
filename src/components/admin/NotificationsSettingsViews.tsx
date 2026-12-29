@@ -114,8 +114,8 @@ export function NotificationsView({
               onClick={() => void handleTogglePush()}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold cursor-pointer ${
                 pushPerm === 'granted'
-                  ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-950/30 dark:text-emerald-200'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
               }`}
             >
               <BellRing className="h-4 w-4" />
@@ -135,7 +135,7 @@ export function NotificationsView({
           <button
             type="button"
             onClick={onMarkAllRead}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
           >
             <CheckCheck className="h-4 w-4" />
             Tout marquer lu
@@ -154,12 +154,12 @@ export function NotificationsView({
         </div>
       </div>
 
-      <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 w-fit dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 w-fit">
         <button
           type="button"
           onClick={() => setFilter('all')}
           className={`rounded-lg px-3 py-1.5 text-xs font-medium cursor-pointer ${
-            filter === 'all' ? 'bg-slate-900 text-white dark:bg-petrol-600' : 'text-slate-600 dark:text-slate-400'
+            filter === 'all' ? 'bg-slate-900 text-white' : 'text-slate-600'
           }`}
         >
           Toutes ({notifications.length})
@@ -168,7 +168,7 @@ export function NotificationsView({
           type="button"
           onClick={() => setFilter('unread')}
           className={`rounded-lg px-3 py-1.5 text-xs font-medium cursor-pointer ${
-            filter === 'unread' ? 'bg-slate-900 text-white dark:bg-petrol-600' : 'text-slate-600 dark:text-slate-400'
+            filter === 'unread' ? 'bg-slate-900 text-white' : 'text-slate-600'
           }`}
         >
           Non lues ({unreadCount})
@@ -176,15 +176,15 @@ export function NotificationsView({
       </div>
 
       {incomingRoleRequests.length > 0 && (
-        <section className="rounded-3xl border border-[#F88324]/35 bg-[#F88324]/5 p-4 sm:p-5 space-y-3 dark:border-[#F88324]/30 dark:bg-[#F88324]/10">
+        <section className="rounded-3xl border border-[#F88324]/35 bg-[#F88324]/5 p-4 sm:p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Users className="h-5 w-5 text-[#B04F07] dark:text-[#FA9D52]" />
-              <h2 className="font-display text-base sm:text-lg font-extrabold text-[#073E46] dark:text-white">
+              <Users className="h-5 w-5 text-[#B04F07]" />
+              <h2 className="font-display text-base sm:text-lg font-extrabold text-[#073E46]">
                 Demandes de rôle reçues ({incomingRoleRequests.length})
               </h2>
             </div>
-            <span className="text-[11px] font-bold text-[#6A757D] dark:text-slate-300">
+            <span className="text-[11px] font-bold text-[#6A757D]">
               Visibles par le Club & le Fondateur
             </span>
           </div>
@@ -199,28 +199,28 @@ export function NotificationsView({
               return (
                 <div
                   key={req.id}
-                  className="rounded-2xl border border-[#073E46]/10 bg-white p-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between dark:border-white/10 dark:bg-slate-900"
+                  className="rounded-2xl border border-[#073E46]/10 bg-white p-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-bold text-sm text-[#073E46] dark:text-white">
+                      <p className="font-bold text-sm text-[#073E46]">
                         {req.applicantName} ({req.currentRole}) → {req.requestedRole.toUpperCase()}
                       </p>
                       <ModerationStatusPill status={req.status} />
                     </div>
-                    <p className="text-xs text-slate-700 dark:text-slate-200">
+                    <p className="text-xs text-slate-700">
                       <strong>De :</strong> {req.applicantName}
                       {req.email ? ` · ${req.email}` : ''}
                       {req.phone ? ` · ${req.phone}` : ''}
                       {' · '}
                       <strong>À :</strong> {destLabel}
                     </p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="text-[11px] text-slate-500">
                       {req.discipline ? `Discipline : ${req.discipline} · ` : ''}
                       Envoyée le {formatDateShort(req.requestedAt)}
                     </p>
                     {req.message && (
-                      <p className="text-xs italic text-slate-600 dark:text-slate-300">
+                      <p className="text-xs italic text-slate-600">
                         « {req.message} »
                       </p>
                     )}
@@ -256,7 +256,7 @@ export function NotificationsView({
         </section>
       )}
 
-      <div className="rounded-2xl border border-slate-200 bg-white divide-y divide-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:divide-slate-800">
+      <div className="rounded-2xl border border-slate-200 bg-white divide-y divide-slate-100">
         {items.length === 0 ? (
           <div className="py-12 text-center text-sm text-slate-500">
             <Bell className="h-6 w-6 mx-auto mb-2 opacity-40" />
@@ -278,14 +278,14 @@ export function NotificationsView({
                 key={n.id}
                 className={`px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
                   isValidatedNotif
-                    ? 'bg-emerald-50/70 dark:bg-emerald-950/25 border-l-4 border-l-emerald-500'
+                    ? 'bg-emerald-50/70 border-l-4 border-l-emerald-500'
                     : n.read
                     ? 'opacity-75'
-                    : 'bg-petrol-50/30 dark:bg-petrol-900/15'
+                    : 'bg-petrol-50/30'
                 }`}
               >
                 <div className="min-w-0 space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                     <span className="capitalize">{n.category}</span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono">{formatDateTime(n.createdAt)}</span>
@@ -294,7 +294,7 @@ export function NotificationsView({
                         <span aria-hidden="true">·</span>
                         <span
                           className={`font-medium ${
-                            n.severity === 'urgent' ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-amber-400'
+                            n.severity === 'urgent' ? 'text-red-600' : 'text-amber-600'
                           }`}
                         >
                           {n.severity === 'urgent' ? 'Urgent' : 'Attention'}
@@ -308,14 +308,14 @@ export function NotificationsView({
                       {isVerifiedNotif && <ClubVerificationBadge isVerified size="lg" />}
                     </div>
                   )}
-                  <p className="font-bold text-sm text-slate-900 dark:text-slate-100">{n.title}</p>
-                  <p className="text-xs text-slate-600 dark:text-slate-300">{n.message}</p>
+                  <p className="font-bold text-sm text-slate-900">{n.title}</p>
+                  <p className="text-xs text-slate-600">{n.message}</p>
                 </div>
                 {!n.read && (
                   <button
                     type="button"
                     onClick={() => onMarkRead(n.id)}
-                    className="shrink-0 self-start sm:self-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 cursor-pointer"
+                    className="shrink-0 self-start sm:self-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
                   >
                     Marquer lu
                   </button>
@@ -334,14 +334,14 @@ export function NotificationsView({
       >
         <form onSubmit={handleSend} className="space-y-4">
           <div>
-            <label htmlFor="nt-cat" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+            <label htmlFor="nt-cat" className="block text-xs font-medium text-slate-700 mb-1">
               Catégorie
             </label>
             <select
               id="nt-cat"
               value={category}
               onChange={(e) => setCategory(e.target.value as AppNotification['category'])}
-              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
             >
               <option value="info">Information générale</option>
               <option value="tournoi">Tournoi / Événement</option>
@@ -349,7 +349,7 @@ export function NotificationsView({
             </select>
           </div>
           <div>
-            <label htmlFor="nt-title" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+            <label htmlFor="nt-title" className="block text-xs font-medium text-slate-700 mb-1">
               Objet *
             </label>
             <input
@@ -359,11 +359,11 @@ export function NotificationsView({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Ex: Horaires exceptionnels ce week-end"
-              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label htmlFor="nt-msg" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+            <label htmlFor="nt-msg" className="block text-xs font-medium text-slate-700 mb-1">
               Message *
             </label>
             <textarea
@@ -373,14 +373,14 @@ export function NotificationsView({
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Rédigez votre message clair et concis..."
-              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setShowCompose(false)}
-              className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-700 dark:border-slate-700 dark:text-slate-300 cursor-pointer"
+              className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-700 cursor-pointer"
             >
               Annuler
             </button>
@@ -471,13 +471,13 @@ export function SettingsView({
       </div>
 
       {/* Desktop Windows & Mobile PWA */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 space-y-4">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-base font-semibold text-slate-900">
               Application Windows Desktop &amp; Mobile
             </h2>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-sm text-slate-500">
               Installez PulseClub en tant qu’application autonome avec cache hors-ligne et stockage local persistant (IndexedDB).
             </p>
           </div>
@@ -486,8 +486,8 @@ export function SettingsView({
       </section>
 
       {/* General & Currency */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 space-y-5">
-        <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5">
+        <h2 className="font-display text-base font-semibold text-slate-900">
           Préférences générales
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -550,23 +550,23 @@ export function SettingsView({
           </div>
         </div>
 
-        <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+        <div className="space-y-4 pt-4 border-t border-slate-100">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">Apparence de l’interface</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-sm font-semibold text-slate-900">Apparence de l’interface</p>
+              <p className="text-xs text-slate-500">
                 Automatique selon l’heure (clair de 07h00 à 19h00, sombre de 19h00 à 07h00).
               </p>
             </div>
-            <span className="inline-flex min-h-[36px] items-center rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300 shrink-0">
+            <span className="inline-flex min-h-[36px] items-center rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-600 shrink-0">
               Automatique
             </span>
           </div>
 
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">Compagnon 3D Kibo (Fennec)</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Afficher ou masquer la figurine interactive flottante.</p>
+              <p className="text-sm font-semibold text-slate-900">Compagnon 3D Kibo (Fennec)</p>
+              <p className="text-xs text-slate-500">Afficher ou masquer la figurine interactive flottante.</p>
             </div>
             <button
               type="button"
@@ -574,7 +574,7 @@ export function SettingsView({
               className={`min-h-[42px] rounded-xl px-4 text-xs font-semibold cursor-pointer shrink-0 ${
                 (db.settings.showCompanion ?? true)
                   ? 'bg-petrol-800 text-white'
-                  : 'border border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                  : 'border border-slate-200 bg-white text-slate-700'
               }`}
             >
               {(db.settings.showCompanion ?? true) ? 'Affiché' : 'Masqué'}
@@ -584,14 +584,14 @@ export function SettingsView({
       </section>
 
       {/* Local Database Backup */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 space-y-4">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
         <div className="flex items-center gap-2">
           <Database className="h-4 w-4 text-apricot-600" />
-          <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+          <h2 className="font-display text-base font-semibold text-slate-900">
             Base de données locale (IndexedDB)
           </h2>
         </div>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm text-slate-500">
           Toutes les fiches adhérents, extras, paiements et plannings sont enregistrés localement dans votre navigateur. Exportez régulièrement une sauvegarde JSON pour vos archives Windows.
           {db.settings.lastBackupAt && (
             <span className="block mt-1 font-mono text-xs text-slate-400">
@@ -612,7 +612,7 @@ export function SettingsView({
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-petrol-200 bg-white px-4 text-sm font-semibold text-petrol-900 hover:bg-petrol-50 dark:border-white/15 dark:bg-petrol-900 dark:text-slate-200 cursor-pointer"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-petrol-200 bg-white px-4 text-sm font-semibold text-petrol-900 hover:bg-petrol-50 cursor-pointer"
           >
             <Upload className="h-4 w-4" />
             Importer (.json)
@@ -637,21 +637,21 @@ export function SettingsView({
           <button
             type="button"
             onClick={() => setConfirmReset(true)}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-red-200 px-4 text-sm font-semibold text-red-700 hover:bg-red-50 dark:border-red-900/60 dark:text-red-400 dark:hover:bg-red-950/40 cursor-pointer"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-red-200 px-4 text-sm font-semibold text-red-700 hover:bg-red-50 cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" />
             Restaurer la démo
           </button>
         </div>
 
-        <div className="rounded-2xl bg-[#F4EAD7] p-4 text-xs leading-relaxed text-petrol-900 dark:bg-apricot-500/12 dark:text-apricot-100 space-y-4">
+        <div className="rounded-2xl bg-[#F4EAD7] p-4 text-xs leading-relaxed text-petrol-900 space-y-4">
           <div>
             <p className="font-bold">Protection des données &amp; confidentialité (Loi 18-07)</p>
             <p className="mt-1">
               En mode local hors-ligne, aucune donnée personnelle (pièces d’identité, selfies, dossiers médicaux, paiements) n’est transmise vers un serveur externe. Utilisez <strong>Exporter (.json)</strong> pour exercer votre droit à la portabilité, <strong>Tout effacer (base vierge)</strong> pour supprimer définitivement toutes les offres et données affichées, ou <strong>Restaurer la démo</strong> pour recharger des exemples.
             </p>
           </div>
-          <div className="border-t border-petrol-900/10 pt-3 dark:border-white/10">
+          <div className="border-t border-petrol-900/10 pt-3">
             <AlgerianLawsSection compact />
           </div>
         </div>
@@ -668,7 +668,7 @@ export function SettingsView({
           <button
             type="button"
             onClick={() => setConfirmClearAll(false)}
-            className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-700 dark:border-slate-700 dark:text-slate-300 cursor-pointer"
+            className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-700 cursor-pointer"
           >
             Annuler
           </button>
@@ -696,7 +696,7 @@ export function SettingsView({
           <button
             type="button"
             onClick={() => setConfirmReset(false)}
-            className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-700 dark:border-slate-700 dark:text-slate-300 cursor-pointer"
+            className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-700 cursor-pointer"
           >
             Annuler
           </button>

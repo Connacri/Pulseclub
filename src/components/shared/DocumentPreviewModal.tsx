@@ -158,25 +158,25 @@ export function DocumentThumbnailCard({
 
   const badgeClass =
     kind === 'pdf'
-      ? 'bg-rose-100 text-rose-800 border-rose-200 dark:bg-rose-950/50 dark:text-rose-200 dark:border-rose-500/30'
+      ? 'bg-rose-100 text-rose-800 border-rose-200'
       : kind === 'image'
-      ? 'bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-200 dark:border-emerald-500/30'
+      ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
       : kind === 'spreadsheet'
-      ? 'bg-teal-100 text-teal-800 border-teal-200 dark:bg-teal-950/50 dark:text-teal-200 dark:border-teal-500/30'
-      : 'bg-sky-100 text-sky-800 border-sky-200 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-500/30';
+      ? 'bg-teal-100 text-teal-800 border-teal-200'
+      : 'bg-sky-100 text-sky-800 border-sky-200';
 
   if (compact) {
     return (
       <button
         type="button"
         onClick={onInspect}
-        className="group inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white pl-1.5 pr-2.5 py-1 text-left text-[11px] font-semibold text-petrol-950 hover:border-apricot-400 hover:bg-apricot-50/50 transition cursor-pointer dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-apricot-400/50"
+        className="group inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white pl-1.5 pr-2.5 py-1 text-left text-[11px] font-semibold text-petrol-950 hover:border-apricot-400 hover:bg-apricot-50/50 transition cursor-pointer"
       >
         {kind === 'image' && safeUrl ? (
           <img
             src={safeUrl}
             alt={doc.label}
-            className="h-7 w-9 rounded-lg object-cover border border-slate-200 dark:border-white/10"
+            className="h-7 w-9 rounded-lg object-cover border border-slate-200"
           />
         ) : (
           <span
@@ -195,9 +195,9 @@ export function DocumentThumbnailCard({
     <button
       type="button"
       onClick={onInspect}
-      className="group relative flex w-[132px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left transition hover:border-apricot-400 hover:shadow-md cursor-pointer dark:border-white/12 dark:bg-petrol-950/60 dark:hover:border-apricot-400/50"
+      className="group relative flex w-[132px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left transition hover:border-apricot-400 hover:shadow-md cursor-pointer"
     >
-      <div className="relative flex h-[76px] w-full items-center justify-center overflow-hidden bg-slate-100 dark:bg-white/5">
+      <div className="relative flex h-[76px] w-full items-center justify-center overflow-hidden bg-slate-100">
         {kind === 'image' && safeUrl ? (
           <img
             src={safeUrl}
@@ -209,7 +209,7 @@ export function DocumentThumbnailCard({
             <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border ${badgeClass}`}>
               <Icon className="h-4 w-4" />
             </span>
-            <span className="text-[10px] font-extrabold tracking-wide text-slate-600 dark:text-slate-300">
+            <span className="text-[10px] font-extrabold tracking-wide text-slate-600">
               {ext}
             </span>
           </div>
@@ -227,10 +227,10 @@ export function DocumentThumbnailCard({
         )}
       </div>
       <div className="space-y-0.5 p-2">
-        <p className="truncate text-[10px] font-extrabold text-petrol-950 dark:text-white">
+        <p className="truncate text-[10px] font-extrabold text-petrol-950">
           {doc.label}
         </p>
-        <p className="truncate text-[10px] text-slate-500 dark:text-slate-400">
+        <p className="truncate text-[10px] text-slate-500">
           {doc.fileName}
           {doc.fileSizeKb ? ` · ${doc.fileSizeKb} Ko` : ''}
         </p>
@@ -338,32 +338,32 @@ export function DocumentPreviewModal({
     >
       <div className="space-y-3">
         {/* Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-white/10 dark:bg-white/5">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2">
           <div className="flex flex-wrap items-center gap-1.5">
             {hasMultiple && (
               <>
                 <button
                   type="button"
                   onClick={() => handleSelectIndex((index - 1 + items.length) % items.length)}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer dark:border-white/15 dark:bg-white/5 dark:text-slate-200"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer"
                   title="Document précédent"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
-                <span className="px-2 text-xs font-bold text-petrol-950 dark:text-white tabular-nums">
+                <span className="px-2 text-xs font-bold text-petrol-950 tabular-nums">
                   {index + 1} / {items.length}
                 </span>
                 <button
                   type="button"
                   onClick={() => handleSelectIndex((index + 1) % items.length)}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer dark:border-white/15 dark:bg-white/5 dark:text-slate-200"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer"
                   title="Document suivant"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </>
             )}
-            <span className="rounded-full bg-petrol-900 px-2.5 py-0.5 text-[10px] font-extrabold text-white dark:bg-apricot-500 dark:text-petrol-950">
+            <span className="rounded-full bg-petrol-900 px-2.5 py-0.5 text-[10px] font-extrabold text-white">
               {ext}
             </span>
           </div>
@@ -374,7 +374,7 @@ export function DocumentPreviewModal({
                 <button
                   type="button"
                   onClick={() => setZoom((z) => Math.max(0.5, Number((z - 0.25).toFixed(2))))}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer dark:border-white/15 dark:bg-white/5 dark:text-slate-200"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer"
                   title="Dézoomer"
                 >
                   <ZoomOut className="h-4 w-4" />
@@ -385,7 +385,7 @@ export function DocumentPreviewModal({
                     setZoom(1);
                     setRotation(0);
                   }}
-                  className="inline-flex h-8 min-w-[54px] items-center justify-center rounded-lg border border-slate-200 bg-white px-2 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer tabular-nums dark:border-white/15 dark:bg-white/5 dark:text-slate-200"
+                  className="inline-flex h-8 min-w-[54px] items-center justify-center rounded-lg border border-slate-200 bg-white px-2 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer tabular-nums"
                   title="Réinitialiser zoom et rotation"
                 >
                   {zoomPercent}%
@@ -393,7 +393,7 @@ export function DocumentPreviewModal({
                 <button
                   type="button"
                   onClick={() => setZoom((z) => Math.min(4, Number((z + 0.25).toFixed(2))))}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer dark:border-white/15 dark:bg-white/5 dark:text-slate-200"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer"
                   title="Zoomer"
                 >
                   <ZoomIn className="h-4 w-4" />
@@ -401,7 +401,7 @@ export function DocumentPreviewModal({
                 <button
                   type="button"
                   onClick={() => setRotation((r) => (r - 90) % 360)}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer dark:border-white/15 dark:bg-white/5 dark:text-slate-200"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer"
                   title="Pivoter à gauche (90°)"
                 >
                   <RotateCcw className="h-4 w-4" />
@@ -409,7 +409,7 @@ export function DocumentPreviewModal({
                 <button
                   type="button"
                   onClick={() => setRotation((r) => (r + 90) % 360)}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer dark:border-white/15 dark:bg-white/5 dark:text-slate-200"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer"
                   title="Pivoter à droite (90°)"
                 >
                   <RotateCw className="h-4 w-4" />
@@ -421,7 +421,7 @@ export function DocumentPreviewModal({
               <a
                 href={pdfBlobUrl || safeUrl}
                 download={current.fileName || `document.${ext.toLowerCase()}`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:bg-white/5 dark:text-slate-200"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Télécharger</span>
@@ -431,14 +431,14 @@ export function DocumentPreviewModal({
         </div>
 
         {/* Viewer Surface (100% inside modal — never opens external browser) */}
-        <div className="relative overflow-auto rounded-2xl border border-slate-200 bg-slate-900/5 dark:border-white/10 dark:bg-black/40 min-h-[340px] max-h-[70vh] flex items-center justify-center">
+        <div className="relative overflow-auto rounded-2xl border border-slate-200 bg-slate-900/5 min-h-[340px] max-h-[70vh] flex items-center justify-center">
           {!safeUrl ? (
             <div className="p-8 text-center space-y-2 max-w-md">
               <File className="mx-auto h-10 w-10 text-amber-500" />
-              <p className="text-sm font-bold text-petrol-950 dark:text-white">
+              <p className="text-sm font-bold text-petrol-950">
                 Aperçu non disponible pour ce fichier
               </p>
-              <p className="text-xs text-slate-600 dark:text-slate-300">
+              <p className="text-xs text-slate-600">
                 Les métadonnées du fichier <strong>{current.fileName}</strong> ({ext}
                 {current.fileSizeKb ? `, ${current.fileSizeKb} Ko` : ''}) sont bien enregistrées, mais son contenu binaire n’a pas pu être embarqué dans cette fiche.
               </p>
@@ -468,7 +468,7 @@ export function DocumentPreviewModal({
               {textLoading ? (
                 <p className="text-center text-xs text-slate-500 py-10">Chargement du contenu…</p>
               ) : textContent !== null ? (
-                <pre className="whitespace-pre-wrap break-words rounded-xl bg-white p-4 font-mono text-xs text-slate-800 shadow-inner dark:bg-petrol-950 dark:text-slate-100">
+                <pre className="whitespace-pre-wrap break-words rounded-xl bg-white p-4 font-mono text-xs text-slate-800 shadow-inner">
                   {textContent}
                 </pre>
               ) : (
@@ -479,7 +479,7 @@ export function DocumentPreviewModal({
             </div>
           ) : (
             <div className="p-8 text-center space-y-3 max-w-md">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-100 text-sky-800 dark:bg-sky-950/50 dark:text-sky-200">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-100 text-sky-800">
                 {docKind === 'spreadsheet' ? (
                   <FileSpreadsheet className="h-7 w-7" />
                 ) : (
@@ -487,22 +487,22 @@ export function DocumentPreviewModal({
                 )}
               </div>
               <div className="space-y-1">
-                <p className="text-sm font-extrabold text-petrol-950 dark:text-white">
+                <p className="text-sm font-extrabold text-petrol-950">
                   Document {ext} prêt à être téléchargé
                 </p>
-                <p className="text-xs text-slate-600 dark:text-slate-300">
+                <p className="text-xs text-slate-600">
                   {current.fileName}
                   {current.mimeType ? ` · ${current.mimeType}` : ''}
                   {current.fileSizeKb ? ` · ${current.fileSizeKb} Ko` : ''}
                 </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] text-slate-500">
                   Le navigateur ne rend pas nativement le format {ext} en aperçu direct. Vous pouvez l’enregistrer via le bouton ci-dessous.
                 </p>
               </div>
               <a
                 href={safeUrl}
                 download={current.fileName}
-                className="inline-flex min-h-[38px] items-center gap-2 rounded-full bg-petrol-900 px-5 text-xs font-extrabold text-white hover:bg-petrol-800 dark:bg-apricot-500 dark:text-petrol-950"
+                className="inline-flex min-h-[38px] items-center gap-2 rounded-full bg-petrol-900 px-5 text-xs font-extrabold text-white hover:bg-petrol-800"
               >
                 <Download className="h-4 w-4" />
                 Télécharger ({ext})
@@ -521,8 +521,8 @@ export function DocumentPreviewModal({
                 onClick={() => handleSelectIndex(idx)}
                 className={`rounded-full px-3 py-1 text-[11px] font-bold transition cursor-pointer ${
                   idx === index
-                    ? 'bg-petrol-900 text-white dark:bg-apricot-500 dark:text-petrol-950'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-white/10 dark:text-slate-200'
+                    ? 'bg-petrol-900 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
                 {idx + 1}. {item.label}

@@ -110,8 +110,8 @@ export function JoyLabView({
               onClick={() => setSection(item.id)}
               className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-xs font-bold transition cursor-pointer ${
                 active
-                  ? 'bg-[#073E46] text-white dark:bg-[#F88324] dark:text-[#0D0F11]'
-                  : 'border border-slate-200 bg-white text-petrol-800 hover:bg-slate-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-200'
+                  ? 'bg-[#073E46] text-white'
+                  : 'border border-slate-200 bg-white text-petrol-800 hover:bg-slate-50'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />

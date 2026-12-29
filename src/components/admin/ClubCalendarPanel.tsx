@@ -8,7 +8,7 @@ export interface SessionChange {
   endTime?: string;
 }
 
-const FIELD = 'min-h-[38px] rounded-lg border border-slate-200 bg-white px-2 text-sm dark:border-slate-700 dark:bg-slate-900';
+const FIELD = 'min-h-[38px] rounded-lg border border-slate-200 bg-white px-2 text-sm';
 const BUTTON = 'min-h-[38px] rounded-lg bg-petrol-800 px-3 text-sm text-white disabled:opacity-40';
 
 /** `db` doit déjà être limité au club (voir scopeDatabaseForClub). */
@@ -53,7 +53,7 @@ export function ClubCalendarPanel({
     .sort((a, b) => a.date.localeCompare(b.date));
 
   return (
-    <section className="space-y-5 rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
+    <section className="space-y-5 rounded-2xl border border-slate-200 p-4">
       <div className="space-y-2">
         <h2 className="text-sm font-semibold">Année de travail</h2>
         <div className="flex flex-wrap gap-2">
@@ -72,7 +72,7 @@ export function ClubCalendarPanel({
           <button type="button" className={BUTTON} disabled={!from || !reason.trim() || (Boolean(to) && to < from)} onClick={() => { onClose(from, to || from, reason.trim()); setFrom(''); setTo(''); setReason(''); }}>Fermer</button>
         </div>
         {Boolean(to && from && to < from) && (
-          <p role="alert" className="text-xs text-red-600 dark:text-red-400">La date de fin doit être postérieure ou égale à la date de début.</p>
+          <p role="alert" className="text-xs text-red-600">La date de fin doit être postérieure ou égale à la date de début.</p>
         )}
       </div>
 
@@ -97,7 +97,7 @@ export function ClubCalendarPanel({
 
       <div>
         <h2 className="mb-2 text-sm font-semibold">Chronologie de la saison</h2>
-        <ol className="space-y-2 border-l border-slate-300 pl-4 dark:border-slate-700">
+        <ol className="space-y-2 border-l border-slate-300 pl-4">
           {season && <li className="text-sm">{season.start} · Début de saison</li>}
           {timeline.map((x, i) => (
             <li key={`${x.date}-${i}`} className="text-sm">{x.date} · {x.type} · {x.label}</li>

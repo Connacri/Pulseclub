@@ -12,7 +12,6 @@ interface Companion3DProps {
   title?: string;
   visible: boolean;
   celebrationTrigger?: number;
-  darkMode?: boolean;
   pillars?: KiboPillarSummary;
   onClose?: () => void;
 }
@@ -40,11 +39,9 @@ function detectSoftwareGl(): boolean {
  */
 function KiboCanvas({
   celebrationTrigger = 0,
-  darkMode = false,
   onInteract,
 }: {
   celebrationTrigger?: number;
-  darkMode?: boolean;
   onInteract?: () => void;
 }) {
   const mountRef = useRef<HTMLDivElement | null>(null);
@@ -53,8 +50,6 @@ function KiboCanvas({
   const targetRotRef = useRef(0.32);
   const draggingRef = useRef(false);
   const lastXRef = useRef(0);
-  const darkModeRef = useRef(darkMode);
-  darkModeRef.current = darkMode;
 
   useEffect(() => {
     if (celebrationTrigger > 0) {
@@ -421,7 +416,7 @@ function KiboCanvas({
 
       _vec3.set(0, 1.05, 0);
       camera.lookAt(_vec3);
-      rimLight.intensity = darkModeRef.current ? 1.7 : 1.05;
+      rimLight.intensity = 1.05;
 
       renderer.render(scene, camera);
     };
@@ -525,7 +520,6 @@ export function Companion3D({
   title = 'Kibo · Fennec 3D',
   visible,
   celebrationTrigger = 0,
-  darkMode = false,
   pillars,
   onClose,
 }: Companion3DProps) {
@@ -543,15 +537,15 @@ export function Companion3D({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.92 }}
             transition={{ duration: 0.24, ease: EASE_SMOOTH }}
-            className="w-[244px] rounded-3xl border border-petrol-900/10 bg-white shadow-xl dark:border-white/10 dark:bg-petrol-900 overflow-hidden"
+            className="w-[244px] rounded-3xl border border-petrol-900/10 bg-white shadow-xl overflow-hidden"
           >
             {/* Header bar (solid opaque — zero backdrop-filter over WebGL canvas) */}
-            <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-petrol-900/8 dark:border-white/10">
+            <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-petrol-900/8">
               <div className="min-w-0">
-                <p className="text-xs font-bold text-petrol-900 dark:text-slate-100 truncate">
+                <p className="text-xs font-bold text-petrol-900 truncate">
                   {title}
                 </p>
-                <p className="text-[11px] text-petrol-600 dark:text-slate-400">
+                <p className="text-[11px] text-petrol-600">
                   Glisser pour pivoter · Cliquer pour sauter
                 </p>
               </div>
@@ -560,7 +554,7 @@ export function Companion3D({
                   type="button"
                   onClick={() => setLocalCheer((c) => c + 1)}
                   aria-label="Faire sauter la figurine"
-                  className="p-1.5 rounded-lg text-petrol-700 hover:bg-apricot-100 dark:hover:bg-white/10 cursor-pointer"
+                  className="p-1.5 rounded-lg text-petrol-700 hover:bg-apricot-100 cursor-pointer"
                 >
                   <RotateCw className="h-3.5 w-3.5" />
                 </button>
@@ -568,7 +562,7 @@ export function Companion3D({
                   type="button"
                   onClick={() => setExpanded(false)}
                   aria-label="Réduire la figurine 3D"
-                  className="p-1.5 rounded-lg text-petrol-700 hover:bg-petrol-50 dark:hover:bg-white/10 cursor-pointer"
+                  className="p-1.5 rounded-lg text-petrol-700 hover:bg-petrol-50 cursor-pointer"
                 >
                   <Minimize2 className="h-3.5 w-3.5" />
                 </button>
@@ -577,7 +571,7 @@ export function Companion3D({
                     type="button"
                     onClick={onClose}
                     aria-label="Masquer le compagnon"
-                    className="p-1.5 rounded-lg text-petrol-700 hover:bg-petrol-50 dark:hover:bg-white/10 cursor-pointer"
+                    className="p-1.5 rounded-lg text-petrol-700 hover:bg-petrol-50 cursor-pointer"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -586,46 +580,39 @@ export function Companion3D({
             </div>
 
             {/* 3D Viewport */}
-            <div
-              className={`relative ${
-                darkMode
-                  ? 'bg-gradient-to-b from-[#073E46] to-[#062328]'
-                  : 'bg-gradient-to-b from-[#F4EAD7] via-[#F7F3EB] to-[#EFE5D3]'
-              }`}
-            >
+            <div className="relative bg-gradient-to-b from-[#F4EAD7] via-[#F7F3EB] to-[#EFE5D3]">
               <KiboCanvas
                 celebrationTrigger={celebrationTrigger + localCheer}
-                darkMode={darkMode}
                 onInteract={() => setLocalCheer((c) => c + 1)}
               />
             </div>
 
             {/* 4-pillar non-guilt emotional mirror */}
             {pillars && (
-              <div className="px-3.5 py-2.5 border-t border-petrol-900/8 dark:border-white/10 bg-petrol-50/70 dark:bg-white/5 space-y-2">
+              <div className="px-3.5 py-2.5 border-t border-petrol-900/8 bg-petrol-50/70 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold text-petrol-900 dark:text-slate-100">
+                  <span className="text-[11px] font-bold text-petrol-900">
                     {pillars.moodLabel}
                   </span>
-                  <span className="text-[11px] font-semibold text-apricot-600 dark:text-apricot-300">
+                  <span className="text-[11px] font-semibold text-apricot-600">
                     Zéro culpabilité
                   </span>
                 </div>
                 <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
                   {pillars.pillars.map((p) => (
                     <div key={p.id} className="space-y-0.5">
-                      <div className="flex items-center justify-between text-[11px] font-semibold text-petrol-700 dark:text-slate-300">
+                      <div className="flex items-center justify-between text-[11px] font-semibold text-petrol-700">
                         <span>{p.label}</span>
                         <span className="tabular-nums">{p.value}%</span>
                       </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-petrol-900/10 dark:bg-white/10">
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-petrol-900/10">
                         <div
                           className={`h-full rounded-full transition-all duration-300 ${
                             pillars.mood === 'pause_douce'
                               ? 'bg-indigo-400'
                               : pillars.mood === 'rayonnant'
                               ? 'bg-apricot-500'
-                              : 'bg-petrol-600 dark:bg-apricot-400'
+                              : 'bg-petrol-600'
                           }`}
                           style={{ width: `${p.value}%` }}
                         />
@@ -637,8 +624,8 @@ export function Companion3D({
             )}
 
             {/* Contextual norm/advice bubble */}
-            <div className="px-3.5 py-2.5 border-t border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900">
-              <p className="text-[11.5px] leading-relaxed text-slate-700 dark:text-slate-300 flex items-start gap-2">
+            <div className="px-3.5 py-2.5 border-t border-slate-200/70 bg-white">
+              <p className="text-[11.5px] leading-relaxed text-slate-700 flex items-start gap-2">
                 <Sparkles className="h-3.5 w-3.5 text-amber-500 shrink-0 mt-0.5" />
                 <span>{pillars ? pillars.message : tip}</span>
               </p>
@@ -657,14 +644,14 @@ export function Companion3D({
           setLocalCheer((c) => c + 1);
         }}
         aria-label={expanded ? 'Fermer le compagnon 3D Kibo' : 'Ouvrir le compagnon 3D Kibo'}
-        className="flex items-center gap-2 rounded-full border border-petrol-800/15 bg-white p-1 sm:pr-3 shadow-lg shadow-petrol-900/15 dark:border-white/15 dark:bg-petrol-900 cursor-pointer"
+        className="flex items-center gap-2 rounded-full border border-petrol-800/15 bg-white p-1 sm:pr-3 shadow-lg shadow-petrol-900/15 cursor-pointer"
       >
         <img
 referrerPolicy="no-referrer"           src={THEME_ASSETS.companionKibo}
           alt="Kibo"
           className="h-10 w-10 rounded-full object-cover ring-2 ring-apricot-500/60"
         />
-        <span className="hidden sm:inline text-xs font-bold text-petrol-900 dark:text-slate-100 whitespace-nowrap">
+        <span className="hidden sm:inline text-xs font-bold text-petrol-900 whitespace-nowrap">
           Kibo 3D
         </span>
       </motion.button>

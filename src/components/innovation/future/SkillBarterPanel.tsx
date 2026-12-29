@@ -91,8 +91,8 @@ export function SkillBarterPanel({
 
       {/* Triangular loops highlight */}
       {triangularLoops.length > 0 && (
-        <div className="rounded-3xl border border-[#F88324]/50 bg-[#FAF5EB] p-5 dark:border-[#F88324]/30 dark:bg-[#F88324]/10 space-y-3">
-          <div className="flex items-center gap-2 text-[#073E46] dark:text-[#F88324]">
+        <div className="rounded-3xl border border-[#F88324]/50 bg-[#FAF5EB] p-5 space-y-3">
+          <div className="flex items-center gap-2 text-[#073E46]">
             <GitBranch className="h-5 w-5" />
             <h4 className="font-display text-base font-extrabold">
               Boucles triangulaires détectées automatiquement
@@ -105,9 +105,9 @@ export function SkillBarterPanel({
               return (
                 <div
                   key={loop.id}
-                  className="rounded-2xl border border-[#F88324]/30 bg-white p-4 dark:bg-[#073e46] space-y-3"
+                  className="rounded-2xl border border-[#F88324]/30 bg-white p-4 space-y-3"
                 >
-                  <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[#073E46] dark:text-white">
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[#073E46]">
                     <span className="rounded-lg bg-[#073E46] px-2 py-0.5 text-white">
                       {a.memberName.split(' ')[0]} · {a.offerDiscipline}
                     </span>
@@ -120,15 +120,15 @@ export function SkillBarterPanel({
                       {c.memberName.split(' ')[0]} · {c.offerDiscipline}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                  <p className="text-[11px] text-slate-600">
                     Chacun enseigne 30 min son point fort et reçoit 30 min la discipline qu’il recherche.
                   </p>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold text-[#073E46] dark:text-[#F88324]">
+                    <span className="font-mono text-xs font-bold text-[#073E46]">
                       Code: {loop.exchangeCode}
                     </span>
                     {validated ? (
-                      <span className="inline-flex items-center gap-1 rounded-xl bg-emerald-600/15 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                      <span className="inline-flex items-center gap-1 rounded-xl bg-emerald-600/15 px-3 py-1.5 text-xs font-bold text-emerald-700">
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         Validée
                       </span>
@@ -153,9 +153,9 @@ export function SkillBarterPanel({
       <div className="grid gap-5 lg:grid-cols-12">
         <form
           onSubmit={handleSubmit}
-          className="lg:col-span-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-3.5"
+          className="lg:col-span-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-3.5"
         >
-          <h4 className="inline-flex items-center gap-2 font-display text-base font-bold text-[#073E46] dark:text-white">
+          <h4 className="inline-flex items-center gap-2 font-display text-base font-bold text-[#073E46]">
             <Plus className="h-4 w-4 text-[#F88324]" />
             Proposer un talent
           </h4>
@@ -226,23 +226,23 @@ export function SkillBarterPanel({
           {listings.map((item) => (
             <div
               key={item.id}
-              className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-2.5"
+              className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm space-y-2.5"
             >
               <div className="flex items-center justify-between gap-2">
-                <p className="font-bold text-sm text-[#073E46] dark:text-white">
+                <p className="font-bold text-sm text-[#073E46]">
                   {item.memberName}
                 </p>
-                <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600 dark:bg-white/10 dark:text-slate-300 tabular-nums">
+                <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600 tabular-nums">
                   {item.durationMinutes} min
                 </span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300">{item.offerSkill}</p>
+              <p className="text-xs text-slate-600">{item.offerSkill}</p>
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold pt-1">
-                <span className="rounded-lg bg-emerald-500/15 px-2.5 py-1 text-emerald-800 dark:text-emerald-300">
+                <span className="rounded-lg bg-emerald-500/15 px-2.5 py-1 text-emerald-800">
                   Offre: {item.offerDiscipline}
                 </span>
                 <ArrowRight className="h-3 w-3 text-slate-400" />
-                <span className="rounded-lg bg-[#F4EAD7] px-2.5 py-1 text-[#073E46] dark:bg-[#F88324]/20 dark:text-[#F88324]">
+                <span className="rounded-lg bg-[#F4EAD7] px-2.5 py-1 text-[#073E46]">
                   Veut: {item.wantDiscipline}
                 </span>
               </div>

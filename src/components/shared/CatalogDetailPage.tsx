@@ -101,11 +101,11 @@ export function CatalogDetailPage({
       className="space-y-6 pb-24 lg:pb-8"
     >
       {/* Top sticky action bar */}
-      <div className="sticky top-[56px] sm:top-[64px] z-20 -mx-1 px-1 py-2 bg-[#F7F3EB]/90 dark:bg-[#062328]/90 backdrop-blur-md flex items-center justify-between gap-2">
+      <div className="sticky top-[56px] sm:top-[64px] z-20 -mx-1 px-1 py-2 bg-[#F7F3EB]/90 backdrop-blur-md flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-petrol-900/12 bg-white px-4 text-xs sm:text-sm font-bold text-petrol-900 shadow-sm hover:border-petrol-800 dark:border-white/15 dark:bg-petrol-900 dark:text-white cursor-pointer whitespace-nowrap"
+          className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-petrol-900/12 bg-white px-4 text-xs sm:text-sm font-bold text-petrol-900 shadow-sm hover:border-petrol-800 cursor-pointer whitespace-nowrap"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Retour au catalogue</span>
@@ -117,7 +117,7 @@ export function CatalogDetailPage({
             onClick={handleShare}
             aria-label="Partager le ticket"
             title="Partager le ticket"
-            className="inline-flex h-[42px] items-center justify-center gap-1.5 rounded-full border border-petrol-900/12 bg-white px-3.5 text-xs font-bold text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:bg-petrol-900 dark:text-slate-200 cursor-pointer"
+            className="inline-flex h-[42px] items-center justify-center gap-1.5 rounded-full border border-petrol-900/12 bg-white px-3.5 text-xs font-bold text-petrol-800 hover:bg-petrol-50 cursor-pointer"
           >
             <Share2 className="h-4 w-4 text-apricot-600" />
             <span className="hidden sm:inline">Partager le ticket</span>
@@ -137,7 +137,7 @@ export function CatalogDetailPage({
                 type="button"
                 onClick={() => onDelete(item)}
                 aria-label="Supprimer l’offre"
-                className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-full border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-300 cursor-pointer"
+                className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-full border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -150,7 +150,7 @@ export function CatalogDetailPage({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left: Visual hero */}
         <div className="lg:col-span-6 flex flex-col">
-          <div className="relative overflow-hidden rounded-[28px] border border-petrol-900/10 bg-white shadow-sm dark:border-white/10 dark:bg-[#073e46] aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[420px]">
+          <div className="relative overflow-hidden rounded-[28px] border border-petrol-900/10 bg-white shadow-sm aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[420px]">
             <SafeImage
               src={item.imageUrl || THEME_ASSETS.catalogDefault}
               alt={item.title}
@@ -175,11 +175,11 @@ export function CatalogDetailPage({
         </div>
 
         {/* Right: Editorial specs & purchase panel */}
-        <div className="lg:col-span-6 rounded-[28px] border border-petrol-900/10 bg-white p-5 sm:p-7 shadow-sm dark:border-white/10 dark:bg-[#073e46] flex flex-col justify-between gap-6">
+        <div className="lg:col-span-6 rounded-[28px] border border-petrol-900/10 bg-white p-5 sm:p-7 shadow-sm flex flex-col justify-between gap-6">
           <div className="space-y-4">
             {/* Unboxed editorial metadata line */}
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
-              <span className="inline-flex items-center gap-1.5 text-petrol-800 dark:text-apricot-300 font-semibold">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 font-medium">
+              <span className="inline-flex items-center gap-1.5 text-petrol-800 font-semibold">
                 <CatIcon className="h-3.5 w-3.5" />
                 {categoryLabel}
               </span>
@@ -188,7 +188,7 @@ export function CatalogDetailPage({
               {!item.isPublic && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-300">
+                  <span className="inline-flex items-center gap-1 text-slate-600">
                     <Lock className="h-3 w-3" />
                     Brouillon privé
                   </span>
@@ -196,61 +196,61 @@ export function CatalogDetailPage({
               )}
             </div>
 
-            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-petrol-900 dark:text-white leading-tight [text-wrap:balance]">
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-petrol-900 leading-tight [text-wrap:balance]">
               {item.title}
             </h1>
 
             <div className="flex flex-wrap items-baseline gap-3">
-              <span className="font-display text-3xl sm:text-4xl font-extrabold text-petrol-900 dark:text-apricot-300 font-mono tabular-nums">
+              <span className="font-display text-3xl sm:text-4xl font-extrabold text-petrol-900 font-mono tabular-nums">
                 {formatCurrency(item.price, item.currency)}
               </span>
-              <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 tabular-nums">
+              <span className="text-xs font-semibold text-emerald-700 tabular-nums">
                 +{Math.max(10, Math.round(item.price / 100))} pts fidélité / unité
               </span>
             </div>
 
-            <p className="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line max-w-prose">
+            <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed whitespace-pre-line max-w-prose">
               {item.description}
             </p>
 
             {/* Trust strip */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
-              <div className="rounded-2xl bg-petrol-50/70 p-3 dark:bg-white/5">
-                <ShieldCheck className="h-4 w-4 text-petrol-800 dark:text-apricot-400 mb-1" />
-                <p className="text-xs font-bold text-petrol-900 dark:text-white">Reçu QR immédiat</p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">Validation au comptoir</p>
+              <div className="rounded-2xl bg-petrol-50/70 p-3">
+                <ShieldCheck className="h-4 w-4 text-petrol-800 mb-1" />
+                <p className="text-xs font-bold text-petrol-900">Reçu QR immédiat</p>
+                <p className="text-[11px] text-slate-500">Validation au comptoir</p>
               </div>
-              <div className="rounded-2xl bg-petrol-50/70 p-3 dark:bg-white/5">
-                <Store className="h-4 w-4 text-petrol-800 dark:text-apricot-400 mb-1" />
-                <p className="text-xs font-bold text-petrol-900 dark:text-white">Retrait rapide</p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">Dans {clubName}</p>
+              <div className="rounded-2xl bg-petrol-50/70 p-3">
+                <Store className="h-4 w-4 text-petrol-800 mb-1" />
+                <p className="text-xs font-bold text-petrol-900">Retrait rapide</p>
+                <p className="text-[11px] text-slate-500">Dans {clubName}</p>
               </div>
-              <div className="rounded-2xl bg-petrol-50/70 p-3 dark:bg-white/5">
-                <Sparkles className="h-4 w-4 text-petrol-800 dark:text-apricot-400 mb-1" />
-                <p className="text-xs font-bold text-petrol-900 dark:text-white">Bonus fidélité</p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">+{loyaltyPoints} pts gagnés</p>
+              <div className="rounded-2xl bg-petrol-50/70 p-3">
+                <Sparkles className="h-4 w-4 text-petrol-800 mb-1" />
+                <p className="text-xs font-bold text-petrol-900">Bonus fidélité</p>
+                <p className="text-[11px] text-slate-500 tabular-nums">+{loyaltyPoints} pts gagnés</p>
               </div>
             </div>
           </div>
 
           {/* Interactive Purchase Controls */}
-          <div className="space-y-4 border-t border-petrol-900/10 pt-5 dark:border-white/10">
+          <div className="space-y-4 border-t border-petrol-900/10 pt-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <p className="text-xs font-bold text-petrol-900 dark:text-slate-200 mb-1.5">
+                <p className="text-xs font-bold text-petrol-900 mb-1.5">
                   Quantité
                 </p>
-                <div className="inline-flex items-center rounded-2xl border border-petrol-200 bg-petrol-50/60 p-1 dark:border-white/15 dark:bg-white/5">
+                <div className="inline-flex items-center rounded-2xl border border-petrol-200 bg-petrol-50/60 p-1">
                   <button
                     type="button"
                     disabled={qty <= 1 || !inStock}
                     onClick={() => setQty((q) => Math.max(1, q - 1))}
                     aria-label="Diminuer la quantité"
-                    className="flex h-10 w-10 items-center justify-center rounded-xl text-petrol-900 hover:bg-white disabled:opacity-40 dark:text-white dark:hover:bg-white/10 cursor-pointer"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl text-petrol-900 hover:bg-white disabled:opacity-40 cursor-pointer"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
-                  <span className="min-w-[44px] text-center font-mono text-base font-extrabold text-petrol-900 dark:text-white tabular-nums">
+                  <span className="min-w-[44px] text-center font-mono text-base font-extrabold text-petrol-900 tabular-nums">
                     {qty}
                   </span>
                   <button
@@ -258,7 +258,7 @@ export function CatalogDetailPage({
                     disabled={qty >= Math.max(1, maxStock) || !inStock}
                     onClick={() => setQty((q) => Math.min(Math.max(1, maxStock), q + 1))}
                     aria-label="Augmenter la quantité"
-                    className="flex h-10 w-10 items-center justify-center rounded-xl text-petrol-900 hover:bg-white disabled:opacity-40 dark:text-white dark:hover:bg-white/10 cursor-pointer"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl text-petrol-900 hover:bg-white disabled:opacity-40 cursor-pointer"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -266,17 +266,17 @@ export function CatalogDetailPage({
               </div>
 
               <div className="flex-1 min-w-[190px]">
-                <p className="text-xs font-bold text-petrol-900 dark:text-slate-200 mb-1.5">
+                <p className="text-xs font-bold text-petrol-900 mb-1.5">
                   Paiement
                 </p>
-                <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-slate-100 p-1 dark:bg-white/5">
+                <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-slate-100 p-1">
                   <button
                     type="button"
                     onClick={() => setMethod('cash')}
                     className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-bold transition cursor-pointer ${
                       method === 'cash'
-                        ? 'bg-white text-petrol-900 shadow-sm dark:bg-petrol-800 dark:text-white'
-                        : 'text-slate-600 dark:text-slate-300'
+                        ? 'bg-white text-petrol-900 shadow-sm'
+                        : 'text-slate-600'
                     }`}
                   >
                     <Wallet className="h-3.5 w-3.5" />
@@ -287,8 +287,8 @@ export function CatalogDetailPage({
                     onClick={() => setMethod('carte_prepayee')}
                     className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-bold transition cursor-pointer ${
                       method === 'carte_prepayee'
-                        ? 'bg-white text-petrol-900 shadow-sm dark:bg-petrol-800 dark:text-white'
-                        : 'text-slate-600 dark:text-slate-300'
+                        ? 'bg-white text-petrol-900 shadow-sm'
+                        : 'text-slate-600'
                     }`}
                   >
                     <CreditCard className="h-3.5 w-3.5" />
@@ -298,7 +298,7 @@ export function CatalogDetailPage({
                 {method === 'carte_prepayee' && (
                   <p
                     className={`mt-1.5 text-[11px] font-semibold tabular-nums ${
-                      cardInsufficient ? 'text-rose-600 dark:text-rose-300' : 'text-emerald-700 dark:text-emerald-300'
+                      cardInsufficient ? 'text-rose-600' : 'text-emerald-700'
                     }`}
                   >
                     {hasActiveCard
@@ -311,8 +311,8 @@ export function CatalogDetailPage({
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
               <div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">Total estimé</p>
-                <p className="font-display text-2xl font-extrabold text-petrol-900 dark:text-apricot-300 font-mono tabular-nums">
+                <p className="text-[11px] text-slate-500">Total estimé</p>
+                <p className="font-display text-2xl font-extrabold text-petrol-900 font-mono tabular-nums">
                   {formatCurrency(totalPrice, item.currency)}
                 </p>
               </div>
@@ -331,34 +331,34 @@ export function CatalogDetailPage({
       </div>
 
       {/* Specifications Table */}
-      <div className="rounded-[28px] border border-petrol-900/10 bg-white p-5 sm:p-6 shadow-sm dark:border-white/10 dark:bg-[#073e46]">
-        <h2 className="font-display text-lg font-extrabold text-petrol-900 dark:text-white mb-4">
+      <div className="rounded-[28px] border border-petrol-900/10 bg-white p-5 sm:p-6 shadow-sm">
+        <h2 className="font-display text-lg font-extrabold text-petrol-900 mb-4">
           Caractéristiques &amp; informations
         </h2>
         <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-4 gap-x-6 text-sm">
-          <div className="border-b border-petrol-900/8 pb-3 dark:border-white/10">
-            <dt className="text-xs text-slate-500 dark:text-slate-400 mb-0.5">Club rattaché</dt>
-            <dd className="inline-flex items-center gap-1.5 font-semibold text-petrol-900 dark:text-white">
+          <div className="border-b border-petrol-900/8 pb-3">
+            <dt className="text-xs text-slate-500 mb-0.5">Club rattaché</dt>
+            <dd className="inline-flex items-center gap-1.5 font-semibold text-petrol-900">
               <Building2 className="h-3.5 w-3.5 text-apricot-600" />
               {clubName}
             </dd>
           </div>
-          <div className="border-b border-petrol-900/8 pb-3 dark:border-white/10">
-            <dt className="text-xs text-slate-500 dark:text-slate-400 mb-0.5">Responsable / Créateur</dt>
-            <dd className="inline-flex items-center gap-1.5 font-semibold text-petrol-900 dark:text-white">
+          <div className="border-b border-petrol-900/8 pb-3">
+            <dt className="text-xs text-slate-500 mb-0.5">Responsable / Créateur</dt>
+            <dd className="inline-flex items-center gap-1.5 font-semibold text-petrol-900">
               <User className="h-3.5 w-3.5 text-petrol-500" />
               {item.creatorName} ({roleLabel})
             </dd>
           </div>
-          <div className="border-b border-petrol-900/8 pb-3 dark:border-white/10">
-            <dt className="text-xs text-slate-500 dark:text-slate-400 mb-0.5">Disponibilité &amp; Stock</dt>
-            <dd className="font-semibold text-petrol-900 dark:text-white tabular-nums">
+          <div className="border-b border-petrol-900/8 pb-3">
+            <dt className="text-xs text-slate-500 mb-0.5">Disponibilité &amp; Stock</dt>
+            <dd className="font-semibold text-petrol-900 tabular-nums">
               {typeof item.stock === 'number' ? `${item.stock} unité(s) restante(s)` : 'Illimité'}
             </dd>
           </div>
-          <div className="border-b border-petrol-900/8 pb-3 dark:border-white/10">
-            <dt className="text-xs text-slate-500 dark:text-slate-400 mb-0.5">Visibilité</dt>
-            <dd className="font-semibold text-petrol-900 dark:text-white">
+          <div className="border-b border-petrol-900/8 pb-3">
+            <dt className="text-xs text-slate-500 mb-0.5">Visibilité</dt>
+            <dd className="font-semibold text-petrol-900">
               {item.isPublic ? 'Catalogue public' : 'Privé (équipe)'}
             </dd>
           </div>
@@ -369,13 +369,13 @@ export function CatalogDetailPage({
       {relatedItems.length > 0 && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-lg font-extrabold text-petrol-900 dark:text-white">
+            <h2 className="font-display text-lg font-extrabold text-petrol-900">
               Autres offres qui pourraient vous plaire
             </h2>
             <button
               type="button"
               onClick={onBack}
-              className="text-xs font-bold text-petrol-700 hover:underline dark:text-apricot-300 cursor-pointer"
+              className="text-xs font-bold text-petrol-700 hover:underline cursor-pointer"
             >
               Tout voir
             </button>
@@ -386,7 +386,7 @@ export function CatalogDetailPage({
                 key={rel.id}
                 type="button"
                 onClick={() => onSelectRelated(rel)}
-                className="group text-left rounded-[22px] border border-petrol-900/10 bg-white overflow-hidden shadow-sm hover:shadow-md transition dark:border-white/10 dark:bg-[#073e46] cursor-pointer flex flex-col"
+                className="group text-left rounded-[22px] border border-petrol-900/10 bg-white overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer flex flex-col"
               >
                 <div className="h-36 w-full overflow-hidden bg-petrol-900/5">
                   <SafeImage
@@ -396,13 +396,13 @@ export function CatalogDetailPage({
                   />
                 </div>
                 <div className="p-4 flex flex-col gap-1 flex-1">
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                  <p className="text-[11px] text-slate-500 truncate">
                     {clubMap.get(rel.clubId) || 'Réseau PulseClub'}
                   </p>
-                  <p className="font-display text-sm font-bold text-petrol-900 dark:text-white line-clamp-1">
+                  <p className="font-display text-sm font-bold text-petrol-900 line-clamp-1">
                     {rel.title}
                   </p>
-                  <p className="mt-auto pt-1 font-mono text-sm font-extrabold text-petrol-900 dark:text-apricot-300 tabular-nums">
+                  <p className="mt-auto pt-1 font-mono text-sm font-extrabold text-petrol-900 tabular-nums">
                     {formatCurrency(rel.price, rel.currency)}
                   </p>
                 </div>
@@ -419,12 +419,12 @@ export function CatalogDetailPage({
             hasBottomDock ? 'bottom-[84px]' : 'bottom-[max(0.75rem,env(safe-area-inset-bottom))]'
           }`}
         >
-          <div className="pointer-events-auto mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-petrol-900/10 bg-white/95 px-4 py-2.5 shadow-[0_12px_30px_-10px_rgba(13, 15, 17,0.3)] backdrop-blur-xl dark:border-white/12 dark:bg-[#072C32]/95">
+          <div className="pointer-events-auto mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-petrol-900/10 bg-white/95 px-4 py-2.5 shadow-[0_12px_30px_-10px_rgba(13, 15, 17,0.3)] backdrop-blur-xl">
             <div className="min-w-0">
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-none">
+              <p className="text-[11px] text-slate-500 leading-none">
                 {qty} × article
               </p>
-              <p className="font-mono text-base font-extrabold text-petrol-900 dark:text-apricot-300 tabular-nums truncate">
+              <p className="font-mono text-base font-extrabold text-petrol-900 tabular-nums truncate">
                 {formatCurrency(totalPrice, item.currency)}
               </p>
             </div>

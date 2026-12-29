@@ -77,16 +77,16 @@ export function SensoryResetPanel({ completedCount, onCompleteReset }: SensoryRe
 
   return (
     <div className="grid gap-5 lg:grid-cols-5">
-      <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-4">
+      <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
         <div>
           <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F88324]">
             <MoonStar className="h-3.5 w-3.5" />
             Première mondiale · v5
           </p>
-          <h3 className="font-display text-lg font-extrabold text-[#073E46] dark:text-white">
+          <h3 className="font-display text-lg font-extrabold text-[#073E46]">
             Sas Sensoriel Post-Séance
           </h3>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-xs text-slate-600">
             Transition guidée de 3 minutes après l’effort : lumière, douche contrastée et hydratation calibrée.
           </p>
         </div>
@@ -100,7 +100,7 @@ export function SensoryResetPanel({ completedCount, onCompleteReset }: SensoryRe
               className={`rounded-2xl border px-3 py-2.5 text-xs font-extrabold transition cursor-pointer ${
                 intensity === k
                   ? 'border-[#073E46] bg-[#073E46] text-white'
-                  : 'border-slate-200 bg-slate-50 text-[#073E46] dark:border-white/10 dark:bg-white/5 dark:text-slate-200'
+                  : 'border-slate-200 bg-slate-50 text-[#073E46]'
               }`}
             >
               {INTENSITY_META[k].label}
@@ -109,7 +109,7 @@ export function SensoryResetPanel({ completedCount, onCompleteReset }: SensoryRe
         </div>
 
         <label className="block space-y-1">
-          <div className="flex justify-between text-xs font-bold text-slate-600 dark:text-slate-300">
+          <div className="flex justify-between text-xs font-bold text-slate-600">
             <span>Durée d’effort</span>
             <span className="tabular-nums">{minutes} min</span>
           </div>
@@ -136,19 +136,19 @@ export function SensoryResetPanel({ completedCount, onCompleteReset }: SensoryRe
           <Droplets className="h-8 w-8 text-[#F88324]" />
         </div>
 
-        <div className="flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-300">
+        <div className="flex items-center justify-between text-xs font-bold text-slate-600">
           <span>Sas complétés</span>
-          <span className="tabular-nums text-[#073E46] dark:text-[#F88324]">{completedCount}</span>
+          <span className="tabular-nums text-[#073E46]">{completedCount}</span>
         </div>
       </div>
 
-      <div className="lg:col-span-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-slate-50 p-5 dark:bg-white/5">
+      <div className="lg:col-span-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-slate-50 p-5">
           <div>
-            <p className="text-xs font-bold text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-bold text-slate-500">
               Chronomètre de décompression
             </p>
-            <p className="font-display text-4xl font-extrabold text-[#073E46] dark:text-[#F88324] tabular-nums">
+            <p className="font-display text-4xl font-extrabold text-[#073E46] tabular-nums">
               {mm}:{ss}
             </p>
           </div>
@@ -165,7 +165,7 @@ export function SensoryResetPanel({ completedCount, onCompleteReset }: SensoryRe
               type="button"
               onClick={resetTimer}
               aria-label="Réinitialiser"
-              className="rounded-2xl border border-slate-200 bg-white p-2.5 text-slate-600 hover:bg-slate-100 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 cursor-pointer"
+              className="rounded-2xl border border-slate-200 bg-white p-2.5 text-slate-600 hover:bg-slate-100 cursor-pointer"
             >
               <RotateCcw className="h-4 w-4" />
             </button>
@@ -182,20 +182,20 @@ export function SensoryResetPanel({ completedCount, onCompleteReset }: SensoryRe
                 onClick={() => toggleCheck(idx)}
                 className={`w-full flex items-center gap-3 rounded-2xl border p-4 text-left transition cursor-pointer ${
                   done
-                    ? 'border-emerald-300 bg-emerald-50/70 dark:border-emerald-500/40 dark:bg-emerald-500/10'
-                    : 'border-slate-200 bg-white hover:bg-slate-50 dark:border-white/10 dark:bg-white/5'
+                    ? 'border-emerald-300 bg-emerald-50/70'
+                    : 'border-slate-200 bg-white hover:bg-slate-50'
                 }`}
               >
                 <CheckCircle2
                   className={`h-5 w-5 shrink-0 ${
-                    done ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-300 dark:text-white/25'
+                    done ? 'text-emerald-600' : 'text-slate-300'
                   }`}
                 />
                 <span
                   className={`text-sm font-semibold ${
                     done
-                      ? 'text-emerald-800 dark:text-emerald-200 line-through'
-                      : 'text-[#073E46] dark:text-slate-100'
+                      ? 'text-emerald-800 line-through'
+                      : 'text-[#073E46]'
                   }`}
                 >
                   {label}

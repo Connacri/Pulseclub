@@ -77,11 +77,11 @@ export function WellbeingStrip({ db, member, onNotify }: WellbeingStripProps) {
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-0.5 min-w-0">
-          <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-apricot-600 dark:text-apricot-400">
+          <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-apricot-600">
             <HeartHandshake className="size-4 shrink-0" />
             <span>Dividende Sérénité</span>
           </p>
-          <p className="text-sm text-petrol-700 dark:text-slate-300">
+          <p className="text-sm text-petrol-700">
             Ce que vos présences vous rapportent concrètement — zéro culpabilité.
           </p>
         </div>
@@ -93,8 +93,8 @@ export function WellbeingStrip({ db, member, onNotify }: WellbeingStripProps) {
             aria-pressed={calmMode}
             className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-3.5 text-xs font-semibold transition-colors cursor-pointer ${
               calmMode
-                ? 'border-petrol-800 bg-petrol-800 text-white dark:border-apricot-400 dark:bg-apricot-500/20 dark:text-white'
-                : 'border-petrol-900/12 bg-white text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10'
+                ? 'border-petrol-800 bg-petrol-800 text-white'
+                : 'border-petrol-900/12 bg-white text-petrol-800 hover:bg-petrol-50'
             }`}
           >
             <EyeOff className="size-4 shrink-0" />
@@ -114,43 +114,43 @@ export function WellbeingStrip({ db, member, onNotify }: WellbeingStripProps) {
 
       {/* 3 guilt-free positive metrics */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-petrol-900/8 bg-petrol-50/70 px-4 py-3 dark:border-white/10 dark:bg-white/5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-petrol-700 dark:text-slate-300">
-            <Sparkles className="size-4 text-apricot-600 dark:text-apricot-400 shrink-0" />
+        <div className="rounded-2xl border border-petrol-900/8 bg-petrol-50/70 px-4 py-3">
+          <div className="flex items-center gap-2 text-xs font-semibold text-petrol-700">
+            <Sparkles className="size-4 text-apricot-600 shrink-0" />
             <span>Coût réel par séance</span>
           </div>
-          <p className="mt-1 font-display text-lg font-bold text-petrol-900 dark:text-white tabular-nums">
+          <p className="mt-1 font-display text-lg font-bold text-petrol-900 tabular-nums">
             {dividend.costPerSession !== null
               ? formatCurrency(dividend.costPerSession, db.settings.currency)
               : 'À calculer'}
           </p>
-          <p className="text-xs text-petrol-600 dark:text-slate-400 tabular-nums">
+          <p className="text-xs text-petrol-600 tabular-nums">
             {dividend.presentSessions} présence{dividend.presentSessions > 1 ? 's' : ''} validée{dividend.presentSessions > 1 ? 's' : ''}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-petrol-900/8 bg-petrol-50/70 px-4 py-3 dark:border-white/10 dark:bg-white/5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-petrol-700 dark:text-slate-300">
-            <Clock className="size-4 text-apricot-600 dark:text-apricot-400 shrink-0" />
+        <div className="rounded-2xl border border-petrol-900/8 bg-petrol-50/70 px-4 py-3">
+          <div className="flex items-center gap-2 text-xs font-semibold text-petrol-700">
+            <Clock className="size-4 text-apricot-600 shrink-0" />
             <span>Temps loin des écrans</span>
           </div>
-          <p className="mt-1 font-display text-lg font-bold text-petrol-900 dark:text-white tabular-nums">
+          <p className="mt-1 font-display text-lg font-bold text-petrol-900 tabular-nums">
             {dividend.screenFreeHours} h
           </p>
-          <p className="text-xs text-petrol-600 dark:text-slate-400">
+          <p className="text-xs text-petrol-600">
             Offertes à votre esprit et votre corps
           </p>
         </div>
 
-        <div className="rounded-2xl border border-petrol-900/8 bg-petrol-50/70 px-4 py-3 dark:border-white/10 dark:bg-white/5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-petrol-700 dark:text-slate-300">
-            <Trophy className="size-4 text-apricot-600 dark:text-apricot-400 shrink-0" />
+        <div className="rounded-2xl border border-petrol-900/8 bg-petrol-50/70 px-4 py-3">
+          <div className="flex items-center gap-2 text-xs font-semibold text-petrol-700">
+            <Trophy className="size-4 text-apricot-600 shrink-0" />
             <span>Victoires invisibles</span>
           </div>
-          <p className="mt-1 font-display text-lg font-bold text-petrol-900 dark:text-white tabular-nums">
+          <p className="mt-1 font-display text-lg font-bold text-petrol-900 tabular-nums">
             {dividend.victoriesCount}
           </p>
-          <p className="text-xs text-petrol-600 dark:text-slate-400">
+          <p className="text-xs text-petrol-600">
             Votre carnet privé anti-comparaison
           </p>
         </div>
@@ -159,10 +159,10 @@ export function WellbeingStrip({ db, member, onNotify }: WellbeingStripProps) {
       {/* Pause Dignité / Life State */}
       <div className="space-y-2 pt-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-petrol-800 dark:text-slate-200">
+          <span className="text-xs font-semibold text-petrol-800">
             Mon état du moment (adapte le ton des rappels)
           </span>
-          <span className="text-xs text-petrol-600 dark:text-slate-400">
+          <span className="text-xs text-petrol-600">
             {currentMeta.description}
           </span>
         </div>
@@ -177,7 +177,7 @@ export function WellbeingStrip({ db, member, onNotify }: WellbeingStripProps) {
                 onClick={() => handleLifeState(state.id)}
                 className={`min-h-[40px] rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'border-petrol-800 bg-petrol-800 text-white dark:border-apricot-400 dark:bg-apricot-500 dark:text-petrol-950'
+                    ? 'border-petrol-800 bg-petrol-800 text-white'
                     : state.toneClass
                 }`}
               >

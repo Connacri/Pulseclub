@@ -533,21 +533,21 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
             />
           )}
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-apricot-600 dark:text-apricot-400">
+            <p className="text-xs font-semibold text-apricot-600">
               {scopeRole === 'club'
                 ? `Espace Responsable Club · ${activeClub?.city || ''}`
                 : scopeRole === 'coach'
                 ? `Espace Coach · ${activeCoach?.specialties.join(' & ') || ''}`
                 : 'Organisation multi-clubs sans chevauchement'}
             </p>
-            <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
               {scopeRole === 'club'
                 ? `Planning · ${activeClub?.name || 'Club'}`
                 : scopeRole === 'coach'
                 ? `Mes horaires · ${activeCoach?.name || 'Coach'}`
                 : 'Organisateur horaires & coachs'}
             </h1>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-sm text-slate-500">
               Créez ou déplacez les créneaux avec blocage automatique des conflits de salle et de coach.
             </p>
           </div>
@@ -559,7 +559,7 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
               value={activeClub?.id || ''}
               onChange={(e) => onChangeScopedClub(e.target.value)}
               aria-label="Choisir le club à gérer"
-              className="rounded-xl border border-petrol-200 bg-white px-3 py-2 text-sm text-petrol-900 dark:border-white/15 dark:bg-petrol-900 dark:text-slate-100"
+              className="rounded-xl border border-petrol-200 bg-white px-3 py-2 text-sm text-petrol-900"
             >
               {selectableClubs.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -574,7 +574,7 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
               value={activeCoach?.id || ''}
               onChange={(e) => onChangeScopedCoach(e.target.value)}
               aria-label="Choisir le profil coach"
-              className="rounded-xl border border-petrol-200 bg-white px-3 py-2 text-sm text-petrol-900 dark:border-white/15 dark:bg-petrol-900 dark:text-slate-100"
+              className="rounded-xl border border-petrol-200 bg-white px-3 py-2 text-sm text-petrol-900"
             >
               {selectableCoaches.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -614,17 +614,17 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
 
       {/* Role-specific KPI Strip */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Créneaux planifiés</p>
-          <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4">
+          <p className="text-xs text-slate-500">Créneaux planifiés</p>
+          <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-slate-900">
             {visibleEvents.length}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4">
+          <p className="text-xs text-slate-500">
             {scopeRole === 'coach' ? 'Heures / objectif' : 'Volume horaire'}
           </p>
-          <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
+          <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-slate-900">
             {totalHours} h
             {scopeRole === 'coach' && activeCoach && (
               <span className="text-sm font-normal text-slate-400 ml-1">
@@ -633,19 +633,19 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
             )}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Participants inscrits</p>
-          <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4">
+          <p className="text-xs text-slate-500">Participants inscrits</p>
+          <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-slate-900">
             {totalSeatsFilled}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Chevauchements</p>
+        <div className="rounded-2xl border border-slate-200 bg-white p-4">
+          <p className="text-xs text-slate-500">Chevauchements</p>
           <p
             className={`mt-1.5 font-display text-2xl font-bold tabular-nums flex items-center gap-2 ${
               existingConflictIds.size === 0
-                ? 'text-petrol-800 dark:text-apricot-400'
-                : 'text-red-600 dark:text-red-400'
+                ? 'text-petrol-800'
+                : 'text-red-600'
             }`}
           >
             {existingConflictIds.size}
@@ -660,14 +660,14 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
 
       {/* View Mode Switcher: Horizontal Weekly Timetable vs List */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 rounded-2xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
+        <div className="inline-flex items-center gap-1 rounded-2xl border border-slate-200 bg-white p-1">
           <button
             type="button"
             onClick={() => setViewMode('grille')}
             className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer whitespace-nowrap ${
               viewMode === 'grille'
-                ? 'bg-petrol-800 text-white shadow-xs dark:bg-apricot-500 dark:text-petrol-950'
-                : 'text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800'
+                ? 'bg-petrol-800 text-white shadow-xs'
+                : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
             <LayoutGrid className="h-3.5 w-3.5 shrink-0" />
@@ -678,8 +678,8 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
             onClick={() => setViewMode('liste')}
             className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer whitespace-nowrap ${
               viewMode === 'liste'
-                ? 'bg-petrol-800 text-white shadow-xs dark:bg-apricot-500 dark:text-petrol-950'
-                : 'text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800'
+                ? 'bg-petrol-800 text-white shadow-xs'
+                : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
             <List className="h-3.5 w-3.5 shrink-0" />
@@ -688,14 +688,14 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
         </div>
 
         {viewMode === 'liste' && (
-          <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 w-fit dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 w-fit">
             <button
               type="button"
               onClick={() => setGroupBy('jour')}
               className={`rounded-lg px-3 py-1.5 text-xs font-medium cursor-pointer ${
                 groupBy === 'jour'
-                  ? 'bg-slate-900 text-white dark:bg-petrol-600'
-                  : 'text-slate-600 dark:text-slate-400'
+                  ? 'bg-slate-900 text-white'
+                  : 'text-slate-600'
               }`}
             >
               Par jour
@@ -705,8 +705,8 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
               onClick={() => setGroupBy('salle')}
               className={`rounded-lg px-3 py-1.5 text-xs font-medium cursor-pointer ${
                 groupBy === 'salle'
-                  ? 'bg-slate-900 text-white dark:bg-petrol-600'
-                  : 'text-slate-600 dark:text-slate-400'
+                  ? 'bg-slate-900 text-white'
+                  : 'text-slate-600'
               }`}
             >
               Par salle
@@ -744,7 +744,7 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
             />
 
             {selectedHoliday && (
-              <div className="rounded-3xl border border-amber-300 bg-amber-50/90 p-4 dark:border-amber-600/60 dark:bg-amber-950/35 flex items-start gap-2.5 text-xs text-amber-900 dark:text-amber-100">
+              <div className="rounded-3xl border border-amber-300 bg-amber-50/90 p-4 flex items-start gap-2.5 text-xs text-amber-900">
                 <Flag className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-bold">
@@ -774,18 +774,18 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
               {grouped.map(([groupKey, items]) => (
                 <section
                   key={groupKey}
-                  className="rounded-2xl border border-slate-200 bg-white overflow-hidden dark:border-slate-800 dark:bg-slate-900"
+                  className="rounded-2xl border border-slate-200 bg-white overflow-hidden"
                 >
-                  <div className="px-5 py-3.5 border-b border-slate-100 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-800/40 flex items-center justify-between">
-                    <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  <div className="px-5 py-3.5 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
+                    <h2 className="font-display text-sm font-semibold text-slate-900">
                       {groupBy === 'jour' ? formatDateShort(groupKey) : groupKey}
                     </h2>
-                    <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                    <span className="text-xs font-mono tabular-nums text-slate-500">
                       {items.length} créneau{items.length > 1 ? 'x' : ''}
                     </span>
                   </div>
 
-                  <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <div className="divide-y divide-slate-100">
                     {items.map((ev) => {
                       const hasClash = existingConflictIds.has(ev.id);
                       const theme = getDisciplineColor(ev.discipline);
@@ -797,25 +797,25 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
                           animate={{ opacity: 1 }}
                           transition={{ duration: 0.2, ease: EASE_SMOOTH }}
                           style={theme.borderLeftStyle}
-                          className="border-l-4 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/70 dark:hover:bg-slate-800/35 transition-colors"
+                          className="border-l-4 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors"
                         >
                           <div className="flex items-start gap-3.5 min-w-0">
                             <img
                               referrerPolicy="no-referrer"
                               src={getCoachAvatar(coachObj)}
                               alt={ev.coach}
-                              className="h-10 w-10 rounded-full object-cover ring-2 ring-white shadow-xs dark:ring-slate-800 shrink-0 bg-white mt-0.5"
+                              className="h-10 w-10 rounded-full object-cover ring-2 ring-white shadow-xs shrink-0 bg-white mt-0.5"
                             />
                             <div className="w-20 shrink-0">
-                              <p className="font-mono text-sm font-semibold tabular-nums text-petrol-800 dark:text-apricot-400">
+                              <p className="font-mono text-sm font-semibold tabular-nums text-petrol-800">
                                 {ev.startTime}
                               </p>
-                              <p className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                              <p className="font-mono text-xs tabular-nums text-slate-500">
                                 → {ev.endTime}
                               </p>
                             </div>
                             <div className="min-w-0">
-                              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                                 <span
                                   className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${theme.badgeClass}`}
                                 >
@@ -828,17 +828,17 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
                                 {hasClash && (
                                   <>
                                     <span aria-hidden="true">·</span>
-                                    <span className="font-medium text-red-600 dark:text-red-400 inline-flex items-center gap-1">
+                                    <span className="font-medium text-red-600 inline-flex items-center gap-1">
                                       <AlertTriangle className="h-3 w-3" />
                                       Conflit
                                     </span>
                                   </>
                                 )}
                               </div>
-                              <h3 className="mt-1 font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">
+                              <h3 className="mt-1 font-semibold text-sm text-slate-900 truncate">
                                 {ev.title}
                               </h3>
-                              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                              <p className="mt-0.5 text-xs text-slate-500">
                                 {groupBy === 'salle' ? `${formatDateShort(ev.date)} · ` : ''}
                                 {ev.room} · Coach {ev.coach} · {ev.registeredMemberIds.length}/{ev.capacity} inscrits
                               </p>
@@ -849,7 +849,7 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
                             <button
                               type="button"
                               onClick={() => openEditModal(ev)}
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
                             >
                               <Pencil className="h-3.5 w-3.5" />
                               <span>Modifier</span>
@@ -858,7 +858,7 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
                               type="button"
                               onClick={() => setViewMode('grille')}
                               title="Permuter dans la grille semaine"
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer"
                             >
                               <ArrowLeftRight className="h-3.5 w-3.5" />
                             </button>
@@ -866,7 +866,7 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
                               type="button"
                               onClick={() => onDeleteEvent(ev.id)}
                               aria-label={`Supprimer ${ev.title}`}
-                              className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:border-red-200 hover:text-red-600 dark:border-slate-700 dark:hover:text-red-400 cursor-pointer"
+                              className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:border-red-200 hover:text-red-600 cursor-pointer"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -885,7 +885,7 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
       {/* Coaches Overview Strip inside Club & Admin roles */}
       {scopeRole !== 'coach' && (
         <section className="space-y-3">
-          <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+          <h2 className="font-display text-base font-semibold text-slate-900">
             Charge horaire des coachs
           </h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -906,28 +906,28 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
                 return (
                   <div
                     key={c.id}
-                    className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+                    className="rounded-2xl border border-slate-200 bg-white p-4"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="font-medium text-sm text-slate-900 dark:text-slate-100">
+                        <p className="font-medium text-sm text-slate-900">
                           {c.name}
                         </p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                        <p className="text-xs text-slate-500">
                           {c.specialties.join(' · ')}
                         </p>
                       </div>
-                      <span className="font-mono text-xs tabular-nums text-petrol-800 dark:text-apricot-400">
+                      <span className="font-mono text-xs tabular-nums text-petrol-800">
                         {hrs}h / {c.weeklyHoursTarget}h
                       </span>
                     </div>
-                    <div className="mt-3 h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div className="mt-3 h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
                       <div
                         className="h-full rounded-full bg-petrol-800 transition-all duration-300"
                         style={{ width: `${Math.max(5, pct)}%` }}
                       />
                     </div>
-                    <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                    <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-500">
                       <Users className="h-3.5 w-3.5" />
                       <span>{coachEvents.length} créneau(x) attribué(s)</span>
                     </p>
@@ -951,21 +951,21 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
       >
         <form onSubmit={handleSubmit} className="w-full min-w-0 space-y-4">
           {submitError && (
-            <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/60 dark:text-red-200">
+            <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
               {submitError}
             </div>
           )}
 
           {/* Live Conflict Banner */}
           {!timeValidation.ok ? (
-            <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200 flex items-center gap-2">
+            <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900 flex items-center gap-2">
               <Clock className="h-4 w-4 shrink-0" />
               <span>{timeValidation.error}</span>
             </div>
           ) : liveConflicts.length > 0 ? (
-            <div className="rounded-xl border border-red-200 bg-red-50/90 p-4 space-y-3 dark:border-red-900/60 dark:bg-red-950/45">
-              <div className="flex items-start gap-2 text-sm text-red-800 dark:text-red-200">
-                <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-red-600 dark:text-red-400" />
+            <div className="rounded-xl border border-red-200 bg-red-50/90 p-4 space-y-3">
+              <div className="flex items-start gap-2 text-sm text-red-800">
+                <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-red-600" />
                 <div className="space-y-1">
                   <p className="font-semibold">Chevauchement détecté — modification bloquée</p>
                   {liveConflicts.map((c, idx) => (
@@ -976,8 +976,8 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
                 </div>
               </div>
               {freeSuggestions.length > 0 && (
-                <div className="pt-2 border-t border-red-200/70 dark:border-red-900/50">
-                  <p className="text-xs font-medium text-red-900 dark:text-red-200 mb-2">
+                <div className="pt-2 border-t border-red-200/70">
+                  <p className="text-xs font-medium text-red-900 mb-2">
                     Créneaux libres suggérés le {formatDateShort(date)} :
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -990,7 +990,7 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
                           setEndTime(slot.endTime);
                           setSubmitError('');
                         }}
-                        className="rounded-lg border border-petrol-800 bg-white px-3 py-1.5 font-mono text-xs font-medium text-petrol-800 hover:bg-petrol-50 dark:bg-slate-900 dark:text-apricot-300 cursor-pointer"
+                        className="rounded-lg border border-petrol-800 bg-white px-3 py-1.5 font-mono text-xs font-medium text-petrol-800 hover:bg-petrol-50 cursor-pointer"
                       >
                         {slot.startTime} – {slot.endTime}
                       </button>
@@ -1000,7 +1000,7 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
               )}
             </div>
           ) : (
-            <div className="rounded-xl border border-petrol-100 bg-petrol-50/70 px-4 py-2.5 text-xs text-petrol-900 dark:border-petrol-700/60 dark:bg-petrol-900/35 dark:text-apricot-200 flex items-center gap-2">
+            <div className="rounded-xl border border-petrol-100 bg-petrol-50/70 px-4 py-2.5 text-xs text-petrol-900 flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>Créneau disponible — aucun conflit salle ni coach détecté.</span>
             </div>
@@ -1317,7 +1317,7 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
             <button
               type="button"
               onClick={() => setModalOpen(false)}
-              className="min-h-[46px] rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 cursor-pointer"
+              className="min-h-[46px] rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
             >
               Annuler
             </button>

@@ -62,32 +62,32 @@ const CATEGORY_META: Record<
   abonnement: {
     label: 'Abonnement',
     icon: Ticket,
-    badgeClass: 'bg-petrol-100 text-petrol-900 dark:bg-petrol-800/70 dark:text-petrol-100',
+    badgeClass: 'bg-petrol-100 text-petrol-900',
   },
   pack: {
     label: 'Pack séances',
     icon: Package,
-    badgeClass: 'bg-apricot-100 text-[#B04F07] dark:bg-apricot-500/20 dark:text-apricot-200',
+    badgeClass: 'bg-apricot-100 text-[#B04F07]',
   },
   coaching: {
     label: 'Coaching',
     icon: Dumbbell,
-    badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200',
+    badgeClass: 'bg-emerald-100 text-emerald-800',
   },
   equipement: {
     label: 'Équipement',
     icon: ShoppingBag,
-    badgeClass: 'bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-200',
+    badgeClass: 'bg-sky-100 text-sky-800',
   },
   nutrition: {
     label: 'Nutrition',
     icon: Sparkles,
-    badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200',
+    badgeClass: 'bg-amber-100 text-amber-800',
   },
   evenement: {
     label: 'Événement',
     icon: Store,
-    badgeClass: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-200',
+    badgeClass: 'bg-indigo-100 text-indigo-800',
   },
 };
 
@@ -820,23 +820,23 @@ export function CatalogView({
         >
           {checkoutItem && (
             <div className="space-y-4">
-              <div className="rounded-2xl bg-petrol-50/80 p-4 dark:bg-white/5 flex items-center justify-between gap-3">
+              <div className="rounded-2xl bg-petrol-50/80 p-4 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-display font-bold text-petrol-900 dark:text-white truncate">{checkoutItem.title}</p>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 tabular-nums">
+                  <p className="font-display font-bold text-petrol-900 truncate">{checkoutItem.title}</p>
+                  <p className="text-xs text-slate-600 tabular-nums">
                     {checkoutQty} × {formatCurrency(checkoutItem.price, checkoutItem.currency)}
                   </p>
                 </div>
-                <span className="font-mono text-lg font-extrabold text-petrol-900 dark:text-apricot-300 tabular-nums shrink-0">
+                <span className="font-mono text-lg font-extrabold text-petrol-900 tabular-nums shrink-0">
                   {formatCurrency(checkoutItem.price * checkoutQty, checkoutItem.currency)}
                 </span>
               </div>
               {checkoutError && (
-                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-800 dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-200">
+                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-800">
                   {checkoutError}
                 </div>
               )}
-              <p className="text-xs text-slate-600 dark:text-slate-300">
+              <p className="text-xs text-slate-600">
                 Mode de paiement :{' '}
                 <strong>{checkoutMethod === 'carte_prepayee' ? 'Carte prépayée PulseClub' : 'Espèces au comptoir'}</strong>
               </p>
@@ -845,7 +845,7 @@ export function CatalogView({
                   type="button"
                   disabled={checkoutSubmitting}
                   onClick={() => setCheckoutItem(null)}
-                  className="min-h-[44px] rounded-full border border-petrol-200 px-5 text-xs font-bold text-petrol-800 dark:border-white/15 dark:text-slate-200 cursor-pointer"
+                  className="min-h-[44px] rounded-full border border-petrol-200 px-5 text-xs font-bold text-petrol-800 cursor-pointer"
                 >
                   Annuler
                 </button>
@@ -876,8 +876,8 @@ export function CatalogView({
               <div className="flex justify-center">
                 <QrBadge code={receiptOrder.receiptNumber} size={156} />
               </div>
-              <p className="text-sm font-bold text-petrol-900 dark:text-white">{receiptOrder.itemTitle}</p>
-              <p className="text-xs text-slate-600 dark:text-slate-300 tabular-nums">
+              <p className="text-sm font-bold text-petrol-900">{receiptOrder.itemTitle}</p>
+              <p className="text-xs text-slate-600 tabular-nums">
                 {receiptOrder.quantity} × · Total {formatCurrency(receiptOrder.totalPrice, receiptOrder.currency)} · +{receiptOrder.pointsEarned} pts
               </p>
               <button
@@ -945,7 +945,7 @@ export function CatalogView({
 
       {/* Info strip when signed out */}
       {!user && onRequestAuth && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-petrol-200 bg-petrol-50/70 px-4 py-3 text-xs text-petrol-900 dark:border-white/10 dark:bg-white/5 dark:text-slate-200">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-petrol-200 bg-petrol-50/70 px-4 py-3 text-xs text-petrol-900">
           <span className="inline-flex items-center gap-2">
             <Cloud className="h-4 w-4 shrink-0 text-apricot-600" />
             Connectez-vous pour synchroniser vos créations dans le Cloud et verrouiller l’édition à votre compte.
@@ -969,7 +969,7 @@ export function CatalogView({
             className={`min-h-[42px] inline-flex items-center gap-2 rounded-full px-5 text-xs font-bold transition cursor-pointer ${
               activeTab === 'catalog'
                 ? 'bg-petrol-800 text-white shadow-sm'
-                : 'bg-white text-petrol-800 border border-petrol-200 hover:bg-petrol-50 dark:bg-white/5 dark:text-slate-200 dark:border-white/10'
+                : 'bg-white text-petrol-800 border border-petrol-200 hover:bg-petrol-50'
             }`}
           >
             <Store className="h-4 w-4" />
@@ -981,7 +981,7 @@ export function CatalogView({
             className={`min-h-[42px] inline-flex items-center gap-2 rounded-full px-5 text-xs font-bold transition cursor-pointer ${
               activeTab === 'orders'
                 ? 'bg-petrol-800 text-white shadow-sm'
-                : 'bg-white text-petrol-800 border border-petrol-200 hover:bg-petrol-50 dark:bg-white/5 dark:text-slate-200 dark:border-white/10'
+                : 'bg-white text-petrol-800 border border-petrol-200 hover:bg-petrol-50'
             }`}
           >
             <ClipboardList className="h-4 w-4" />
@@ -1013,19 +1013,19 @@ export function CatalogView({
                 > = {
                   confirmee: {
                     label: 'Confirmée (prépayé)',
-                    badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200',
+                    badge: 'bg-emerald-100 text-emerald-800',
                   },
                   en_attente_cash: {
                     label: 'En attente cash',
-                    badge: 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200',
+                    badge: 'bg-amber-100 text-amber-800',
                   },
                   remise: {
                     label: 'Encaissée / Remise',
-                    badge: 'bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-200',
+                    badge: 'bg-sky-100 text-sky-800',
                   },
                   annulee: {
                     label: 'Annulée',
-                    badge: 'bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-200',
+                    badge: 'bg-rose-100 text-rose-800',
                   },
                 };
                 const sm = statusMeta[ord.status] || statusMeta.confirmee;
@@ -1044,10 +1044,10 @@ export function CatalogView({
                         <p className="font-mono text-[11px] font-bold text-slate-500">
                           {ord.receiptNumber} · {formatDateShort(ord.createdAt.slice(0, 10))}
                         </p>
-                        <h3 className="font-display text-base font-bold text-petrol-900 dark:text-white truncate">
+                        <h3 className="font-display text-base font-bold text-petrol-900 truncate">
                           {ord.itemTitle}
                         </h3>
-                        <p className="text-xs text-slate-600 dark:text-slate-300">
+                        <p className="text-xs text-slate-600">
                           Client : <strong>{ord.buyerName}</strong> · Qté {ord.quantity}
                         </p>
                       </div>
@@ -1058,15 +1058,15 @@ export function CatalogView({
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-petrol-900/8 dark:border-white/10 pt-3">
-                      <span className="font-display text-lg font-extrabold font-mono text-petrol-900 dark:text-apricot-300">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-petrol-900/8 pt-3">
+                      <span className="font-display text-lg font-extrabold font-mono text-petrol-900">
                         {formatCurrency(ord.totalPrice, ord.currency)}
                       </span>
                       <div className="flex flex-wrap items-center gap-2">
                         <button
                           type="button"
                           onClick={() => setReceiptOrder(ord)}
-                          className="min-h-[36px] inline-flex items-center gap-1 rounded-full border border-petrol-200 px-3 text-[11px] font-bold text-petrol-900 hover:border-petrol-800 dark:border-white/15 dark:text-white cursor-pointer"
+                          className="min-h-[36px] inline-flex items-center gap-1 rounded-full border border-petrol-200 px-3 text-[11px] font-bold text-petrol-900 hover:border-petrol-800 cursor-pointer"
                         >
                           <QrCode className="h-3.5 w-3.5" />
                           Reçu QR
@@ -1149,7 +1149,7 @@ export function CatalogView({
                 className={`w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border px-3 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   onlyMine
                     ? 'border-petrol-800 bg-petrol-800 text-white'
-                    : 'border-petrol-200 bg-white text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-200'
+                    : 'border-petrol-200 bg-white text-petrol-800 hover:bg-petrol-50'
                 }`}
               >
                 <User className="h-3.5 w-3.5" />
@@ -1166,7 +1166,7 @@ export function CatalogView({
             className={`min-h-[36px] shrink-0 rounded-full px-3.5 text-xs font-bold whitespace-nowrap cursor-pointer ${
               categoryFilter === 'all'
                 ? 'bg-petrol-800 text-white'
-                : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100 dark:bg-white/10 dark:text-slate-200'
+                : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100'
             }`}
           >
             Toutes ({mergedItems.length})
@@ -1182,7 +1182,7 @@ export function CatalogView({
                 className={`min-h-[36px] shrink-0 rounded-full px-3.5 text-xs font-bold whitespace-nowrap cursor-pointer ${
                   active
                     ? 'bg-petrol-800 text-white'
-                    : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100 dark:bg-white/10 dark:text-slate-200'
+                    : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100'
                 }`}
               >
                 {meta.label}
@@ -1225,7 +1225,7 @@ export function CatalogView({
                     setViewingItem(item);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="group relative h-44 w-full bg-petrol-900/5 dark:bg-slate-800 text-left overflow-hidden cursor-pointer block"
+                  className="group relative h-44 w-full bg-petrol-900/5 text-left overflow-hidden cursor-pointer block"
                   aria-label={`Ouvrir la fiche complète de ${item.title}`}
                 >
                   <SafeImage
@@ -1269,15 +1269,15 @@ export function CatalogView({
                           setViewingItem(item);
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className="text-left font-display text-base sm:text-lg font-bold text-petrol-900 hover:text-petrol-700 dark:text-white dark:hover:text-apricot-300 leading-snug line-clamp-2 cursor-pointer"
+                        className="text-left font-display text-base sm:text-lg font-bold text-petrol-900 hover:text-petrol-700 leading-snug line-clamp-2 cursor-pointer"
                       >
                         {item.title}
                       </button>
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
                       {item.description}
                     </p>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-petrol-700 dark:text-slate-400 pt-1">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-petrol-700 pt-1">
                       <span className="inline-flex items-center gap-1 truncate max-w-full">
                         <Building2 className="h-3.5 w-3.5 shrink-0 text-apricot-600" />
                         <span className="truncate">{clubName}</span>
@@ -1291,13 +1291,13 @@ export function CatalogView({
                     </div>
                   </div>
 
-                  <div className="space-y-3 pt-3 border-t border-petrol-900/8 dark:border-white/10">
+                  <div className="space-y-3 pt-3 border-t border-petrol-900/8">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-display text-xl font-extrabold text-petrol-900 dark:text-apricot-300 font-mono tabular-nums">
+                      <span className="font-display text-xl font-extrabold text-petrol-900 font-mono tabular-nums">
                         {formatCurrency(item.price, item.currency)}
                       </span>
                       {typeof item.stock === 'number' && (
-                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 font-mono">
+                        <span className="text-[11px] font-semibold text-slate-500 font-mono">
                           Stock : {item.stock}
                         </span>
                       )}
@@ -1317,7 +1317,7 @@ export function CatalogView({
                       <button
                         type="button"
                         onClick={() => setViewingItem(item)}
-                        className="max-w-full min-w-0 min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-full border border-petrol-200 bg-petrol-50/70 px-3.5 text-xs font-bold text-petrol-900 hover:border-petrol-800 dark:border-white/15 dark:bg-white/5 dark:text-white cursor-pointer"
+                        className="max-w-full min-w-0 min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-full border border-petrol-200 bg-petrol-50/70 px-3.5 text-xs font-bold text-petrol-900 hover:border-petrol-800 cursor-pointer"
                       >
                         <Eye className="h-3.5 w-3.5 shrink-0" />
                         <span className="truncate">Détails</span>
@@ -1338,7 +1338,7 @@ export function CatalogView({
                             type="button"
                             onClick={() => setDeletingItem(item)}
                             aria-label={`Supprimer ${item.title}`}
-                            className="min-h-[40px] w-[40px] shrink-0 inline-flex items-center justify-center rounded-full border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-300"
+                            className="min-h-[40px] w-[40px] shrink-0 inline-flex items-center justify-center rounded-full border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -1370,7 +1370,7 @@ export function CatalogView({
       >
         <form onSubmit={handleSave} className="space-y-4">
           {formError && (
-            <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-200">
+            <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
               {formError}
             </p>
           )}
@@ -1517,8 +1517,8 @@ export function CatalogView({
               onClick={() => setIsAvailable((v) => !v)}
               className={`min-h-[44px] rounded-xl border px-3 text-xs font-bold cursor-pointer transition-colors ${
                 isAvailable
-                  ? 'border-emerald-600 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200'
-                  : 'border-slate-300 bg-slate-50 text-slate-700 dark:border-white/15 dark:bg-white/5 dark:text-slate-300'
+                  ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
+                  : 'border-slate-300 bg-slate-50 text-slate-700'
               }`}
             >
               {isAvailable ? 'Statut : Disponible ✓' : 'Statut : Indisponible'}
@@ -1528,8 +1528,8 @@ export function CatalogView({
               onClick={() => setIsPublic((v) => !v)}
               className={`min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-bold cursor-pointer transition-colors ${
                 isPublic
-                  ? 'border-petrol-800 bg-petrol-50 text-petrol-900 dark:bg-petrol-800/40 dark:text-petrol-100'
-                  : 'border-amber-400 bg-amber-50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200'
+                  ? 'border-petrol-800 bg-petrol-50 text-petrol-900'
+                  : 'border-amber-400 bg-amber-50 text-amber-900'
               }`}
             >
               {isPublic ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
@@ -1537,14 +1537,14 @@ export function CatalogView({
             </button>
           </div>
 
-          <div className="flex flex-col-reverse sm:flex-row justify-end gap-2.5 pt-2 border-t border-petrol-900/8 dark:border-white/10">
+          <div className="flex flex-col-reverse sm:flex-row justify-end gap-2.5 pt-2 border-t border-petrol-900/8">
             <button
               type="button"
               onClick={() => {
                 setShowForm(false);
                 setEditingItem(null);
               }}
-              className="min-h-[44px] rounded-full border border-petrol-200 px-5 text-xs font-bold text-petrol-800 dark:border-white/15 dark:text-slate-200 cursor-pointer"
+              className="min-h-[44px] rounded-full border border-petrol-200 px-5 text-xs font-bold text-petrol-800 cursor-pointer"
             >
               Annuler
             </button>
@@ -1572,14 +1572,14 @@ export function CatalogView({
         maxWidth="max-w-md"
       >
         <div className="space-y-4">
-          <p className="text-sm text-slate-600 dark:text-slate-300">
+          <p className="text-sm text-slate-600">
             Cette offre sera retirée définitivement du catalogue visible par les clubs et adhérents.
           </p>
           <div className="flex flex-col-reverse sm:flex-row justify-end gap-2">
             <button
               type="button"
               onClick={() => setDeletingItem(null)}
-              className="min-h-[42px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 dark:border-white/15 dark:text-slate-200 cursor-pointer"
+              className="min-h-[42px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 cursor-pointer"
             >
               Annuler
             </button>
@@ -1611,17 +1611,17 @@ export function CatalogView({
           return (
             <div className="space-y-4">
               {checkoutError && (
-                <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-200">
+                <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
                   {checkoutError}
                 </p>
               )}
 
-              <div className="rounded-2xl bg-petrol-50/80 dark:bg-white/5 p-3.5 flex items-center justify-between gap-3">
+              <div className="rounded-2xl bg-petrol-50/80 p-3.5 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-display text-sm font-bold text-petrol-900 dark:text-white truncate">
+                  <p className="font-display text-sm font-bold text-petrol-900 truncate">
                     {checkoutItem.title}
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500">
                     {formatCurrency(checkoutItem.price, checkoutItem.currency)} / unité
                     {typeof checkoutItem.stock === 'number' ? ` · ${checkoutItem.stock} en stock` : ''}
                   </p>
@@ -1631,7 +1631,7 @@ export function CatalogView({
                     type="button"
                     aria-label="Réduire la quantité"
                     onClick={() => setCheckoutQty((q) => Math.max(1, q - 1))}
-                    className="h-8 w-8 rounded-full border border-petrol-200 bg-white flex items-center justify-center text-petrol-900 dark:bg-petrol-900 dark:text-white dark:border-white/15 cursor-pointer"
+                    className="h-8 w-8 rounded-full border border-petrol-200 bg-white flex items-center justify-center text-petrol-900 cursor-pointer"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
@@ -1640,7 +1640,7 @@ export function CatalogView({
                     type="button"
                     aria-label="Augmenter la quantité"
                     onClick={() => setCheckoutQty((q) => Math.min(maxQty, q + 1))}
-                    className="h-8 w-8 rounded-full border border-petrol-200 bg-white flex items-center justify-center text-petrol-900 dark:bg-petrol-900 dark:text-white dark:border-white/15 cursor-pointer"
+                    className="h-8 w-8 rounded-full border border-petrol-200 bg-white flex items-center justify-center text-petrol-900 cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
@@ -1655,13 +1655,13 @@ export function CatalogView({
                     onClick={() => setCheckoutMethod('carte_prepayee')}
                     className={`rounded-2xl border p-3 text-left transition-colors cursor-pointer ${
                       checkoutMethod === 'carte_prepayee'
-                        ? 'border-petrol-800 bg-petrol-50 dark:border-apricot-400 dark:bg-petrol-800/50'
-                        : 'border-slate-200 dark:border-white/10'
+                        ? 'border-petrol-800 bg-petrol-50'
+                        : 'border-slate-200'
                     }`}
                   >
-                    <CreditCard className="h-4 w-4 text-petrol-800 dark:text-apricot-300 mb-1" />
-                    <p className="text-xs font-bold text-petrol-900 dark:text-white">Carte prépayée</p>
-                    <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">
+                    <CreditCard className="h-4 w-4 text-petrol-800 mb-1" />
+                    <p className="text-xs font-bold text-petrol-900">Carte prépayée</p>
+                    <p className="text-[11px] font-mono text-slate-500 truncate">
                       {activeCard
                         ? `Solde : ${formatCurrency(activeCard.balance, db.settings.currency)}`
                         : 'Aucune carte'}
@@ -1672,32 +1672,32 @@ export function CatalogView({
                     onClick={() => setCheckoutMethod('cash')}
                     className={`rounded-2xl border p-3 text-left transition-colors cursor-pointer ${
                       checkoutMethod === 'cash'
-                        ? 'border-petrol-800 bg-petrol-50 dark:border-apricot-400 dark:bg-petrol-800/50'
-                        : 'border-slate-200 dark:border-white/10'
+                        ? 'border-petrol-800 bg-petrol-50'
+                        : 'border-slate-200'
                     }`}
                   >
-                    <Wallet className="h-4 w-4 text-emerald-700 dark:text-emerald-300 mb-1" />
-                    <p className="text-xs font-bold text-petrol-900 dark:text-white">Espèces à l’accueil</p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <Wallet className="h-4 w-4 text-emerald-700 mb-1" />
+                    <p className="text-xs font-bold text-petrol-900">Espèces à l’accueil</p>
+                    <p className="text-[11px] text-slate-500">
                       Réservation + reçu QR
                     </p>
                   </button>
                 </div>
                 {checkoutMethod === 'carte_prepayee' && !cardOk && (
-                  <p className="text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                  <p className="text-[11px] font-semibold text-amber-700">
                     Solde insuffisant ou carte inactive — choisissez « Espèces à l’accueil » ou rechargez votre carte.
                   </p>
                 )}
               </div>
 
-              <div className="rounded-2xl border border-petrol-900/10 dark:border-white/10 p-3.5 space-y-1.5 text-sm">
+              <div className="rounded-2xl border border-petrol-900/10 p-3.5 space-y-1.5 text-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-600 dark:text-slate-300">Total à régler</span>
-                  <span className="font-display text-lg font-extrabold font-mono text-petrol-900 dark:text-apricot-300">
+                  <span className="text-slate-600">Total à régler</span>
+                  <span className="font-display text-lg font-extrabold font-mono text-petrol-900">
                     {formatCurrency(totalPrice, checkoutItem.currency)}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-xs text-emerald-700 dark:text-emerald-300 font-semibold">
+                <div className="flex items-center justify-between text-xs text-emerald-700 font-semibold">
                   <span className="inline-flex items-center gap-1">
                     <Sparkles className="h-3.5 w-3.5" />
                     Bonus fidélité
@@ -1710,7 +1710,7 @@ export function CatalogView({
                 <button
                   type="button"
                   onClick={() => setCheckoutItem(null)}
-                  className="min-h-[42px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 dark:border-white/15 dark:text-slate-200 cursor-pointer"
+                  className="min-h-[42px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 cursor-pointer"
                 >
                   Annuler
                 </button>
@@ -1745,7 +1745,7 @@ export function CatalogView({
       >
         {receiptOrder && (
           <div className="space-y-4 text-center">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
               <CheckCircle2 className="h-4 w-4" />
               {receiptOrder.status === 'remise'
                 ? 'Encaissée et remise'
@@ -1758,7 +1758,7 @@ export function CatalogView({
             <div className="flex justify-center">
               <QrBadge code={receiptOrder.receiptNumber} size={136} />
             </div>
-            <div className="rounded-2xl bg-petrol-50/80 dark:bg-white/5 p-3.5 text-left text-xs space-y-1.5 text-petrol-900 dark:text-slate-200">
+            <div className="rounded-2xl bg-petrol-50/80 p-3.5 text-left text-xs space-y-1.5 text-petrol-900">
               <p className="font-display text-sm font-bold">{receiptOrder.itemTitle}</p>
               <p>
                 Quantité : <strong className="font-mono">{receiptOrder.quantity}</strong> · Total :{' '}
@@ -1769,11 +1769,11 @@ export function CatalogView({
               <p>
                 Bénéficiaire : <strong>{receiptOrder.buyerName}</strong>
               </p>
-              <p className="text-emerald-700 dark:text-emerald-300 font-semibold">
+              <p className="text-emerald-700 font-semibold">
                 +{receiptOrder.pointsEarned} points fidélité crédités !
               </p>
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            <p className="text-[11px] text-slate-500">
               Présentez ce QR code à l’accueil du club pour retirer votre pack ou valider votre séance.
             </p>
             <button

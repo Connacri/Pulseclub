@@ -92,12 +92,11 @@ export function DashboardView({
   const [gaugeShowAttendance, setGaugeShowAttendance] = useState(true);
   const metrics = computeDashboardMetrics(db, selectedClubId);
   const currency = db.settings.currency;
-  const dark = db.settings.darkMode;
 
-  const axisColor = dark ? '#94A3B8' : '#64748B';
-  const gridColor = dark ? '#1E293B' : '#E2E8F0';
-  const tooltipBg = dark ? '#1A1E36' : '#FFFFFF';
-  const tooltipBorder = dark ? 'rgba(255,255,255,0.12)' : '#E2E8F0';
+  const axisColor = '#64748B';
+  const gridColor = '#E2E8F0';
+  const tooltipBg = '#FFFFFF';
+  const tooltipBorder = '#E2E8F0';
 
   const roleNotifications = notifications ?? db.notifications;
   const unreadRoleNotifications = roleNotifications.filter((n) => !n.read);
@@ -272,7 +271,7 @@ export function DashboardView({
           <button
             type="button"
             onClick={onOpenNewMember}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-petrol-950 px-5 text-xs sm:text-sm font-bold text-white hover:bg-petrol-800 dark:bg-apricot-500 dark:text-petrol-950 dark:hover:bg-apricot-400 transition-colors whitespace-nowrap cursor-pointer shadow-sm"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-petrol-950 px-5 text-xs sm:text-sm font-bold text-white hover:bg-petrol-800 transition-colors whitespace-nowrap cursor-pointer shadow-sm"
           >
             <UserPlus className="h-4 w-4" />
             <span>Nouvel adhérent</span>
@@ -281,14 +280,14 @@ export function DashboardView({
       </div>
 
       {/* Club Selector Pills */}
-      <div className="flex items-center gap-1.5 rounded-full border border-petrol-900/8 bg-white/90 p-1.5 shadow-xs dark:border-white/10 dark:bg-[#073e46] overflow-x-auto no-scrollbar max-w-full w-fit">
+      <div className="flex items-center gap-1.5 rounded-full border border-petrol-900/8 bg-white/90 p-1.5 shadow-xs overflow-x-auto no-scrollbar max-w-full w-fit">
         <button
           type="button"
           onClick={() => onSelectClub('all')}
           className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
             selectedClubId === 'all'
-              ? 'bg-petrol-950 text-white dark:bg-apricot-500 dark:text-petrol-950'
-              : 'text-petrol-700 hover:bg-petrol-50 dark:text-slate-300 dark:hover:bg-white/10'
+              ? 'bg-petrol-950 text-white'
+              : 'text-petrol-700 hover:bg-petrol-50'
           }`}
         >
           Tous les clubs
@@ -300,8 +299,8 @@ export function DashboardView({
             onClick={() => onSelectClub(club.id)}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               selectedClubId === club.id
-                ? 'bg-petrol-950 text-white dark:bg-apricot-500 dark:text-petrol-950'
-                : 'text-petrol-700 hover:bg-petrol-50 dark:text-slate-300 dark:hover:bg-white/10'
+                ? 'bg-petrol-950 text-white'
+                : 'text-petrol-700 hover:bg-petrol-50'
             }`}
           >
             <img
@@ -710,14 +709,14 @@ export function DashboardView({
             >
               <div className="flex items-center justify-between gap-4 mb-5">
                 <div>
-                  <h2 className="font-display text-base font-extrabold text-petrol-950 dark:text-slate-100">
+                  <h2 className="font-display text-base font-extrabold text-petrol-950">
                     Évolution des revenus
                   </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-500 mt-0.5">
                     Abonnements, extras à la séance, tournois et recharges prépayées
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-petrol-50 px-3 py-1 text-xs font-mono font-bold tabular-nums text-petrol-900 dark:bg-white/8 dark:text-apricot-300">
+                <span className="inline-flex items-center gap-1 rounded-full bg-petrol-50 px-3 py-1 text-xs font-mono font-bold tabular-nums text-petrol-900">
                   <TrendingUp className="h-3.5 w-3.5" />
                   {formatCurrency(metrics.totalRevenue, currency)}
                 </span>
@@ -771,10 +770,10 @@ export function DashboardView({
               className={`${hasRevenueTrend ? 'xl:col-span-5' : 'xl:col-span-12'} bento-surface rounded-[30px] p-5 sm:p-6`}
             >
               <div className="mb-5">
-                <h2 className="font-display text-base font-extrabold text-petrol-950 dark:text-slate-100">
+                <h2 className="font-display text-base font-extrabold text-petrol-950">
                   Recettes par salle &amp; mode de paiement
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-500 mt-0.5">
                   Comparaison espèces et cartes prépayées
                 </p>
               </div>
@@ -803,14 +802,14 @@ export function DashboardView({
                         name === 'cash' ? 'Espèces' : 'Carte prépayée',
                       ]}
                     />
-                    <Bar dataKey="cash" name="cash" fill={dark ? '#8ed4d4' : '#073e46'} radius={[10, 10, 0, 0]} maxBarSize={32} />
+                    <Bar dataKey="cash" name="cash" fill="#073e46" radius={[10, 10, 0, 0]} maxBarSize={32} />
                     <Bar dataKey="prepaid" name="prepaid" fill="#F88324" radius={[10, 10, 0, 0]} maxBarSize={32} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-              <div className="mt-3 flex items-center justify-center gap-6 text-xs text-slate-500 dark:text-slate-400">
+              <div className="mt-3 flex items-center justify-center gap-6 text-xs text-slate-500">
                 <span className="inline-flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-petrol-800 dark:bg-petrol-300" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-petrol-800" />
                   Espèces
                 </span>
                 <span className="inline-flex items-center gap-2">
@@ -827,20 +826,20 @@ export function DashboardView({
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <div className="bento-surface rounded-[30px] p-5 sm:p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-display text-base font-extrabold text-petrol-950 dark:text-slate-100">
+            <h2 className="font-display text-base font-extrabold text-petrol-950">
               Alertes prioritaires
             </h2>
             <button
               type="button"
               onClick={() => onNavigate('notifications')}
               data-no-translate="true"
-              className="rounded-full bg-petrol-50 px-3 py-1 text-xs font-bold text-petrol-900 hover:bg-petrol-100 dark:bg-white/8 dark:text-apricot-300 cursor-pointer"
+              className="rounded-full bg-petrol-50 px-3 py-1 text-xs font-bold text-petrol-900 hover:bg-petrol-100 cursor-pointer"
             >
               {t(`Tout voir (${unreadRoleNotifications.length})`)}
             </button>
           </div>
           {urgentAlerts.length === 0 ? (
-            <p className="py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+            <p className="py-8 text-center text-sm text-slate-500">
               Aucune alerte non lue pour le moment.
             </p>
           ) : (
@@ -853,20 +852,20 @@ export function DashboardView({
                   className="bento-pill-row w-full flex items-start justify-between gap-3 rounded-2xl p-3.5 text-start cursor-pointer"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-petrol-950 dark:text-slate-100 truncate">
+                    <p className="text-sm font-bold text-petrol-950 truncate">
                       {alert.title}
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
+                    <p className="mt-0.5 text-xs text-slate-500 line-clamp-1">
                       {alert.message}
                     </p>
                   </div>
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold shrink-0 whitespace-nowrap ${
                       alert.severity === 'urgent'
-                        ? 'bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-200'
+                        ? 'bg-rose-100 text-rose-800'
                         : alert.severity === 'warning'
-                        ? 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200'
-                        : 'bg-white text-slate-600 dark:bg-white/10 dark:text-slate-300'
+                        ? 'bg-amber-100 text-amber-800'
+                        : 'bg-white text-slate-600'
                     }`}
                   >
                     {alert.severity === 'urgent' ? 'Urgent' : alert.severity === 'warning' ? 'À suivre' : 'Info'}
@@ -900,12 +899,12 @@ export function DashboardView({
               {tournaments.map((t) => (
                 <div key={t.id} className="bento-pill-row flex items-center justify-between gap-3 rounded-full px-4 py-2.5 text-sm">
                   <div className="min-w-0">
-                    <p className="font-bold text-petrol-950 dark:text-slate-100 truncate">{t.title}</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="font-bold text-petrol-950 truncate">{t.title}</p>
+                    <p className="text-xs text-slate-500">
                       {formatDateShort(t.date)} · {t.discipline}
                     </p>
                   </div>
-                  <span className="font-mono text-xs font-bold tabular-nums text-petrol-900 dark:text-apricot-300 shrink-0">
+                  <span className="font-mono text-xs font-bold tabular-nums text-petrol-900 shrink-0">
                     {t.registeredMemberIds.length}/{t.capacity}
                   </span>
                 </div>
@@ -914,7 +913,7 @@ export function DashboardView({
             <button
               type="button"
               onClick={() => onNavigate('schedule')}
-              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-petrol-950 px-5 text-xs font-bold text-white hover:bg-petrol-800 dark:bg-apricot-500 dark:text-petrol-950 transition-colors cursor-pointer"
+              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-petrol-950 px-5 text-xs font-bold text-white hover:bg-petrol-800 transition-colors cursor-pointer"
             >
               <span>Ouvrir le planning &amp; tournois</span>
               <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />

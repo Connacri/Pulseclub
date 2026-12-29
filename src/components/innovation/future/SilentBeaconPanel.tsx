@@ -23,25 +23,25 @@ const MODE_META: Record<
   zen_focus: {
     label: 'Bulle Zen',
     desc: 'Concentré — ne pas déranger',
-    badgeClass: 'bg-slate-900/10 text-slate-800 dark:bg-white/10 dark:text-slate-100',
+    badgeClass: 'bg-slate-900/10 text-slate-800',
     icon: VolumeX,
   },
   need_spotter: {
     label: 'Cherche spotter',
     desc: 'Besoin d’un coup de main sécurité',
-    badgeClass: 'bg-amber-500/15 text-amber-800 dark:text-amber-300',
+    badgeClass: 'bg-amber-500/15 text-amber-800',
     icon: Dumbbell,
   },
   open_duo: {
     label: 'Ouvert au duo',
     desc: 'Partant pour un match ou WOD à deux',
-    badgeClass: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300',
+    badgeClass: 'bg-emerald-500/15 text-emerald-800',
     icon: Compass,
   },
   mentor_ready: {
     label: 'Prêt à guider',
     desc: 'Disponible pour conseiller un débutant',
-    badgeClass: 'bg-sky-500/15 text-sky-800 dark:text-sky-300',
+    badgeClass: 'bg-sky-500/15 text-sky-800',
     icon: HandHeart,
   },
 };
@@ -81,7 +81,7 @@ export function SilentBeaconPanel({
     <div className="grid gap-5 lg:grid-cols-5">
       <form
         onSubmit={handlePublish}
-        className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-4"
+        className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -89,10 +89,10 @@ export function SilentBeaconPanel({
               <Radio className="h-3.5 w-3.5" />
               Première mondiale · v4
             </p>
-            <h3 className="font-display text-lg font-extrabold text-[#073E46] dark:text-white">
+            <h3 className="font-display text-lg font-extrabold text-[#073E46]">
               Balise Silence Social
             </h3>
-            <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+            <p className="mt-1 text-xs text-slate-600">
               Signalez en silence si vous voulez rester dans votre bulle ou être rejoint en salle, sans message intrusif.
             </p>
           </div>
@@ -110,12 +110,12 @@ export function SilentBeaconPanel({
                 className={`rounded-2xl border p-3 text-left transition cursor-pointer ${
                   active
                     ? 'border-[#073E46] bg-[#073E46] text-white shadow-sm'
-                    : 'border-slate-200 bg-slate-50 text-[#073E46] hover:bg-slate-100 dark:border-white/10 dark:bg-white/5 dark:text-slate-100'
+                    : 'border-slate-200 bg-slate-50 text-[#073E46] hover:bg-slate-100'
                 }`}
               >
                 <Icon className={`h-4 w-4 mb-1.5 ${active ? 'text-[#F88324]' : ''}`} />
                 <p className="text-xs font-extrabold">{MODE_META[m].label}</p>
-                <p className={`text-[11px] mt-0.5 ${active ? 'text-white/75' : 'text-slate-500 dark:text-slate-400'}`}>
+                <p className={`text-[11px] mt-0.5 ${active ? 'text-white/75' : 'text-slate-500'}`}>
                   {MODE_META[m].desc}
                 </p>
               </button>
@@ -125,7 +125,7 @@ export function SilentBeaconPanel({
 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block space-y-1">
-            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Club</span>
+            <span className="text-[11px] font-bold text-slate-600">Club</span>
             <select
               value={clubId}
               onChange={(e) => setClubId(e.target.value)}
@@ -139,7 +139,7 @@ export function SilentBeaconPanel({
             </select>
           </label>
           <label className="block space-y-1">
-            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Durée</span>
+            <span className="text-[11px] font-bold text-slate-600">Durée</span>
             <select
               value={durationMin}
               onChange={(e) => setDurationMin(Number(e.target.value) as 30 | 60 | 90)}
@@ -153,7 +153,7 @@ export function SilentBeaconPanel({
         </div>
 
         <label className="block space-y-1">
-          <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Salle / Zone</span>
+          <span className="text-[11px] font-bold text-slate-600">Salle / Zone</span>
           <input
             type="text"
             value={zone}
@@ -171,12 +171,12 @@ export function SilentBeaconPanel({
         </button>
       </form>
 
-      <div className="lg:col-span-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-4">
+      <div className="lg:col-span-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4 className="font-display text-base font-extrabold text-[#073E46] dark:text-white">
+          <h4 className="font-display text-base font-extrabold text-[#073E46]">
             Radar des balises actives en salle
           </h4>
-          <span className="rounded-full bg-[#073E46]/10 px-3 py-1 text-xs font-bold text-[#073E46] dark:bg-white/10 dark:text-slate-200 tabular-nums">
+          <span className="rounded-full bg-[#073E46]/10 px-3 py-1 text-xs font-bold text-[#073E46] tabular-nums">
             {beacons.length} actives
           </span>
         </div>
@@ -190,7 +190,7 @@ export function SilentBeaconPanel({
             return (
               <div
                 key={b.id}
-                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-white/10 dark:bg-white/5 flex flex-col justify-between gap-3"
+                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between gap-3"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
@@ -198,23 +198,23 @@ export function SilentBeaconPanel({
                       <Icon className="h-3 w-3" />
                       {meta.label}
                     </span>
-                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                    <span className="text-[11px] font-semibold text-slate-500 tabular-nums">
                       {b.durationMin} min
                     </span>
                   </div>
                   <div>
-                    <p className="font-bold text-sm text-[#073E46] dark:text-white">{b.memberName}</p>
-                    <p className="text-xs text-slate-600 dark:text-slate-300">
+                    <p className="font-bold text-sm text-[#073E46]">{b.memberName}</p>
+                    <p className="text-xs text-slate-600">
                       {clubName(b.clubId)} · {b.zone}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                  <span className="text-[11px] text-slate-500 tabular-nums">
                     {b.pings} signe(s)
                   </span>
                   {isZen ? (
-                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                    <span className="text-[11px] font-bold text-slate-500">
                       Bulle protégée
                     </span>
                   ) : (
@@ -224,7 +224,7 @@ export function SilentBeaconPanel({
                       onClick={() => handlePing(b.id)}
                       className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
                         sent
-                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 cursor-default'
+                          ? 'bg-emerald-500/15 text-emerald-700 cursor-default'
                           : 'bg-[#073E46] text-white hover:bg-[#0B7F8C]'
                       }`}
                     >

@@ -135,7 +135,6 @@ export function ClubProfileWizard({
   onSaveEvent,
 }: ClubProfileWizardProps) {
   const cloudDisciplines = useDisciplineCatalog();
-  const dark = Boolean(db.settings.darkMode);
 
   const [step, setStep] = useState<ClubWizardStepId>(initialStep);
   const [stepError, setStepError] = useState('');
@@ -439,19 +438,19 @@ export function ClubProfileWizard({
                 onClick={() => goToStep(s.id)}
                 className={`group flex min-h-[44px] flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 rounded-2xl border px-2 py-2 text-center transition-colors cursor-pointer ${
                   isActive
-                    ? 'border-[#073E46] bg-[#073E46] text-white dark:border-apricot-500 dark:bg-apricot-500 dark:text-[#073E46]'
+                    ? 'border-[#073E46] bg-[#073E46] text-white'
                     : isDone
-                    ? 'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-700/60 dark:bg-emerald-950/35 dark:text-emerald-200'
-                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:bg-white dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300'
+                    ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:bg-white'
                 }`}
               >
                 <span
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold font-mono tabular-nums ${
                     isActive
-                      ? 'bg-apricot-500 text-[#073E46] dark:bg-[#073E46] dark:text-white'
+                      ? 'bg-apricot-500 text-[#073E46]'
                       : isDone
                       ? 'bg-emerald-600 text-white'
-                      : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
+                      : 'bg-slate-200 text-slate-700'
                   }`}
                 >
                   {isDone ? <Check className="h-3.5 w-3.5" /> : s.order}
@@ -465,8 +464,8 @@ export function ClubProfileWizard({
         </div>
 
         {/* Illustrated Step Intro Banner */}
-        <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-[#F7F3EB]/75 dark:border-slate-700/80 dark:bg-slate-800/55 grid grid-cols-1 md:grid-cols-12 items-stretch">
-          <div className="md:col-span-4 relative min-h-[140px] md:min-h-[150px] bg-[#E6DFD2] dark:bg-slate-900">
+        <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-[#F7F3EB]/75 grid grid-cols-1 md:grid-cols-12 items-stretch">
+          <div className="md:col-span-4 relative min-h-[140px] md:min-h-[150px] bg-[#E6DFD2]">
             <img
               src={STEP_ILLUSTRATIONS[step]}
               alt={currentStepMeta.title}
@@ -475,16 +474,16 @@ export function ClubProfileWizard({
             />
           </div>
           <div className="md:col-span-8 p-4 sm:p-5 flex flex-col justify-center gap-1.5">
-            <p className="text-xs font-semibold text-apricot-700 dark:text-apricot-300">
+            <p className="text-xs font-semibold text-apricot-700">
               Étape {currentStepMeta.order} sur {CLUB_WIZARD_STEPS.length} · {currentStepMeta.shortLabel}
             </p>
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#073E46] dark:text-white text-balance">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#073E46] text-balance">
               {currentStepMeta.title}
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300">
+            <p className="text-sm text-slate-600">
               {currentStepMeta.subtitle}
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 pt-1">
+            <p className="text-xs text-slate-500 pt-1">
               {currentStepMeta.tip}
             </p>
           </div>
@@ -494,7 +493,7 @@ export function ClubProfileWizard({
         {stepError && (
           <div
             role="alert"
-            className="rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800 dark:border-rose-700/60 dark:bg-rose-950/40 dark:text-rose-200"
+            className="rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800"
           >
             {stepError}
           </div>
@@ -545,7 +544,7 @@ export function ClubProfileWizard({
                   <MapPin className="h-4 w-4 text-apricot-600" />
                   <span>Votre ville / wilaya *</span>
                 </label>
-                <span className="text-xs text-slate-500 dark:text-slate-400">
+                <span className="text-xs text-slate-500">
                   Touchez une ville ou tapez la vôtre
                 </span>
               </div>
@@ -563,8 +562,8 @@ export function ClubProfileWizard({
                       }}
                       className={`min-h-[44px] rounded-2xl border px-3 py-2 text-left text-xs font-bold transition-colors cursor-pointer flex items-center justify-between gap-1.5 ${
                         selected
-                          ? 'border-[#073E46] bg-[#073E46] text-white dark:border-apricot-400 dark:bg-apricot-500 dark:text-[#073E46]'
-                          : 'border-slate-200 bg-white text-slate-800 hover:border-apricot-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100'
+                          ? 'border-[#073E46] bg-[#073E46] text-white'
+                          : 'border-slate-200 bg-white text-slate-800 hover:border-apricot-400'
                       }`}
                     >
                       <span className="truncate">{preset.label}</span>
@@ -618,14 +617,14 @@ export function ClubProfileWizard({
                         onClick={() => setCapacity(preset.value)}
                         className={`min-h-[60px] rounded-2xl border p-2.5 text-left transition-colors cursor-pointer ${
                           active
-                            ? 'border-[#073E46] bg-[#073E46] text-white dark:border-apricot-400 dark:bg-apricot-500 dark:text-[#073E46]'
-                            : 'border-slate-200 bg-white text-slate-800 hover:border-apricot-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100'
+                            ? 'border-[#073E46] bg-[#073E46] text-white'
+                            : 'border-slate-200 bg-white text-slate-800 hover:border-apricot-400'
                         }`}
                       >
                         <p className="text-xs font-bold leading-tight">{preset.label}</p>
                         <p
                           className={`mt-1 text-[11px] font-mono tabular-nums ${
-                            active ? 'text-white/80 dark:text-[#073E46]/80' : 'text-slate-500 dark:text-slate-400'
+                            active ? 'text-white/80' : 'text-slate-500'
                           }`}
                         >
                           {preset.value} places
@@ -638,8 +637,8 @@ export function ClubProfileWizard({
             </div>
 
             {/* Cover & Logo Pickers with Ready-to-Use Illustration Presets */}
-            <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-700">
-              <div className="flex items-center gap-1.5 text-sm font-bold text-[#073E46] dark:text-white">
+            <div className="space-y-3 pt-2 border-t border-slate-200">
+              <div className="flex items-center gap-1.5 text-sm font-bold text-[#073E46]">
                 <ImagePlus className="h-4 w-4 text-apricot-600" />
                 <span>Logo & image de couverture (facultatif)</span>
               </div>
@@ -655,10 +654,10 @@ export function ClubProfileWizard({
                       className={`group relative overflow-hidden rounded-2xl border text-left transition-colors cursor-pointer ${
                         active
                           ? 'border-apricot-500 ring-2 ring-apricot-500/35'
-                          : 'border-slate-200 dark:border-slate-700 hover:border-slate-400'
+                          : 'border-slate-200 hover:border-slate-400'
                       }`}
                     >
-                      <div className="h-16 w-full bg-slate-100 dark:bg-slate-800">
+                      <div className="h-16 w-full bg-slate-100">
                         <img
                           src={preset.url}
                           alt={preset.label}
@@ -666,8 +665,8 @@ export function ClubProfileWizard({
                           className="h-full w-full object-cover"
                         />
                       </div>
-                      <div className="flex items-center justify-between gap-1 px-2.5 py-1.5 bg-white dark:bg-slate-900">
-                        <span className="text-[11px] font-semibold text-slate-800 dark:text-slate-200 truncate">
+                      <div className="flex items-center justify-between gap-1 px-2.5 py-1.5 bg-white">
+                        <span className="text-[11px] font-semibold text-slate-800 truncate">
                           {preset.label}
                         </span>
                         {active && <Check className="h-3.5 w-3.5 text-apricot-600 shrink-0" />}
@@ -711,9 +710,9 @@ export function ClubProfileWizard({
         {/* ─── STEP 2: DISCIPLINES CARDS ─── */}
         {step === 'disciplines' && (
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
               <span>
-                <strong className="font-mono tabular-nums text-[#073E46] dark:text-white">
+                <strong className="font-mono tabular-nums text-[#073E46]">
                   {disciplines.length}
                 </strong>{' '}
                 discipline{disciplines.length > 1 ? 's' : ''} sélectionnée
@@ -742,8 +741,8 @@ export function ClubProfileWizard({
                     onClick={() => toggleDiscipline(card.name)}
                     className={`group flex min-h-[76px] items-start gap-3 rounded-2xl border p-3.5 text-left transition-colors cursor-pointer ${
                       active
-                        ? 'border-[#073E46] bg-[#073E46] text-white dark:border-apricot-400 dark:bg-apricot-500/20 dark:text-white'
-                        : 'border-slate-200 bg-white text-slate-900 hover:border-slate-300 hover:bg-slate-50/70 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100'
+                        ? 'border-[#073E46] bg-[#073E46] text-white'
+                        : 'border-slate-200 bg-white text-slate-900 hover:border-slate-300 hover:bg-slate-50/70'
                     }`}
                   >
                     <span
@@ -760,7 +759,7 @@ export function ClubProfileWizard({
                           className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                             active
                               ? 'border-apricot-400 bg-apricot-500 text-[#073E46]'
-                              : 'border-slate-300 dark:border-slate-600'
+                              : 'border-slate-300'
                           }`}
                         >
                           {active && <Check className="h-3 w-3" />}
@@ -768,7 +767,7 @@ export function ClubProfileWizard({
                       </div>
                       <p
                         className={`mt-1 text-xs leading-snug ${
-                          active ? 'text-white/80 dark:text-slate-200' : 'text-slate-500 dark:text-slate-400'
+                          active ? 'text-white/80' : 'text-slate-500'
                         }`}
                       >
                         {card.description}
@@ -780,8 +779,8 @@ export function ClubProfileWizard({
             </div>
 
             {/* Add custom discipline */}
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-4 dark:border-slate-700 dark:bg-slate-800/40">
-              <label htmlFor="wiz-custom-disc" className="block text-xs font-bold text-[#073E46] dark:text-white mb-2">
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-4">
+              <label htmlFor="wiz-custom-disc" className="block text-xs font-bold text-[#073E46] mb-2">
                 Votre sport n’est pas dans la liste ? Ajoutez-le en 1 clic :
               </label>
               <div className="flex flex-col sm:flex-row gap-2">
@@ -802,7 +801,7 @@ export function ClubProfileWizard({
                 <button
                   type="button"
                   onClick={handleAddCustomDiscipline}
-                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#073E46] px-5 text-xs font-bold text-white hover:bg-[#2a3054] cursor-pointer dark:bg-apricot-500 dark:text-[#073E46] whitespace-nowrap"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#073E46] px-5 text-xs font-bold text-white hover:bg-[#2a3054] cursor-pointer whitespace-nowrap"
                 >
                   <Plus className="h-4 w-4" />
                   <span>Ajouter</span>
@@ -815,12 +814,12 @@ export function ClubProfileWizard({
         {/* ─── STEP 3: PROGRAMS & STARTER SESSIONS ─── */}
         {step === 'programs' && (
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
               <span>
                 {existingEventsCount > 0 ? (
                   <>
                     Votre club a déjà{' '}
-                    <strong className="font-mono tabular-nums text-[#073E46] dark:text-white">
+                    <strong className="font-mono tabular-nums text-[#073E46]">
                       {existingEventsCount}
                     </strong>{' '}
                     séance{existingEventsCount > 1 ? 's' : ''} au planning.
@@ -829,20 +828,20 @@ export function ClubProfileWizard({
                   'Cochez les cartes que vous voulez ajouter automatiquement à votre planning :'
                 )}
               </span>
-              <span className="font-semibold text-apricot-700 dark:text-apricot-300 font-mono tabular-nums">
+              <span className="font-semibold text-apricot-700 font-mono tabular-nums">
                 {selectedPrograms.length} sélectionnée{selectedPrograms.length > 1 ? 's' : ''}
               </span>
             </div>
 
             {programs.length === 0 ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center dark:border-slate-700 dark:bg-slate-900">
-                <p className="text-sm text-slate-600 dark:text-slate-300">
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center">
+                <p className="text-sm text-slate-600">
                   Choisissez d’abord vos disciplines à l’étape 2 pour voir des programmes adaptés.
                 </p>
                 <button
                   type="button"
                   onClick={() => setStep('disciplines')}
-                  className="mt-3 min-h-[42px] rounded-full bg-[#073E46] px-5 text-xs font-bold text-white cursor-pointer dark:bg-apricot-500 dark:text-[#073E46]"
+                  className="mt-3 min-h-[42px] rounded-full bg-[#073E46] px-5 text-xs font-bold text-white cursor-pointer"
                 >
                   Choisir mes disciplines
                 </button>
@@ -856,8 +855,8 @@ export function ClubProfileWizard({
                       key={prog.templateId}
                       className={`rounded-2xl border p-4 transition-colors ${
                         prog.selected
-                          ? 'border-[#073E46] bg-[#F7F3EB]/80 dark:border-apricot-400 dark:bg-apricot-500/12'
-                          : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900'
+                          ? 'border-[#073E46] bg-[#F7F3EB]/80'
+                          : 'border-slate-200 bg-white'
                       }`}
                     >
                       <button
@@ -867,13 +866,13 @@ export function ClubProfileWizard({
                         className="w-full flex items-start justify-between gap-3 text-left cursor-pointer"
                       >
                         <div className="min-w-0">
-                          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                          <p className="text-xs font-semibold text-slate-500">
                             {prog.discipline} · {prog.kind === 'libre' ? 'Accès libre' : 'Cours encadré'}
                           </p>
-                          <p className="mt-0.5 text-sm font-bold text-[#073E46] dark:text-white truncate">
+                          <p className="mt-0.5 text-sm font-bold text-[#073E46] truncate">
                             {prog.title}
                           </p>
-                          <p className="mt-1 flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 font-mono tabular-nums">
+                          <p className="mt-1 flex items-center gap-2 text-xs text-slate-600 font-mono tabular-nums">
                             <span className="inline-flex items-center gap-1">
                               <Clock className="h-3.5 w-3.5" style={{ color: discColor.hex }} />
                               {prog.startTime}–{prog.endTime}
@@ -887,8 +886,8 @@ export function ClubProfileWizard({
                         <span
                           className={`mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border ${
                             prog.selected
-                              ? 'border-[#073E46] bg-[#073E46] text-white dark:border-apricot-400 dark:bg-apricot-500 dark:text-[#073E46]'
-                              : 'border-slate-300 bg-slate-50 text-slate-400 dark:border-slate-600 dark:bg-slate-800'
+                              ? 'border-[#073E46] bg-[#073E46] text-white'
+                              : 'border-slate-300 bg-slate-50 text-slate-400'
                           }`}
                         >
                           {prog.selected ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
@@ -896,9 +895,9 @@ export function ClubProfileWizard({
                       </button>
 
                       {prog.selected && (
-                        <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-2.5">
+                        <div className="mt-3 pt-3 border-t border-slate-200 grid grid-cols-2 gap-2.5">
                           <div className="col-span-2">
-                            <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                            <label className="block text-[11px] font-semibold text-slate-600 mb-1">
                               Nom affiché
                             </label>
                             <input
@@ -909,7 +908,7 @@ export function ClubProfileWizard({
                             />
                           </div>
                           <div>
-                            <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                            <label className="block text-[11px] font-semibold text-slate-600 mb-1">
                               Début
                             </label>
                             <input
@@ -920,7 +919,7 @@ export function ClubProfileWizard({
                             />
                           </div>
                           <div>
-                            <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                            <label className="block text-[11px] font-semibold text-slate-600 mb-1">
                               Fin
                             </label>
                             <input
@@ -931,7 +930,7 @@ export function ClubProfileWizard({
                             />
                           </div>
                           <div>
-                            <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                            <label className="block text-[11px] font-semibold text-slate-600 mb-1">
                               Places max
                             </label>
                             <input
@@ -945,7 +944,7 @@ export function ClubProfileWizard({
                             />
                           </div>
                           <div>
-                            <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                            <label className="block text-[11px] font-semibold text-slate-600 mb-1">
                               Tarif séance (DZD)
                             </label>
                             <input
@@ -983,8 +982,8 @@ export function ClubProfileWizard({
 
             {/* Add custom program card */}
             {showCustomProgram ? (
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-3 dark:border-slate-700 dark:bg-slate-800/50">
-                <p className="text-xs font-bold text-[#073E46] dark:text-white">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-3">
+                <p className="text-xs font-bold text-[#073E46]">
                   Créer une séance personnalisée
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1034,14 +1033,14 @@ export function ClubProfileWizard({
                   <button
                     type="button"
                     onClick={() => setShowCustomProgram(false)}
-                    className="min-h-[40px] rounded-full border border-slate-300 px-4 text-xs font-semibold text-slate-700 cursor-pointer dark:border-slate-600 dark:text-slate-200"
+                    className="min-h-[40px] rounded-full border border-slate-300 px-4 text-xs font-semibold text-slate-700 cursor-pointer"
                   >
                     Annuler
                   </button>
                   <button
                     type="button"
                     onClick={handleAddCustomProgram}
-                    className="min-h-[40px] rounded-full bg-[#073E46] px-5 text-xs font-bold text-white cursor-pointer dark:bg-apricot-500 dark:text-[#073E46]"
+                    className="min-h-[40px] rounded-full bg-[#073E46] px-5 text-xs font-bold text-white cursor-pointer"
                   >
                     Ajouter au programme
                   </button>
@@ -1054,7 +1053,7 @@ export function ClubProfileWizard({
                   setCustomProgDisc(disciplines[0] || 'Musculation');
                   setShowCustomProgram(true);
                 }}
-                className="w-full min-h-[48px] rounded-2xl border border-dashed border-slate-300 bg-white px-4 text-xs font-bold text-[#073E46] hover:border-apricot-500 hover:bg-[#F7F3EB]/50 transition-colors cursor-pointer flex items-center justify-center gap-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                className="w-full min-h-[48px] rounded-2xl border border-dashed border-slate-300 bg-white px-4 text-xs font-bold text-[#073E46] hover:border-apricot-500 hover:bg-[#F7F3EB]/50 transition-colors cursor-pointer flex items-center justify-center gap-2"
               >
                 <CalendarClock className="h-4 w-4 text-apricot-600" />
                 <span>Ajouter un autre programme personnalisé</span>
@@ -1084,14 +1083,14 @@ export function ClubProfileWizard({
                       }}
                       className={`min-h-[62px] rounded-2xl border p-2.5 text-left transition-colors cursor-pointer ${
                         active
-                          ? 'border-[#073E46] bg-[#073E46] text-white dark:border-apricot-400 dark:bg-apricot-500 dark:text-[#073E46]'
-                          : 'border-slate-200 bg-white text-slate-800 hover:border-apricot-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100'
+                          ? 'border-[#073E46] bg-[#073E46] text-white'
+                          : 'border-slate-200 bg-white text-slate-800 hover:border-apricot-400'
                       }`}
                     >
                       <p className="text-xs font-bold">{preset.label}</p>
                       <p
                         className={`mt-1 text-[11px] font-mono tabular-nums ${
-                          active ? 'text-white/85 dark:text-[#073E46]/85' : 'text-slate-500 dark:text-slate-400'
+                          active ? 'text-white/85' : 'text-slate-500'
                         }`}
                       >
                         {preset.value}
@@ -1102,7 +1101,7 @@ export function ClubProfileWizard({
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div>
-                  <label htmlFor="wiz-hours" className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                  <label htmlFor="wiz-hours" className="block text-[11px] font-semibold text-slate-600 mb-1">
                     Horaires personnalisés
                   </label>
                   <input
@@ -1124,8 +1123,8 @@ export function ClubProfileWizard({
                     onClick={() => setWorksOnHolidays((v) => !v)}
                     className={`w-full min-h-[44px] mt-0 sm:mt-5 inline-flex items-center justify-center gap-2 rounded-2xl border px-3 text-xs font-bold cursor-pointer ${
                       worksOnHolidays
-                        ? 'border-emerald-600 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200'
-                        : 'border-amber-400 bg-amber-50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200'
+                        ? 'border-emerald-600 bg-emerald-50 text-emerald-900'
+                        : 'border-amber-400 bg-amber-50 text-amber-900'
                     }`}
                   >
                     <Flag className="h-4 w-4 shrink-0" />
@@ -1164,7 +1163,6 @@ export function ClubProfileWizard({
               />
               <ClubLocationPicker
                 value={coords}
-                darkMode={dark}
                 heightClass="h-[240px] sm:h-[280px]"
                 onChange={(pt, meta) => {
                   setCoords(pt);
@@ -1184,8 +1182,8 @@ export function ClubProfileWizard({
         {step === 'preview' && (
           <div className="space-y-5">
             {/* Live Preview Card */}
-            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900 grid grid-cols-1 md:grid-cols-12 items-stretch">
-              <div className="md:col-span-5 relative min-h-[190px] bg-slate-200 dark:bg-slate-800">
+            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white grid grid-cols-1 md:grid-cols-12 items-stretch">
+              <div className="md:col-span-5 relative min-h-[190px] bg-slate-200">
                 <img
                   src={coverUrl || stepIdentityImg}
                   alt={name || 'Aperçu du club'}
@@ -1219,8 +1217,8 @@ export function ClubProfileWizard({
 
               <div className="md:col-span-7 p-5 flex flex-col justify-between gap-4">
                 <div className="space-y-3">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
-                    <span className="font-semibold text-[#073E46] dark:text-white">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                    <span className="font-semibold text-[#073E46]">
                       {openingHours || '08h00 – 22h00'}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -1229,21 +1227,21 @@ export function ClubProfileWizard({
                     <span>{worksOnHolidays ? 'Ouvert jours fériés' : 'Fermé jours fériés'}</span>
                   </div>
 
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-sm text-slate-600">
                     {address.trim() || 'Adresse principale'} ·{' '}
                     <span className="font-mono text-xs">{phone.trim() || 'Téléphone à ajouter'}</span>
                   </p>
 
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500">
                     Disciplines :{' '}
-                    <strong className="text-slate-800 dark:text-slate-200">
+                    <strong className="text-slate-800">
                       {disciplines.join(' · ') || 'Aucune sélectionnée'}
                     </strong>
                   </p>
 
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500">
                     Programmes prêts à ajouter :{' '}
-                    <strong className="font-mono tabular-nums text-[#073E46] dark:text-white">
+                    <strong className="font-mono tabular-nums text-[#073E46]">
                       {selectedPrograms.length}
                     </strong>{' '}
                     séance{selectedPrograms.length > 1 ? 's' : ''}
@@ -1251,13 +1249,13 @@ export function ClubProfileWizard({
                 </div>
 
                 {/* Clickable Quick Edit Shortcuts */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 border-t border-slate-100">
                   {CLUB_WIZARD_STEPS.slice(0, 4).map((item) => (
                     <button
                       key={item.id}
                       type="button"
                       onClick={() => setStep(item.id)}
-                      className="min-h-[38px] rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-[11px] font-bold text-slate-700 hover:border-apricot-400 hover:bg-white cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 truncate"
+                      className="min-h-[38px] rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-[11px] font-bold text-slate-700 hover:border-apricot-400 hover:bg-white cursor-pointer truncate"
                     >
                       Modifier {item.shortLabel.toLowerCase()}
                     </button>
@@ -1279,12 +1277,12 @@ export function ClubProfileWizard({
 
             {/* Optional Style Customization (editing existing club only) */}
             {editingClub && (
-              <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700">
+              <div className="rounded-2xl border border-slate-200 p-4">
                 <button
                   type="button"
                   aria-expanded={showStylePanel}
                   onClick={() => setShowStylePanel((v) => !v)}
-                  className="w-full flex items-center justify-between gap-2 text-left text-sm font-bold text-[#073E46] dark:text-white cursor-pointer"
+                  className="w-full flex items-center justify-between gap-2 text-left text-sm font-bold text-[#073E46] cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-2">
                     <Palette className="h-4 w-4 text-apricot-600" />
@@ -1295,7 +1293,7 @@ export function ClubProfileWizard({
                   </span>
                 </button>
                 {showStylePanel && (
-                  <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+                  <div className="mt-4 pt-3 border-t border-slate-100">
                     <AppearanceSelectorPanel scope="club" clubId={editingClub.id} compact />
                   </div>
                 )}
@@ -1305,13 +1303,13 @@ export function ClubProfileWizard({
         )}
 
         {/* Footer Navigation Controls */}
-        <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-4 border-t border-slate-200 dark:border-slate-700">
+        <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-4 border-t border-slate-200">
           <div className="flex items-center gap-2">
             {currentStepIndex > 0 ? (
               <button
                 type="button"
                 onClick={handleBack}
-                className="min-h-[46px] flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+                className="min-h-[46px] flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>Précédent</span>
@@ -1320,7 +1318,7 @@ export function ClubProfileWizard({
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[46px] flex-1 sm:flex-initial rounded-full border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200"
+                className="min-h-[46px] flex-1 sm:flex-initial rounded-full border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
               >
                 Annuler
               </button>

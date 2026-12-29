@@ -25,9 +25,9 @@ const ZONES: FrictionPin['zone'][] = [
 ];
 
 const STATUS_META: Record<FrictionPin['status'], { label: string; cls: string }> = {
-  signale: { label: 'Signalé', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300' },
-  en_cours: { label: 'Pris en charge', cls: 'bg-amber-500/15 text-amber-800 dark:text-amber-300' },
-  corrige: { label: 'Corrigé', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' },
+  signale: { label: 'Signalé', cls: 'bg-rose-500/15 text-rose-700' },
+  en_cours: { label: 'Pris en charge', cls: 'bg-amber-500/15 text-amber-800' },
+  corrige: { label: 'Corrigé', cls: 'bg-emerald-500/15 text-emerald-700' },
 };
 
 export function FrictionRadarPanel({
@@ -56,17 +56,17 @@ export function FrictionRadarPanel({
     <div className="grid gap-5 lg:grid-cols-5">
       <form
         onSubmit={handleSubmit}
-        className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-4"
+        className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4"
       >
         <div>
           <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F88324]">
             <MapPin className="h-3.5 w-3.5" />
             Première mondiale · v5
           </p>
-          <h3 className="font-display text-lg font-extrabold text-[#073E46] dark:text-white">
+          <h3 className="font-display text-lg font-extrabold text-[#073E46]">
             Radar des Frictions Terrain
           </h3>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-xs text-slate-600">
             Posez une épingle sur un détail gênant (fontaine, ventilation, rack…). L’équipe suit la résolution en direct.
           </p>
         </div>
@@ -80,7 +80,7 @@ export function FrictionRadarPanel({
               className={`rounded-full px-3 py-1 text-[11px] font-bold transition cursor-pointer ${
                 zone === z
                   ? 'bg-[#073E46] text-white'
-                  : 'bg-slate-100 text-[#073E46] hover:bg-slate-200 dark:bg-white/5 dark:text-slate-200'
+                  : 'bg-slate-100 text-[#073E46] hover:bg-slate-200'
               }`}
             >
               {z}
@@ -89,7 +89,7 @@ export function FrictionRadarPanel({
         </div>
 
         <label className="block space-y-1">
-          <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Club</span>
+          <span className="text-[11px] font-bold text-slate-600">Club</span>
           <select
             value={clubId}
             onChange={(e) => setClubId(e.target.value)}
@@ -104,7 +104,7 @@ export function FrictionRadarPanel({
         </label>
 
         <label className="block space-y-1">
-          <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">
+          <span className="text-[11px] font-bold text-slate-600">
             Micro-amélioration suggérée
           </span>
           <textarea
@@ -125,13 +125,13 @@ export function FrictionRadarPanel({
         </button>
       </form>
 
-      <div className="lg:col-span-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-4">
+      <div className="lg:col-span-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <h4 className="font-display text-base font-extrabold text-[#073E46] dark:text-white inline-flex items-center gap-2">
+          <h4 className="font-display text-base font-extrabold text-[#073E46] inline-flex items-center gap-2">
             <Wrench className="h-4 w-4 text-[#F88324]" />
             Suivi des zones signalées
           </h4>
-          <span className="text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">
+          <span className="text-xs font-bold text-slate-500 tabular-nums">
             {frictions.filter((f) => f.status === 'corrige').length}/{frictions.length} corrigés
           </span>
         </div>
@@ -142,7 +142,7 @@ export function FrictionRadarPanel({
             return (
               <div
                 key={pin.id}
-                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-white/10 dark:bg-white/5 space-y-2.5"
+                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -153,18 +153,18 @@ export function FrictionRadarPanel({
                       {st.label}
                     </span>
                   </div>
-                  <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-semibold text-slate-500">
                     {clubName(pin.clubId)}
                   </span>
                 </div>
 
-                <p className="text-sm text-[#073E46] dark:text-slate-100">{pin.note}</p>
+                <p className="text-sm text-[#073E46]">{pin.note}</p>
 
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => onUpvotePin(pin.id)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-[#073E46] hover:bg-slate-100 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 cursor-pointer tabular-nums"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-[#073E46] hover:bg-slate-100 cursor-pointer tabular-nums"
                   >
                     <ThumbsUp className="h-3.5 w-3.5 text-[#F88324]" />
                     {pin.upvotes}

@@ -86,17 +86,17 @@ export function PeakEndModal({
             </motion.div>
           </div>
           <div className="space-y-1">
-            <p className="font-display text-lg font-bold text-petrol-900 dark:text-white">
+            <p className="font-display text-lg font-bold text-petrol-900">
               {breathPhase === 'in' ? 'Inspirez doucement…' : 'Expirez et relâchez…'}
             </p>
-            <p className="text-sm text-petrol-600 dark:text-slate-300">
+            <p className="text-sm text-petrol-600">
               Votre séance s’est achevée. Prenez un instant pour la laisser s’ancrer.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setStep('victory')}
-            className="min-h-[44px] rounded-full border border-petrol-900/15 px-5 py-2 text-sm font-semibold text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/10 cursor-pointer"
+            className="min-h-[44px] rounded-full border border-petrol-900/15 px-5 py-2 text-sm font-semibold text-petrol-800 hover:bg-petrol-50 cursor-pointer"
           >
             Passer à ma victoire
           </button>
@@ -106,10 +106,10 @@ export function PeakEndModal({
       {step === 'victory' && (
         <div className="space-y-4">
           <div className="space-y-1">
-            <p className="font-display text-base font-bold text-petrol-900 dark:text-white">
+            <p className="font-display text-base font-bold text-petrol-900">
               Quelle est votre victoire invisible aujourd’hui ?
             </p>
-            <p className="text-xs sm:text-sm text-petrol-600 dark:text-slate-300">
+            <p className="text-xs sm:text-sm text-petrol-600">
               Visible uniquement par vous · aucune comparaison, aucun classement.
             </p>
           </div>
@@ -125,8 +125,8 @@ export function PeakEndModal({
                   aria-pressed={selected}
                   className={`flex min-h-[46px] items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 text-start text-sm font-medium transition-colors cursor-pointer ${
                     selected
-                      ? 'border-petrol-800 bg-petrol-800 text-white dark:border-apricot-400 dark:bg-apricot-500/20 dark:text-white'
-                      : 'border-petrol-900/10 bg-white text-petrol-900 hover:bg-petrol-50 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10'
+                      ? 'border-petrol-800 bg-petrol-800 text-white'
+                      : 'border-petrol-900/10 bg-white text-petrol-900 hover:bg-petrol-50'
                   }`}
                 >
                   <span>{preset.label}</span>
@@ -157,7 +157,7 @@ export function PeakEndModal({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] rounded-full border border-petrol-900/15 px-4 text-sm font-semibold text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:text-slate-200 cursor-pointer"
+              className="min-h-[44px] rounded-full border border-petrol-900/15 px-4 text-sm font-semibold text-petrol-800 hover:bg-petrol-50 cursor-pointer"
             >
               Plus tard
             </button>
@@ -175,17 +175,17 @@ export function PeakEndModal({
 
       {step === 'done' && (
         <div className="flex flex-col items-center text-center py-6 space-y-4">
-          <div className="flex size-16 items-center justify-center rounded-full bg-apricot-100 text-apricot-600 dark:bg-apricot-500/20 dark:text-apricot-400">
+          <div className="flex size-16 items-center justify-center rounded-full bg-apricot-100 text-apricot-600">
             <Heart className="size-8" />
           </div>
           <div className="space-y-1.5">
-            <p className="font-display text-lg font-bold text-petrol-900 dark:text-white">
+            <p className="font-display text-lg font-bold text-petrol-900">
               C’est gravé dans votre journal
             </p>
-            <p className="max-w-xs text-sm text-petrol-700 dark:text-slate-300">
+            <p className="max-w-xs text-sm text-petrol-700">
               {affirmation}
             </p>
-            <p className="text-xs font-semibold text-petrol-600 dark:text-apricot-300 tabular-nums pt-1">
+            <p className="text-xs font-semibold text-petrol-600 tabular-nums pt-1">
               {recentCount} victoire{recentCount > 1 ? 's' : ''} invisible{recentCount > 1 ? 's' : ''} accumulée{recentCount > 1 ? 's' : ''}
             </p>
           </div>

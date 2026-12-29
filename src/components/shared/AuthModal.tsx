@@ -267,7 +267,7 @@ export function AuthModal({
     >
       {user ? (
         <div className="space-y-4">
-          <div className="rounded-2xl bg-petrol-50/80 p-3.5 dark:bg-white/5 space-y-3">
+          <div className="rounded-2xl bg-petrol-50/80 p-3.5 space-y-3">
             <div className="flex items-center gap-3">
               <button
                 type="button"
@@ -293,22 +293,22 @@ export function AuthModal({
                 )}
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-apricot-500 text-petrol-950 ring-2 ring-white dark:ring-petrol-950 transition-transform group-hover:scale-110"
+                  className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-apricot-500 text-petrol-950 ring-2 ring-white transition-transform group-hover:scale-110"
                 >
                   <Camera className="h-3 w-3" />
                 </span>
               </button>
               <div className="min-w-0 flex-1">
-                <p className="font-display text-sm font-bold text-petrol-900 dark:text-white truncate">
+                <p className="font-display text-sm font-bold text-petrol-900 truncate">
                   {user.displayName || 'Utilisateur PulseClub'}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-300 truncate">{user.email}</p>
+                <p className="text-xs text-slate-500 truncate">{user.email}</p>
                 <div className="mt-1 flex flex-wrap items-center gap-2">
                   <span
                     className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                       isAdmin
-                        ? 'bg-apricot-100 text-petrol-900 dark:bg-apricot-500/20 dark:text-apricot-200'
-                        : 'bg-petrol-100 text-petrol-800 dark:bg-white/10 dark:text-slate-200'
+                        ? 'bg-apricot-100 text-petrol-900'
+                        : 'bg-petrol-100 text-petrol-800'
                     }`}
                   >
                     <ShieldCheck className="h-3 w-3" />
@@ -317,8 +317,8 @@ export function AuthModal({
                   <span
                     className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                       user.emailVerified
-                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200'
-                        : 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200'
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : 'bg-amber-100 text-amber-800'
                     }`}
                   >
                     <CheckCircle2 className="h-3 w-3" />
@@ -329,7 +329,7 @@ export function AuthModal({
             </div>
 
             {editingPhoto && (
-              <div className="pt-2 border-t border-petrol-200/60 dark:border-white/10 space-y-2.5">
+              <div className="pt-2 border-t border-petrol-200/60 space-y-2.5">
                 <MediaImagePicker
                   label="Photo de profil"
                   helperText="Importez une image ou saisissez une URL https://…"
@@ -350,7 +350,7 @@ export function AuthModal({
                       setEditingPhoto(false);
                       setPhotoDraft(user.photoURL || '');
                     }}
-                    className="rounded-full border border-petrol-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer dark:border-white/15 dark:bg-transparent dark:text-slate-200"
+                    className="rounded-full border border-petrol-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer"
                   >
                     Annuler
                   </button>
@@ -386,7 +386,7 @@ export function AuthModal({
                         setSavingPhoto(false);
                       }
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-petrol-800 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-petrol-700 disabled:opacity-60 cursor-pointer dark:bg-apricot-500 dark:text-petrol-950"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-petrol-800 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-petrol-700 disabled:opacity-60 cursor-pointer"
                   >
                     <Save className="h-3.5 w-3.5" />
                     <span>{savingPhoto ? 'Enregistrement…' : 'Enregistrer'}</span>
@@ -397,7 +397,7 @@ export function AuthModal({
           </div>
 
           {!user.emailVerified && (
-            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 dark:border-amber-500/30 dark:bg-amber-950/30 dark:text-amber-100 space-y-2.5">
+            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 space-y-2.5">
               <p className="font-medium leading-relaxed">
                 Confirmez votre adresse e-mail via le lien reçu pour activer l’enregistrement Cloud (sécurité requise).
               </p>
@@ -425,7 +425,7 @@ export function AuthModal({
                       onToast('Adresse non encore vérifiée. Ouvrez le lien reçu dans votre boîte mail.', 'info');
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-white px-3 py-1.5 text-[11px] font-bold text-amber-900 hover:bg-amber-100 cursor-pointer disabled:opacity-60 dark:bg-transparent dark:text-amber-100"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-white px-3 py-1.5 text-[11px] font-bold text-amber-900 hover:bg-amber-100 cursor-pointer disabled:opacity-60"
                 >
                   <RefreshCw className="h-3 w-3" />
                   J’ai vérifié, actualiser
@@ -435,7 +435,7 @@ export function AuthModal({
           )}
 
           {displayError && (
-            <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-200">
+            <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
               {displayError}
             </p>
           )}
@@ -475,7 +475,7 @@ export function AuthModal({
               }}
               className={`w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full px-5 text-sm font-bold cursor-pointer ${
                 onOpenProOnboarding
-                  ? 'border border-petrol-200 bg-white text-petrol-900 hover:bg-petrol-50 dark:border-white/15 dark:bg-white/5 dark:text-white'
+                  ? 'border border-petrol-200 bg-white text-petrol-900 hover:bg-petrol-50'
                   : 'btn-amber bg-apricot-500 text-petrol-950 hover:bg-apricot-400'
               }`}
             >
@@ -507,7 +507,7 @@ export function AuthModal({
               onClose();
               onToast('Déconnecté du compte Cloud.', 'info');
             }}
-            className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-5 text-sm font-bold text-rose-700 hover:bg-rose-100 cursor-pointer dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-200"
+            className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-5 text-sm font-bold text-rose-700 hover:bg-rose-100 cursor-pointer"
           >
             <LogOut className="h-4 w-4" />
             <span>Se déconnecter</span>
@@ -516,7 +516,7 @@ export function AuthModal({
       ) : (
         <div className="space-y-4">
           {pendingProTrack && (
-            <div className="rounded-2xl border border-apricot-300 bg-apricot-50 px-3.5 py-3 text-xs text-petrol-950 dark:border-apricot-400/35 dark:bg-apricot-500/10 dark:text-apricot-100 space-y-1">
+            <div className="rounded-2xl border border-apricot-300 bg-apricot-50 px-3.5 py-3 text-xs text-petrol-950 space-y-1">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-extrabold">
                   {pendingProTrack === 'adherent'
@@ -543,7 +543,7 @@ export function AuthModal({
           )}
 
           {/* Tabs */}
-          <div className="grid grid-cols-3 gap-1 rounded-2xl bg-petrol-50 p-1 dark:bg-white/5">
+          <div className="grid grid-cols-3 gap-1 rounded-2xl bg-petrol-50 p-1">
             {(
               [
                 { id: 'signin', label: 'Connexion' },
@@ -557,8 +557,8 @@ export function AuthModal({
                 onClick={() => switchTab(item.id)}
                 className={`min-h-[38px] rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                   tab === item.id
-                    ? 'bg-petrol-800 text-white shadow-sm dark:bg-apricot-500 dark:text-petrol-950'
-                    : 'text-petrol-700 hover:bg-white/70 dark:text-slate-300 dark:hover:bg-white/10'
+                    ? 'bg-petrol-800 text-white shadow-sm'
+                    : 'text-petrol-700 hover:bg-white/70'
                 }`}
               >
                 {item.label}
@@ -569,7 +569,7 @@ export function AuthModal({
           {displayError && (
             <p
               role="alert"
-              className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800 dark:border-rose-500/40 dark:bg-rose-950/50 dark:text-rose-200"
+              className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800"
             >
               {displayError}
             </p>
@@ -588,7 +588,7 @@ export function AuthModal({
                   autoComplete="email"
                   aria-invalid={Boolean(fieldErrors.email)}
                   aria-describedby={fieldErrors.email ? 'auth-signin-email-error' : undefined}
-                  className={`field-input ${fieldErrors.email ? 'border-rose-500 focus:border-rose-500 dark:border-rose-400' : ''}`}
+                  className={`field-input ${fieldErrors.email ? 'border-rose-500 focus:border-rose-500' : ''}`}
                   placeholder="vous@exemple.com"
                   value={email}
                   onChange={(e) => {
@@ -597,7 +597,7 @@ export function AuthModal({
                   }}
                 />
                 {fieldErrors.email && (
-                  <p id="auth-signin-email-error" role="alert" className="mt-1 text-xs font-medium text-rose-700 dark:text-rose-300">
+                  <p id="auth-signin-email-error" role="alert" className="mt-1 text-xs font-medium text-rose-700">
                     {fieldErrors.email}
                   </p>
                 )}
@@ -610,7 +610,7 @@ export function AuthModal({
                   <button
                     type="button"
                     onClick={() => switchTab('forgot')}
-                    className="text-xs font-semibold text-petrol-700 hover:text-petrol-900 hover:underline dark:text-apricot-300 dark:hover:text-apricot-200 cursor-pointer"
+                    className="text-xs font-semibold text-petrol-700 hover:text-petrol-900 hover:underline cursor-pointer"
                   >
                     Mot de passe oublié ?
                   </button>
@@ -622,7 +622,7 @@ export function AuthModal({
                     autoComplete="current-password"
                     aria-invalid={Boolean(fieldErrors.password)}
                     aria-describedby={fieldErrors.password ? 'auth-signin-password-error' : undefined}
-                    className={`field-input pe-11 ${fieldErrors.password ? 'border-rose-500 focus:border-rose-500 dark:border-rose-400' : ''}`}
+                    className={`field-input pe-11 ${fieldErrors.password ? 'border-rose-500 focus:border-rose-500' : ''}`}
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => {
@@ -634,13 +634,13 @@ export function AuthModal({
                     type="button"
                     aria-label={showPassword ? 'Masquer' : 'Afficher'}
                     onClick={() => setShowPassword((v) => !v)}
-                    className="absolute end-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-petrol-800 dark:text-slate-300 dark:hover:text-white cursor-pointer"
+                    className="absolute end-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-petrol-800 cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
                 {fieldErrors.password && (
-                  <p id="auth-signin-password-error" role="alert" className="mt-1 text-xs font-medium text-rose-700 dark:text-rose-300">
+                  <p id="auth-signin-password-error" role="alert" className="mt-1 text-xs font-medium text-rose-700">
                     {fieldErrors.password}
                   </p>
                 )}
@@ -669,7 +669,7 @@ export function AuthModal({
                   autoComplete="name"
                   aria-invalid={Boolean(fieldErrors.fullName)}
                   aria-describedby={fieldErrors.fullName ? 'auth-signup-name-error' : undefined}
-                  className={`field-input ${fieldErrors.fullName ? 'border-rose-500 focus:border-rose-500 dark:border-rose-400' : ''}`}
+                  className={`field-input ${fieldErrors.fullName ? 'border-rose-500 focus:border-rose-500' : ''}`}
                   placeholder="Ex. Karim Benali"
                   value={fullName}
                   onChange={(e) => {
@@ -678,7 +678,7 @@ export function AuthModal({
                   }}
                 />
                 {fieldErrors.fullName && (
-                  <p id="auth-signup-name-error" role="alert" className="mt-1 text-xs font-medium text-rose-700 dark:text-rose-300">
+                  <p id="auth-signup-name-error" role="alert" className="mt-1 text-xs font-medium text-rose-700">
                     {fieldErrors.fullName}
                   </p>
                 )}
@@ -694,7 +694,7 @@ export function AuthModal({
                   autoComplete="email"
                   aria-invalid={Boolean(fieldErrors.email)}
                   aria-describedby={fieldErrors.email ? 'auth-signup-email-error' : undefined}
-                  className={`field-input ${fieldErrors.email ? 'border-rose-500 focus:border-rose-500 dark:border-rose-400' : ''}`}
+                  className={`field-input ${fieldErrors.email ? 'border-rose-500 focus:border-rose-500' : ''}`}
                   placeholder="vous@exemple.com"
                   value={email}
                   onChange={(e) => {
@@ -703,12 +703,12 @@ export function AuthModal({
                   }}
                 />
                 {fieldErrors.email && (
-                  <p id="auth-signup-email-error" role="alert" className="mt-1 text-xs font-medium text-rose-700 dark:text-rose-300">
+                  <p id="auth-signup-email-error" role="alert" className="mt-1 text-xs font-medium text-rose-700">
                     {fieldErrors.email}
                   </p>
                 )}
               </div>
-              <div className="rounded-2xl border border-petrol-200/80 bg-petrol-50/80 p-3 text-xs text-petrol-900 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 space-y-1">
+              <div className="rounded-2xl border border-petrol-200/80 bg-petrol-50/80 p-3 text-xs text-petrol-900 space-y-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-bold">
                     {pendingProTrack
@@ -723,7 +723,7 @@ export function AuthModal({
                     {pendingProTrack ? 'Conservé' : 'Rapide'}
                   </span>
                 </div>
-                <p className="text-[11px] leading-relaxed text-petrol-700 dark:text-slate-300">
+                <p className="text-[11px] leading-relaxed text-petrol-700">
                   {pendingProTrack
                     ? 'Un seul compte suffit pour gérer votre activité professionnelle et vos futures affiliations. Vous reprenez votre brouillon juste après.'
                     : 'Un seul compte vous permet d’explorer les clubs, ou de créer votre profil Club ou Coach à tout moment sans recréer de compte.'}
@@ -740,7 +740,7 @@ export function AuthModal({
                     autoComplete="new-password"
                     aria-invalid={Boolean(fieldErrors.password)}
                     aria-describedby={fieldErrors.password ? 'auth-signup-password-error' : undefined}
-                    className={`field-input ${fieldErrors.password ? 'border-rose-500 focus:border-rose-500 dark:border-rose-400' : ''}`}
+                    className={`field-input ${fieldErrors.password ? 'border-rose-500 focus:border-rose-500' : ''}`}
                     placeholder="Min. 6 caractères"
                     value={password}
                     onChange={(e) => {
@@ -749,7 +749,7 @@ export function AuthModal({
                     }}
                   />
                   {fieldErrors.password && (
-                    <p id="auth-signup-password-error" role="alert" className="mt-1 text-xs font-medium text-rose-700 dark:text-rose-300">
+                    <p id="auth-signup-password-error" role="alert" className="mt-1 text-xs font-medium text-rose-700">
                       {fieldErrors.password}
                     </p>
                   )}
@@ -764,7 +764,7 @@ export function AuthModal({
                     autoComplete="new-password"
                     aria-invalid={Boolean(fieldErrors.confirmPassword)}
                     aria-describedby={fieldErrors.confirmPassword ? 'auth-signup-confirm-error' : undefined}
-                    className={`field-input ${fieldErrors.confirmPassword ? 'border-rose-500 focus:border-rose-500 dark:border-rose-400' : ''}`}
+                    className={`field-input ${fieldErrors.confirmPassword ? 'border-rose-500 focus:border-rose-500' : ''}`}
                     placeholder="Répéter"
                     value={confirmPassword}
                     onChange={(e) => {
@@ -773,7 +773,7 @@ export function AuthModal({
                     }}
                   />
                   {fieldErrors.confirmPassword && (
-                    <p id="auth-signup-confirm-error" role="alert" className="mt-1 text-xs font-medium text-rose-700 dark:text-rose-300">
+                    <p id="auth-signup-confirm-error" role="alert" className="mt-1 text-xs font-medium text-rose-700">
                       {fieldErrors.confirmPassword}
                     </p>
                   )}
@@ -794,7 +794,7 @@ export function AuthModal({
           {tab === 'forgot' && (
             <form onSubmit={handleForgot} noValidate className="space-y-3">
               {resetSent ? (
-                <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-950/30 dark:text-emerald-100 space-y-2">
+                <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-900 space-y-2">
                   <p className="font-bold flex items-center gap-1.5">
                     <CheckCircle2 className="h-4 w-4" />
                     Lien envoyé !
@@ -812,7 +812,7 @@ export function AuthModal({
                 </div>
               ) : (
                 <>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <p className="text-xs text-slate-600 leading-relaxed">
                     Entrez votre adresse e-mail pour recevoir un lien sécurisé de réinitialisation de mot de passe.
                   </p>
                   <div>
@@ -826,7 +826,7 @@ export function AuthModal({
                       autoComplete="email"
                       aria-invalid={Boolean(fieldErrors.email)}
                       aria-describedby={fieldErrors.email ? 'auth-forgot-email-error' : undefined}
-                      className={`field-input ${fieldErrors.email ? 'border-rose-500 focus:border-rose-500 dark:border-rose-400' : ''}`}
+                      className={`field-input ${fieldErrors.email ? 'border-rose-500 focus:border-rose-500' : ''}`}
                       placeholder="vous@exemple.com"
                       value={email}
                       onChange={(e) => {
@@ -835,7 +835,7 @@ export function AuthModal({
                       }}
                     />
                     {fieldErrors.email && (
-                      <p id="auth-forgot-email-error" role="alert" className="mt-1 text-xs font-medium text-rose-700 dark:text-rose-300">
+                      <p id="auth-forgot-email-error" role="alert" className="mt-1 text-xs font-medium text-rose-700">
                         {fieldErrors.email}
                       </p>
                     )}
@@ -857,11 +857,11 @@ export function AuthModal({
           {tab !== 'forgot' && (
             <>
               <div className="relative flex items-center py-1">
-                <div className="flex-1 border-t border-slate-200 dark:border-white/10" />
+                <div className="flex-1 border-t border-slate-200" />
                 <span className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                   ou
                 </span>
-                <div className="flex-1 border-t border-slate-200 dark:border-white/10" />
+                <div className="flex-1 border-t border-slate-200" />
               </div>
 
               <button
@@ -877,7 +877,7 @@ export function AuthModal({
                     );
                   }
                 }}
-                className="w-full min-h-[46px] inline-flex items-center justify-center gap-2.5 rounded-full border border-slate-200 bg-white px-5 text-sm font-bold text-petrol-900 shadow-sm hover:bg-petrol-50 disabled:opacity-60 cursor-pointer dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
+                className="w-full min-h-[46px] inline-flex items-center justify-center gap-2.5 rounded-full border border-slate-200 bg-white px-5 text-sm font-bold text-petrol-900 shadow-sm hover:bg-petrol-50 disabled:opacity-60 cursor-pointer"
               >
                 <Cloud className="h-4 w-4 text-apricot-500" />
                 <span>{signingIn ? 'Connexion Google…' : 'Continuer avec Google'}</span>

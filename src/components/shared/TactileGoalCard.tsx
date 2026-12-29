@@ -52,10 +52,10 @@ export function TactileGoalCard({
         </p>
 
         <div className="mt-3 flex items-baseline justify-center gap-2">
-          <span className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-800 dark:text-slate-100 tabular-nums">
+          <span className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-800 tabular-nums">
             {bigPrimary}
           </span>
-          <span className="text-sm font-medium text-slate-500 dark:text-slate-400">
+          <span className="text-sm font-medium text-slate-500">
             {bigUnit}
           </span>
         </div>
@@ -82,8 +82,8 @@ export function TactileGoalCard({
                 }}
                 className={`h-6 flex-1 rounded-xs origin-bottom transition-colors ${
                   active
-                    ? 'bg-petrol-800 dark:bg-apricot-500'
-                    : 'bg-petrol-900/15 dark:bg-white/15'
+                    ? 'bg-petrol-800'
+                    : 'bg-petrol-900/15'
                 }`}
               />
             );
@@ -92,48 +92,48 @@ export function TactileGoalCard({
 
         <div className="mt-2.5 flex items-center justify-between text-xs">
           <div>
-            <p className="uppercase tracking-wider text-[11px] text-slate-600 dark:text-slate-300 font-semibold">
+            <p className="uppercase tracking-wider text-[11px] text-slate-600 font-semibold">
               {spentLabel}
             </p>
-            <p className="font-mono font-bold tabular-nums text-slate-800 dark:text-slate-100 mt-0.5">
+            <p className="font-mono font-bold tabular-nums text-slate-800 mt-0.5">
               {spentValue}
             </p>
           </div>
           <div className="text-right">
-            <p className="uppercase tracking-wider text-[11px] text-slate-600 dark:text-slate-300 font-semibold">
+            <p className="uppercase tracking-wider text-[11px] text-slate-600 font-semibold">
               {leftLabel}
             </p>
-            <p className="font-mono font-bold tabular-nums text-slate-800 dark:text-slate-100 mt-0.5">
+            <p className="font-mono font-bold tabular-nums text-slate-800 mt-0.5">
               {leftValue}
             </p>
           </div>
         </div>
 
         {/* Hairline 2-cell breakdown */}
-        <div className="mt-5 grid grid-cols-2 border-t border-stone-300/60 dark:border-slate-800 pt-4 gap-3">
+        <div className="mt-5 grid grid-cols-2 border-t border-stone-300/60 pt-4 gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/80 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/80 text-slate-600">
               <Target className="h-4 w-4" />
             </span>
             <div className="min-w-0">
-              <p className="text-[11px] uppercase tracking-wider text-slate-600 dark:text-slate-300 font-semibold">
+              <p className="text-[11px] uppercase tracking-wider text-slate-600 font-semibold">
                 {goalLabel}
               </p>
-              <p className="text-sm font-bold text-slate-800 dark:text-slate-100 truncate">
+              <p className="text-sm font-bold text-slate-800 truncate">
                 {goalValue}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 pl-3 border-l border-stone-300/60 dark:border-slate-800">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/80 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+          <div className="flex items-center gap-2.5 pl-3 border-l border-stone-300/60">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/80 text-slate-600">
               <PieChart className="h-4 w-4" />
             </span>
             <div className="min-w-0">
-              <p className="text-[11px] uppercase tracking-wider text-slate-600 dark:text-slate-300 font-semibold">
+              <p className="text-[11px] uppercase tracking-wider text-slate-600 font-semibold">
                 {quotaLabel}
               </p>
-              <p className="text-sm font-bold text-slate-800 dark:text-slate-100 truncate">
+              <p className="text-sm font-bold text-slate-800 truncate">
                 {quotaValue}
               </p>
             </div>
@@ -141,11 +141,11 @@ export function TactileGoalCard({
         </div>
 
         {/* Feedback row */}
-        <div className="mt-4 pt-3.5 border-t border-stone-300/60 dark:border-slate-800 flex items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/80 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+        <div className="mt-4 pt-3.5 border-t border-stone-300/60 flex items-center gap-2.5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/80 text-slate-600">
             <MessageSquareQuote className="h-4 w-4" />
           </span>
-          <p className="text-xs font-medium text-slate-700 dark:text-slate-300 leading-snug">
+          <p className="text-xs font-medium text-slate-700 leading-snug">
             {feedbackText}
           </p>
         </div>

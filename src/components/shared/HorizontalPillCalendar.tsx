@@ -185,17 +185,17 @@ export function HorizontalPillCalendar({
       <div className="flex items-start justify-between gap-3 min-w-0">
         <div className="min-w-0">
           <div className="flex items-center gap-2 min-w-0">
-            <CalendarDays className="h-5 w-5 shrink-0 text-petrol-800 dark:text-apricot-400" />
+            <CalendarDays className="h-5 w-5 shrink-0 text-petrol-800" />
             <h3
               data-no-translate="true"
-              className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-petrol-950 dark:text-white truncate"
+              className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-petrol-950 truncate"
             >
               {monthLabel}
             </h3>
           </div>
           <p
             data-no-translate="true"
-            className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums"
+            className="mt-1 text-xs font-medium text-slate-500 tabular-nums"
           >
             {selectedDate === 'all'
               ? t(`${Object.values(eventCountsByDate).reduce((a, b) => a + b, 0)} séance(s)`)
@@ -208,7 +208,7 @@ export function HorizontalPillCalendar({
             type="button"
             onClick={() => scrollBy(-280)}
             aria-label={t('Jours précédents')}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-petrol-900/10 bg-white text-petrol-900 hover:bg-petrol-50 dark:border-white/12 dark:bg-white/6 dark:text-white transition-colors cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-petrol-900/10 bg-white text-petrol-900 hover:bg-petrol-50 transition-colors cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
           </button>
@@ -216,7 +216,7 @@ export function HorizontalPillCalendar({
             <button
               type="button"
               onClick={onOpenMonthPicker}
-              className="hidden sm:inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-petrol-900/12 bg-white px-3.5 text-xs font-bold text-petrol-900 hover:bg-petrol-50 dark:border-white/12 dark:bg-white/6 dark:text-white transition-colors cursor-pointer"
+              className="hidden sm:inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-petrol-900/12 bg-white px-3.5 text-xs font-bold text-petrol-900 hover:bg-petrol-50 transition-colors cursor-pointer"
             >
               <span data-no-translate="true" className="truncate max-w-[110px]">
                 {monthShortLabel}
@@ -227,7 +227,7 @@ export function HorizontalPillCalendar({
             type="button"
             onClick={() => scrollBy(280)}
             aria-label={t('Jours suivants')}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-petrol-900/10 bg-white text-petrol-900 hover:bg-petrol-50 dark:border-white/12 dark:bg-white/6 dark:text-white transition-colors cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-petrol-900/10 bg-white text-petrol-900 hover:bg-petrol-50 transition-colors cursor-pointer"
           >
             <ChevronRight className="h-4 w-4 rtl:rotate-180" />
           </button>
@@ -269,10 +269,10 @@ export function HorizontalPillCalendar({
                     isSelected
                       ? 'border-apricot-500 bg-gradient-to-b from-apricot-300 to-apricot-500 text-petrol-950 shadow-[0_10px_22px_-8px_rgba(248,131,36,0.65)] scale-[1.03]'
                       : holiday
-                      ? 'border-apricot-300 bg-apricot-50 text-petrol-950 dark:border-apricot-400/40 dark:bg-apricot-500/15 dark:text-apricot-100'
+                      ? 'border-apricot-300 bg-apricot-50 text-petrol-950'
                       : isToday
-                      ? 'border-petrol-700/40 bg-petrol-50 text-petrol-950 dark:border-apricot-400/50 dark:bg-white/10 dark:text-white'
-                      : 'border-petrol-900/6 bg-[#f6f9fa] text-petrol-900 hover:bg-petrol-50 dark:border-white/8 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10'
+                      ? 'border-petrol-700/40 bg-petrol-50 text-petrol-950'
+                      : 'border-petrol-900/6 bg-[#f6f9fa] text-petrol-900 hover:bg-petrol-50'
                   }`}
                 >
                   <span data-no-translate="true" className="font-display text-base font-extrabold tabular-nums leading-none">
@@ -298,17 +298,17 @@ export function HorizontalPillCalendar({
                 <span className="relative flex h-3 w-full items-center justify-center">
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 border-t border-dotted border-petrol-300/70 dark:border-white/20"
+                    className="absolute inset-x-0 border-t border-dotted border-petrol-300/70"
                   />
                   {isSelected ? (
                     <motion.span
                       layoutId="infinite-cal-dot"
-                      className="relative z-10 h-2.5 w-2.5 rounded-full bg-petrol-950 ring-2 ring-white dark:bg-apricot-400 dark:ring-[#073e46]"
+                      className="relative z-10 h-2.5 w-2.5 rounded-full bg-petrol-950 ring-2 ring-white"
                     />
                   ) : count > 0 ? (
                     <span className="relative z-10 h-2 w-2 rounded-full bg-apricot-500" />
                   ) : (
-                    <span className="relative z-10 h-1.5 w-1.5 rounded-full bg-petrol-200 dark:bg-white/25" />
+                    <span className="relative z-10 h-1.5 w-1.5 rounded-full bg-petrol-200" />
                   )}
                 </span>
               </button>
@@ -323,7 +323,7 @@ export function HorizontalPillCalendar({
           <button
             type="button"
             onClick={onPrimaryCta}
-            className="btn-amber flex min-h-[44px] flex-1 min-w-[160px] items-center justify-center gap-2 rounded-full bg-petrol-950 px-5 text-sm font-bold text-white hover:bg-petrol-800 dark:bg-apricot-500 dark:text-petrol-950 cursor-pointer"
+            className="btn-amber flex min-h-[44px] flex-1 min-w-[160px] items-center justify-center gap-2 rounded-full bg-petrol-950 px-5 text-sm font-bold text-white hover:bg-petrol-800 cursor-pointer"
           >
             {primaryCtaLabel}
           </button>
@@ -331,7 +331,7 @@ export function HorizontalPillCalendar({
           <button
             type="button"
             onClick={jumpToToday}
-            className="flex min-h-[42px] flex-1 min-w-[120px] items-center justify-center gap-2 rounded-full bg-petrol-950 px-5 text-xs sm:text-sm font-bold text-white hover:bg-petrol-800 dark:bg-apricot-500 dark:text-petrol-950 transition-colors cursor-pointer"
+            className="flex min-h-[42px] flex-1 min-w-[120px] items-center justify-center gap-2 rounded-full bg-petrol-950 px-5 text-xs sm:text-sm font-bold text-white hover:bg-petrol-800 transition-colors cursor-pointer"
           >
             {t('Aller à aujourd’hui')}
           </button>
@@ -344,7 +344,7 @@ export function HorizontalPillCalendar({
             className={`min-h-[42px] rounded-full px-4 text-xs sm:text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
               selectedDate === 'all'
                 ? 'bg-apricot-500 text-petrol-950'
-                : 'bg-petrol-50 text-petrol-900 hover:bg-petrol-100 dark:bg-white/8 dark:text-slate-200'
+                : 'bg-petrol-50 text-petrol-900 hover:bg-petrol-100'
             }`}
           >
             {t('Tout voir')}

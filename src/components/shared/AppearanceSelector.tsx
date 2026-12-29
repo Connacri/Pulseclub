@@ -15,26 +15,26 @@ import { Modal } from './UiPrimitives';
 function ProfileMiniPreview({ id }: { id: ProfileAppearanceId }) {
   if (id === 'split_blur') {
     return (
-      <div className="h-14 w-full rounded-xl overflow-hidden grid grid-cols-12 border border-[#073E46]/10 dark:border-[#E6D5B7]/12 bg-[#FFFDF9] dark:bg-[#072C32]">
+      <div className="h-14 w-full rounded-xl overflow-hidden grid grid-cols-12 border border-[#073E46]/10 bg-[#FFFDF9]">
         <div className="col-span-7 p-2 flex flex-col justify-between">
-          <div className="h-3.5 w-3.5 rounded-full bg-[#073E46] dark:bg-[#E6D5B7]" />
+          <div className="h-3.5 w-3.5 rounded-full bg-[#073E46]" />
           <div className="space-y-1">
-            <div className="h-1.5 w-10 rounded-full bg-[#073E46]/80 dark:bg-[#E6D5B7]" />
+            <div className="h-1.5 w-10 rounded-full bg-[#073E46]/80" />
             <div className="h-1 w-7 rounded-full bg-[#6A6D85]/45" />
           </div>
         </div>
         <div className="col-span-5 bg-gradient-to-br from-[#0B7F8C] via-[#073E46] to-[#F88324]/80 relative">
-          <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9] via-transparent to-transparent dark:from-[#072C32]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9] via-transparent to-transparent" />
         </div>
       </div>
     );
   }
   if (id === 'framed_card') {
     return (
-      <div className="h-14 w-full rounded-xl p-1.5 flex flex-col gap-1 border border-[#073E46]/10 dark:border-[#E6D5B7]/12 bg-[#FFFDF9] dark:bg-[#072C32]">
+      <div className="h-14 w-full rounded-xl p-1.5 flex flex-col gap-1 border border-[#073E46]/10 bg-[#FFFDF9]">
         <div className="flex-1 rounded-lg bg-gradient-to-br from-[#073E46] to-[#1398A3]" />
         <div className="flex items-center justify-between px-0.5">
-          <div className="h-1.5 w-10 rounded-full bg-[#073E46] dark:bg-[#E6D5B7]" />
+          <div className="h-1.5 w-10 rounded-full bg-[#073E46]" />
           <div className="h-2.5 w-6 rounded-full bg-[#F88324]" />
         </div>
       </div>
@@ -51,13 +51,13 @@ function ProfileMiniPreview({ id }: { id: ProfileAppearanceId }) {
     );
   }
   return (
-    <div className="h-14 w-full rounded-xl overflow-hidden border border-[#073E46]/10 dark:border-[#E6D5B7]/12 bg-[#FFFDF9] dark:bg-[#072C32] flex flex-col">
+    <div className="h-14 w-full rounded-xl overflow-hidden border border-[#073E46]/10 bg-[#FFFDF9] flex flex-col">
       <div className="h-7 bg-gradient-to-r from-[#073E46] via-[#0B7F8C] to-[#F88324]/75 relative">
-        <div className="absolute inset-0 bg-gradient-to-t from-[#FFFDF9] via-transparent to-transparent dark:from-[#072C32]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#FFFDF9] via-transparent to-transparent" />
       </div>
       <div className="px-2 -mt-2.5 flex items-end justify-between relative">
-        <div className="h-4.5 w-4.5 rounded-full bg-[#F88324] ring-2 ring-[#FFFDF9] dark:ring-[#072C32]" />
-        <div className="h-2.5 w-7 rounded-full bg-[#073E46] dark:bg-[#E6D5B7]" />
+        <div className="h-4.5 w-4.5 rounded-full bg-[#F88324] ring-2 ring-[#FFFDF9]" />
+        <div className="h-2.5 w-7 rounded-full bg-[#073E46]" />
       </div>
     </div>
   );
@@ -76,8 +76,8 @@ function CardMiniPreview({ id }: { id: CardAppearanceId }) {
   }
   if (id === 'glass_soft') {
     return (
-      <div className="h-14 w-full rounded-xl overflow-hidden relative bg-gradient-to-br from-[#F4EAD7] via-[#FFFDF9] to-[#F88324]/20 dark:from-[#073E46] dark:via-[#095863] dark:to-[#F88324]/25 border border-[#073E46]/10 dark:border-[#E6D5B7]/18 p-2 flex items-center justify-center">
-        <div className="h-full w-full rounded-lg bg-white/60 dark:bg-white/10 backdrop-blur-sm flex items-center justify-center text-[10px] font-bold text-[#073E46] dark:text-[#E6D5B7]">
+      <div className="h-14 w-full rounded-xl overflow-hidden relative bg-gradient-to-br from-[#F4EAD7] via-[#FFFDF9] to-[#F88324]/20 border border-[#073E46]/10 p-2 flex items-center justify-center">
+        <div className="h-full w-full rounded-lg bg-white/60 backdrop-blur-sm flex items-center justify-center text-[10px] font-bold text-[#073E46]">
           Halo
         </div>
       </div>
@@ -85,9 +85,9 @@ function CardMiniPreview({ id }: { id: CardAppearanceId }) {
   }
   if (id === 'minimal_flat') {
     return (
-      <div className="h-14 w-full rounded-xl bg-[#FFFDF9] dark:bg-[#073E46] border border-[#073E46]/15 dark:border-[#E6D5B7]/18 p-2 flex flex-col justify-between">
-        <div className="h-1.5 w-8 rounded-full bg-[#073E46]/80 dark:bg-[#E6D5B7]/80" />
-        <div className="h-2.5 w-full rounded-md bg-[#F4EAD7] dark:bg-white/10" />
+      <div className="h-14 w-full rounded-xl bg-[#FFFDF9] border border-[#073E46]/15 p-2 flex flex-col justify-between">
+        <div className="h-1.5 w-8 rounded-full bg-[#073E46]/80" />
+        <div className="h-2.5 w-full rounded-md bg-[#F4EAD7]" />
       </div>
     );
   }
@@ -104,12 +104,12 @@ function CardMiniPreview({ id }: { id: CardAppearanceId }) {
 function AdMiniPreview({ id }: { id: AdAppearanceId }) {
   if (id === 'ticket_split') {
     return (
-      <div className="h-14 w-full rounded-xl overflow-hidden grid grid-cols-12 border border-[#073E46]/10 dark:border-[#E6D5B7]/14 bg-[#FFFDF9] dark:bg-[#073E46]">
-        <div className="col-span-7 p-2 flex flex-col justify-between border-e border-[#073E46]/10 dark:border-[#E6D5B7]/14">
-          <div className="h-2 w-8 rounded-full bg-[#073E46] dark:bg-[#E6D5B7]" />
+      <div className="h-14 w-full rounded-xl overflow-hidden grid grid-cols-12 border border-[#073E46]/10 bg-[#FFFDF9]">
+        <div className="col-span-7 p-2 flex flex-col justify-between border-e border-[#073E46]/10">
+          <div className="h-2 w-8 rounded-full bg-[#073E46]" />
           <div className="h-1 w-10 rounded-full bg-[#6A6D85]/50" />
         </div>
-        <div className="col-span-5 relative bg-[#FAF5EB] dark:bg-[#062328] flex items-end justify-end p-1.5">
+        <div className="col-span-5 relative bg-[#FAF5EB] flex items-end justify-end p-1.5">
           <div className="h-6 w-6 rounded-full bg-[#F88324] blur-[2px] opacity-85" />
         </div>
       </div>
@@ -134,9 +134,9 @@ function AdMiniPreview({ id }: { id: AdAppearanceId }) {
     );
   }
   return (
-    <div className="h-14 w-full rounded-xl overflow-hidden grid grid-cols-12 border border-[#073E46]/10 dark:border-[#E6D5B7]/14 bg-[#FFFDF9] dark:bg-[#073E46]">
+    <div className="h-14 w-full rounded-xl overflow-hidden grid grid-cols-12 border border-[#073E46]/10 bg-[#FFFDF9]">
       <div className="col-span-7 p-2 flex flex-col justify-between">
-        <div className="h-1.5 w-9 rounded-full bg-[#073E46] dark:bg-[#E6D5B7]" />
+        <div className="h-1.5 w-9 rounded-full bg-[#073E46]" />
         <div className="h-2.5 w-7 rounded-full bg-[#F88324]" />
       </div>
       <div className="col-span-5 bg-[#0B7F8C]" />
@@ -186,18 +186,18 @@ export function AppearanceSelectorPanel({
     <div className={`space-y-5 ${compact ? '' : 'card-porcelain rounded-[26px] p-4 sm:p-5'}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F4EAD7] text-[#073E46] dark:bg-white/10 dark:text-[#E6D5B7]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F4EAD7] text-[#073E46]">
             <Palette className="h-4 w-4" />
           </span>
           <div className="min-w-0">
-            <h3 className="font-display text-sm sm:text-base font-extrabold text-[#073E46] dark:text-white truncate">
+            <h3 className="font-display text-sm sm:text-base font-extrabold text-[#073E46] truncate">
               {scope === 'club'
                 ? 'Apparence de cette page club'
                 : scope === 'ads'
                   ? 'Apparence des publicités'
                   : 'Apparence personnalisée'}
             </h3>
-            <p className="text-xs text-[#6A6D85] dark:text-[#E6D5B7]/75 truncate">
+            <p className="text-xs text-[#6A6D85] truncate">
               Choisissez le style des profils, cards, widgets et pubs — appliqué immédiatement.
             </p>
           </div>
@@ -206,7 +206,7 @@ export function AppearanceSelectorPanel({
         <button
           type="button"
           onClick={resetDefaults}
-          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#073E46]/15 px-3 text-xs font-semibold text-[#073E46] hover:bg-[#F4EAD7] dark:border-[#E6D5B7]/20 dark:text-[#E6D5B7] dark:hover:bg-white/10 cursor-pointer whitespace-nowrap"
+          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#073E46]/15 px-3 text-xs font-semibold text-[#073E46] hover:bg-[#F4EAD7] cursor-pointer whitespace-nowrap"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>Réinitialiser</span>
@@ -215,7 +215,7 @@ export function AppearanceSelectorPanel({
 
       {showProfile && (
         <div className="space-y-2.5">
-          <p className="text-xs font-bold text-[#073E46] dark:text-[#E6D5B7]">
+          <p className="text-xs font-bold text-[#073E46]">
             {scope === 'club' ? 'Mise en page du club' : 'Style des profils & pages clubs'}
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -231,13 +231,13 @@ export function AppearanceSelectorPanel({
                   }}
                   className={`rounded-2xl border p-2.5 text-start transition-all cursor-pointer space-y-2 ${
                     selected
-                      ? 'border-[#F88324] bg-[#FAF5EB] ring-2 ring-[#F88324]/30 dark:bg-[#F88324]/12'
-                      : 'border-[#073E46]/10 bg-white hover:border-[#073E46]/30 dark:border-[#E6D5B7]/12 dark:bg-[#072C32]'
+                      ? 'border-[#F88324] bg-[#FAF5EB] ring-2 ring-[#F88324]/30'
+                      : 'border-[#073E46]/10 bg-white hover:border-[#073E46]/30'
                   }`}
                 >
                   <ProfileMiniPreview id={preset.id} />
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-xs font-bold text-[#073E46] dark:text-white truncate">
+                    <span className="text-xs font-bold text-[#073E46] truncate">
                       {preset.shortLabel}
                     </span>
                     {selected && <Check className="h-3.5 w-3.5 shrink-0 text-[#F88324]" />}
@@ -252,7 +252,7 @@ export function AppearanceSelectorPanel({
       {showCards && (
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-bold text-[#073E46] dark:text-[#E6D5B7]">
+            <p className="text-xs font-bold text-[#073E46]">
               Style des cards & widgets
             </p>
             <button
@@ -262,8 +262,8 @@ export function AppearanceSelectorPanel({
               onClick={() => setAnimatedBg(!prefs.animatedBg)}
               className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 prefs.animatedBg
-                  ? 'bg-[#073E46] text-[#E6D5B7] dark:bg-[#F88324] dark:text-[#0D0F11]'
-                  : 'bg-[#EFE5D3] text-[#073E46] dark:bg-white/10 dark:text-[#E6D5B7]'
+                  ? 'bg-[#073E46] text-[#E6D5B7]'
+                  : 'bg-[#EFE5D3] text-[#073E46]'
               }`}
             >
               <Sparkles className="h-3.5 w-3.5" />
@@ -280,13 +280,13 @@ export function AppearanceSelectorPanel({
                   onClick={() => setCardStyle(preset.id)}
                   className={`rounded-2xl border p-2.5 text-start transition-all cursor-pointer space-y-2 ${
                     selected
-                      ? 'border-[#F88324] bg-[#FAF5EB] ring-2 ring-[#F88324]/30 dark:bg-[#F88324]/12'
-                      : 'border-[#073E46]/10 bg-white hover:border-[#073E46]/30 dark:border-[#E6D5B7]/12 dark:bg-[#072C32]'
+                      ? 'border-[#F88324] bg-[#FAF5EB] ring-2 ring-[#F88324]/30'
+                      : 'border-[#073E46]/10 bg-white hover:border-[#073E46]/30'
                   }`}
                 >
                   <CardMiniPreview id={preset.id} />
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-xs font-bold text-[#073E46] dark:text-white truncate">
+                    <span className="text-xs font-bold text-[#073E46] truncate">
                       {preset.shortLabel}
                     </span>
                     {selected && <Check className="h-3.5 w-3.5 shrink-0 text-[#F88324]" />}
@@ -300,7 +300,7 @@ export function AppearanceSelectorPanel({
 
       {showAds && (
         <div className="space-y-2.5">
-          <p className="text-xs font-bold text-[#073E46] dark:text-[#E6D5B7]">
+          <p className="text-xs font-bold text-[#073E46]">
             Style des publicités & annonces
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -316,13 +316,13 @@ export function AppearanceSelectorPanel({
                   }}
                   className={`rounded-2xl border p-2.5 text-start transition-all cursor-pointer space-y-2 ${
                     selected
-                      ? 'border-[#F88324] bg-[#FAF5EB] ring-2 ring-[#F88324]/30 dark:bg-[#F88324]/12'
-                      : 'border-[#073E46]/10 bg-white hover:border-[#073E46]/30 dark:border-[#E6D5B7]/12 dark:bg-[#072C32]'
+                      ? 'border-[#F88324] bg-[#FAF5EB] ring-2 ring-[#F88324]/30'
+                      : 'border-[#073E46]/10 bg-white hover:border-[#073E46]/30'
                   }`}
                 >
                   <AdMiniPreview id={preset.id} />
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-xs font-bold text-[#073E46] dark:text-white truncate">
+                    <span className="text-xs font-bold text-[#073E46] truncate">
                       {preset.shortLabel}
                     </span>
                     {selected && <Check className="h-3.5 w-3.5 shrink-0 text-[#F88324]" />}

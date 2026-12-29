@@ -14,7 +14,7 @@ function LocaleFlag({ code }: { code: Locale }) {
       return (
         <svg
           viewBox="0 0 24 16"
-          className="h-3.5 w-5 shrink-0 rounded-[3px] ring-1 ring-black/10 dark:ring-white/15"
+          className="h-3.5 w-5 shrink-0 rounded-[3px] ring-1 ring-black/10"
           aria-hidden="true"
         >
           <rect width="8" height="16" x="0" y="0" fill="#0055A4" />
@@ -26,7 +26,7 @@ function LocaleFlag({ code }: { code: Locale }) {
       return (
         <svg
           viewBox="0 0 24 16"
-          className="h-3.5 w-5 shrink-0 rounded-[3px] ring-1 ring-black/10 dark:ring-white/15"
+          className="h-3.5 w-5 shrink-0 rounded-[3px] ring-1 ring-black/10"
           aria-hidden="true"
         >
           <rect width="12" height="16" x="0" y="0" fill="#006233" />
@@ -45,7 +45,7 @@ function LocaleFlag({ code }: { code: Locale }) {
       return (
         <svg
           viewBox="0 0 24 16"
-          className="h-3.5 w-5 shrink-0 rounded-[3px] ring-1 ring-black/10 dark:ring-white/15"
+          className="h-3.5 w-5 shrink-0 rounded-[3px] ring-1 ring-black/10"
           aria-hidden="true"
         >
           <rect width="24" height="16" fill="#012169" />
@@ -59,7 +59,7 @@ function LocaleFlag({ code }: { code: Locale }) {
       return (
         <svg
           viewBox="0 0 24 16"
-          className="h-3.5 w-5 shrink-0 rounded-[3px] ring-1 ring-black/10 dark:ring-white/15"
+          className="h-3.5 w-5 shrink-0 rounded-[3px] ring-1 ring-black/10"
           aria-hidden="true"
         >
           <rect width="24" height="4" x="0" y="0" fill="#AA151B" />
@@ -73,7 +73,7 @@ function LocaleFlag({ code }: { code: Locale }) {
       return (
         <svg
           viewBox="0 0 24 16"
-          className="h-3.5 w-5 shrink-0 rounded-[3px] ring-1 ring-black/10 dark:ring-white/15"
+          className="h-3.5 w-5 shrink-0 rounded-[3px] ring-1 ring-black/10"
           aria-hidden="true"
         >
           <rect width="24" height="16" fill="#DE2910" />
@@ -139,8 +139,8 @@ export function LanguageSwitcher({
         title={current.nativeLabel}
         className={
           compact
-            ? 'flex h-9 sm:h-10 items-center gap-1.5 rounded-xl border border-petrol-900/12 bg-white/80 px-2.5 text-xs font-bold text-petrol-900 hover:border-petrol-900/25 hover:bg-petrol-50/90 dark:border-white/15 dark:bg-white/8 dark:text-slate-100 dark:hover:bg-white/15 transition cursor-pointer shadow-xs'
-            : 'flex w-full min-h-[42px] items-center justify-between gap-2 rounded-xl border border-petrol-200 bg-white px-3 py-2 text-xs font-extrabold text-petrol-900 hover:bg-petrol-50 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 transition cursor-pointer'
+            ? 'flex h-9 sm:h-10 items-center gap-1.5 rounded-xl border border-petrol-900/12 bg-white/80 px-2.5 text-xs font-bold text-petrol-900 hover:border-petrol-900/25 hover:bg-petrol-50/90 transition cursor-pointer shadow-xs'
+            : 'flex w-full min-h-[42px] items-center justify-between gap-2 rounded-xl border border-petrol-200 bg-white px-3 py-2 text-xs font-extrabold text-petrol-900 hover:bg-petrol-50 transition cursor-pointer'
         }
       >
         {compact ? (
@@ -149,7 +149,7 @@ export function LanguageSwitcher({
           <span className="flex items-center gap-2.5 min-w-0">
             <LocaleFlag code={current.code} />
             <span className="truncate">{current.nativeLabel}</span>
-            <span className="rounded-md bg-petrol-50 px-1.5 py-0.5 text-[10px] font-bold text-petrol-700 dark:bg-white/10 dark:text-slate-300 shrink-0">
+            <span className="rounded-md bg-petrol-50 px-1.5 py-0.5 text-[10px] font-bold text-petrol-700 shrink-0">
               {current.shortLabel}
             </span>
           </span>
@@ -170,7 +170,7 @@ export function LanguageSwitcher({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: openUpward ? -4 : 4, scale: 0.96 }}
             transition={{ duration: 0.14 }}
-            className={`absolute z-50 rounded-2xl border border-petrol-900/10 bg-white p-1.5 shadow-xl dark:border-white/12 dark:bg-[#1A1E36] ${
+            className={`absolute z-50 rounded-2xl border border-petrol-900/10 bg-white p-1.5 shadow-xl ${
               compact ? 'end-0 w-48' : 'start-0 w-full min-w-48'
             } ${openUpward ? 'bottom-full mb-2' : 'top-full mt-2'}`}
           >
@@ -188,8 +188,8 @@ export function LanguageSwitcher({
                   }}
                   className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-bold transition cursor-pointer ${
                     active
-                      ? 'bg-petrol-800 text-white dark:bg-apricot-500/20 dark:text-apricot-300'
-                      : 'text-petrol-900 hover:bg-petrol-50 dark:text-slate-200 dark:hover:bg-white/10'
+                      ? 'bg-petrol-800 text-white'
+                      : 'text-petrol-900 hover:bg-petrol-50'
                   }`}
                 >
                   <span className="flex items-center gap-2.5">

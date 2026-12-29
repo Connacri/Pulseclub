@@ -18,15 +18,15 @@ const MILESTONE_META: Record<
 > = {
   premiere_visite: {
     label: '1re visite guidée',
-    colorClass: 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
+    colorClass: 'bg-sky-500/15 text-sky-700',
   },
   seance_duo: {
     label: 'Séance duo validée',
-    colorClass: 'bg-amber-500/15 text-amber-800 dark:text-amber-300',
+    colorClass: 'bg-amber-500/15 text-amber-800',
   },
   badge_transmis: {
     label: 'Badge transmis',
-    colorClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+    colorClass: 'bg-emerald-500/15 text-emerald-700',
   },
 };
 
@@ -64,17 +64,17 @@ export function LegacyChainPanel({
     <div className="grid gap-5 lg:grid-cols-5">
       <form
         onSubmit={handleSubmit}
-        className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-4"
+        className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4"
       >
         <div>
           <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F88324]">
             <GitBranch className="h-3.5 w-3.5" />
             Première mondiale · v4
           </p>
-          <h3 className="font-display text-lg font-extrabold text-[#073E46] dark:text-white">
+          <h3 className="font-display text-lg font-extrabold text-[#073E46]">
             Chaîne de Transmission
           </h3>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-xs text-slate-600">
             Documentez chaque accueil d’un nouveau membre et faites grandir l’arbre de bienveillance du club.
           </p>
         </div>
@@ -85,7 +85,7 @@ export function LegacyChainPanel({
             <p className="font-display text-xl font-extrabold tabular-nums">{nodes.length}</p>
             <p className="text-[11px] text-white/75">Liens créés</p>
           </div>
-          <div className="rounded-2xl bg-emerald-500/10 p-3.5 text-emerald-800 dark:text-emerald-300">
+          <div className="rounded-2xl bg-emerald-500/10 p-3.5 text-emerald-800">
             <Award className="h-4 w-4 mb-1" />
             <p className="font-display text-xl font-extrabold tabular-nums">
               {nodes.filter((n) => n.milestone === 'badge_transmis').length}
@@ -95,7 +95,7 @@ export function LegacyChainPanel({
         </div>
 
         <label className="block space-y-1">
-          <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">
+          <span className="text-[11px] font-bold text-slate-600">
             Nouveau membre accompagné
           </span>
           <input
@@ -110,7 +110,7 @@ export function LegacyChainPanel({
 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block space-y-1">
-            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Club</span>
+            <span className="text-[11px] font-bold text-slate-600">Club</span>
             <select
               value={clubId}
               onChange={(e) => setClubId(e.target.value)}
@@ -124,7 +124,7 @@ export function LegacyChainPanel({
             </select>
           </label>
           <label className="block space-y-1">
-            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Étape</span>
+            <span className="text-[11px] font-bold text-slate-600">Étape</span>
             <select
               value={milestone}
               onChange={(e) => setMilestone(e.target.value as LegacyNode['milestone'])}
@@ -138,7 +138,7 @@ export function LegacyChainPanel({
         </div>
 
         <label className="block space-y-1">
-          <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">
+          <span className="text-[11px] font-bold text-slate-600">
             Souvenir / conseil partagé
           </span>
           <textarea
@@ -158,9 +158,9 @@ export function LegacyChainPanel({
         </button>
       </form>
 
-      <div className="lg:col-span-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-4">
+      <div className="lg:col-span-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <h4 className="font-display text-base font-extrabold text-[#073E46] dark:text-white inline-flex items-center gap-2">
+          <h4 className="font-display text-base font-extrabold text-[#073E46] inline-flex items-center gap-2">
             <Users className="h-4 w-4 text-[#F88324]" />
             Arbre des parrainages actifs
           </h4>
@@ -172,10 +172,10 @@ export function LegacyChainPanel({
             return (
               <div
                 key={node.id}
-                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-white/10 dark:bg-white/5 space-y-2"
+                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2 text-sm font-extrabold text-[#073E46] dark:text-white">
+                  <div className="flex flex-wrap items-center gap-2 text-sm font-extrabold text-[#073E46]">
                     <span>{node.mentorName}</span>
                     <span className="text-[#F88324]">→</span>
                     <span>{node.rookieName}</span>
@@ -184,8 +184,8 @@ export function LegacyChainPanel({
                     {meta.label}
                   </span>
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-300">{node.note}</p>
-                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-600">{node.note}</p>
+                <p className="text-[11px] font-semibold text-slate-500">
                   {clubName(node.clubId)}
                 </p>
               </div>

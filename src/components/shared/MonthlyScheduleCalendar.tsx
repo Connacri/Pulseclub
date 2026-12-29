@@ -79,10 +79,10 @@ export function MonthlyScheduleCalendar({
   };
 
   return (
-    <div className="rounded-3xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 space-y-5">
+    <div className="rounded-3xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs space-y-5">
       {/* Header */}
       <div className="flex items-center justify-between gap-2">
-        <h3 data-no-translate="true" className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
+        <h3 data-no-translate="true" className="font-display text-base sm:text-lg font-bold text-slate-900">
           {monthLabel}
         </h3>
         <div className="flex items-center gap-1.5">
@@ -90,7 +90,7 @@ export function MonthlyScheduleCalendar({
             type="button"
             onClick={prevMonth}
             aria-label={t('Mois précédent')}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
           </button>
@@ -98,7 +98,7 @@ export function MonthlyScheduleCalendar({
             type="button"
             onClick={nextMonth}
             aria-label={t('Mois suivant')}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer"
           >
             <ChevronRight className="h-4 w-4 rtl:rotate-180" />
           </button>
@@ -136,13 +136,13 @@ export function MonthlyScheduleCalendar({
               className={`relative flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold tabular-nums transition-all cursor-pointer ${
                 isSelected
                   ? dayHoliday
-                    ? 'bg-slate-900 text-white shadow-md scale-105 ring-2 ring-amber-400 ring-offset-2 dark:bg-apricot-500 dark:ring-offset-slate-900'
-                    : 'bg-slate-900 text-white shadow-md scale-105 dark:bg-apricot-500'
+                    ? 'bg-slate-900 text-white shadow-md scale-105 ring-2 ring-amber-400 ring-offset-2'
+                    : 'bg-slate-900 text-white shadow-md scale-105'
                   : dayHoliday
-                  ? 'bg-amber-400/25 text-amber-900 ring-1 ring-amber-400/60 hover:bg-amber-400/40 dark:bg-amber-500/25 dark:text-amber-200'
+                  ? 'bg-amber-400/25 text-amber-900 ring-1 ring-amber-400/60 hover:bg-amber-400/40'
                   : hasEvents
-                  ? 'bg-apricot-500/20 text-petrol-950 hover:bg-apricot-500/35 dark:bg-apricot-500/25 dark:text-apricot-200'
-                  : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                  ? 'bg-apricot-500/20 text-petrol-950 hover:bg-apricot-500/35'
+                  : 'text-slate-700 hover:bg-slate-100'
               }`}
             >
               {dayNum}
@@ -151,7 +151,7 @@ export function MonthlyScheduleCalendar({
                   className={`absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full ${
                     isSelected
                       ? 'bg-amber-400 text-slate-950 shadow-xs'
-                      : 'bg-amber-100 text-amber-700 dark:bg-amber-500/30 dark:text-amber-200'
+                      : 'bg-amber-100 text-amber-700'
                   }`}
                 >
                   <Flag className="h-2.5 w-2.5" />
@@ -163,7 +163,7 @@ export function MonthlyScheduleCalendar({
       </div>
 
       {/* Legend */}
-      <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+      <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-apricot-500/45" />
           Séances prévues
@@ -173,15 +173,15 @@ export function MonthlyScheduleCalendar({
           Jour férié Algérie / Club
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-slate-900 dark:bg-apricot-500" />
+          <span className="h-2.5 w-2.5 rounded-full bg-slate-900" />
           Sélectionné
         </span>
       </div>
 
       {/* Coach availability row (inspired by Image 5 Team Members strip) */}
       {coaches.length > 0 && (
-        <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
-          <p className="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-3">
+        <div className="pt-3 border-t border-slate-100">
+          <p className="text-xs font-semibold text-slate-700 mb-3">
             Coachs · {activeHoliday ? 'Disponibilité jour férié' : 'Équipe active'}
           </p>
           <div className="flex items-start gap-3 overflow-x-auto pb-1">
@@ -201,19 +201,19 @@ export function MonthlyScheduleCalendar({
                     <span
                       className={`flex h-11 w-11 items-center justify-center rounded-full text-xs font-bold ${
                         status.working
-                          ? 'bg-slate-900 text-white dark:bg-petrol-600'
-                          : 'bg-slate-200 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
+                          ? 'bg-slate-900 text-white'
+                          : 'bg-slate-200 text-slate-500'
                       }`}
                     >
                       {getInitials(coach.name)}
                     </span>
                     <span
-                      className={`absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full ring-2 ring-white dark:ring-slate-900 ${
+                      className={`absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full ring-2 ring-white ${
                         status.working ? 'bg-emerald-500' : 'bg-amber-500'
                       }`}
                     />
                   </div>
-                  <span className="text-[11px] font-medium text-slate-700 dark:text-slate-300 truncate w-full">
+                  <span className="text-[11px] font-medium text-slate-700 truncate w-full">
                     {coach.name.split(' ')[0]}
                   </span>
                 </div>

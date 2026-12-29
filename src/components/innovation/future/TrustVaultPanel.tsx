@@ -46,17 +46,17 @@ export function TrustVaultPanel({
     <div className="grid gap-5 lg:grid-cols-5">
       <form
         onSubmit={handleAdd}
-        className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-4"
+        className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4"
       >
         <div>
           <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F88324]">
             <ShieldCheck className="h-3.5 w-3.5" />
             Première mondiale · v4
           </p>
-          <h3 className="font-display text-lg font-extrabold text-[#073E46] dark:text-white">
+          <h3 className="font-display text-lg font-extrabold text-[#073E46]">
             Coffre de Prêt Mutuel
           </h3>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-xs text-slate-600">
             Partagez magnésie, balles, corde à sauter ou rouleau sans caution grâce au code casier éphémère à 4 chiffres.
           </p>
         </div>
@@ -74,7 +74,7 @@ export function TrustVaultPanel({
         </div>
 
         <label className="block space-y-1">
-          <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">
+          <span className="text-[11px] font-bold text-slate-600">
             Objet à prêter
           </span>
           <input
@@ -89,7 +89,7 @@ export function TrustVaultPanel({
 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block space-y-1">
-            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Catégorie</span>
+            <span className="text-[11px] font-bold text-slate-600">Catégorie</span>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as TrustLoanItem['category'])}
@@ -102,7 +102,7 @@ export function TrustVaultPanel({
             </select>
           </label>
           <label className="block space-y-1">
-            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Club</span>
+            <span className="text-[11px] font-bold text-slate-600">Club</span>
             <select
               value={clubId}
               onChange={(e) => setClubId(e.target.value)}
@@ -125,12 +125,12 @@ export function TrustVaultPanel({
         </button>
       </form>
 
-      <div className="lg:col-span-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#073e46] space-y-4">
+      <div className="lg:col-span-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <h4 className="font-display text-base font-extrabold text-[#073E46] dark:text-white">
+          <h4 className="font-display text-base font-extrabold text-[#073E46]">
             Équipements disponibles au prêt
           </h4>
-          <span className="text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">
+          <span className="text-xs font-bold text-slate-500 tabular-nums">
             {items.length} objets
           </span>
         </div>
@@ -139,21 +139,21 @@ export function TrustVaultPanel({
           {items.map((item) => (
             <div
               key={item.id}
-              className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-white/10 dark:bg-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-bold text-sm text-[#073E46] dark:text-white">
+                  <span className="font-bold text-sm text-[#073E46]">
                     {item.itemName}
                   </span>
-                  <span className="rounded-full bg-slate-200/70 px-2 py-0.5 text-[11px] font-bold text-slate-700 dark:bg-white/10 dark:text-slate-200">
+                  <span className="rounded-full bg-slate-200/70 px-2 py-0.5 text-[11px] font-bold text-slate-700">
                     {item.category}
                   </span>
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-300">
+                <p className="text-xs text-slate-600">
                   {clubName(item.clubId)} · {item.ownerName}
                 </p>
-                <p className="inline-flex items-center gap-1 text-[11px] font-bold text-[#073E46] dark:text-[#F88324] tabular-nums">
+                <p className="inline-flex items-center gap-1 text-[11px] font-bold text-[#073E46] tabular-nums">
                   <KeyRound className="h-3.5 w-3.5" />
                   Code casier : #{item.lockerCode}
                 </p>
@@ -177,7 +177,7 @@ export function TrustVaultPanel({
                     Marquer rendu
                   </button>
                 ) : (
-                  <span className="inline-flex items-center gap-1 rounded-xl bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                  <span className="inline-flex items-center gap-1 rounded-xl bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-700">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     Rendu
                   </span>

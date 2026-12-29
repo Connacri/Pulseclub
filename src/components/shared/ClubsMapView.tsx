@@ -460,7 +460,6 @@ export function ClubsMapView({
             </label>
             <PlaceSearchInput
               placeholder="Rechercher un quartier, une ville ou une adresse…"
-              darkMode={db.settings.darkMode}
               onSelect={handlePlaceSelect}
               onError={(msg) => setUserLabel(msg)}
             />
@@ -484,7 +483,7 @@ export function ClubsMapView({
 
         {/* Entity Filter + Wilaya Quick Presets */}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex rounded-full border border-petrol-200 bg-white p-1 dark:border-white/15 dark:bg-petrol-900/60">
+          <div className="inline-flex rounded-full border border-petrol-200 bg-white p-1">
             {(
               [
                 { id: 'all', label: `Tous (${enrichedClubs.length + enrichedCoaches.length})` },
@@ -499,7 +498,7 @@ export function ClubsMapView({
                 className={`min-h-[32px] rounded-full px-3 text-[11px] font-bold cursor-pointer whitespace-nowrap transition-colors ${
                   entityFilter === opt.id
                     ? 'bg-petrol-800 text-white'
-                    : 'text-petrol-700 hover:bg-petrol-50 dark:text-slate-300 dark:hover:bg-white/10'
+                    : 'text-petrol-700 hover:bg-petrol-50'
                 }`}
               >
                 {opt.label}
@@ -508,7 +507,7 @@ export function ClubsMapView({
           </div>
 
           <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 items-center max-w-full">
-            <span className="shrink-0 text-[11px] font-bold text-petrol-600 dark:text-slate-400 pr-1">
+            <span className="shrink-0 text-[11px] font-bold text-petrol-600 pr-1">
               Villes :
             </span>
             {CITY_PRESETS.map((city) => {
@@ -532,7 +531,7 @@ export function ClubsMapView({
                   className={`min-h-[32px] shrink-0 rounded-full border px-3 text-[11px] font-bold whitespace-nowrap cursor-pointer transition-colors ${
                     isCurrent
                       ? 'border-apricot-500 bg-apricot-100 text-petrol-950'
-                      : 'border-petrol-200/80 bg-white text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-200'
+                      : 'border-petrol-200/80 bg-white text-petrol-800 hover:bg-petrol-50'
                   }`}
                 >
                   {city.label}
@@ -551,7 +550,7 @@ export function ClubsMapView({
                 className={`min-h-[36px] shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 text-xs font-bold whitespace-nowrap cursor-pointer border transition-colors ${
                   openNowOnly
                     ? 'border-emerald-600 bg-emerald-600 text-white'
-                    : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-950/40 dark:text-emerald-200'
+                    : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
                 }`}
               >
                 <span
@@ -572,7 +571,7 @@ export function ClubsMapView({
                   className={`min-h-[36px] shrink-0 rounded-full px-3.5 text-xs font-bold whitespace-nowrap cursor-pointer ${
                     active
                       ? 'bg-petrol-800 text-white'
-                      : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100 dark:bg-white/10 dark:text-slate-200'
+                      : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100'
                   }`}
                 >
                   {opt.label}
@@ -580,7 +579,7 @@ export function ClubsMapView({
               );
             })}
           </div>
-          <p className="text-[11px] font-medium text-petrol-600 dark:text-slate-400 truncate max-w-full">
+          <p className="text-[11px] font-medium text-petrol-600 truncate max-w-full">
             {visibleClubItems.length} club{visibleClubItems.length > 1 ? 's' : ''} ·{' '}
             {visibleCoachItems.length} coach{visibleCoachItems.length > 1 ? 's' : ''} ·{' '}
             {userLabel
@@ -593,14 +592,13 @@ export function ClubsMapView({
       {/* Main Split: Interactive Leaflet OSM Map + Sorted Cards */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start min-w-0">
         <div className="xl:col-span-7 min-w-0">
-          <div className="relative h-[380px] sm:h-[460px] lg:h-[520px] xl:h-[580px] w-full overflow-hidden rounded-[26px] border border-petrol-900/10 shadow-sm dark:border-white/10">
+          <div className="relative h-[380px] sm:h-[460px] lg:h-[520px] xl:h-[580px] w-full overflow-hidden rounded-[26px] border border-petrol-900/10 shadow-sm">
             <InteractiveOsmMap
               center={focusState.pt}
               zoom={focusState.zoom}
               focusKey={`main-${focusState.seq}`}
               markers={mapMarkers}
               userPosition={userPoint}
-              darkMode={db.settings.darkMode}
               ariaLabel="Carte OpenStreetMap interactive des clubs et coachs"
               onMarkerClick={handleMarkerClick}
               onMarkerDragEnd={(id, pt) => {
@@ -706,7 +704,7 @@ export function ClubsMapView({
           {visibleClubItems.length === 0 && visibleCoachItems.length === 0 ? (
             <div className="card-porcelain rounded-[24px] p-8 text-center space-y-2">
               <MapPin className="h-6 w-6 mx-auto text-apricot-600" />
-              <p className="font-display text-sm font-bold text-petrol-900 dark:text-white">
+              <p className="font-display text-sm font-bold text-petrol-900">
                 Aucun résultat dans ce rayon
               </p>
               <button
@@ -762,11 +760,11 @@ export function ClubsMapView({
                             />
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-1.5">
-                                <h3 className="font-display text-base font-bold text-petrol-900 dark:text-white truncate">
+                                <h3 className="font-display text-base font-bold text-petrol-900 truncate">
                                   {club.name}
                                 </h3>
                                 {isNearest && (
-                                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200 whitespace-nowrap">
+                                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 whitespace-nowrap">
                                     <Sparkles className="h-2.5 w-2.5" />
                                     Le plus proche
                                   </span>
@@ -774,21 +772,21 @@ export function ClubsMapView({
                                 <span
                                   className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap ${
                                     liveStatus.state === 'open'
-                                      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200'
+                                      ? 'bg-emerald-100 text-emerald-800'
                                       : liveStatus.state === 'closing_soon'
-                                      ? 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200'
-                                      : 'bg-slate-200 text-slate-700 dark:bg-white/10 dark:text-slate-300'
+                                      ? 'bg-amber-100 text-amber-800'
+                                      : 'bg-slate-200 text-slate-700'
                                   }`}
                                 >
                                   {liveStatus.label}
                                 </span>
                                 {!hasExactPin && (
-                                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-500/20 dark:text-amber-200 whitespace-nowrap">
+                                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800 whitespace-nowrap">
                                     Position approx.
                                   </span>
                                 )}
                               </div>
-                              <p className="text-xs text-petrol-600 dark:text-slate-300 truncate">
+                              <p className="text-xs text-petrol-600 truncate">
                                 {club.city}
                               </p>
                             </div>
@@ -799,12 +797,12 @@ export function ClubsMapView({
                           </span>
                         </div>
 
-                        <div className="space-y-1 text-xs text-petrol-700/90 dark:text-slate-300">
+                        <div className="space-y-1 text-xs text-petrol-700/90">
                           <p className="flex items-start gap-1.5">
                             <MapPin className="h-3.5 w-3.5 mt-0.5 shrink-0 text-apricot-600" />
                             <span>{club.address}</span>
                           </p>
-                          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-petrol-800 dark:text-slate-200">
+                          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-petrol-800">
                             <span className="inline-flex items-center gap-1">
                               <Footprints className="h-3.5 w-3.5 text-apricot-600" />
                               {travel.walkLabel} à pied
@@ -842,20 +840,20 @@ export function ClubsMapView({
                           </p>
                         </div>
 
-                        <div className="rounded-2xl bg-petrol-50/70 dark:bg-white/5 p-2.5 space-y-1.5">
+                        <div className="rounded-2xl bg-petrol-50/70 p-2.5 space-y-1.5">
                           <div className="flex items-center justify-between text-[11px] font-bold">
                             <span
                               className={
                                 occupancy.level === 'forte'
-                                  ? 'text-rose-700 dark:text-rose-300'
+                                  ? 'text-rose-700'
                                   : occupancy.level === 'moderee'
-                                  ? 'text-amber-700 dark:text-amber-300'
-                                  : 'text-emerald-700 dark:text-emerald-300'
+                                  ? 'text-amber-700'
+                                  : 'text-emerald-700'
                               }
                             >
                               {occupancy.label} · {occupancy.percent}%
                             </span>
-                            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                            <span className="text-[11px] font-medium text-slate-500">
                               {occupancy.recommendation}
                             </span>
                           </div>
@@ -864,7 +862,7 @@ export function ClubsMapView({
                               <div key={bar.hour} className="flex-1 flex flex-col items-center gap-0.5">
                                 <div
                                   className={`w-full rounded-t-sm transition-all ${
-                                    bar.isCurrent ? 'bg-apricot-500' : 'bg-petrol-300/70 dark:bg-white/20'
+                                    bar.isCurrent ? 'bg-apricot-500' : 'bg-petrol-300/70'
                                   }`}
                                   style={{ height: `${Math.max(4, Math.round(bar.percent * 0.24))}px` }}
                                   title={`${bar.hour} : ${bar.percent}%`}
@@ -878,7 +876,7 @@ export function ClubsMapView({
                           {club.disciplines.map((d) => (
                             <span
                               key={d}
-                              className="rounded-full bg-petrol-50 px-2.5 py-0.5 text-[11px] font-semibold text-petrol-800 dark:bg-white/10 dark:text-slate-200"
+                              className="rounded-full bg-petrol-50 px-2.5 py-0.5 text-[11px] font-semibold text-petrol-800"
                             >
                               {d}
                             </span>
@@ -913,7 +911,7 @@ export function ClubsMapView({
                             href={directionsUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3.5 text-xs font-bold text-petrol-900 hover:border-apricot-500 dark:bg-petrol-900 dark:text-white dark:border-white/15 whitespace-nowrap"
+                            className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3.5 text-xs font-bold text-petrol-900 hover:border-apricot-500 whitespace-nowrap"
                           >
                             <span>Itinéraire</span>
                             <ExternalLink className="h-3.5 w-3.5" />
@@ -961,20 +959,20 @@ export function ClubsMapView({
                             />
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-1.5">
-                                <h3 className="font-display text-base font-bold text-petrol-900 dark:text-white truncate">
+                                <h3 className="font-display text-base font-bold text-petrol-900 truncate">
                                   {coach.name}
                                 </h3>
-                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200 whitespace-nowrap">
+                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 whitespace-nowrap">
                                   <UserCheck className="h-2.5 w-2.5" />
                                   Coach
                                 </span>
                                 {!hasExactPin && (
-                                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-500/20 dark:text-amber-200 whitespace-nowrap">
+                                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800 whitespace-nowrap">
                                     Position approx.
                                   </span>
                                 )}
                               </div>
-                              <p className="text-xs text-petrol-600 dark:text-slate-300 truncate">
+                              <p className="text-xs text-petrol-600 truncate">
                                 {coach.address || coach.serviceZone || primaryClub?.name || 'Coaching personnalisé'}
                               </p>
                             </div>
@@ -985,7 +983,7 @@ export function ClubsMapView({
                           </span>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-petrol-800 dark:text-slate-200">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-petrol-800">
                           <span className="inline-flex items-center gap-1">
                             <Footprints className="h-3.5 w-3.5 text-emerald-600" />
                             {travel.walkLabel} à pied
@@ -1007,7 +1005,7 @@ export function ClubsMapView({
                             {coach.specialties.slice(0, 5).map((s) => (
                               <span
                                 key={s}
-                                className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-200"
+                                className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-900"
                               >
                                 {s}
                               </span>
@@ -1033,7 +1031,7 @@ export function ClubsMapView({
                             href={directionsUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3.5 text-xs font-bold text-petrol-900 hover:border-emerald-500 dark:bg-petrol-900 dark:text-white dark:border-white/15 whitespace-nowrap"
+                            className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-petrol-200 bg-white px-3.5 text-xs font-bold text-petrol-900 hover:border-emerald-500 whitespace-nowrap"
                           >
                             <span>Itinéraire</span>
                             <ExternalLink className="h-3.5 w-3.5" />

@@ -125,17 +125,17 @@ export function PendingRequestsHeaderBell({
         title={label}
         className={`relative flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-xl border px-2 sm:px-2.5 text-xs font-bold transition-colors cursor-pointer shrink-0 ${
           hasUrgent
-            ? 'border-rose-300 bg-rose-50 text-rose-800 hover:bg-rose-100 dark:border-rose-500/40 dark:bg-rose-950/45 dark:text-rose-200'
+            ? 'border-rose-300 bg-rose-50 text-rose-800 hover:bg-rose-100'
             : hasAction
-            ? 'border-apricot-400 bg-apricot-50 text-petrol-950 hover:bg-apricot-100 dark:border-apricot-500/45 dark:bg-apricot-500/15 dark:text-apricot-200'
+            ? 'border-apricot-400 bg-apricot-50 text-petrol-950 hover:bg-apricot-100'
             : hasAwaiting
-            ? 'border-sky-300 bg-sky-50 text-sky-900 hover:bg-sky-100 dark:border-sky-500/40 dark:bg-sky-950/40 dark:text-sky-200'
-            : 'border-petrol-200 bg-white text-petrol-800 hover:bg-petrol-50 dark:border-white/15 dark:bg-petrol-900 dark:text-slate-200 dark:hover:bg-white/10'
+            ? 'border-sky-300 bg-sky-50 text-sky-900 hover:bg-sky-100'
+            : 'border-petrol-200 bg-white text-petrol-800 hover:bg-petrol-50'
         }`}
       >
         <Bell
           className={`h-4 w-4 shrink-0 ${
-            hasUrgent ? 'text-rose-600 dark:text-rose-300' : hasAction ? 'text-apricot-600 dark:text-apricot-300' : ''
+            hasUrgent ? 'text-rose-600' : hasAction ? 'text-apricot-600' : ''
           }`}
         />
         <span className="hidden 2xl:inline whitespace-nowrap">
@@ -151,7 +151,7 @@ export function PendingRequestsHeaderBell({
                 ? 'bg-apricot-500 text-petrol-950'
                 : hasAwaiting
                 ? 'bg-sky-600 text-white'
-                : 'bg-petrol-800 text-white dark:bg-apricot-500 dark:text-petrol-950'
+                : 'bg-petrol-800 text-white'
             }`}
           >
             {badgeCount > 99 ? '99+' : badgeCount}
@@ -174,16 +174,16 @@ export function PendingRequestsHeaderBell({
             transition={{ duration: 0.16, ease: EASE_SMOOTH }}
             role="menu"
             aria-label="Centre de demandes et validations"
-            className={`fixed inset-x-3 top-[60px] z-50 sm:absolute sm:inset-x-auto sm:top-full sm:mt-2 sm:w-[390px] max-w-[calc(100vw-24px)] rounded-2xl border border-petrol-900/12 bg-white shadow-2xl dark:border-white/12 dark:bg-[#1A1E36] overflow-hidden ${
+            className={`fixed inset-x-3 top-[60px] z-50 sm:absolute sm:inset-x-auto sm:top-full sm:mt-2 sm:w-[390px] max-w-[calc(100vw-24px)] rounded-2xl border border-petrol-900/12 bg-white shadow-2xl overflow-hidden ${
               align === 'end' ? 'sm:end-0' : 'sm:start-0'
             }`}
           >
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-petrol-50/70 px-4 py-3 dark:border-white/10 dark:bg-white/5">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-petrol-50/70 px-4 py-3">
               <div className="min-w-0">
-                <p className="font-display text-sm font-extrabold text-petrol-950 dark:text-white truncate">
+                <p className="font-display text-sm font-extrabold text-petrol-950 truncate">
                   Demandes &amp; validations
                 </p>
-                <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                <p className="text-[11px] text-slate-600">
                   {hasAction
                     ? `${summary.toValidateCount} action(s) requise(s) pour votre rôle`
                     : hasAwaiting
@@ -195,7 +195,7 @@ export function PendingRequestsHeaderBell({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Fermer"
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-white dark:hover:bg-white/10 cursor-pointer shrink-0"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-white cursor-pointer shrink-0"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -203,14 +203,14 @@ export function PendingRequestsHeaderBell({
 
             <div className="max-h-[62vh] sm:max-h-[380px] overflow-y-auto p-3 space-y-3">
               {summary.totalCount === 0 ? (
-                <div className="rounded-xl border border-dashed border-petrol-200 p-5 text-center text-xs text-slate-500 dark:border-white/15 dark:text-slate-400">
+                <div className="rounded-xl border border-dashed border-petrol-200 p-5 text-center text-xs text-slate-500">
                   Tout est à jour ! Aucune demande ne nécessite votre validation ou n’est en attente.
                 </div>
               ) : (
                 <>
                   {summary.toValidateItems.length > 0 && (
                     <div className="space-y-1.5">
-                      <p className="px-1 text-[11px] font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">
+                      <p className="px-1 text-[11px] font-extrabold uppercase tracking-wider text-rose-700">
                         À valider / accepter ({summary.toValidateCount})
                       </p>
                       {summary.toValidateItems.map((item) => {
@@ -226,8 +226,8 @@ export function PendingRequestsHeaderBell({
                             }}
                             className={`w-full text-start rounded-xl border p-2.5 flex items-start gap-2.5 transition-colors cursor-pointer ${
                               isUrgent
-                                ? 'border-rose-200 bg-rose-50/80 hover:bg-rose-100/80 dark:border-rose-500/30 dark:bg-rose-950/35 dark:hover:bg-rose-950/55'
-                                : 'border-apricot-200 bg-apricot-50/70 hover:bg-apricot-100/80 dark:border-apricot-500/25 dark:bg-apricot-500/10 dark:hover:bg-apricot-500/20'
+                                ? 'border-rose-200 bg-rose-50/80 hover:bg-rose-100/80'
+                                : 'border-apricot-200 bg-apricot-50/70 hover:bg-apricot-100/80'
                             }`}
                           >
                             <span
@@ -241,25 +241,25 @@ export function PendingRequestsHeaderBell({
                             </span>
                             <div className="min-w-0 flex-1 space-y-0.5">
                               <div className="flex items-center justify-between gap-2">
-                                <span className="text-xs font-extrabold text-petrol-950 dark:text-white truncate">
+                                <span className="text-xs font-extrabold text-petrol-950 truncate">
                                   {item.title}
                                 </span>
                                 <span
                                   className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums ${
                                     isUrgent
                                       ? 'bg-rose-600 text-white'
-                                      : 'bg-petrol-900 text-white dark:bg-apricot-500 dark:text-petrol-950'
+                                      : 'bg-petrol-900 text-white'
                                   }`}
                                 >
                                   {item.count}
                                 </span>
                               </div>
                               {item.previewNames.length > 0 && (
-                                <p className="text-[11px] font-semibold text-petrol-800 dark:text-slate-200 truncate">
+                                <p className="text-[11px] font-semibold text-petrol-800 truncate">
                                   {item.previewNames.join(' · ')}
                                 </p>
                               )}
-                              <p className="text-[11px] text-slate-600 dark:text-slate-400 truncate">
+                              <p className="text-[11px] text-slate-600 truncate">
                                 Validateur : <strong className="font-semibold">{item.validatorLabel}</strong>
                               </p>
                             </div>
@@ -271,7 +271,7 @@ export function PendingRequestsHeaderBell({
 
                   {summary.awaitingItems.length > 0 && (
                     <div className="space-y-1.5">
-                      <p className="px-1 text-[11px] font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">
+                      <p className="px-1 text-[11px] font-extrabold uppercase tracking-wider text-sky-700">
                         En attente d’un autre validateur ({summary.awaitingCount})
                       </p>
                       {summary.awaitingItems.map((item) => {
@@ -284,26 +284,26 @@ export function PendingRequestsHeaderBell({
                               setOpen(false);
                               onSelectItem(item);
                             }}
-                            className="w-full text-start rounded-xl border border-slate-200 bg-slate-50/80 p-2.5 flex items-start gap-2.5 hover:bg-slate-100 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                            className="w-full text-start rounded-xl border border-slate-200 bg-slate-50/80 p-2.5 flex items-start gap-2.5 hover:bg-slate-100 transition-colors cursor-pointer"
                           >
-                            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-200">
+                            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-100 text-sky-800">
                               <Icon className="h-4 w-4" />
                             </span>
                             <div className="min-w-0 flex-1 space-y-0.5">
                               <div className="flex items-center justify-between gap-2">
-                                <span className="text-xs font-bold text-petrol-950 dark:text-white truncate">
+                                <span className="text-xs font-bold text-petrol-950 truncate">
                                   {item.title}
                                 </span>
-                                <span className="shrink-0 rounded-full bg-sky-100 px-1.5 py-0.5 text-[10px] font-extrabold text-sky-900 tabular-nums dark:bg-sky-500/25 dark:text-sky-100">
+                                <span className="shrink-0 rounded-full bg-sky-100 px-1.5 py-0.5 text-[10px] font-extrabold text-sky-900 tabular-nums">
                                   {item.count}
                                 </span>
                               </div>
                               {item.previewNames.length > 0 && (
-                                <p className="text-[11px] text-slate-700 dark:text-slate-300 truncate">
+                                <p className="text-[11px] text-slate-700 truncate">
                                   {item.previewNames.join(' · ')}
                                 </p>
                               )}
-                              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate flex items-center gap-1">
+                              <p className="text-[11px] text-slate-500 truncate flex items-center gap-1">
                                 <Clock className="h-3 w-3 shrink-0" />
                                 <span className="truncate">Chez : {item.validatorLabel}</span>
                               </p>
@@ -317,14 +317,14 @@ export function PendingRequestsHeaderBell({
               )}
             </div>
 
-            <div className="border-t border-slate-100 bg-slate-50/80 px-3 py-2.5 dark:border-white/10 dark:bg-white/5">
+            <div className="border-t border-slate-100 bg-slate-50/80 px-3 py-2.5">
               <button
                 type="button"
                 onClick={() => {
                   setOpen(false);
                   onOpenNotifications();
                 }}
-                className="w-full inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl bg-petrol-900 px-3 text-xs font-bold text-white hover:bg-petrol-800 dark:bg-apricot-500 dark:text-petrol-950 dark:hover:bg-apricot-400 transition-colors cursor-pointer"
+                className="w-full inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl bg-petrol-900 px-3 text-xs font-bold text-white hover:bg-petrol-800 transition-colors cursor-pointer"
               >
                 <span>
                   Voir toutes les notifications
@@ -365,10 +365,10 @@ export function PendingRequestsHomeBanner({
       aria-label="Demandes en attente de validation"
       className={`rounded-3xl border p-4 sm:p-5 space-y-4 ${
         hasUrgent
-          ? 'border-rose-300 bg-gradient-to-br from-rose-50 via-white to-apricot-50/70 dark:border-rose-500/40 dark:from-rose-950/35 dark:via-[#073e46] dark:to-apricot-500/10'
+          ? 'border-rose-300 bg-gradient-to-br from-rose-50 via-white to-apricot-50/70'
           : hasAction
-          ? 'border-apricot-300 bg-gradient-to-br from-apricot-50 via-white to-petrol-50/60 dark:border-apricot-500/35 dark:from-apricot-500/12 dark:via-[#073e46] dark:to-petrol-900/40'
-          : 'border-sky-200 bg-gradient-to-br from-sky-50/80 via-white to-petrol-50/50 dark:border-sky-500/30 dark:from-sky-950/30 dark:via-[#073e46] dark:to-petrol-900/30'
+          ? 'border-apricot-300 bg-gradient-to-br from-apricot-50 via-white to-petrol-50/60'
+          : 'border-sky-200 bg-gradient-to-br from-sky-50/80 via-white to-petrol-50/50'
       } ${className}`}
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -385,12 +385,12 @@ export function PendingRequestsHomeBanner({
             <Bell className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <h2 className="font-display text-base sm:text-lg font-extrabold text-petrol-950 dark:text-white leading-snug">
+            <h2 className="font-display text-base sm:text-lg font-extrabold text-petrol-950 leading-snug">
               {hasAction
                 ? `${summary.toValidateCount} demande${summary.toValidateCount > 1 ? 's' : ''} à valider ou accepter`
                 : `${summary.awaitingCount} demande${summary.awaitingCount > 1 ? 's' : ''} en attente de réponse`}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            <p className="text-xs sm:text-sm text-slate-600">
               {hasAction
                 ? `File d’action prioritaire pour ${roleLabel}. Chaque carte précise qui doit valider.`
                 : 'Suivi en temps réel de vos demandes transmises aux validateurs concernés.'}
@@ -402,8 +402,8 @@ export function PendingRequestsHomeBanner({
             hasUrgent
               ? 'bg-rose-600 text-white'
               : hasAction
-              ? 'bg-petrol-900 text-white dark:bg-apricot-500 dark:text-petrol-950'
-              : 'bg-sky-100 text-sky-900 dark:bg-sky-500/20 dark:text-sky-200'
+              ? 'bg-petrol-900 text-white'
+              : 'bg-sky-100 text-sky-900'
           }`}
         >
           {summary.totalCount} au total
@@ -418,7 +418,7 @@ export function PendingRequestsHomeBanner({
           return (
             <div
               key={item.id}
-              className="rounded-2xl border border-petrol-900/10 bg-white/95 p-3.5 flex flex-col justify-between gap-3 dark:border-white/10 dark:bg-[#1A1E36]/90"
+              className="rounded-2xl border border-petrol-900/10 bg-white/95 p-3.5 flex flex-col justify-between gap-3"
             >
               <div className="space-y-1.5">
                 <div className="flex items-start justify-between gap-2">
@@ -426,15 +426,15 @@ export function PendingRequestsHomeBanner({
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
                         isUrgent
-                          ? 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-200'
+                          ? 'bg-rose-100 text-rose-700'
                           : isAction
-                          ? 'bg-apricot-100 text-petrol-950 dark:bg-apricot-500/20 dark:text-apricot-200'
-                          : 'bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-200'
+                          ? 'bg-apricot-100 text-petrol-950'
+                          : 'bg-sky-100 text-sky-800'
                       }`}
                     >
                       <Icon className="h-4 w-4" />
                     </span>
-                    <p className="text-sm font-extrabold text-petrol-950 dark:text-white leading-tight">
+                    <p className="text-sm font-extrabold text-petrol-950 leading-tight">
                       {item.title}
                     </p>
                   </div>
@@ -444,25 +444,25 @@ export function PendingRequestsHomeBanner({
                         ? 'bg-rose-600 text-white'
                         : isAction
                         ? 'bg-apricot-500 text-petrol-950'
-                        : 'bg-sky-100 text-sky-900 dark:bg-sky-500/25 dark:text-sky-100'
+                        : 'bg-sky-100 text-sky-900'
                     }`}
                   >
                     {item.count}
                   </span>
                 </div>
                 {item.previewNames.length > 0 && (
-                  <p className="text-xs font-semibold text-petrol-800 dark:text-slate-200 truncate">
+                  <p className="text-xs font-semibold text-petrol-800 truncate">
                     {item.previewNames.join(' · ')}
                   </p>
                 )}
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] text-slate-500">
                   {item.description}
                 </p>
               </div>
-              <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-white/10">
-                <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 truncate">
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <span className="text-[11px] font-semibold text-slate-600 truncate">
                   {item.direction === 'to_validate' ? 'À valider : ' : 'Chez : '}
-                  <strong className="text-petrol-900 dark:text-white">{item.validatorLabel}</strong>
+                  <strong className="text-petrol-900">{item.validatorLabel}</strong>
                 </span>
                 <button
                   type="button"
@@ -471,8 +471,8 @@ export function PendingRequestsHomeBanner({
                     isUrgent
                       ? 'bg-rose-600 text-white hover:bg-rose-700'
                       : isAction
-                      ? 'bg-petrol-900 text-white hover:bg-petrol-800 dark:bg-apricot-500 dark:text-petrol-950'
-                      : 'border border-sky-200 bg-sky-50 text-sky-900 hover:bg-sky-100 dark:border-sky-500/30 dark:bg-sky-500/15 dark:text-sky-200'
+                      ? 'bg-petrol-900 text-white hover:bg-petrol-800'
+                      : 'border border-sky-200 bg-sky-50 text-sky-900 hover:bg-sky-100'
                   }`}
                 >
                   <span>{item.ctaLabel}</span>
@@ -485,8 +485,8 @@ export function PendingRequestsHomeBanner({
       </div>
 
       {secondaryItems.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-petrol-900/8 dark:border-white/10">
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+        <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-petrol-900/8">
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600">
             <Clock className="h-3.5 w-3.5" />
             <span>En attente ailleurs :</span>
           </span>
@@ -495,10 +495,10 @@ export function PendingRequestsHomeBanner({
               key={item.id}
               type="button"
               onClick={() => onSelectItem(item)}
-              className="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 text-[11px] font-semibold text-slate-700 hover:border-petrol-300 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 cursor-pointer"
+              className="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 text-[11px] font-semibold text-slate-700 hover:border-petrol-300 cursor-pointer"
             >
               <span>{item.title}</span>
-              <span className="rounded-full bg-slate-100 px-1.5 text-[10px] font-extrabold text-petrol-900 tabular-nums dark:bg-white/15 dark:text-white">
+              <span className="rounded-full bg-slate-100 px-1.5 text-[10px] font-extrabold text-petrol-900 tabular-nums">
                 {item.count}
               </span>
               <span className="hidden sm:inline text-slate-400">· {item.validatorLabel}</span>

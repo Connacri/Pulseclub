@@ -49,22 +49,22 @@ export const REQUEST_STATUS_META: Record<
   en_attente: {
     label: 'En attente',
     className:
-      'bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-200',
+      'bg-amber-100 text-amber-900',
   },
   en_attente_coach: {
     label: 'Confirmation coach en attente',
     className:
-      'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-200',
+      'bg-indigo-100 text-indigo-800',
   },
   valide: {
     label: 'Validée',
     className:
-      'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200',
+      'bg-emerald-100 text-emerald-800',
   },
   refusee: {
     label: 'Refusée',
     className:
-      'bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-200',
+      'bg-rose-100 text-rose-800',
   },
 };
 

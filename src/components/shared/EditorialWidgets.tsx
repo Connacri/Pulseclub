@@ -223,12 +223,12 @@ export function HatchedSparkWidgetCard({
       } ${
         isDark
           ? 'bg-[#073E46] text-[#E6D5B7] border border-[#E6D5B7]/14 shadow-md'
-          : 'bento-surface text-[#073E46] dark:text-[#E6D5B7]'
+          : 'bento-surface text-[#073E46]'
       }`}
     >
       <div className="relative z-10 flex items-start justify-between gap-2 w-full">
         <div className="min-w-0">
-          <p className={`font-display text-sm sm:text-base font-extrabold leading-tight ${isDark ? 'text-white' : 'text-[#073E46] dark:text-white'}`}>
+          <p className={`font-display text-sm sm:text-base font-extrabold leading-tight ${isDark ? 'text-white' : 'text-[#073E46]'}`}>
             {title}
           </p>
           {value && (
@@ -241,7 +241,7 @@ export function HatchedSparkWidgetCard({
           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full shadow-xs ${
             isDark
               ? 'bg-[#E6D5B7] text-[#073E46]'
-              : 'bg-[#F4EAD7] text-[#073E46] dark:bg-white/10 dark:text-[#E6D5B7]'
+              : 'bg-[#F4EAD7] text-[#073E46]'
           }`}
         >
           <Icon className="h-4 w-4" />
@@ -309,7 +309,7 @@ export function SilhouetteProgressWidgetCard({
           aria-hidden="true"
           viewBox="0 0 220 120"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full opacity-60 dark:opacity-15"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full opacity-60"
         >
           <path
             d="M0 105 C42 42, 76 92, 118 38 C154 -2, 186 54, 220 28 L220 120 L0 120 Z"
@@ -320,20 +320,20 @@ export function SilhouetteProgressWidgetCard({
       )}
 
       <div className="relative z-10 flex items-start justify-between gap-2 w-full">
-        <p className="font-display text-sm sm:text-base font-extrabold text-[#073E46] dark:text-white leading-tight">
+        <p className="font-display text-sm sm:text-base font-extrabold text-[#073E46] leading-tight">
           {title}
         </p>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F4EAD7] text-[#073E46] dark:bg-white/10 dark:text-[#E6D5B7]">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F4EAD7] text-[#073E46]">
           <Icon className="h-4 w-4" />
         </span>
       </div>
 
       <div className="relative z-10 space-y-2.5 pt-4 w-full">
         <div className="flex items-end justify-between gap-2">
-          <span className="text-xs font-semibold text-[#6A6D85] dark:text-[#E6D5B7]/75">
+          <span className="text-xs font-semibold text-[#6A6D85]">
             {progressLabel}
           </span>
-          <span className="font-display text-lg font-extrabold text-[#073E46] dark:text-white tabular-nums leading-none">
+          <span className="font-display text-lg font-extrabold text-[#073E46] tabular-nums leading-none">
             {clamped}%
           </span>
         </div>
@@ -348,7 +348,7 @@ export function SilhouetteProgressWidgetCard({
               className="h-full w-full rounded-full bg-[#F88324]"
             />
           </div>
-          <span className="h-5 w-1 rounded-full bg-[#073E46] dark:bg-[#E6D5B7] shrink-0" />
+          <span className="h-5 w-1 rounded-full bg-[#073E46] shrink-0" />
         </div>
       </div>
     </Tag>
@@ -384,14 +384,14 @@ export function DotMatrixPercentCard({
     >
       <div className="flex items-start justify-between gap-2 w-full">
         <div className="min-w-0">
-          <p className="font-display text-2xl sm:text-3xl font-extrabold text-[#073E46] dark:text-white tabular-nums leading-none">
+          <p className="font-display text-2xl sm:text-3xl font-extrabold text-[#073E46] tabular-nums leading-none">
             {clamped}%
           </p>
-          <p className="mt-1 text-xs font-semibold text-[#6A6D85] dark:text-[#E6D5B7]/80 truncate">
+          <p className="mt-1 text-xs font-semibold text-[#6A6D85] truncate">
             {title}
           </p>
         </div>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F4EAD7] text-[#073E46] dark:bg-white/10 dark:text-[#E6D5B7]">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F4EAD7] text-[#073E46]">
           <Icon className="h-4 w-4" />
         </span>
       </div>
@@ -406,7 +406,7 @@ export function DotMatrixPercentCard({
                 className={`aspect-square w-full rounded-full transition-colors ${
                   filled
                     ? 'bg-[#F88324]'
-                    : 'pc-hatch-surface border border-[#073E46]/15 dark:border-[#E6D5B7]/20'
+                    : 'pc-hatch-surface border border-[#073E46]/15'
                 }`}
               />
             );
@@ -453,10 +453,10 @@ export function HatchedRadialSplitCard({
       }`}
     >
       <div className="flex items-start justify-between gap-2 w-full">
-        <p className="font-display text-xs sm:text-sm font-extrabold text-[#073E46] dark:text-white leading-tight truncate">
+        <p className="font-display text-xs sm:text-sm font-extrabold text-[#073E46] leading-tight truncate">
           {title}
         </p>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F4EAD7] text-[#073E46] dark:bg-white/10 dark:text-[#E6D5B7]">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F4EAD7] text-[#073E46]">
           <Icon className="h-3.5 w-3.5" />
         </span>
       </div>
@@ -496,7 +496,7 @@ export function HatchedRadialSplitCard({
                 />
               )}
             </svg>
-            <span className="absolute inset-0 flex items-center justify-center font-display text-sm font-extrabold text-[#073E46] dark:text-white tabular-nums">
+            <span className="absolute inset-0 flex items-center justify-center font-display text-sm font-extrabold text-[#073E46] tabular-nums">
               {p1}%
             </span>
           </div>
@@ -504,13 +504,13 @@ export function HatchedRadialSplitCard({
         <div className="min-w-0 space-y-1.5 text-xs">
           <div>
             <span className="font-bold text-[#F88324] tabular-nums">{p1}%</span>
-            <p className="text-[11px] text-[#6A6D85] dark:text-[#E6D5B7]/75 truncate">
+            <p className="text-[11px] text-[#6A6D85] truncate">
               {primaryLabel || 'Actif'}
             </p>
           </div>
           <div>
-            <span className="font-bold text-[#073E46] dark:text-[#E6D5B7] tabular-nums">{p2}%</span>
-            <p className="text-[11px] text-[#6A6D85] dark:text-[#E6D5B7]/75 truncate">
+            <span className="font-bold text-[#073E46] tabular-nums">{p2}%</span>
+            <p className="text-[11px] text-[#6A6D85] truncate">
               {secondaryLabel || 'En cours'}
             </p>
           </div>
@@ -633,22 +633,22 @@ export function EditorialTicketCard({
     <article
       className={`bento-surface relative overflow-hidden rounded-[28px] grid grid-cols-12 items-stretch min-w-0 ${className}`}
     >
-      <div className="col-span-7 p-4 sm:p-5 flex flex-col justify-between gap-4 border-e border-[#073E46]/10 dark:border-[#E6D5B7]/12 min-w-0">
+      <div className="col-span-7 p-4 sm:p-5 flex flex-col justify-between gap-4 border-e border-[#073E46]/10 min-w-0">
         <div>
           {eyebrow && (
             <p className="text-[11px] font-semibold text-[#F88324] truncate">{eyebrow}</p>
           )}
-          <h3 className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-[#073E46] dark:text-white leading-tight line-clamp-2">
+          <h3 className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-[#073E46] leading-tight line-clamp-2">
             {primaryTitle}
           </h3>
         </div>
-        <div className="space-y-0.5 text-xs text-[#6A6D85] dark:text-[#E6D5B7]/80">
-          <p className="font-semibold text-[#073E46] dark:text-[#E6D5B7] line-clamp-1">{secondaryMeta}</p>
+        <div className="space-y-0.5 text-xs text-[#6A6D85]">
+          <p className="font-semibold text-[#073E46] line-clamp-1">{secondaryMeta}</p>
           {location && <p className="line-clamp-1">{location}</p>}
         </div>
       </div>
 
-      <div className="col-span-5 relative overflow-hidden p-4 flex flex-col justify-end items-end min-h-[146px] bg-[#FAF5EB] dark:bg-[#072C32]">
+      <div className="col-span-5 relative overflow-hidden p-4 flex flex-col justify-end items-end min-h-[146px] bg-[#FAF5EB]">
         {imageUrl ? (
           <>
             <img
@@ -670,7 +670,7 @@ export function EditorialTicketCard({
         <button
           type="button"
           onClick={onCta}
-          className="relative z-10 inline-flex min-h-[38px] items-center gap-1 rounded-full bg-[#073E46] px-4 text-xs font-bold text-[#E6D5B7] hover:bg-[#0D0F11] dark:bg-[#E6D5B7] dark:text-[#073E46] transition-colors whitespace-nowrap cursor-pointer shadow-sm"
+          className="relative z-10 inline-flex min-h-[38px] items-center gap-1 rounded-full bg-[#073E46] px-4 text-xs font-bold text-[#E6D5B7] hover:bg-[#0D0F11] transition-colors whitespace-nowrap cursor-pointer shadow-sm"
         >
           <span>{ctaLabel}</span>
           <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
@@ -725,10 +725,10 @@ export function PulseWaveMicroCard({
       }`}
     >
       <div className="px-4">
-        <p className="font-display text-2xl font-extrabold text-[#073E46] dark:text-white tabular-nums leading-none">
+        <p className="font-display text-2xl font-extrabold text-[#073E46] tabular-nums leading-none">
           {value}
         </p>
-        <p className="mt-1 text-[11px] font-semibold text-[#6A6D85] dark:text-[#E6D5B7]/75">
+        <p className="mt-1 text-[11px] font-semibold text-[#6A6D85]">
           {unit}
         </p>
       </div>
@@ -807,7 +807,7 @@ export function StyledEntityProfileCard({
   if (mode === 'split_blur') {
     return (
       <article className={`bento-surface relative overflow-hidden rounded-[28px] min-h-[250px] grid grid-cols-12 items-stretch ${className}`}>
-        <div className="col-span-7 relative z-10 p-5 flex flex-col justify-between gap-4 bg-gradient-to-r from-[#FFFDF9] via-[#FFFDF9]/95 to-transparent dark:from-[#073E46] dark:via-[#073E46]/95">
+        <div className="col-span-7 relative z-10 p-5 flex flex-col justify-between gap-4 bg-gradient-to-r from-[#FFFDF9] via-[#FFFDF9]/95 to-transparent">
           <div className="space-y-3">
             <div className="h-14 w-14 overflow-hidden rounded-full ring-2 ring-[#E6D5B7] bg-[#F4EAD7] shrink-0">
               {avatarUrl ? (
@@ -817,21 +817,21 @@ export function StyledEntityProfileCard({
               )}
             </div>
             <div>
-              <h3 className="font-display text-lg font-extrabold text-[#073E46] dark:text-white flex items-center gap-1.5 leading-snug">
+              <h3 className="font-display text-lg font-extrabold text-[#073E46] flex items-center gap-1.5 leading-snug">
                 <span className="truncate">{name}</span>
                 {verified && <BadgeCheck className="h-4 w-4 shrink-0 text-[#F88324]" />}
               </h3>
-              <p className="mt-0.5 text-xs text-[#6A6D85] dark:text-[#E6D5B7]/80 line-clamp-2">{subtitle}</p>
-              {metaLine && <p className="mt-1 text-[11px] font-medium text-[#6A6D85] dark:text-[#E6D5B7]/65 truncate">{metaLine}</p>}
+              <p className="mt-0.5 text-xs text-[#6A6D85] line-clamp-2">{subtitle}</p>
+              {metaLine && <p className="mt-1 text-[11px] font-medium text-[#6A6D85] truncate">{metaLine}</p>}
             </div>
           </div>
 
           {stats.length > 0 && (
-            <div className="flex flex-wrap items-center gap-4 border-t border-[#073E46]/10 dark:border-[#E6D5B7]/12 pt-3">
+            <div className="flex flex-wrap items-center gap-4 border-t border-[#073E46]/10 pt-3">
               {stats.slice(0, 3).map((s) => (
                 <div key={s.label}>
-                  <p className="font-display text-sm font-extrabold text-[#073E46] dark:text-white tabular-nums">{s.value}</p>
-                  <p className="text-[11px] text-[#6A6D85] dark:text-[#E6D5B7]/70">{s.label}</p>
+                  <p className="font-display text-sm font-extrabold text-[#073E46] tabular-nums">{s.value}</p>
+                  <p className="text-[11px] text-[#6A6D85]">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -844,7 +844,7 @@ export function StyledEntityProfileCard({
           ) : (
             <div className="absolute inset-0 bg-gradient-to-br from-[#073E46] via-[#0B7F8C] to-[#F88324]" />
           )}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9] via-transparent to-transparent dark:from-[#073E46]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9] via-transparent to-transparent" />
           {BookmarkBtn && <div className="absolute top-3 end-3 z-10">{BookmarkBtn}</div>}
           <button
             type="button"
@@ -873,24 +873,24 @@ export function StyledEntityProfileCard({
         </div>
         <div className="px-2 pb-2 space-y-3">
           <div>
-            <h3 className="font-display text-lg font-extrabold text-[#073E46] dark:text-white flex items-center gap-1.5">
+            <h3 className="font-display text-lg font-extrabold text-[#073E46] flex items-center gap-1.5">
               <span className="truncate">{name}</span>
               {verified && <BadgeCheck className="h-4 w-4 shrink-0 text-[#F88324]" />}
             </h3>
-            <p className="mt-0.5 text-xs text-[#6A6D85] dark:text-[#E6D5B7]/80 line-clamp-2">{subtitle}</p>
+            <p className="mt-0.5 text-xs text-[#6A6D85] line-clamp-2">{subtitle}</p>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <div className="flex flex-wrap items-center gap-3 text-xs text-[#6A6D85] dark:text-[#E6D5B7]/75 tabular-nums min-w-0">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[#6A6D85] tabular-nums min-w-0">
               {stats.slice(0, 2).map((s) => (
                 <span key={s.label} className="truncate">
-                  <strong className="text-[#073E46] dark:text-white">{s.value}</strong> {s.label}
+                  <strong className="text-[#073E46]">{s.value}</strong> {s.label}
                 </span>
               ))}
             </div>
             <button
               type="button"
               onClick={onCta}
-              className="max-w-full min-w-0 rounded-full bg-[#073E46] px-4 py-2 text-xs font-bold text-[#E6D5B7] hover:bg-[#0D0F11] dark:bg-[#F88324] dark:text-[#0D0F11] transition-colors truncate cursor-pointer"
+              className="max-w-full min-w-0 rounded-full bg-[#073E46] px-4 py-2 text-xs font-bold text-[#E6D5B7] hover:bg-[#0D0F11] transition-colors truncate cursor-pointer"
             >
               {ctaLabel}
             </button>
@@ -948,11 +948,11 @@ export function StyledEntityProfileCard({
         ) : (
           <div className="h-full w-full bg-gradient-to-r from-[#073E46] via-[#0B7F8C] to-[#F88324]/80" />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#FFFDF9] via-[#FFFDF9]/25 to-transparent dark:from-[#073E46] dark:via-[#073E46]/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#FFFDF9] via-[#FFFDF9]/25 to-transparent" />
         {BookmarkBtn && <div className="absolute top-3 end-3">{BookmarkBtn}</div>}
       </div>
       <div className="relative px-5 pb-5 -mt-8 space-y-3">
-        <div className="h-14 w-14 overflow-hidden rounded-full ring-4 ring-[#FFFDF9] dark:ring-[#073E46] bg-[#F4EAD7] shadow-sm">
+        <div className="h-14 w-14 overflow-hidden rounded-full ring-4 ring-[#FFFDF9] bg-[#F4EAD7] shadow-sm">
           {avatarUrl ? (
             <img src={avatarUrl} alt={name} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
           ) : (
@@ -962,26 +962,26 @@ export function StyledEntityProfileCard({
           )}
         </div>
         <div>
-          <h3 className="font-display text-lg font-extrabold text-[#073E46] dark:text-white flex items-center gap-1.5">
+          <h3 className="font-display text-lg font-extrabold text-[#073E46] flex items-center gap-1.5">
             <span className="truncate">{name}</span>
             {verified && <BadgeCheck className="h-4 w-4 shrink-0 text-[#F88324]" />}
           </h3>
-          <p className="mt-0.5 text-xs text-[#6A6D85] dark:text-[#E6D5B7]/80 line-clamp-2">{subtitle}</p>
-          {metaLine && <p className="mt-1 text-[11px] font-medium text-[#6A6D85] dark:text-[#E6D5B7]/65 truncate">{metaLine}</p>}
+          <p className="mt-0.5 text-xs text-[#6A6D85] line-clamp-2">{subtitle}</p>
+          {metaLine && <p className="mt-1 text-[11px] font-medium text-[#6A6D85] truncate">{metaLine}</p>}
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#073E46]/8 dark:border-[#E6D5B7]/10">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#073E46]/8">
           <div className="flex flex-wrap items-center gap-3.5 min-w-0">
             {stats.slice(0, 3).map((s) => (
               <div key={s.label}>
-                <p className="font-display text-xs sm:text-sm font-extrabold text-[#073E46] dark:text-white tabular-nums">{s.value}</p>
-                <p className="text-[10px] text-[#6A6D85] dark:text-[#E6D5B7]/70">{s.label}</p>
+                <p className="font-display text-xs sm:text-sm font-extrabold text-[#073E46] tabular-nums">{s.value}</p>
+                <p className="text-[10px] text-[#6A6D85]">{s.label}</p>
               </div>
             ))}
           </div>
           <button
             type="button"
             onClick={onCta}
-            className="max-w-full min-w-0 rounded-full bg-[#073E46] px-4 py-2 text-xs font-bold text-[#E6D5B7] hover:bg-[#0D0F11] dark:bg-[#F88324] dark:text-[#0D0F11] transition-colors truncate cursor-pointer"
+            className="max-w-full min-w-0 rounded-full bg-[#073E46] px-4 py-2 text-xs font-bold text-[#E6D5B7] hover:bg-[#0D0F11] transition-colors truncate cursor-pointer"
           >
             {ctaLabel}
           </button>
@@ -1097,10 +1097,10 @@ export function StyledAdCard({
       <div className="md:col-span-7 p-4 sm:p-5 flex flex-col justify-between gap-3 min-w-0">
         <div className="space-y-1">
           <p className="text-[11px] font-bold text-[#F88324]">{eyebrow} · {advertiserName}</p>
-          <h3 className="font-display text-base sm:text-lg font-extrabold text-[#073E46] dark:text-white leading-snug">
+          <h3 className="font-display text-base sm:text-lg font-extrabold text-[#073E46] leading-snug">
             {title}
           </h3>
-          <p className="text-xs text-[#6A6D85] dark:text-[#E6D5B7]/80 line-clamp-2">{subtitle}</p>
+          <p className="text-xs text-[#6A6D85] line-clamp-2">{subtitle}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <button
@@ -1112,7 +1112,7 @@ export function StyledAdCard({
             <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
           </button>
           {promoCode && (
-            <span className="font-mono text-xs font-bold text-[#073E46] dark:text-[#E6D5B7]">
+            <span className="font-mono text-xs font-bold text-[#073E46]">
               Code {promoCode}
             </span>
           )}

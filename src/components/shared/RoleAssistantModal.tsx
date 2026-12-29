@@ -120,7 +120,7 @@ const ROLE_CARDS: RoleCardInfo[] = [
     title: 'Visiteur',
     subtitle: 'Compte personnel standard : consulter son espace, gérer son profil et annoncer après paiement',
     badge: 'Accès immédiat',
-    badgeCls: 'bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-200',
+    badgeCls: 'bg-slate-100 text-slate-700',
     icon: Eye,
     approvalSummary: 'Aucune validation nécessaire. Tout utilisateur connecté peut aussi souscrire une offre publicitaire (validée par l’admin).',
     screens: ['Planning public', 'Tournois', 'Catalogue', 'Publicités', 'Votes & Feedbacks', 'Tutoriel & À propos'],
@@ -131,7 +131,7 @@ const ROLE_CARDS: RoleCardInfo[] = [
     title: 'Adhérent',
     subtitle: 'Rejoindre un club ou un coach, participer aux séances et suivre ses activités',
     badge: 'Acceptation Club / Coach',
-    badgeCls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200',
+    badgeCls: 'bg-emerald-100 text-emerald-800',
     icon: Users,
     approvalSummary:
       'Vous choisissez le club ou le coach que vous souhaitez rejoindre. Votre statut Adhérent est activé après son acceptation.',
@@ -143,7 +143,7 @@ const ROLE_CARDS: RoleCardInfo[] = [
     title: 'Coach',
     subtitle: 'Intégrer un club existant ou exercer en Coach Indépendant (sans club / freelance)',
     badge: 'Club ou Indépendant',
-    badgeCls: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-200',
+    badgeCls: 'bg-indigo-100 text-indigo-800',
     icon: Dumbbell,
     approvalSummary:
       'Choisissez d’intégrer un club existant (validé par ce club) ou de démarrer en Coach Indépendant sans club (validé par l’admin). Vous pourrez toujours rejoindre un club plus tard dès sa création ou rester indépendant.',
@@ -155,7 +155,7 @@ const ROLE_CARDS: RoleCardInfo[] = [
     title: 'Club',
     subtitle: 'Gérer votre établissement, vos adhérents, coachs et caisse',
     badge: 'Validation Admin',
-    badgeCls: 'bg-petrol-100 text-petrol-900 dark:bg-petrol-700/40 dark:text-apricot-300',
+    badgeCls: 'bg-petrol-100 text-petrol-900',
     icon: Building2,
     approvalSummary:
       `Toute ouverture ou prise en main d’un espace Club est vérifiée puis validée par l’administrateur principal (${PRIMARY_ADMIN_EMAIL}).`,
@@ -598,9 +598,9 @@ export function RoleAssistantModal({
       <div className="space-y-5">
         {/* Quick Founder / Admin bar (strictly hidden from non-admins) */}
         {(isAdmin || isPrimaryAdmin) && (
-          <div className="rounded-2xl border border-amber-300 bg-amber-50/90 p-3 space-y-2.5 dark:border-amber-500/40 dark:bg-amber-950/35">
+          <div className="rounded-2xl border border-amber-300 bg-amber-50/90 p-3 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-amber-950 dark:text-amber-200">
+              <div className="flex items-center gap-2 text-xs font-bold text-amber-950">
                 <ShieldCheck className="h-4 w-4 shrink-0" />
                 <span>
                   {isPrimaryAdmin
@@ -609,7 +609,7 @@ export function RoleAssistantModal({
                 </span>
               </div>
               {isPrimaryAdmin && (
-                <span className="rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900 dark:bg-white/10 dark:text-amber-100">
+                <span className="rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
                   Fondateur
                 </span>
               )}
@@ -642,7 +642,7 @@ export function RoleAssistantModal({
                     className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-bold transition-colors cursor-pointer ${
                       isCurrent
                         ? 'bg-petrol-950 text-apricot-300 ring-1 ring-apricot-400/60'
-                        : 'bg-white text-petrol-900 border border-amber-300/80 hover:bg-petrol-800 hover:text-white dark:bg-white/10 dark:text-amber-100 dark:border-amber-400/30'
+                        : 'bg-white text-petrol-900 border border-amber-300/80 hover:bg-petrol-800 hover:text-white'
                     }`}
                   >
                     {entry.role === 'admin' && <LayoutDashboard className="h-3 w-3 shrink-0" />}
@@ -657,7 +657,7 @@ export function RoleAssistantModal({
         {/* Clear 3-step guide */}
         <ol
           aria-label="Étapes du changement de rôle"
-          className="grid grid-cols-3 gap-2 rounded-2xl border border-petrol-200/70 bg-petrol-50/70 p-2.5 text-[11px] sm:text-xs dark:border-white/10 dark:bg-white/5"
+          className="grid grid-cols-3 gap-2 rounded-2xl border border-petrol-200/70 bg-petrol-50/70 p-2.5 text-[11px] sm:text-xs"
         >
           {[
             { num: 1, label: 'Choisir un rôle', active: !activeCard, done: Boolean(activeCard) },
@@ -668,19 +668,19 @@ export function RoleAssistantModal({
               key={step.num}
               className={`flex items-center gap-2 rounded-xl px-2.5 py-2 font-bold transition-colors ${
                 step.active
-                  ? 'bg-petrol-900 text-white shadow-sm dark:bg-apricot-500 dark:text-petrol-950'
+                  ? 'bg-petrol-900 text-white shadow-sm'
                   : step.done
-                  ? 'bg-emerald-100/80 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-200'
-                  : 'text-petrol-700/75 dark:text-slate-400'
+                  ? 'bg-emerald-100/80 text-emerald-900'
+                  : 'text-petrol-700/75'
               }`}
             >
               <span
                 className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold ${
                   step.active
-                    ? 'bg-apricot-400 text-petrol-950 dark:bg-petrol-950 dark:text-apricot-300'
+                    ? 'bg-apricot-400 text-petrol-950'
                     : step.done
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-petrol-200/80 text-petrol-800 dark:bg-white/10 dark:text-slate-300'
+                    : 'bg-petrol-200/80 text-petrol-800'
                 }`}
               >
                 {step.done && !step.active ? '✓' : step.num}
@@ -730,27 +730,27 @@ export function RoleAssistantModal({
                       }
                     />
                   )}
-                  <div className="rounded-2xl border border-petrol-300 bg-petrol-50/90 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 dark:border-apricot-500/35 dark:bg-petrol-950/60">
+                  <div className="rounded-2xl border border-petrol-300 bg-petrol-50/90 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="space-y-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-display text-xs font-extrabold text-petrol-950 dark:text-white">
+                        <span className="font-display text-xs font-extrabold text-petrol-950">
                           Ma demande unique · {ROLE_NAME[existingRequest.requestedRole]}
                         </span>
                         <ModerationStatusPill status={existingRequest.status} size={isApproved ? 'lg' : 'sm'} />
                         {isVerifiedClub && <ClubVerificationBadge isVerified size="lg" />}
                       </div>
-                      <p className="text-[11px] leading-relaxed text-petrol-800 dark:text-slate-300">
+                      <p className="text-[11px] leading-relaxed text-petrol-800">
                         Mise à jour le {formatDateShort(existingRequest.requestedAt)}
                         {existingRequest.targetName ? ` · Validateur : ${existingRequest.targetName}` : ''}
                         {existingRequest.discipline ? ` · ${existingRequest.discipline}` : ''}
                       </p>
                       {existingRequest.moderationReason && (
-                        <p className="text-[11px] text-rose-700 dark:text-rose-300">
+                        <p className="text-[11px] text-rose-700">
                           Motif : {existingRequest.moderationReason}
                         </p>
                       )}
                       {existingRequest.requestedRole === 'club' && user && !user.emailVerified && (
-                        <div className="mt-2 rounded-xl border border-amber-300 bg-amber-50 p-2.5 text-[11px] text-amber-950 space-y-2 dark:border-amber-500/40 dark:bg-amber-950/40 dark:text-amber-100">
+                        <div className="mt-2 rounded-xl border border-amber-300 bg-amber-50 p-2.5 text-[11px] text-amber-950 space-y-2">
                           <p className="font-semibold leading-snug">
                             Demande enregistrée localement uniquement : votre adresse e-mail n’est pas encore vérifiée.
                             Cliquez sur le lien reçu par e-mail pour qu’elle soit transmise à {PRIMARY_ADMIN_EMAIL}.
@@ -785,7 +785,7 @@ export function RoleAssistantModal({
                                     : 'E-mail non encore vérifié. Ouvrez le lien de confirmation dans votre boîte mail.'
                                 );
                               }}
-                              className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-white px-3 py-1 font-bold text-amber-900 hover:bg-amber-100 disabled:opacity-60 cursor-pointer dark:bg-transparent dark:text-amber-100"
+                              className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-white px-3 py-1 font-bold text-amber-900 hover:bg-amber-100 disabled:opacity-60 cursor-pointer"
                             >
                               <RefreshCw className="h-3 w-3" />
                               J’ai vérifié, actualiser
@@ -800,7 +800,7 @@ export function RoleAssistantModal({
                       onClick={() =>
                         handleOpenRole(existingRequest.requestedRole as Exclude<AppRole, 'admin'>)
                       }
-                      className="shrink-0 self-start sm:self-center inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-petrol-900 px-4 text-xs font-bold text-white hover:bg-petrol-800 dark:bg-apricot-500 dark:text-petrol-950 dark:hover:bg-apricot-400 cursor-pointer"
+                      className="shrink-0 self-start sm:self-center inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-petrol-900 px-4 text-xs font-bold text-white hover:bg-petrol-800 cursor-pointer"
                     >
                       <Edit3 className="h-3.5 w-3.5" />
                       <span>Modifier ma demande</span>
@@ -811,7 +811,7 @@ export function RoleAssistantModal({
             })()}
 
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-petrol-700 dark:text-slate-300">
+              <p className="text-xs font-semibold text-petrol-700">
                 Cliquez sur le rôle souhaité pour continuer :
               </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -830,8 +830,8 @@ export function RoleAssistantModal({
                     onClick={() => handleOpenRole(card.role)}
                     className={`group text-left rounded-2xl border p-4 transition-all cursor-pointer flex flex-col gap-2.5 ${
                       isCurrent
-                        ? 'border-apricot-500 bg-apricot-50/60 dark:bg-apricot-500/10'
-                        : 'border-petrol-900/10 bg-white hover:border-petrol-400 hover:shadow-sm dark:border-white/10 dark:bg-white/5 dark:hover:border-apricot-400/60'
+                        ? 'border-apricot-500 bg-apricot-50/60'
+                        : 'border-petrol-900/10 bg-white hover:border-petrol-400 hover:shadow-sm'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -841,7 +841,7 @@ export function RoleAssistantModal({
                         </div>
                         <div>
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="font-display text-sm font-extrabold text-petrol-950 dark:text-white">
+                            <span className="font-display text-sm font-extrabold text-petrol-950">
                               {card.title}
                             </span>
                             {isCurrent && (
@@ -863,7 +863,7 @@ export function RoleAssistantModal({
                       <ArrowRight className="h-4 w-4 text-petrol-400 group-hover:translate-x-0.5 transition-transform shrink-0 mt-1" />
                     </div>
 
-                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p className="text-xs text-slate-600 leading-relaxed">
                       {card.subtitle}
                     </p>
 
@@ -871,13 +871,13 @@ export function RoleAssistantModal({
                       {card.screens.slice(0, 4).map((sc) => (
                         <span
                           key={sc}
-                          className="rounded-lg bg-petrol-50 px-2 py-0.5 text-[10px] font-semibold text-petrol-700 dark:bg-white/10 dark:text-slate-300"
+                          className="rounded-lg bg-petrol-50 px-2 py-0.5 text-[10px] font-semibold text-petrol-700"
                         >
                           {sc}
                         </span>
                       ))}
                       {card.screens.length > 4 && (
-                        <span className="rounded-lg bg-petrol-50 px-2 py-0.5 text-[10px] font-semibold text-petrol-500 dark:bg-white/5 dark:text-slate-400">
+                        <span className="rounded-lg bg-petrol-50 px-2 py-0.5 text-[10px] font-semibold text-petrol-500">
                           +{card.screens.length - 4}
                         </span>
                       )}
@@ -888,7 +888,7 @@ export function RoleAssistantModal({
             </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-petrol-200/60 bg-petrol-50/50 px-3.5 py-2.5 text-[11px] text-petrol-800 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-petrol-200/60 bg-petrol-50/50 px-3.5 py-2.5 text-[11px] text-petrol-800">
               <span>Une seule demande modifiable par compte — chaque modification repasse en validation.</span>
               {onOpenAds && (
                 <button
@@ -897,7 +897,7 @@ export function RoleAssistantModal({
                     onClose();
                     onOpenAds();
                   }}
-                  className="font-bold text-apricot-700 underline underline-offset-2 hover:text-apricot-600 dark:text-apricot-300 cursor-pointer shrink-0"
+                  className="font-bold text-apricot-700 underline underline-offset-2 hover:text-apricot-600 cursor-pointer shrink-0"
                 >
                   Publier une publicité
                 </button>
@@ -906,8 +906,8 @@ export function RoleAssistantModal({
 
             {/* Incoming Approvals Queue for Admin / Club / Coach */}
             {incomingRequests.length > 0 && (
-              <div className="rounded-2xl border border-amber-300/80 bg-amber-50/70 p-4 space-y-2.5 dark:border-amber-500/30 dark:bg-amber-950/25">
-                <h3 className="font-display text-sm font-bold text-petrol-950 dark:text-white flex items-center gap-2">
+              <div className="rounded-2xl border border-amber-300/80 bg-amber-50/70 p-4 space-y-2.5">
+                <h3 className="font-display text-sm font-bold text-petrol-950 flex items-center gap-2">
                   <UserCheck className="h-4 w-4 text-apricot-600" />
                   <span>Demandes à valider ({incomingRequests.length})</span>
                 </h3>
@@ -915,19 +915,19 @@ export function RoleAssistantModal({
                   {incomingRequests.map((req) => (
                     <div
                       key={req.id}
-                      className="rounded-xl bg-white p-3 border border-amber-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 dark:bg-petrol-950/60 dark:border-white/10"
+                      className="rounded-xl bg-white p-3 border border-amber-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
                     >
                       <div className="min-w-0 space-y-0.5">
-                        <p className="text-xs font-bold text-petrol-950 dark:text-white">
+                        <p className="text-xs font-bold text-petrol-950">
                           {req.applicantName} souhaite devenir {ROLE_NAME[req.requestedRole]}
                         </p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        <p className="text-[11px] text-slate-500">
                           {req.email}
                           {req.targetName ? ` · Cible : ${req.targetName}` : ''}
                           {req.discipline ? ` · ${req.discipline}` : ''}
                         </p>
                         {req.message && (
-                          <p className="text-[11px] text-slate-600 dark:text-slate-300 italic">
+                          <p className="text-[11px] text-slate-600 italic">
                             « {req.message} »
                           </p>
                         )}
@@ -1003,7 +1003,7 @@ export function RoleAssistantModal({
                           );
                           if (!canApprove.allowed) {
                             return (
-                              <span className="text-[11px] font-bold text-amber-800 dark:text-amber-200 px-2">
+                              <span className="text-[11px] font-bold text-amber-800 px-2">
                                 {req.requestedRole === 'club'
                                   ? `Réservé à ${PRIMARY_ADMIN_EMAIL}`
                                   : 'Validation restreinte'}
@@ -1042,7 +1042,7 @@ export function RoleAssistantModal({
             <button
               type="button"
               onClick={() => setSelectedRole(null)}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-petrol-700 hover:text-petrol-950 dark:text-apricot-300 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-petrol-700 hover:text-petrol-950 cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Revenir aux choix de rôles
@@ -1069,7 +1069,7 @@ export function RoleAssistantModal({
             </div>
 
             {activeCard.role === 'visiteur' && (
-              <div className="rounded-2xl bg-petrol-50 p-3.5 text-xs text-petrol-800 dark:bg-white/5 dark:text-slate-200 flex items-start gap-2">
+              <div className="rounded-2xl bg-petrol-50 p-3.5 text-xs text-petrol-800 flex items-start gap-2">
                 <Sparkles className="h-4 w-4 text-apricot-600 shrink-0 mt-0.5" />
                 <span>
                   L’espace Visiteur affiche les écrans publics essentiels (planning, clubs, carte, catalogue,
@@ -1081,7 +1081,7 @@ export function RoleAssistantModal({
                         onClose();
                         onOpenAds();
                       }}
-                      className="font-bold text-apricot-700 underline underline-offset-2 hover:text-apricot-600 dark:text-apricot-300 cursor-pointer"
+                      className="font-bold text-apricot-700 underline underline-offset-2 hover:text-apricot-600 cursor-pointer"
                     >
                       Publicités
                     </button>
@@ -1095,8 +1095,8 @@ export function RoleAssistantModal({
             )}
 
             {!activeCard.instant && (onOpenProOnboarding || (activeCard.role === 'client' && onOpenMembershipRequest)) && (
-              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-petrol-200/70 bg-petrol-50/70 px-3.5 py-2.5 text-xs dark:border-white/10 dark:bg-white/5">
-                <span className="font-semibold text-petrol-800 dark:text-slate-200">Raccourcis utiles :</span>
+              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-petrol-200/70 bg-petrol-50/70 px-3.5 py-2.5 text-xs">
+                <span className="font-semibold text-petrol-800">Raccourcis utiles :</span>
                 {onOpenProOnboarding && (
                   <button
                     type="button"
@@ -1110,7 +1110,7 @@ export function RoleAssistantModal({
                           : 'club'
                       );
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white border border-petrol-200 px-3 py-1 text-[11px] font-bold text-petrol-900 hover:border-apricot-500 dark:bg-white/10 dark:border-white/15 dark:text-white cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white border border-petrol-200 px-3 py-1 text-[11px] font-bold text-petrol-900 hover:border-apricot-500 cursor-pointer"
                   >
                     <Sparkles className="h-3 w-3 text-apricot-600" />
                     <span>Parcours pas-à-pas avec brouillon</span>
@@ -1133,7 +1133,7 @@ export function RoleAssistantModal({
             )}
 
             {!activeCard.instant && existingRequest && (
-              <div className="rounded-2xl border border-amber-300/80 bg-amber-50/80 p-3.5 text-xs text-amber-950 flex items-start gap-2.5 dark:border-amber-500/35 dark:bg-amber-950/30 dark:text-amber-100">
+              <div className="rounded-2xl border border-amber-300/80 bg-amber-50/80 p-3.5 text-xs text-amber-950 flex items-start gap-2.5">
                 <Edit3 className="h-4 w-4 shrink-0 text-apricot-600 mt-0.5" />
                 <p className="leading-relaxed">
                   <strong>Modification de votre demande unique :</strong> en enregistrant ces changements,
@@ -1166,7 +1166,7 @@ export function RoleAssistantModal({
                         className={`rounded-xl border p-3 text-left text-xs transition-colors cursor-pointer ${
                           targetType === 'club'
                             ? 'border-petrol-800 bg-petrol-800 text-white'
-                            : 'border-petrol-200 bg-white text-petrol-900 dark:border-white/15 dark:bg-white/5 dark:text-slate-200'
+                            : 'border-petrol-200 bg-white text-petrol-900'
                         }`}
                       >
                         <p className="font-bold">
@@ -1190,7 +1190,7 @@ export function RoleAssistantModal({
                           className={`rounded-xl border p-3 text-left text-xs transition-colors cursor-pointer ${
                             targetType === 'admin'
                               ? 'border-petrol-800 bg-petrol-800 text-white'
-                              : 'border-petrol-200 bg-white text-petrol-900 dark:border-white/15 dark:bg-white/5 dark:text-slate-200'
+                              : 'border-petrol-200 bg-white text-petrol-900'
                           }`}
                         >
                           <p className="font-bold">Coach Indépendant (sans club)</p>
@@ -1209,7 +1209,7 @@ export function RoleAssistantModal({
                           className={`rounded-xl border p-3 text-left text-xs transition-colors cursor-pointer ${
                             targetType === 'coach'
                               ? 'border-petrol-800 bg-petrol-800 text-white'
-                              : 'border-petrol-200 bg-white text-petrol-900 dark:border-white/15 dark:bg-white/5 dark:text-slate-200'
+                              : 'border-petrol-200 bg-white text-petrol-900'
                           }`}
                         >
                           <p className="font-bold">Un coach personnel</p>
@@ -1219,7 +1219,7 @@ export function RoleAssistantModal({
                     </div>
 
                     {activeCard.role === 'coach' && targetType === 'admin' && (
-                      <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3 text-xs text-indigo-950 dark:border-indigo-500/30 dark:bg-indigo-950/30 dark:text-indigo-100 leading-relaxed">
+                      <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3 text-xs text-indigo-950 leading-relaxed">
                         Vous démarrerez en <strong>Coach Indépendant</strong> (sans club rattaché).
                         Vous pourrez rester libre ou intégrer n’importe quel club existant ou nouvellement
                         créé plus tard depuis <strong>Coach Hub → Rejoindre un club</strong>.
@@ -1239,7 +1239,7 @@ export function RoleAssistantModal({
                       );
                       if (clubsToDisplay.length === 0) {
                         return (
-                          <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-3 text-xs text-amber-950 dark:border-amber-500/30 dark:bg-amber-950/30 dark:text-amber-100 space-y-2">
+                          <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-3 text-xs text-amber-950 space-y-2">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <span>
                                 {ownPendingClub
@@ -1285,7 +1285,7 @@ export function RoleAssistantModal({
                                 className={`rounded-full px-3 py-1.5 text-xs font-bold cursor-pointer transition-colors ${
                                   active
                                     ? 'bg-apricot-500 text-petrol-950'
-                                    : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100 dark:bg-white/10 dark:text-slate-200'
+                                    : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100'
                                 }`}
                               >
                                 {label}
@@ -1309,7 +1309,7 @@ export function RoleAssistantModal({
                               className={`rounded-full px-3 py-1.5 text-xs font-bold cursor-pointer transition-colors ${
                                 active
                                   ? 'bg-apricot-500 text-petrol-950'
-                                  : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100 dark:bg-white/10 dark:text-slate-200'
+                                  : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100'
                               }`}
                             >
                               {co.name}
@@ -1335,7 +1335,7 @@ export function RoleAssistantModal({
                             className={`rounded-full px-3 py-1.5 text-xs font-bold cursor-pointer transition-colors ${
                               !targetId
                                 ? 'bg-petrol-800 text-white'
-                                : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100 dark:bg-white/10 dark:text-slate-200'
+                                : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100'
                             }`}
                           >
                             Nouveau club
@@ -1351,7 +1351,7 @@ export function RoleAssistantModal({
                                 className={`rounded-full px-3 py-1.5 text-xs font-bold cursor-pointer transition-colors ${
                                   active
                                     ? 'bg-apricot-500 text-petrol-950'
-                                    : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100 dark:bg-white/10 dark:text-slate-200'
+                                    : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100'
                                 }`}
                               >
                                 {label}
@@ -1421,9 +1421,9 @@ export function RoleAssistantModal({
                       const agrementDoc = dossierDocs.find((d) => d.kind === 'agrement_sportif');
                       const isUploading = dossierUploadingKind === 'agrement_sportif';
                       return (
-                        <div className="rounded-2xl border border-emerald-300/80 bg-emerald-50/50 p-3.5 space-y-2.5 dark:border-emerald-500/30 dark:bg-emerald-950/20">
+                        <div className="rounded-2xl border border-emerald-300/80 bg-emerald-50/50 p-3.5 space-y-2.5">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex items-center gap-2 text-xs font-extrabold text-petrol-950 dark:text-white">
+                            <div className="flex items-center gap-2 text-xs font-extrabold text-petrol-950">
                               <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
                               <span>Image de l’agrément / Autorisation sportive</span>
                             </div>
@@ -1431,13 +1431,13 @@ export function RoleAssistantModal({
                               className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                                 agrementDoc
                                   ? 'bg-emerald-600 text-white'
-                                  : 'bg-white text-slate-600 border border-slate-200 dark:bg-white/10 dark:text-slate-300 dark:border-white/10'
+                                  : 'bg-white text-slate-600 border border-slate-200'
                               }`}
                             >
                               {agrementDoc ? 'Joint' : 'Recommandé'}
                             </span>
                           </div>
-                          <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                          <p className="text-[11px] text-slate-600">
                             Joignez votre agrément officiel (Image, PDF, Word, Excel, TXT ou CSV). Il sera transmis à <strong>{PRIMARY_ADMIN_EMAIL}</strong> avec aperçu et zoom pour vérifier votre club.
                           </p>
                           <div className="flex flex-wrap items-center gap-3">
@@ -1471,7 +1471,7 @@ export function RoleAssistantModal({
                               />
                             )}
                             <div className="flex flex-wrap items-center gap-2">
-                              <label className="inline-flex items-center gap-1.5 rounded-full bg-petrol-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-petrol-800 cursor-pointer dark:bg-apricot-500 dark:text-petrol-950">
+                              <label className="inline-flex items-center gap-1.5 rounded-full bg-petrol-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-petrol-800 cursor-pointer">
                                 <Upload className="h-3.5 w-3.5" />
                                 <span>
                                   {isUploading
@@ -1497,7 +1497,7 @@ export function RoleAssistantModal({
                                 <button
                                   type="button"
                                   onClick={() => handleRemoveDossierDoc('agrement_sportif')}
-                                  className="inline-flex items-center gap-1 rounded-full border border-rose-300 bg-white px-2.5 py-1.5 text-[11px] font-bold text-rose-700 hover:bg-rose-50 cursor-pointer dark:border-rose-500/40 dark:bg-white/5 dark:text-rose-300"
+                                  className="inline-flex items-center gap-1 rounded-full border border-rose-300 bg-white px-2.5 py-1.5 text-[11px] font-bold text-rose-700 hover:bg-rose-50 cursor-pointer"
                                 >
                                   <Trash2 className="h-3 w-3" />
                                   <span>Retirer</span>
@@ -1506,12 +1506,12 @@ export function RoleAssistantModal({
                             </div>
                           </div>
                           {agrementDoc && (
-                            <p className="text-[11px] font-semibold text-emerald-800 dark:text-emerald-200 truncate">
+                            <p className="text-[11px] font-semibold text-emerald-800 truncate">
                               Fichier joint : {agrementDoc.fileName} ({agrementDoc.fileSizeKb} Ko)
                             </p>
                           )}
                           {dossierUploadError && (
-                            <p className="text-[11px] font-semibold text-rose-600 dark:text-rose-300">
+                            <p className="text-[11px] font-semibold text-rose-600">
                               {dossierUploadError}
                             </p>
                           )}
@@ -1520,12 +1520,12 @@ export function RoleAssistantModal({
                     })()}
 
                     {/* Optional verification dossier for Vérifié vs Non vérifié badge */}
-                    <div className="rounded-2xl border border-petrol-200 bg-petrol-50/60 p-3.5 space-y-3 dark:border-white/15 dark:bg-white/5">
+                    <div className="rounded-2xl border border-petrol-200 bg-petrol-50/60 p-3.5 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <button
                           type="button"
                           onClick={() => setDossierOpen((v) => !v)}
-                          className="text-left text-xs font-extrabold text-petrol-950 dark:text-white cursor-pointer flex items-center gap-2"
+                          className="text-left text-xs font-extrabold text-petrol-950 cursor-pointer flex items-center gap-2"
                         >
                           <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
                           <span>Dossier de vérification (facultatif)</span>
@@ -1533,8 +1533,8 @@ export function RoleAssistantModal({
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                             draftDossier?.isComplete
-                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200'
-                              : 'bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-200'
+                              ? 'bg-emerald-100 text-emerald-800'
+                              : 'bg-amber-100 text-amber-900'
                           }`}
                         >
                           {draftDossier?.isComplete
@@ -1542,7 +1542,7 @@ export function RoleAssistantModal({
                             : 'Facultatif · Sinon badge Non vérifié'}
                         </span>
                       </div>
-                      <p className="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+                      <p className="text-[11px] leading-relaxed text-slate-600">
                         Si vous envoyez tout le dossier, votre club obtiendra le badge{' '}
                         <strong>Vérifié</strong> après validation du Founder. Sans dossier complet,
                         il sera publié avec le badge <strong>Non vérifié</strong>.
@@ -1550,7 +1550,7 @@ export function RoleAssistantModal({
                       <button
                         type="button"
                         onClick={() => setDossierOpen((v) => !v)}
-                        className="text-[11px] font-bold text-petrol-800 underline hover:text-apricot-600 dark:text-apricot-300 cursor-pointer"
+                        className="text-[11px] font-bold text-petrol-800 underline hover:text-apricot-600 cursor-pointer"
                       >
                         {dossierOpen ? 'Masquer le dossier' : 'Compléter et joindre le dossier'}
                       </button>
@@ -1609,8 +1609,8 @@ export function RoleAssistantModal({
                                   key={docReq.kind}
                                   className={`flex flex-col gap-1 rounded-xl border border-dashed p-2.5 text-[11px] cursor-pointer transition ${
                                     attached
-                                      ? 'border-emerald-400 bg-emerald-50/70 text-emerald-900 dark:border-emerald-500/40 dark:bg-emerald-950/30 dark:text-emerald-200'
-                                      : 'border-petrol-300 bg-white text-slate-700 hover:border-apricot-500 dark:border-white/15 dark:bg-white/5 dark:text-slate-200'
+                                      ? 'border-emerald-400 bg-emerald-50/70 text-emerald-900'
+                                      : 'border-petrol-300 bg-white text-slate-700 hover:border-apricot-500'
                                   }`}
                                 >
                                   <span className="font-bold">{docReq.label}</span>
@@ -1632,7 +1632,7 @@ export function RoleAssistantModal({
                             })}
                           </div>
                           {dossierUploadError && (
-                            <p className="text-[11px] font-semibold text-rose-600 dark:text-rose-300">
+                            <p className="text-[11px] font-semibold text-rose-600">
                               {dossierUploadError}
                             </p>
                           )}
@@ -1716,7 +1716,7 @@ export function RoleAssistantModal({
             )}
 
             {activeCard.role === 'club' && user && !user.emailVerified && (
-              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950 space-y-2 dark:border-amber-500/40 dark:bg-amber-950/35 dark:text-amber-100">
+              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950 space-y-2">
                 <p className="font-semibold leading-relaxed">
                   Connexion par e-mail/mot de passe détectée : votre adresse ({user.email}) n’est pas encore vérifiée.
                   Pour que votre demande de rôle Club soit transmise au Fondateur ({PRIMARY_ADMIN_EMAIL}), confirmez votre e-mail via le lien reçu.
@@ -1751,7 +1751,7 @@ export function RoleAssistantModal({
                           : 'E-mail non encore vérifié. Ouvrez le lien de confirmation dans votre boîte mail.'
                       );
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-white px-3 py-1.5 text-[11px] font-bold text-amber-900 hover:bg-amber-100 disabled:opacity-60 cursor-pointer dark:bg-transparent dark:text-amber-100"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-white px-3 py-1.5 text-[11px] font-bold text-amber-900 hover:bg-amber-100 disabled:opacity-60 cursor-pointer"
                   >
                     <RefreshCw className="h-3 w-3" />
                     J’ai vérifié, actualiser
@@ -1779,7 +1779,7 @@ export function RoleAssistantModal({
                 <button
                   type="button"
                   onClick={() => setSelectedRole(null)}
-                  className="min-h-[42px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 dark:border-white/15 dark:text-slate-200 cursor-pointer"
+                  className="min-h-[42px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 cursor-pointer"
                 >
                   Retour
                 </button>

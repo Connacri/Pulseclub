@@ -13,7 +13,6 @@ export interface SelectedPlaceResult {
 interface PlaceSearchInputProps {
   onSelect: (result: SelectedPlaceResult) => void;
   placeholder?: string;
-  darkMode?: boolean;
   className?: string;
   onError?: (message: string) => void;
 }
@@ -26,7 +25,6 @@ interface PlaceSearchInputProps {
 export function PlaceSearchInput({
   onSelect,
   placeholder = 'Rechercher une adresse, un quartier ou une ville…',
-  darkMode = false,
   className = '',
   onError,
 }: PlaceSearchInputProps) {
@@ -86,7 +84,7 @@ export function PlaceSearchInput({
 
   return (
     <div className={`relative w-full ${className}`}>
-      <div className={`flex min-h-[42px] items-center gap-2 rounded-xl border px-3 ${darkMode ? 'border-white/15 bg-petrol-900 text-white' : 'border-petrol-200 bg-white text-petrol-900'}`}>
+      <div className="flex min-h-[42px] items-center gap-2 rounded-xl border border-petrol-200 bg-white px-3 text-petrol-900">
         {loading ? <Loader2 className="h-4 w-4 shrink-0 animate-spin text-apricot-600" /> : <Search className="h-4 w-4 shrink-0 text-apricot-600" />}
         <input
           type="search"
@@ -101,13 +99,13 @@ export function PlaceSearchInput({
           className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-slate-400"
         />
         {value && (
-          <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => { setValue(''); setResults([]); setError(''); }} aria-label="Effacer la recherche" className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 dark:hover:bg-white/10">
+          <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => { setValue(''); setResults([]); setError(''); }} aria-label="Effacer la recherche" className="rounded-lg p-1 text-slate-500 hover:bg-slate-100">
             <X className="h-4 w-4" />
           </button>
         )}
       </div>
       {open && results.length > 0 && (
-        <div role="listbox" className="absolute z-[1000] mt-1 max-h-64 w-full overflow-y-auto rounded-xl border border-petrol-200 bg-white p-1 shadow-xl dark:border-white/15 dark:bg-petrol-900">
+        <div role="listbox" className="absolute z-[1000] mt-1 max-h-64 w-full overflow-y-auto rounded-xl border border-petrol-200 bg-white p-1 shadow-xl">
           {results.map((place) => (
             <button
               key={place.id}
@@ -116,12 +114,12 @@ export function PlaceSearchInput({
               aria-selected="false"
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => selectPlace(place)}
-              className="flex w-full items-start gap-2 rounded-lg px-3 py-2.5 text-left text-xs text-petrol-900 hover:bg-petrol-50 dark:text-slate-100 dark:hover:bg-white/10"
+              className="flex w-full items-start gap-2 rounded-lg px-3 py-2.5 text-left text-xs text-petrol-900 hover:bg-petrol-50"
             >
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-apricot-600" />
               <span className="min-w-0">
                 <span className="block font-bold">{place.displayName}</span>
-                <span className="mt-0.5 block text-slate-500 dark:text-slate-400">{place.formattedAddress}</span>
+                <span className="mt-0.5 block text-slate-500">{place.formattedAddress}</span>
               </span>
             </button>
           ))}
