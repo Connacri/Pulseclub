@@ -181,11 +181,13 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
             if (parent && !shouldSkipElement(parent) && !SKIP_TEXT_TAGS.has(parent.tagName)) {
               const raw = textNode.nodeValue || '';
               if (raw.trim()) {
+                const previousSource = originalTextMap.get(textNode);
+                // Ignore the mutation caused by our own translation write.
+                // A different value is a fresh React-rendered source string.
+                if (previousSource && translateText(previousSource, locale) === raw) continue;
+                originalTextMap.set(textNode, raw);
                 const translated = translateText(raw, locale);
-                if (translated !== raw) {
-                  originalTextMap.set(textNode, raw);
-                  textNode.nodeValue = translated;
-                }
+                if (translated !== raw) textNode.nodeValue = translated;
               }
             }
           } else if (m.type === 'attributes' && m.target && m.attributeName) {
@@ -198,16 +200,17 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
               }
               const raw = el.getAttribute(attr);
               if (raw && raw.trim()) {
-                const translated = translateText(raw, locale);
-                if (translated !== raw) {
-                  let savedAttrs = originalAttrMap.get(el);
-                  if (!savedAttrs) {
-                    savedAttrs = new Map<string, string>();
-                    originalAttrMap.set(el, savedAttrs);
-                  }
-                  savedAttrs.set(attr, raw);
-                  el.setAttribute(attr, translated);
+                let savedAttrs = originalAttrMap.get(el);
+                const previousSource = savedAttrs?.get(attr);
+                // Do not replace the original source with our translated value.
+                if (previousSource && translateText(previousSource, locale) === raw) continue;
+                if (!savedAttrs) {
+                  savedAttrs = new Map<string, string>();
+                  originalAttrMap.set(el, savedAttrs);
                 }
+                savedAttrs.set(attr, raw);
+                const translated = translateText(raw, locale);
+                if (translated !== raw) el.setAttribute(attr, translated);
               }
             }
           }
