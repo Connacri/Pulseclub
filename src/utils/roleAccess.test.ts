@@ -9,6 +9,7 @@ import {
   getCreatableDirectoryRoles,
   getSafeWorkspaceView,
   getVisibleDirectoryRoles,
+  getWorkspaceMobileDockConfig,
   isPrimaryAdminEmail,
   isRoleProfileVisibleForScope,
   isWorkspaceViewAllowed,
@@ -198,5 +199,73 @@ describe('roleAccess — hidden admin & role panel curation', () => {
       entries.filter((e) => isRoleProfileVisibleForScope(e, 'admin', 'club-centre')).length,
       entries.length
     );
+  });
+
+  it('provides role-essential mobile bottom dock tabs and filters hidden features', () => {
+    const roles = ['admin', 'club', 'coach', 'visiteur', 'extra'] as const;
+    for (const role of roles) {
+      const cfg = getWorkspaceMobileDockConfig(role);
+      assert.equal(
+        cfg.items.some((it) => it.id === 'feedback' || it.id === 'holidays'),
+        false,
+        `secondary tab should not appear in ${role} bottom dock`
+      );
+      assert.notEqual(cfg.centerActionView, 'feedback');
+      assert.notEqual(cfg.centerActionView, 'holidays');
+      assert.equal(
+        cfg.items[cfg.items.length - 1]?.id,
+        '__menu__',
+        `${role} bottom dock should end with menu trigger`
+      );
+      for (const it of cfg.items) {
+        if (it.id !== '__menu__') {
+          assert.equal(
+            isWorkspaceViewAllowed(role, it.id),
+            true,
+            `${role} bottom dock view "${it.id}" must be allowed`
+          );
+        }
+      }
+      if (cfg.centerActionView) {
+        assert.equal(
+          isWorkspaceViewAllowed(role, cfg.centerActionView),
+          true,
+          `${role} bottom dock action "${cfg.centerActionView}" must be allowed`
+        );
+      }
+    }
+
+    assert.deepEqual(
+      getWorkspaceMobileDockConfig('admin').items.map((it) => it.id),
+      ['dashboard', 'clubs', 'members', '__menu__']
+    );
+    assert.equal(getWorkspaceMobileDockConfig('admin').centerActionView, 'schedule');
+
+    assert.deepEqual(
+      getWorkspaceMobileDockConfig('club').items.map((it) => it.id),
+      ['organizer', 'members', 'tracking', '__menu__']
+    );
+    assert.equal(getWorkspaceMobileDockConfig('club').centerActionView, 'kiosk');
+
+    assert.deepEqual(
+      getWorkspaceMobileDockConfig('coach').items.map((it) => it.id),
+      ['organizer', 'tracking', 'training', '__menu__']
+    );
+    assert.equal(getWorkspaceMobileDockConfig('coach').centerActionView, 'groups');
+
+    assert.deepEqual(
+      getWorkspaceMobileDockConfig('visiteur').items.map((it) => it.id),
+      ['schedule', 'tournaments', 'catalog', '__menu__']
+    );
+    assert.equal(getWorkspaceMobileDockConfig('visiteur').centerActionView, undefined);
+
+    const filteredClub = getWorkspaceMobileDockConfig('club', {
+      isVisible: (view) => view !== 'tracking' && view !== 'kiosk',
+    });
+    assert.deepEqual(
+      filteredClub.items.map((it) => it.id),
+      ['organizer', 'members', '__menu__']
+    );
+    assert.equal(filteredClub.centerActionView, undefined);
   });
 });

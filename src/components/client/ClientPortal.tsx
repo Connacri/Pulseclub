@@ -1865,8 +1865,13 @@ export function ClientPortal({
           const target = hubs.find((h) => h.id === hubId);
           if (target) onChangeView(target.defaultView);
         }}
-        onCenterAction={() => onChangeView('card')}
+        onCenterAction={
+          isFeatureVisibleForRole(visibilityCfg, 'client', 'card')
+            ? () => onChangeView('card')
+            : undefined
+        }
         centerActionLabel="Ouvrir ma carte et mon QR pass"
+        centerActionIcon={CreditCard}
       />
 
       {/* Quick Month / Date Jump Modal for Infinite Calendar */}

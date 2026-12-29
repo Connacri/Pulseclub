@@ -489,3 +489,85 @@ export function isRoleProfileVisibleForScope(
   return entry.clubId === scopedClubId;
 }
 
+export interface MobileDockItemSpec {
+  id: WorkspaceView | '__menu__';
+  label: string;
+}
+
+export interface MobileDockConfig {
+  items: MobileDockItemSpec[];
+  centerActionView?: WorkspaceView;
+  centerActionLabel?: string;
+}
+
+/**
+ * Defines the essential mobile bottom dock items and quick action per non-client role.
+ * Secondary items (such as Feedbacks or Holidays) remain accessible in the main menu.
+ */
+export function getWorkspaceMobileDockConfig(
+  role: Exclude<AppRole, 'client'>,
+  options?: { isVisible?: (viewId: WorkspaceView) => boolean }
+): MobileDockConfig {
+  const isVisible = options?.isVisible;
+  let base: MobileDockConfig;
+
+  if (role === 'admin') {
+    base = {
+      items: [
+        { id: 'dashboard', label: 'Accueil' },
+        { id: 'clubs', label: 'Clubs' },
+        { id: 'members', label: 'Adhérents' },
+        { id: '__menu__', label: 'Menu' },
+      ],
+      centerActionView: 'schedule',
+      centerActionLabel: 'Ouvrir le planning',
+    };
+  } else if (role === 'club') {
+    base = {
+      items: [
+        { id: 'organizer', label: 'Horaires' },
+        { id: 'members', label: 'Adhérents' },
+        { id: 'tracking', label: 'Suivi' },
+        { id: '__menu__', label: 'Menu' },
+      ],
+      centerActionView: 'kiosk',
+      centerActionLabel: 'Ouvrir le mode kiosque QR',
+    };
+  } else if (role === 'coach') {
+    base = {
+      items: [
+        { id: 'organizer', label: 'Horaires' },
+        { id: 'tracking', label: 'Suivi' },
+        { id: 'training', label: 'Carnet' },
+        { id: '__menu__', label: 'Menu' },
+      ],
+      centerActionView: 'groups',
+      centerActionLabel: 'Ouvrir les groupes',
+    };
+  } else {
+    base = {
+      items: [
+        { id: 'schedule', label: 'Planning' },
+        { id: 'tournaments', label: 'Tournois' },
+        { id: 'catalog', label: 'Catalogue' },
+        { id: '__menu__', label: 'Menu' },
+      ],
+    };
+  }
+
+  if (!isVisible) return base;
+
+  return {
+    items: base.items.filter((item) => item.id === '__menu__' || isVisible(item.id)),
+    centerActionView:
+      base.centerActionView && isVisible(base.centerActionView)
+        ? base.centerActionView
+        : undefined,
+    centerActionLabel:
+      base.centerActionView && isVisible(base.centerActionView)
+        ? base.centerActionLabel
+        : undefined,
+  };
+}
+
+

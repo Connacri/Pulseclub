@@ -299,6 +299,7 @@ import {
   canSwitchToRole,
   filterNotificationsForRole,
   getSafeWorkspaceView,
+  getWorkspaceMobileDockConfig,
   isWorkspaceViewAllowed,
   normalizeActiveRole,
   resolveEffectiveRole,
@@ -9814,75 +9815,66 @@ export default function App() {
           </main>
         </div>
 
-        {mode !== 'client' && (
-          <MobileDock
-            ariaLabel={`Navigation mobile ${mode}`}
-            activeId={adminView}
-            onSelect={(id) => {
-              if (id === '__menu__') {
-                setMobileMenuOpen(true);
-              } else {
-                closeAdDetail();
-                setAdminView(id as WorkspaceView);
+        {mode !== 'client' && (() => {
+          const dockConfig = getWorkspaceMobileDockConfig(mode, {
+            isVisible: (viewId) =>
+              isFeatureVisibleForRole(db.settings.featureVisibility, mode, viewId, {
+                isPrimaryAdmin,
+              }),
+          });
+          const dockIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+            dashboard: LayoutDashboard,
+            schedule: CalendarDays,
+            clubs: Building2,
+            members: Users,
+            organizer: CalendarClock,
+            groups: UsersRound,
+            tracking: Activity,
+            training: Dumbbell,
+            kiosk: QrCode,
+            tournaments: Trophy,
+            catalog: ShoppingBag,
+            __menu__: Menu,
+          };
+          const menuBadge =
+            pendingApprovals.toValidateCount > 0
+              ? pendingApprovals.toValidateCount
+              : unreadCount;
+          return (
+            <MobileDock
+              ariaLabel={`Navigation mobile ${mode}`}
+              activeId={adminView}
+              onSelect={(id) => {
+                if (id === '__menu__') {
+                  setMobileMenuOpen(true);
+                } else {
+                  closeAdDetail();
+                  setAdminView(id as WorkspaceView);
+                }
+              }}
+              onCenterAction={
+                dockConfig.centerActionView
+                  ? () => {
+                      closeAdDetail();
+                      setAdminView(dockConfig.centerActionView!);
+                    }
+                  : undefined
               }
-            }}
-            onCenterAction={() => {
-              closeAdDetail();
-              if (mode === 'admin') {
-                setAdminView('groups');
-              } else {
-                setAdminView('feedback');
+              centerActionLabel={dockConfig.centerActionLabel}
+              centerActionIcon={
+                dockConfig.centerActionView
+                  ? dockIconMap[dockConfig.centerActionView]
+                  : undefined
               }
-            }}
-            centerActionLabel={mode === 'admin' ? 'Créer un groupe' : 'Nouveau feedback'}
-            items={
-              mode === 'admin'
-                ? [
-                    { id: 'dashboard', label: 'Accueil', icon: LayoutDashboard },
-                    { id: 'schedule', label: 'Planning', icon: CalendarDays },
-                    { id: 'feedback', label: 'Feedbacks', icon: MessageSquarePlus },
-                    {
-                      id: '__menu__',
-                      label: 'Menu',
-                      icon: Menu,
-                      badgeCount:
-                        pendingApprovals.toValidateCount > 0
-                          ? pendingApprovals.toValidateCount
-                          : unreadCount,
-                    },
-                  ]
-                : mode === 'club'
-                ? [
-                    { id: 'organizer', label: 'Horaires', icon: CalendarClock },
-                    { id: 'groups', label: 'Groupes', icon: UsersRound },
-                    { id: 'holidays', label: 'Fériés', icon: Flag },
-                    {
-                      id: '__menu__',
-                      label: 'Menu',
-                      icon: Menu,
-                      badgeCount:
-                        pendingApprovals.toValidateCount > 0
-                          ? pendingApprovals.toValidateCount
-                          : unreadCount,
-                    },
-                  ]
-                : [
-                    { id: 'organizer', label: 'Horaires', icon: CalendarClock },
-                    { id: 'groups', label: 'Groupes', icon: UsersRound },
-                    { id: 'tracking', label: 'Suivi', icon: Activity },
-                    {
-                      id: '__menu__',
-                      label: 'Menu',
-                      icon: Menu,
-                      badgeCount:
-                        pendingApprovals.toValidateCount > 0
-                          ? pendingApprovals.toValidateCount
-                          : unreadCount,
-                    },
-                  ]
-            }
-          />
-        )}
+              items={dockConfig.items.map((item) => ({
+                id: item.id,
+                label: item.label,
+                icon: dockIconMap[item.id] || Menu,
+                badgeCount: item.id === '__menu__' ? menuBadge : undefined,
+              }))}
+            />
+          );
+        })()}
 
         {mode !== 'client' && adminView === 'kiosk' && (
           <KioskView

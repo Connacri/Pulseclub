@@ -16,6 +16,7 @@ interface MobileDockProps {
   ariaLabel: string;
   onCenterAction?: () => void;
   centerActionLabel?: string;
+  centerActionIcon?: React.ComponentType<{ className?: string }>;
 }
 
 /**
@@ -33,9 +34,12 @@ export function MobileDock({
   ariaLabel,
   onCenterAction,
   centerActionLabel = 'Action rapide',
+  centerActionIcon,
 }: MobileDockProps) {
   const [pulseKey, setPulseKey] = useState(0);
   const totalBadges = items.reduce((sum, it) => sum + (it.badgeCount || 0), 0);
+  const ActionIcon = centerActionIcon || Plus;
+  const isPlusIcon = ActionIcon === Plus;
 
   return (
     <nav
@@ -106,7 +110,7 @@ export function MobileDock({
             <motion.button
               type="button"
               whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.88, rotate: 90 }}
+              whileTap={isPlusIcon ? { scale: 0.88, rotate: 90 } : { scale: 0.88 }}
               transition={{ type: 'spring', stiffness: 460, damping: 24 }}
               onClick={() => {
                 setPulseKey((k) => k + 1);
@@ -117,7 +121,7 @@ export function MobileDock({
               className="bento-dock-glass relative flex h-[58px] w-[58px] items-center justify-center rounded-full text-petrol-950 dark:text-white cursor-pointer"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#FA9D52] to-[#E56F14] text-petrol-950 shadow-sm">
-                <Plus className="h-5 w-5 stroke-[2.6]" />
+                <ActionIcon className="h-5 w-5 stroke-[2.3]" />
               </span>
               {totalBadges > 0 && (
                 <span className="absolute right-0.5 top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-petrol-950 px-1 text-[10px] font-extrabold text-white ring-2 ring-white dark:bg-apricot-500 dark:text-petrol-950 dark:ring-[#072C32] tabular-nums">
