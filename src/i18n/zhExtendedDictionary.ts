@@ -370,4 +370,5 @@ export const ZH_EXTENDED_DICT: Record<string, string> = {
   'Perf.': '表现',
   'Carte membre multi-clubs & prépayée': '多俱乐部会员卡与预付卡',
   'Coach certifié': '认证教练',
+  'Délibération ANPDP n° 01': 'ANPDP 第01号决议',
 };
