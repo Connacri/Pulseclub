@@ -516,7 +516,7 @@ export function getWorkspaceMobileDockConfig(
       items: [
         { id: 'dashboard', label: 'Accueil' },
         { id: 'clubs', label: 'Clubs' },
-        { id: 'members', label: 'Adhérents' },
+        { id: 'coach_hub', label: 'Coachs' },
         { id: '__menu__', label: 'Menu' },
       ],
       centerActionView: 'schedule',
@@ -526,7 +526,7 @@ export function getWorkspaceMobileDockConfig(
     base = {
       items: [
         { id: 'organizer', label: 'Horaires' },
-        { id: 'members', label: 'Adhérents' },
+        { id: 'coach_hub', label: 'Coachs' },
         { id: 'tracking', label: 'Suivi' },
         { id: '__menu__', label: 'Menu' },
       ],

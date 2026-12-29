@@ -1171,6 +1171,39 @@ export function translatePattern(raw: string, locale: Locale): string | null {
     if (tr) return `${tr} (${m[2]})`;
   }
 
+  // "Illustration sportive PulseClub N"
+  if ((m = raw.match(/^Illustration sportive PulseClub\s+(\d+)$/i))) {
+    if (locale === 'ar') return `صورة رياضية PulseClub ${m[1]}`;
+    if (locale === 'zh') return `PulseClub 运动图集 ${m[1]}`;
+    if (locale === 'en') return `PulseClub sports illustration ${m[1]}`;
+    return `Ilustración deportiva PulseClub ${m[1]}`;
+  }
+
+  // "Navigation mobile <role>"
+  if ((m = raw.match(/^Navigation mobile\s+(admin|club|coach|client|visiteur|extra)$/i))) {
+    const roleMap: Record<string, Record<Locale, string>> = {
+      admin: { fr: 'admin', ar: 'المدير', en: 'admin', es: 'admin', zh: '管理员' },
+      club: { fr: 'club', ar: 'النادي', en: 'club', es: 'club', zh: '俱乐部' },
+      coach: { fr: 'coach', ar: 'المدرب', en: 'coach', es: 'entrenador', zh: '教练' },
+      client: { fr: 'client', ar: 'العضو', en: 'member', es: 'cliente', zh: '会员' },
+      visiteur: { fr: 'visiteur', ar: 'الزائر', en: 'visitor', es: 'visitante', zh: '访客' },
+      extra: { fr: 'extra', ar: 'إضافي', en: 'extra', es: 'extra', zh: '扩展' },
+    };
+    const r = roleMap[m[1].toLowerCase()]?.[locale] || m[1];
+    if (locale === 'ar') return `تنقل الجوال (${r})`;
+    if (locale === 'zh') return `${r}移动端导航`;
+    if (locale === 'en') return `Mobile navigation (${r})`;
+    return `Navegación móvil (${r})`;
+  }
+
+  // "Ex : ..." / "Ex. ..." placeholders
+  if ((m = raw.match(/^Ex(?:\.|\s*:)\s*(.+)$/i))) {
+    if (locale === 'ar') return `مثال: ${m[1]}`;
+    if (locale === 'zh') return `例：${m[1]}`;
+    if (locale === 'en') return `e.g. ${m[1]}`;
+    return `Ej.: ${m[1]}`;
+  }
+
   // French Month + Year fallback (e.g. "Décembre 2026")
   if ((m = raw.match(/^(Janvier|Février|Mars|Avril|Mai|Juin|Juillet|Août|Septembre|Octobre|Novembre|Décembre)\s+(\d{4})$/i))) {
     const cap = m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase();

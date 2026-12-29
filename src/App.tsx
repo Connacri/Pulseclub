@@ -9826,7 +9826,7 @@ export default function App() {
             dashboard: LayoutDashboard,
             schedule: CalendarDays,
             clubs: Building2,
-            members: Users,
+            coach_hub: UserPlus,
             organizer: CalendarClock,
             groups: UsersRound,
             tracking: Activity,

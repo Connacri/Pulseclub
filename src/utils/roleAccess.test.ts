@@ -237,13 +237,13 @@ describe('roleAccess — hidden admin & role panel curation', () => {
 
     assert.deepEqual(
       getWorkspaceMobileDockConfig('admin').items.map((it) => it.id),
-      ['dashboard', 'clubs', 'members', '__menu__']
+      ['dashboard', 'clubs', 'coach_hub', '__menu__']
     );
     assert.equal(getWorkspaceMobileDockConfig('admin').centerActionView, 'schedule');
 
     assert.deepEqual(
       getWorkspaceMobileDockConfig('club').items.map((it) => it.id),
-      ['organizer', 'members', 'tracking', '__menu__']
+      ['organizer', 'coach_hub', 'tracking', '__menu__']
     );
     assert.equal(getWorkspaceMobileDockConfig('club').centerActionView, 'kiosk');
 
@@ -264,7 +264,7 @@ describe('roleAccess — hidden admin & role panel curation', () => {
     });
     assert.deepEqual(
       filteredClub.items.map((it) => it.id),
-      ['organizer', 'members', '__menu__']
+      ['organizer', 'coach_hub', '__menu__']
     );
     assert.equal(filteredClub.centerActionView, undefined);
   });
