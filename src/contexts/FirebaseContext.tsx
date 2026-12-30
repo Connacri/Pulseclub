@@ -114,6 +114,10 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     void testFirestoreConnection().then((ok) => setFirestoreOnline(ok));
+    const handleOnline = () => {
+      void testFirestoreConnection(true).then((ok) => setFirestoreOnline(ok));
+    };
+    window.addEventListener('online', handleOnline);
     const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
       setUser(nextUser);
       setAuthReady(true);
@@ -157,7 +161,10 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
         setUserPreferredRoleResolved(false);
       }
     });
-    return unsubscribe;
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      unsubscribe();
+    };
   }, []);
 
   const signInWithGoogle = useCallback(async (preferredRole: AppRole = 'visiteur') => {

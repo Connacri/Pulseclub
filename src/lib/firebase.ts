@@ -1,12 +1,25 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
-import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
+import { doc, getDocFromServer, getFirestore, initializeFirestore } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
 
 // CRITICAL: pass firestoreDatabaseId explicitly — never rely on (default)
-export const firestoreDb = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+// experimentalAutoDetectLongPolling avoids WebChannel [code=unavailable] errors inside iframes/proxies.
+export const firestoreDb = (() => {
+  try {
+    return initializeFirestore(
+      app,
+      {
+        experimentalAutoDetectLongPolling: true,
+      },
+      firebaseConfig.firestoreDatabaseId
+    );
+  } catch {
+    return getFirestore(app, firebaseConfig.firestoreDatabaseId);
+  }
+})();
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
@@ -72,24 +85,39 @@ export function isQuotaExceededError(err: unknown): boolean {
   return msg.toLowerCase().includes('quota exceeded');
 }
 
-let connectionTested = false;
+let connectionTestPromise: Promise<boolean> | null = null;
+
+function isOfflineError(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  const msg = error.message.toLowerCase();
+  return msg.includes('the client is offline') || msg.includes('unavailable');
+}
 
 /**
  * Startup connectivity check against Firestore Enterprise database.
- * Logs configuration issues if the client reports offline state.
+ * Uses auto-detect long polling and retries once on transient WebChannel fallback.
  */
-export async function testFirestoreConnection(): Promise<boolean> {
-  if (connectionTested) return true;
-  connectionTested = true;
-  try {
-    await getDocFromServer(doc(firestoreDb, 'test', 'connection'));
-    return true;
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
-      return false;
+export async function testFirestoreConnection(force = false): Promise<boolean> {
+  if (connectionTestPromise && !force) return connectionTestPromise;
+  connectionTestPromise = (async () => {
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        await getDocFromServer(doc(firestoreDb, 'test', 'connection'));
+        return true;
+      } catch (error) {
+        if (isOfflineError(error)) {
+          if (attempt === 0 && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+            await new Promise((resolve) => setTimeout(resolve, 2000));
+            continue;
+          }
+          console.error('Please check your Firebase configuration.');
+          return false;
+        }
+        // Permission denied on default-deny test doc still proves the server answered
+        return true;
+      }
     }
-    // Permission denied on default-deny test doc still proves the server answered
-    return true;
-  }
+    return false;
+  })();
+  return connectionTestPromise;
 }

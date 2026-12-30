@@ -393,21 +393,42 @@ export async function saveCoachToCloud(
   const coachId = sanitizeId(coach.id);
   const path = `coaches/${coachId}`;
   const payload: Record<string, unknown> = {
-    ownerUid: sanitizeId(user.uid),
+    ownerUid: sanitizeId(coach.ownerUid || user.uid),
     name: clampString(coach.name, 120, 'Coach'),
     primaryClubId: sanitizeId(coach.primaryClubId || 'independent'),
     specialties: (coach.specialties || [])
-      .slice(0, 8)
-      .map((s) => clampString(s, 60)),
+      .slice(0, 12)
+      .map((s) => clampString(s, 60))
+      .filter(Boolean),
     weeklyHoursTarget: Math.max(1, Math.min(80, Math.round(coach.weeklyHoursTarget || 16))),
     worksOnHolidays: Boolean(coach.worksOnHolidays),
     isPublic: coach.isPublic !== false,
     updatedAt: serverTimestamp(),
   };
+  if (coach.email) payload.email = clampString(coach.email, 200);
+  if (coach.phone) payload.phone = clampString(coach.phone, 40);
+  if (coach.status) payload.status = coach.status;
+  if (coach.moderationReason) payload.moderationReason = clampString(coach.moderationReason, 400);
+  if (coach.affiliationType) payload.affiliationType = coach.affiliationType;
+  if (Array.isArray(coach.clubIds) && coach.clubIds.length > 0) {
+    payload.clubIds = coach.clubIds.slice(0, 12).map((id) => sanitizeId(id));
+  }
   if (coach.bio) payload.bio = clampString(coach.bio, 600);
   if (coach.city) payload.city = clampString(coach.city, 100);
   if (coach.address) payload.address = clampString(coach.address, 240);
   if (coach.serviceZone) payload.serviceZone = clampString(coach.serviceZone, 160);
+  if (coach.availabilitySummary) payload.availabilitySummary = clampString(coach.availabilitySummary, 240);
+  if (typeof coach.experienceYears === 'number' && Number.isFinite(coach.experienceYears)) {
+    payload.experienceYears = Math.max(0, Math.min(80, Math.round(coach.experienceYears)));
+  }
+  if (typeof coach.hourlyRateDzd === 'number' && Number.isFinite(coach.hourlyRateDzd)) {
+    payload.hourlyRateDzd = Math.max(0, Math.min(1000000, Math.round(coach.hourlyRateDzd)));
+  }
+  if (Array.isArray(coach.certifications) && coach.certifications.length > 0) {
+    payload.certifications = coach.certifications.slice(0, 12).map((c) => clampString(c, 120)).filter(Boolean);
+  }
+  const safeAvatar = safeUrlOrUndefined(coach.avatarUrl);
+  if (safeAvatar) payload.avatarUrl = safeAvatar;
   if (typeof coach.lat === 'number' && Number.isFinite(coach.lat)) {
     payload.lat = Number(Math.max(-90, Math.min(90, coach.lat)).toFixed(6));
   }
@@ -428,6 +449,15 @@ export async function saveCoachToCloud(
     }
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
+export async function deleteCoachFromCloud(coachId: string): Promise<void> {
+  const safeId = sanitizeId(coachId);
+  try {
+    await deleteDoc(doc(firestoreDb, 'coaches', safeId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, `coaches/${safeId}`);
   }
 }
 
@@ -4357,6 +4387,13 @@ export async function fetchAccessibleCoaches(
 ): Promise<CoachProfile[]> {
   const safeMax = Math.max(1, Math.min(100, Math.round(maxCount)));
   const byId = new Map<string, CoachProfile>();
+  const toIso = (val: unknown): string | undefined => {
+    if (typeof val === 'string' && val.trim()) return val;
+    if (typeof (val as { toDate?: () => Date } | undefined)?.toDate === 'function') {
+      return (val as { toDate: () => Date }).toDate().toISOString();
+    }
+    return undefined;
+  };
   const mapCoachDoc = (id: string, data: Record<string, unknown>): CoachProfile => ({
     id,
     ownerUid: typeof data.ownerUid === 'string' ? data.ownerUid : undefined,
@@ -4365,6 +4402,12 @@ export async function fetchAccessibleCoaches(
     phone: typeof data.phone === 'string' ? data.phone : '',
     primaryClubId: typeof data.primaryClubId === 'string' ? data.primaryClubId : 'independent',
     clubIds: Array.isArray(data.clubIds) ? (data.clubIds as string[]) : undefined,
+    affiliationType:
+      data.affiliationType === 'club' || data.affiliationType === 'mixte'
+        ? 'club'
+        : data.affiliationType === 'independant'
+        ? 'independant'
+        : undefined,
     specialties: Array.isArray(data.specialties)
       ? (data.specialties as Discipline[])
       : [],
@@ -4374,12 +4417,23 @@ export async function fetchAccessibleCoaches(
         : 16,
     worksOnHolidays: Boolean(data.worksOnHolidays),
     isPublic: data.isPublic !== false,
+    status: typeof data.status === 'string' ? (data.status as ModerationStatus) : undefined,
+    moderationReason: typeof data.moderationReason === 'string' ? data.moderationReason : undefined,
     bio: typeof data.bio === 'string' ? data.bio : undefined,
+    avatarUrl: safeUrlOrUndefined(typeof data.avatarUrl === 'string' ? data.avatarUrl : undefined),
     city: typeof data.city === 'string' ? data.city : undefined,
     address: typeof data.address === 'string' ? data.address : undefined,
     serviceZone: typeof data.serviceZone === 'string' ? data.serviceZone : undefined,
+    availabilitySummary:
+      typeof data.availabilitySummary === 'string' ? data.availabilitySummary : undefined,
+    experienceYears: typeof data.experienceYears === 'number' ? data.experienceYears : undefined,
+    hourlyRateDzd: typeof data.hourlyRateDzd === 'number' ? data.hourlyRateDzd : undefined,
+    certifications: Array.isArray(data.certifications)
+      ? (data.certifications as string[])
+      : undefined,
     lat: typeof data.lat === 'number' ? data.lat : undefined,
     lng: typeof data.lng === 'number' ? data.lng : undefined,
+    lastUpdatedAt: toIso(data.updatedAt) || toIso(data.lastUpdatedAt),
   });
 
   try {
@@ -4517,6 +4571,19 @@ export async function fetchAccessibleMembers(
         : typeof (data.createdAt as { toDate?: () => Date } | undefined)?.toDate === 'function'
         ? (data.createdAt as { toDate: () => Date }).toDate().toISOString()
         : new Date().toISOString(),
+    approvalStatus:
+      typeof data.approvalStatus === 'string'
+        ? (data.approvalStatus as ModerationStatus)
+        : undefined,
+    moderationReason:
+      typeof data.moderationReason === 'string' ? data.moderationReason : undefined,
+    avatarUrl: safeUrlOrUndefined(typeof data.avatarUrl === 'string' ? data.avatarUrl : undefined),
+    updatedAt:
+      typeof data.updatedAt === 'string'
+        ? data.updatedAt
+        : typeof (data.updatedAt as { toDate?: () => Date } | undefined)?.toDate === 'function'
+        ? (data.updatedAt as { toDate: () => Date }).toDate().toISOString()
+        : undefined,
   });
 
   const byId = new Map<string, Member>();
@@ -4538,4 +4605,300 @@ export async function fetchAccessibleMembers(
 
   return Array.from(byId.values());
 }
+
+export async function saveMemberToCloud(
+  user: User,
+  member: Member,
+  isNew: boolean
+): Promise<void> {
+  if (!user.emailVerified) return;
+  const safeId = sanitizeId(member.id);
+  const path = `members/${safeId}`;
+  const payload: Record<string, unknown> = {
+    memberCode: clampString(member.memberCode, 40, 'MEM-001'),
+    fullName: clampString(member.fullName, 120, 'Adhérent'),
+    email: clampString(member.email, 200, ''),
+    phone: clampString(member.phone, 40, ''),
+    emergencyContact: clampString(member.emergencyContact, 120, ''),
+    clubId: sanitizeId(member.clubId || 'club-centre'),
+    planType: clampString(member.planType, 60, 'mensuel'),
+    status: member.status,
+    disciplines: (member.disciplines || []).slice(0, 12).map((d) => clampString(d, 60)).filter(Boolean),
+    startDate: clampString(member.startDate, 32),
+    endDate: clampString(member.endDate, 32),
+    performanceScore: Math.max(0, Math.min(100, Number(member.performanceScore || 0))),
+    sessionsGoalPerWeek: Math.max(0, Math.min(21, Math.round(member.sessionsGoalPerWeek || 2))),
+    updatedAt: serverTimestamp(),
+  };
+  if (Array.isArray(member.clubIds) && member.clubIds.length > 0) {
+    payload.clubIds = member.clubIds.slice(0, 12).map((id) => sanitizeId(id));
+  }
+  if (member.personalCoachId) payload.personalCoachId = sanitizeId(member.personalCoachId);
+  if (member.prepaidCardId) payload.prepaidCardId = sanitizeId(member.prepaidCardId);
+  if (member.approvalStatus) payload.approvalStatus = member.approvalStatus;
+  if (member.moderationReason) payload.moderationReason = clampString(member.moderationReason, 400);
+  if (typeof member.age === 'number' && Number.isFinite(member.age)) {
+    payload.age = Math.max(3, Math.min(120, Math.round(member.age)));
+  }
+  if (member.gender === 'homme' || member.gender === 'femme') {
+    payload.gender = member.gender;
+  }
+  const safeAvatar = safeUrlOrUndefined(member.avatarUrl);
+  if (safeAvatar) payload.avatarUrl = safeAvatar;
+
+  try {
+    const ref = doc(firestoreDb, 'members', safeId);
+    if (isNew) {
+      await setDoc(ref, {
+        ...payload,
+        ownerUid: sanitizeId(member.ownerUid || user.uid),
+        createdAt: serverTimestamp(),
+      });
+    } else {
+      const snap = await getDoc(ref);
+      if (snap.exists()) {
+        await updateDoc(ref, payload);
+      } else {
+        await setDoc(ref, {
+          ...payload,
+          ownerUid: sanitizeId(member.ownerUid || user.uid),
+          createdAt: serverTimestamp(),
+        });
+      }
+    }
+  } catch (error) {
+    handleFirestoreError(error, isNew ? OperationType.CREATE : OperationType.UPDATE, path);
+  }
+}
+
+export async function deleteMemberFromCloud(memberId: string): Promise<void> {
+  const safeId = sanitizeId(memberId);
+  try {
+    await deleteDoc(doc(firestoreDb, 'members', safeId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, `members/${safeId}`);
+  }
+}
+
+export async function savePaymentToCloud(
+  user: User,
+  payment: Payment
+): Promise<void> {
+  if (!user.emailVerified) return;
+  const safeId = sanitizeId(payment.id);
+  const path = `payments/${safeId}`;
+  const payload: Record<string, unknown> = {
+    payerUid: sanitizeId(user.uid),
+    payerName: clampString(payment.payerName, 120, 'Adhérent'),
+    receiptNumber: clampString(payment.receiptNumber, 40, 'REC-2026'),
+    clubId: sanitizeId(payment.clubId || 'club-centre'),
+    category: payment.category,
+    description: clampString(payment.description, 240, 'Paiement'),
+    amount: Math.max(0, Math.min(100000000, Number(payment.amount || 0))),
+    method: payment.method,
+    operator: clampString(payment.operator, 120, 'Direction'),
+    date: clampString(payment.date, 40, new Date().toISOString()),
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  };
+  if (payment.memberId) payload.memberId = sanitizeId(payment.memberId);
+  if (payment.prepaidCardId) payload.prepaidCardId = sanitizeId(payment.prepaidCardId);
+  try {
+    await setDoc(doc(firestoreDb, 'payments', safeId), payload);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, path);
+  }
+}
+
+export async function fetchAccessibleGroups(
+  user: User | null,
+  isAdmin: boolean,
+  maxCount = 60
+): Promise<InterestGroup[]> {
+  const safeMax = Math.max(1, Math.min(100, Math.round(maxCount)));
+  const byId = new Map<string, InterestGroup>();
+  const mapGroupDoc = (id: string, data: Record<string, unknown>): InterestGroup => ({
+    id,
+    name: clampString(typeof data.name === 'string' ? data.name : 'Groupe', 120, 'Groupe'),
+    description: typeof data.description === 'string' ? data.description : '',
+    clubId: typeof data.clubId === 'string' ? data.clubId : '',
+    disciplines: Array.isArray(data.disciplines) ? (data.disciplines as Discipline[]) : [],
+    interests: Array.isArray(data.interests) ? (data.interests as string[]) : [],
+    genderPolicy:
+      data.genderPolicy === 'hommes' ||
+      data.genderPolicy === 'femmes' ||
+      data.genderPolicy === 'mixte'
+        ? data.genderPolicy
+        : 'mixte',
+    minAge: typeof data.minAge === 'number' ? data.minAge : 18,
+    maxAge: typeof data.maxAge === 'number' ? data.maxAge : 60,
+    maxCapacity: typeof data.maxCapacity === 'number' ? data.maxCapacity : 20,
+    memberIds: Array.isArray(data.memberIds) ? (data.memberIds as string[]) : [],
+    level:
+      data.level === 'Débutant' || data.level === 'Intermédiaire' || data.level === 'Avancé'
+        ? data.level
+        : 'Tous niveaux',
+    scheduleNote: typeof data.scheduleNote === 'string' ? data.scheduleNote : '',
+    meetingPlace: typeof data.meetingPlace === 'string' ? data.meetingPlace : undefined,
+    meetingLat: typeof data.meetingLat === 'number' ? data.meetingLat : undefined,
+    meetingLng: typeof data.meetingLng === 'number' ? data.meetingLng : undefined,
+    imageUrl: safeUrlOrUndefined(typeof data.imageUrl === 'string' ? data.imageUrl : undefined),
+    createdBy: typeof data.creatorUid === 'string' ? data.creatorUid : 'Membre',
+    createdAt:
+      typeof data.createdAt === 'string'
+        ? data.createdAt
+        : typeof (data.createdAt as { toDate?: () => Date } | undefined)?.toDate === 'function'
+        ? (data.createdAt as { toDate: () => Date }).toDate().toISOString()
+        : new Date().toISOString(),
+  });
+  try {
+    const q =
+      user && isAdmin
+        ? query(collection(firestoreDb, 'groups'), limit(safeMax))
+        : query(collection(firestoreDb, 'groups'), where('isPublic', '==', true), limit(safeMax));
+    const snap = await getDocs(q);
+    snap.docs.forEach((d) =>
+      byId.set(d.id, mapGroupDoc(d.id, d.data() as Record<string, unknown>))
+    );
+  } catch {
+    // Fallback to local groups when offline/restricted.
+  }
+  if (user && !isAdmin) {
+    try {
+      const ownSnap = await getDocs(
+        query(collection(firestoreDb, 'groups'), where('creatorUid', '==', sanitizeId(user.uid)), limit(25))
+      );
+      ownSnap.docs.forEach((d) =>
+        byId.set(d.id, mapGroupDoc(d.id, d.data() as Record<string, unknown>))
+      );
+    } catch {
+      // ignore
+    }
+  }
+  return Array.from(byId.values());
+}
+
+export async function fetchAccessibleHolidays(
+  user: User | null,
+  isAdmin: boolean,
+  maxCount = 60
+): Promise<Holiday[]> {
+  const safeMax = Math.max(1, Math.min(100, Math.round(maxCount)));
+  const byId = new Map<string, Holiday>();
+  const mapHolidayDoc = (id: string, data: Record<string, unknown>): Holiday => ({
+    id,
+    date: typeof data.date === 'string' ? data.date : '',
+    title: clampString(typeof data.title === 'string' ? data.title : 'Jour férié', 140, 'Jour férié'),
+    scope: data.scope === 'club' ? 'club' : 'national',
+    clubId: typeof data.clubId === 'string' && data.clubId ? data.clubId : undefined,
+    notes: typeof data.notes === 'string' ? data.notes : undefined,
+    createdBy: typeof data.createdBy === 'string' ? data.createdBy : undefined,
+  });
+  try {
+    const q =
+      user && isAdmin
+        ? query(collection(firestoreDb, 'holidays'), limit(safeMax))
+        : query(collection(firestoreDb, 'holidays'), where('scope', '==', 'national'), limit(safeMax));
+    const snap = await getDocs(q);
+    snap.docs.forEach((d) =>
+      byId.set(d.id, mapHolidayDoc(d.id, d.data() as Record<string, unknown>))
+    );
+  } catch {
+    // Fallback to local holidays when offline/restricted.
+  }
+  if (user && !isAdmin) {
+    try {
+      const ownSnap = await getDocs(
+        query(collection(firestoreDb, 'holidays'), where('creatorUid', '==', sanitizeId(user.uid)), limit(25))
+      );
+      ownSnap.docs.forEach((d) =>
+        byId.set(d.id, mapHolidayDoc(d.id, d.data() as Record<string, unknown>))
+      );
+    } catch {
+      // ignore
+    }
+  }
+  return Array.from(byId.values());
+}
+
+export async function fetchAccessibleFeedbacks(
+  user: User | null,
+  isAdmin: boolean,
+  maxCount = 60
+): Promise<FeedbackItem[]> {
+  if (!user) return [];
+  const safeMax = Math.max(1, Math.min(100, Math.round(maxCount)));
+  try {
+    const q = isAdmin
+      ? query(collection(firestoreDb, 'feedbacks'), limit(safeMax))
+      : query(collection(firestoreDb, 'feedbacks'), where('authorUid', '==', sanitizeId(user.uid)), limit(30));
+    const snap = await getDocs(q);
+    return snap.docs.map((d) => {
+      const data = d.data() as Record<string, unknown>;
+      return {
+        id: d.id,
+        authorName: typeof data.authorName === 'string' ? data.authorName : 'Membre',
+        authorRole: (typeof data.authorRole === 'string' ? data.authorRole : 'client') as AppRole,
+        authorId: typeof data.authorUid === 'string' ? data.authorUid : undefined,
+        clubId: typeof data.clubId === 'string' ? data.clubId : undefined,
+        kind: (typeof data.kind === 'string' ? data.kind : 'suggestion') as FeedbackItem['kind'],
+        priority:
+          data.priority === 'haute' || data.priority === 'basse' ? data.priority : 'normale',
+        rating: typeof data.rating === 'number' ? data.rating : undefined,
+        title: typeof data.title === 'string' ? data.title : 'Retour',
+        message: typeof data.message === 'string' ? data.message : '',
+        status: (typeof data.status === 'string' ? data.status : 'nouveau') as FeedbackItem['status'],
+        adminReply: typeof data.adminReply === 'string' ? data.adminReply : undefined,
+        createdAt:
+          typeof data.createdAt === 'string'
+            ? data.createdAt
+            : typeof (data.createdAt as { toDate?: () => Date } | undefined)?.toDate === 'function'
+            ? (data.createdAt as { toDate: () => Date }).toDate().toISOString()
+            : new Date().toISOString(),
+      };
+    });
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchAccessiblePayments(
+  user: User | null,
+  isAdmin: boolean,
+  maxCount = 80
+): Promise<Payment[]> {
+  if (!user) return [];
+  const safeMax = Math.max(1, Math.min(120, Math.round(maxCount)));
+  try {
+    const q = isAdmin
+      ? query(collection(firestoreDb, 'payments'), limit(safeMax))
+      : query(collection(firestoreDb, 'payments'), where('payerUid', '==', sanitizeId(user.uid)), limit(40));
+    const snap = await getDocs(q);
+    return snap.docs.map((d) => {
+      const data = d.data() as Record<string, unknown>;
+      return {
+        id: d.id,
+        receiptNumber: typeof data.receiptNumber === 'string' ? data.receiptNumber : d.id.slice(0, 8),
+        clubId: typeof data.clubId === 'string' ? data.clubId : '',
+        payerName: typeof data.payerName === 'string' ? data.payerName : 'Adhérent',
+        memberId: typeof data.memberId === 'string' ? data.memberId : undefined,
+        category: (typeof data.category === 'string' ? data.category : 'abonnement') as Payment['category'],
+        description: typeof data.description === 'string' ? data.description : 'Paiement',
+        amount: typeof data.amount === 'number' && Number.isFinite(data.amount) ? data.amount : 0,
+        method: (typeof data.method === 'string' ? data.method : 'cash') as PaymentMethod,
+        prepaidCardId: typeof data.prepaidCardId === 'string' ? data.prepaidCardId : undefined,
+        date:
+          typeof data.date === 'string'
+            ? data.date
+            : typeof (data.createdAt as { toDate?: () => Date } | undefined)?.toDate === 'function'
+            ? (data.createdAt as { toDate: () => Date }).toDate().toISOString()
+            : new Date().toISOString(),
+        operator: typeof data.operator === 'string' ? data.operator : 'Direction',
+      };
+    });
+  } catch {
+    return [];
+  }
+}
+
 

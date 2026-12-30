@@ -39,7 +39,7 @@ import { FreshnessBadge, ModerationStatusPill } from '../shared/FreshnessBadge';
 import { ProfileBanner } from '../shared/ProfileBanner';
 import { isSafePreviewUrl } from '../shared/DocumentPreviewModal';
 import { Modal } from '../shared/UiPrimitives';
-import { useMergedClubs, useSyncClubId } from '../../hooks/useSyncClubId';
+import { useMergedClubs, useMergedCoaches, useSyncClubId } from '../../hooks/useSyncClubId';
 import {
   AnimatedWaveFillCard,
   HatchedSparkWidgetCard,
@@ -165,11 +165,12 @@ export function CoachHubView({
   onConsumeInitialTab,
 }: CoachHubViewProps) {
   const disciplineOptions = useDisciplineCatalog();
-  const coaches: CoachProfile[] = db.settings.isClearedEmpty
+  const baseCoaches: CoachProfile[] = db.settings.isClearedEmpty
     ? db.coaches || []
     : Array.isArray(db.coaches)
     ? db.coaches
     : DEFAULT_COACHES;
+  const { coaches } = useMergedCoaches(baseCoaches);
   const activeClub =
     scopeRole === 'club'
       ? activeClubId

@@ -52,6 +52,7 @@ import {
 import type { FeatureVisibilityConfig } from '../../types/pulseclub';
 import { countTotalHiddenFeatures } from '../../utils/featureVisibility';
 import { FounderFeatureVisibilityPanel } from './FounderFeatureVisibilityPanel';
+import { useMergedClubs, useMergedCoaches, useMergedMembers } from '../../hooks/useSyncClubId';
 
 export type GovernableEntityKind =
   | 'club'
@@ -158,14 +159,17 @@ export function GovernanceView({
   const [actionReason, setActionReason] = useState('');
   const [editTarget, setEditTarget] = useState<EditTarget | null>(null);
 
+  const { clubs: mergedClubs } = useMergedClubs(db.clubs);
+  const { coaches } = useMergedCoaches(db.coaches || []);
+  const { members } = useMergedMembers(db.members || []);
+
   const clubMap = useMemo(
-    () => Object.fromEntries(db.clubs.map((c) => [c.id, c.name])),
-    [db.clubs]
+    () => Object.fromEntries(mergedClubs.map((c) => [c.id, c.name])),
+    [mergedClubs]
   );
 
   const clubRoleRequests: ClubRoleRequest[] = db.clubRoleRequests || [];
   const roleRequests: RoleChangeRequest[] = db.roleRequests || [];
-  const coaches: CoachProfile[] = db.coaches || [];
   const ads: AdCampaign[] = db.ads || [];
   const tournaments: Tournament[] = db.tournaments || [];
   const groups: InterestGroup[] = db.groups || [];
@@ -1331,14 +1335,14 @@ export function GovernanceView({
           <section className="card-porcelain rounded-3xl p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-display text-lg font-extrabold text-petrol-950">
-                Adhérents ({db.members.length})
+                Adhérents ({members.length})
               </h2>
               <span className="text-[11px] font-bold text-slate-500">
                 Validation standard par les clubs · Surcharge &amp; sanction admin
               </span>
             </div>
             <div className="space-y-3">
-              {db.members.map((m) => {
+              {members.map((m) => {
                 const modStatus =
                   m.status === 'revoque'
                     ? 'revoque'

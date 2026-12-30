@@ -183,8 +183,10 @@ import {
   deleteAdFromCloud,
   deleteClubFromCloud,
   deleteClubRoleRequestFromCloud,
+  deleteCoachFromCloud,
   deleteGroupFromCloud,
   deleteHolidayFromCloud,
+  deleteMemberFromCloud,
   deleteRoleRequestFromCloud,
   deleteScheduleEventFromCloud,
   deleteTournamentFromCloud,
@@ -197,7 +199,9 @@ import {
   saveFeedbackToCloud,
   saveGroupToCloud,
   saveHolidayToCloud,
+  saveMemberToCloud,
   saveMembershipRequestToCloud,
+  savePaymentToCloud,
   saveRoleRequestToCloud,
   saveScheduleEventToCloud,
   saveTournamentToCloud,
@@ -207,6 +211,12 @@ import {
   subscribeMembershipRequests,
   subscribePublicAds,
   fetchAccessibleClubs,
+  fetchAccessibleCoaches,
+  fetchAccessibleFeedbacks,
+  fetchAccessibleGroups,
+  fetchAccessibleHolidays,
+  fetchAccessibleMembers,
+  fetchAccessiblePayments,
   isBootstrappedAdmin,
   subscribePublicClubs,
   subscribePublicScheduleEvents,
@@ -1053,6 +1063,161 @@ export default function App() {
     );
     return () => unsub();
   }, [dbHydrated, authReady, user?.uid]);
+
+  // Hydrate persisted coaches, members, groups, holidays, feedbacks & payments from Firestore
+  useEffect(() => {
+    if (!dbHydrated || !authReady || !user || !adminResolved) return;
+    let active = true;
+    void Promise.allSettled([
+      fetchAccessibleCoaches(user, isAdmin, 100),
+      fetchAccessibleMembers(user, isAdmin, 150),
+      fetchAccessibleGroups(user, isAdmin, 80),
+      fetchAccessibleHolidays(user, isAdmin, 80),
+      fetchAccessibleFeedbacks(user, isAdmin, 80),
+      fetchAccessiblePayments(user, isAdmin, 100),
+    ]).then(([coachesRes, membersRes, groupsRes, holidaysRes, feedbacksRes, paymentsRes]) => {
+      if (!active) return;
+      const remoteCoaches = coachesRes.status === 'fulfilled' ? coachesRes.value : [];
+      const remoteMembers = membersRes.status === 'fulfilled' ? membersRes.value : [];
+      const remoteGroups = groupsRes.status === 'fulfilled' ? groupsRes.value : [];
+      const remoteHolidays = holidaysRes.status === 'fulfilled' ? holidaysRes.value : [];
+      const remoteFeedbacks = feedbacksRes.status === 'fulfilled' ? feedbacksRes.value : [];
+      const remotePayments = paymentsRes.status === 'fulfilled' ? paymentsRes.value : [];
+      if (
+        remoteCoaches.length === 0 &&
+        remoteMembers.length === 0 &&
+        remoteGroups.length === 0 &&
+        remoteHolidays.length === 0 &&
+        remoteFeedbacks.length === 0 &&
+        remotePayments.length === 0
+      ) {
+        return;
+      }
+      setDb((prev) => {
+        if (!prev) return prev;
+        let changed = false;
+
+        // Merge coaches (dedup by id and case-insensitive name without losing local phone/email)
+        let nextCoaches = prev.coaches || [];
+        if (remoteCoaches.length > 0) {
+          const byId = new Map(nextCoaches.map((c) => [c.id, c]));
+          const seenNames = new Set(nextCoaches.map((c) => c.name.trim().toLowerCase()));
+          for (const rc of remoteCoaches) {
+            const existing = byId.get(rc.id);
+            if (existing) {
+              byId.set(rc.id, {
+                ...existing,
+                ...rc,
+                email: existing.email || rc.email,
+                phone: existing.phone || rc.phone,
+                avatarUrl: existing.avatarUrl || rc.avatarUrl,
+                specialties: rc.specialties.length > 0 ? rc.specialties : existing.specialties,
+              });
+              changed = true;
+            } else if (!seenNames.has(rc.name.trim().toLowerCase())) {
+              byId.set(rc.id, rc);
+              seenNames.add(rc.name.trim().toLowerCase());
+              changed = true;
+            }
+          }
+          nextCoaches = Array.from(byId.values());
+        }
+
+        // Merge members
+        let nextMembers = prev.members || [];
+        if (remoteMembers.length > 0) {
+          const byId = new Map(nextMembers.map((m) => [m.id, m]));
+          for (const rm of remoteMembers) {
+            const existing = byId.get(rm.id);
+            byId.set(
+              rm.id,
+              existing
+                ? {
+                    ...existing,
+                    ...rm,
+                    email: existing.email || rm.email,
+                    phone: existing.phone || rm.phone,
+                    avatarUrl: existing.avatarUrl || rm.avatarUrl,
+                  }
+                : rm
+            );
+            changed = true;
+          }
+          nextMembers = Array.from(byId.values());
+        }
+
+        // Merge groups
+        let nextGroups = prev.groups || [];
+        if (remoteGroups.length > 0) {
+          const byId = new Map(nextGroups.map((g) => [g.id, g]));
+          for (const rg of remoteGroups) {
+            const existing = byId.get(rg.id);
+            byId.set(
+              rg.id,
+              existing
+                ? {
+                    ...existing,
+                    ...rg,
+                    memberIds: existing.memberIds.length >= rg.memberIds.length ? existing.memberIds : rg.memberIds,
+                  }
+                : rg
+            );
+            changed = true;
+          }
+          nextGroups = Array.from(byId.values());
+        }
+
+        // Merge holidays
+        let nextHolidays = prev.holidays || [];
+        if (remoteHolidays.length > 0) {
+          const byId = new Map(nextHolidays.map((h) => [h.id, h]));
+          for (const rh of remoteHolidays) {
+            byId.set(rh.id, byId.has(rh.id) ? { ...byId.get(rh.id)!, ...rh } : rh);
+            changed = true;
+          }
+          nextHolidays = Array.from(byId.values());
+        }
+
+        // Merge feedbacks
+        let nextFeedbacks = prev.feedbacks || [];
+        if (remoteFeedbacks.length > 0) {
+          const byId = new Map(nextFeedbacks.map((f) => [f.id, f]));
+          for (const rf of remoteFeedbacks) {
+            byId.set(rf.id, byId.has(rf.id) ? { ...byId.get(rf.id)!, ...rf } : rf);
+            changed = true;
+          }
+          nextFeedbacks = Array.from(byId.values());
+        }
+
+        // Merge payments
+        let nextPayments = prev.payments || [];
+        if (remotePayments.length > 0) {
+          const byId = new Map(nextPayments.map((p) => [p.id, p]));
+          for (const rp of remotePayments) {
+            byId.set(rp.id, byId.has(rp.id) ? { ...byId.get(rp.id)!, ...rp } : rp);
+            changed = true;
+          }
+          nextPayments = Array.from(byId.values());
+        }
+
+        if (!changed) return prev;
+        const next: PulseClubDatabase = {
+          ...prev,
+          coaches: nextCoaches,
+          members: nextMembers,
+          groups: nextGroups,
+          holidays: nextHolidays,
+          feedbacks: nextFeedbacks,
+          payments: nextPayments,
+        };
+        void saveLocalDatabase(next);
+        return next;
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, [dbHydrated, authReady, user?.uid, isAdmin, adminResolved]);
 
   // Real-time Firestore listener for public tournaments (read-only, bounded limit)
   useEffect(() => {
@@ -2222,31 +2387,47 @@ export default function App() {
       changeGiven = cashCheck.change;
     }
 
+    const newMember: Member = {
+      id: memberId,
+      ownerUid: user?.uid,
+      memberCode,
+      fullName: payload.fullName,
+      email: payload.email,
+      phone: payload.phone,
+      emergencyContact: payload.emergencyContact,
+      clubId: payload.clubId,
+      disciplines: payload.disciplines,
+      planType: payload.planType,
+      startDate: today,
+      endDate,
+      status: computeMemberStatus(endDate, db.settings.expiryAlertDays, false, today),
+      prepaidCardId: cardId,
+      performanceScore: 70,
+      sessionsGoalPerWeek: payload.sessionsGoalPerWeek,
+      avatarUrl: payload.avatarUrl || undefined,
+      notes: payload.notes,
+      createdAt: today,
+    };
+    const newPayment = {
+      id: `pay-${Date.now()}`,
+      receiptNumber,
+      clubId: payload.clubId,
+      payerName: payload.fullName,
+      memberId,
+      category: 'abonnement' as const,
+      description: `${plan.label} (${plan.durationDays} jours)`,
+      amount: plan.price,
+      method: payload.paymentMethod,
+      prepaidCardId: cardId,
+      cashReceived: payload.cashReceived,
+      changeGiven,
+      date: nowIso,
+      operator: user?.displayName || 'Amira Benali',
+    };
+
     updateDb((prev) => ({
       ...prev,
-      members: [
-        {
-          id: memberId,
-          memberCode,
-          fullName: payload.fullName,
-          email: payload.email,
-          phone: payload.phone,
-          emergencyContact: payload.emergencyContact,
-          clubId: payload.clubId,
-          disciplines: payload.disciplines,
-          planType: payload.planType,
-          startDate: today,
-          endDate,
-          status: computeMemberStatus(endDate, prev.settings.expiryAlertDays, false, today),
-          prepaidCardId: cardId,
-          performanceScore: 70,
-          sessionsGoalPerWeek: payload.sessionsGoalPerWeek,
-          avatarUrl: payload.avatarUrl || undefined,
-          notes: payload.notes,
-          createdAt: today,
-        },
-        ...prev.members,
-      ],
+      members: [newMember, ...prev.members],
       prepaidCards: cardId
         ? prev.prepaidCards.map((c) =>
             c.id === cardId
@@ -2254,25 +2435,7 @@ export default function App() {
               : c
           )
         : prev.prepaidCards,
-      payments: [
-        {
-          id: `pay-${Date.now()}`,
-          receiptNumber,
-          clubId: payload.clubId,
-          payerName: payload.fullName,
-          memberId,
-          category: 'abonnement',
-          description: `${plan.label} (${plan.durationDays} jours)`,
-          amount: plan.price,
-          method: payload.paymentMethod,
-          prepaidCardId: cardId,
-          cashReceived: payload.cashReceived,
-          changeGiven,
-          date: nowIso,
-          operator: 'Amira Benali',
-        },
-        ...prev.payments,
-      ],
+      payments: [newPayment, ...prev.payments],
       notifications: [
         {
           id: `nt-${Date.now()}`,
@@ -2290,6 +2453,17 @@ export default function App() {
         ...prev.notifications,
       ],
     }));
+
+    if (user && user.emailVerified) {
+      void saveMemberToCloud(user, newMember, true).catch(() => {
+        // Offline / restricted fallback keeps local member available
+      });
+      if (isAdmin) {
+        void savePaymentToCloud(user, newPayment).catch(() => {
+          // Offline / restricted fallback keeps local payment available
+        });
+      }
+    }
 
     emitAudit({
       category: 'member',
@@ -6964,17 +7138,32 @@ export default function App() {
       clubId: targetCoach?.primaryClubId,
       metadata: { previousStatus: targetCoach?.status || '', nextStatus: status },
     });
+    if (user && user.emailVerified && targetCoach) {
+      const updatedCoach: CoachProfile = {
+        ...targetCoach,
+        status,
+        isPublic: status === 'valide',
+        validatedBy: status === 'valide' ? reviewerLabel : targetCoach.validatedBy,
+        validatedAt: status === 'valide' ? nowIso : targetCoach.validatedAt,
+        moderationReason: status === 'valide' ? undefined : reason,
+      };
+      void saveCoachToCloud(user, updatedCoach).catch(() => {});
+    }
     pushToast(`Statut coach mis à jour : ${status}.`, 'info');
   };
 
   const handleEditCoach = (coachId: string, patch: Partial<CoachProfile>) => {
     const nowIso = new Date().toISOString();
+    const targetCoach = (db?.coaches || []).find((co) => co.id === coachId);
     updateDb((prev) => ({
       ...prev,
       coaches: (prev.coaches || []).map((co) =>
         co.id === coachId ? { ...co, ...patch, lastUpdatedAt: nowIso } : co
       ),
     }));
+    if (user && user.emailVerified && targetCoach) {
+      void saveCoachToCloud(user, { ...targetCoach, ...patch, lastUpdatedAt: nowIso }).catch(() => {});
+    }
     pushToast('Profil coach mis à jour.', 'success');
   };
 
@@ -6984,6 +7173,9 @@ export default function App() {
       ...prev,
       coaches: (prev.coaches || []).filter((co) => co.id !== coachId),
     }));
+    if (user && user.emailVerified && isAdmin) {
+      void deleteCoachFromCloud(coachId).catch(() => {});
+    }
     emitAudit({
       category: 'coach',
       severity: 'critical',
@@ -7080,17 +7272,41 @@ export default function App() {
       clubId: targetMember?.clubId,
       metadata: { nextStatus: status },
     });
+    if (user && user.emailVerified && isAdmin && targetMember) {
+      const override = status === 'revoque' ? 'revoque' : status === 'en_attente' ? 'en_attente' : undefined;
+      void saveMemberToCloud(
+        user,
+        {
+          ...targetMember,
+          approvalStatus: status,
+          status: computeMemberStatus(
+            targetMember.endDate,
+            db.settings.expiryAlertDays,
+            status === 'suspendu' || status === 'pause',
+            undefined,
+            override
+          ),
+          moderationReason: status === 'valide' ? undefined : reason,
+          updatedAt: nowIso,
+        },
+        false
+      ).catch(() => {});
+    }
     pushToast(`Statut adhérent mis à jour : ${status}.`, status === 'valide' ? 'success' : 'info');
   };
 
   const handleEditMember = (memberId: string, patch: Partial<Member>) => {
     const nowIso = new Date().toISOString();
+    const targetMember = db?.members.find((m) => m.id === memberId);
     updateDb((prev) => ({
       ...prev,
       members: prev.members.map((m) =>
         m.id === memberId ? { ...m, ...patch, updatedAt: nowIso } : m
       ),
     }));
+    if (user && user.emailVerified && isAdmin && targetMember) {
+      void saveMemberToCloud(user, { ...targetMember, ...patch, updatedAt: nowIso }, false).catch(() => {});
+    }
     pushToast('Fiche adhérent mise à jour.', 'success');
   };
 
@@ -7100,6 +7316,9 @@ export default function App() {
       ...prev,
       members: prev.members.filter((m) => m.id !== memberId),
     }));
+    if (user && user.emailVerified && isAdmin) {
+      void deleteMemberFromCloud(memberId).catch(() => {});
+    }
     emitAudit({
       category: 'member',
       severity: 'critical',
@@ -8951,6 +9170,7 @@ export default function App() {
                           }
                           const nextCoach: CoachProfile = {
                             id: `coach-${Date.now()}`,
+                            ownerUid: user?.uid,
                             name: clean,
                             email: '',
                             phone: '',
@@ -8964,6 +9184,9 @@ export default function App() {
                             status: 'valide',
                             isPublic: true,
                           };
+                          if (user && user.emailVerified) {
+                            void saveCoachToCloud(user, nextCoach).catch(() => {});
+                          }
                           return { ...prev, coaches: [...list, nextCoach] };
                         });
                         pushToast(`Coach « ${clean} » ajouté et disponible pour tous.`);
