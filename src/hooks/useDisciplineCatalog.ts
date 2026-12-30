@@ -90,7 +90,7 @@ function startCatalogSubscription() {
       return;
     }
 
-    // Une seule écoute partagée entre tous les écrans, puis repli local (cache + catalogue v1.0.0 422 activités).
+    // Une seule écoute partagée entre tous les écrans, puis repli local (cache + catalogue v1.1.0 530 activités).
     // On lit aussi active === false afin de masquer les éléments désactivés par le Fondateur.
     const catalogRef = collection(firestoreDb, 'platform_catalogs', 'disciplines', 'items');
     stopCatalog = onSnapshot(
@@ -119,7 +119,7 @@ function startCatalogSubscription() {
         });
       },
       () => {
-        // En cas de refus réseau/droits, le cache + le catalogue local v1.0.0 (422) restent disponibles.
+        // En cas de refus réseau/droits, le cache + le catalogue local v1.1.0 (530) restent disponibles.
         publish();
       }
     );
@@ -140,7 +140,7 @@ function getSnapshot() {
   return activeDisciplines;
 }
 
-/** Catalogue central partagé : Firestore (prioritaire) + cache + catalogue local v1.0.0 (422 activités). */
+/** Catalogue central partagé : Firestore (prioritaire) + cache + catalogue local v1.1.0 (530 activités). */
 export function useDisciplineCatalog(): string[] {
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 }

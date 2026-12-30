@@ -70,10 +70,10 @@ function toExistingSnapshot(id: string, data: DocumentData): ExistingCatalogDocS
 }
 
 /**
- * Idempotently imports all 5 categories, 28 subcategories, and 422 activities from the PulseClub v1.0.0 catalog
+ * Idempotently imports all 5 categories, 30 subcategories, and 530 activities from the PulseClub v1.1.0 catalog
  * into Firestore `platform_catalogs/*\/items`.
  * - Strictly restricted to the verified Primary Founder account.
- * - Uses 3 collection reads (instead of 455 per-document reads).
+ * - Uses 3 collection reads (instead of 565 per-document reads).
  * - Deduplicates against existing doc IDs, slugs, and accent/case-insensitive French labels.
  * - Never overwrites existing documents.
  * - Commits writes in batches of <= 400 documents.

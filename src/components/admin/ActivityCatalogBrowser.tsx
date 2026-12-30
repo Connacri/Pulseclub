@@ -225,7 +225,7 @@ export function ActivityCatalogBrowser({
             </span>
           </div>
           <p className="text-xs text-slate-500">
-            5 catégories · 28 sous-catégories · 422 activités (FR / EN / AR)
+            5 catégories · 30 sous-catégories · 530 activités (FR / EN / AR)
           </p>
         </div>
 
@@ -257,7 +257,7 @@ export function ActivityCatalogBrowser({
                     ? `Importation… ${progress.written}/${progress.totalToWrite}`
                     : importing
                       ? 'Vérification…'
-                      : 'Importer le catalogue complet (422)'}
+                      : 'Importer le catalogue complet (530)'}
                 </span>
               </button>
             </>

@@ -961,7 +961,7 @@ export const AUDIT_DEEP_COMPLETION_DICT: Record<string, TranslationTriplet> = {
   // --- ActivityCatalogImportCard (Founder) ---
   'Fondateur · Référentiel global': { ar: 'المؤسس · الدليل العام', en: 'Founder · Global catalog', es: 'Fundador · Catálogo global', zh: '创始人 · 全局目录' },
   'Catalogue complet des activités & sports': { ar: 'الدليل الكامل للأنشطة والرياضات', en: 'Complete activities & sports catalog', es: 'Catálogo completo de actividades y deportes', zh: '完整活动与运动目录' },
-  'Importer le catalogue complet (422)': { ar: 'استيراد الدليل الكامل (422)', en: 'Import full catalog (422)', es: 'Importar catálogo completo (422)', zh: '导入完整目录（422项）' },
+  'Importer le catalogue complet (530)': { ar: 'استيراد الدليل الكامل (530)', en: 'Import full catalog (530)', es: 'Importar catálogo completo (530)', zh: '导入完整目录（530项）' },
   'Vérification des doublons…': { ar: 'جاري التحقق من التكرار…', en: 'Checking duplicates…', es: 'Comprobando duplicados…', zh: '正在检查重复项…' },
   'Vérification…': { ar: 'جاري التحقق…', en: 'Checking…', es: 'Comprobando…', zh: '正在验证…' },
   'Import terminé sans doublons :': { ar: 'اكتمل الاستيراد دون تكرار:', en: 'Import completed with zero duplicates:', es: 'Importación completada sin duplicados:', zh: '导入完成，无重复项：' },
@@ -970,19 +970,19 @@ export const AUDIT_DEEP_COMPLETION_DICT: Record<string, TranslationTriplet> = {
   'conservés': { ar: 'محفوظة', en: 'kept', es: 'conservados', zh: '已保留' },
   'Catégories d’activités': { ar: 'فئات الأنشطة', en: 'Activity categories', es: 'Categorías de actividades', zh: '活动大类' },
   'Sous-catégories d’activités': { ar: 'الفئات الفرعية للأنشطة', en: 'Activity subcategories', es: 'Subcategorías de actividades', zh: '活动子类' },
-  'Ajoute les 5 catégories, 28 sous-catégories et 422 activités (FR, EN, AR) dans le Cloud sans doublons si vous recliquez.': {
-    ar: 'يضيف 5 فئات و28 فئة فرعية و422 نشاطاً (FR، EN، AR) إلى السحابة دون أي تكرار عند إعادة النقر.',
-    en: 'Adds all 5 categories, 28 subcategories, and 422 activities (FR, EN, AR) to the Cloud with zero duplicates if clicked again.',
-    es: 'Añade las 5 categorías, 28 subcategorías y 422 actividades (FR, EN, AR) a la nube sin duplicados si vuelves a hacer clic.',
-    zh: '一键将 5 个大类、28 个子类和 422 项活动（法/英/阿三语）写入云端，重复点击不会产生重复数据。',
+  'Ajoute les 5 catégories, 30 sous-catégories et 530 activités (FR, EN, AR) dans le Cloud sans doublons si vous recliquez.': {
+    ar: 'يضيف 5 فئات و30 فئة فرعية و530 نشاطاً (FR، EN، AR) إلى السحابة دون أي تكرار عند إعادة النقر.',
+    en: 'Adds all 5 categories, 30 subcategories, and 530 activities (FR, EN, AR) to the Cloud with zero duplicates if clicked again.',
+    es: 'Añade las 5 categorías, 30 subcategorías y 530 actividades (FR, EN, AR) a la nube sin duplicados si vuelves a hacer clic.',
+    zh: '一键将 5 个大类、30 个子类和 530 项活动（法/英/阿三语）写入云端，重复点击不会产生重复数据。',
   },
 
   // --- ActivityCatalogBrowser (Founder) ---
-  'Voir la liste (422)': { ar: 'عرض القائمة (422)', en: 'View list (422)', es: 'Ver lista (422)', zh: '查看完整列表（422项）' },
+  'Voir la liste (530)': { ar: 'عرض القائمة (530)', en: 'View list (530)', es: 'Ver lista (530)', zh: '查看完整列表（530项）' },
   'Masquer la liste': { ar: 'إخفاء القائمة', en: 'Hide list', es: 'Ocultar lista', zh: '收起列表' },
   'Catalogue activités': { ar: 'دليل الأنشطة', en: 'Activities catalog', es: 'Catálogo de actividades', zh: '活动目录' },
   'Référentiel complet des activités': { ar: 'الدليل المرجعي الكامل للأنشطة', en: 'Full activities reference catalog', es: 'Catálogo de referencia completo', zh: '完整活动参考目录' },
-  '5 catégories · 28 sous-catégories · 422 activités (FR / EN / AR)': { ar: '5 فئات · 28 فئة فرعية · 422 نشاطاً (FR / EN / AR)', en: '5 categories · 28 subcategories · 422 activities (FR / EN / AR)', es: '5 categorías · 28 subcategorías · 422 actividades (FR / EN / AR)', zh: '5 个大类 · 28 个子类 · 422 项活动（FR / EN / AR）' },
+  '5 catégories · 30 sous-catégories · 530 activités (FR / EN / AR)': { ar: '5 فئات · 30 فئة فرعية · 530 نشاطاً (FR / EN / AR)', en: '5 categories · 30 subcategories · 530 activities (FR / EN / AR)', es: '5 categorías · 30 subcategorías · 530 actividades (FR / EN / AR)', zh: '5 个大类 · 30 个子类 · 530 项活动（FR / EN / AR）' },
   'Vérifier Cloud': { ar: 'فحص السحابة', en: 'Check Cloud', es: 'Comprobar Cloud', zh: '检查云端状态' },
   'dans le Cloud': { ar: 'في السحابة', en: 'in Cloud', es: 'en la nube', zh: '已同步至云端' },
   'à importer': { ar: 'للاستيراد', en: 'to import', es: 'por importar', zh: '待导入' },

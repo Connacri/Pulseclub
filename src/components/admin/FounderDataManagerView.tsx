@@ -434,7 +434,7 @@ export function FounderDataManagerView({
               activeTab === 'catalogue' ? 'bg-amber-400 text-slate-950' : 'bg-petrol-50 text-petrol-800'
             }`}
           >
-            422
+            530
           </span>
         </button>
         <button

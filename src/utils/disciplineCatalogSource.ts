@@ -19,7 +19,7 @@ export interface DisciplineCatalogMergeInput {
 
 /**
  * Merges Firestore active disciplines, cached items, custom user disciplines, and the local
- * PulseClub v1.0.0 catalogue (422 activities) into one deduplicated ordered list.
+ * PulseClub v1.1.0 catalogue (530 activities) into one deduplicated ordered list.
  * - Firestore active entries take precedence (preserving Founder ordering/labels).
  * - Entries explicitly disabled in Firestore (`active: false`) are excluded.
  * - Local fallback ensures every form works immediately offline, signed out, or before first import.
@@ -63,7 +63,7 @@ export function mergeDisciplineCatalogWithLocalFallback(
 }
 
 /**
- * Returns a compact quick-pick list for card/button grids so forms never render 422 giant buttons:
+ * Returns a compact quick-pick list for card/button grids so forms never render 530 giant buttons:
  * all currently selected disciplines first, followed by popular starter picks available in catalog.
  */
 export function pickCompactVisibleDisciplines(params: {

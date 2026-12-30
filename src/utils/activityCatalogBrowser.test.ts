@@ -8,7 +8,7 @@ import {
 import { filterAndGroupCatalog } from './activityCatalogBrowser';
 
 describe('activityCatalogBrowser — filter & group full catalog', () => {
-  it('returns all 5 categories, 28 subcategories, and 422 activities unfiltered', () => {
+  it('returns all 5 categories, 30 subcategories, and 530 activities unfiltered', () => {
     const res = filterAndGroupCatalog({
       categories: ACTIVITY_CATEGORIES_V1,
       subcategories: ACTIVITY_SUBCATEGORIES_V1,
@@ -16,9 +16,9 @@ describe('activityCatalogBrowser — filter & group full catalog', () => {
     });
     assert.equal(res.groups.length, 5);
     const totalSubs = res.groups.reduce((acc, g) => acc + g.subcategories.length, 0);
-    assert.equal(totalSubs, 28);
-    assert.equal(res.totalMatched, 422);
-    assert.equal(res.categoryCounts.all, 422);
+    assert.equal(totalSubs, 30);
+    assert.equal(res.totalMatched, 530);
+    assert.equal(res.categoryCounts.all, 530);
   });
 
   it('searches across French (accent-insensitive), English, Arabic, and slug ID', () => {
@@ -74,8 +74,8 @@ describe('activityCatalogBrowser — filter & group full catalog', () => {
       existingIds,
       existingFrLabels,
     });
-    assert.equal(missing.totalMatched, 419);
-    assert.equal(missing.totalMissing, 419);
+    assert.equal(missing.totalMatched, 527);
+    assert.equal(missing.totalMissing, 527);
   });
 
   it('scopes subcategories to the selected category', () => {

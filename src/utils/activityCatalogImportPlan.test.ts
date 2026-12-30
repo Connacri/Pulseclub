@@ -14,12 +14,12 @@ import {
   planActivityCatalogImport,
 } from './activityCatalogImportPlan';
 
-describe('PulseClub activity catalog v1.0.0 & idempotent import plan', () => {
-  it('contains exact counts from LISTE_COMPLETE_ACTIVITES markdown (5 / 28 / 422)', () => {
+describe('PulseClub activity catalog v1.1.0 & idempotent import plan', () => {
+  it('contains exact counts from LISTE_COMPLETE_ACTIVITES markdown (5 / 30 / 530)', () => {
     assert.equal(ACTIVITY_CATEGORIES_V1.length, 5);
-    assert.equal(ACTIVITY_SUBCATEGORIES_V1.length, 28);
-    assert.equal(ACTIVITY_ITEMS_V1.length, 422);
-    assert.equal(ACTIVITY_CATALOG_TOTAL_DOCS, 455);
+    assert.equal(ACTIVITY_SUBCATEGORIES_V1.length, 30);
+    assert.equal(ACTIVITY_ITEMS_V1.length, 530);
+    assert.equal(ACTIVITY_CATALOG_TOTAL_DOCS, 565);
   });
 
   it('has valid unique Firestore slugs, clean translations, and valid parent references', () => {
@@ -64,9 +64,9 @@ describe('PulseClub activity catalog v1.0.0 & idempotent import plan', () => {
     });
 
     assert.equal(first.categoriesToCreate.length, 5);
-    assert.equal(first.subcategoriesToCreate.length, 28);
-    assert.equal(first.activitiesToCreate.length, 422);
-    assert.equal(first.totalToCreate, 455);
+    assert.equal(first.subcategoriesToCreate.length, 30);
+    assert.equal(first.activitiesToCreate.length, 530);
+    assert.equal(first.totalToCreate, 565);
     assert.equal(first.totalSkipped, 0);
 
     const second = planActivityCatalogImport({
@@ -99,9 +99,9 @@ describe('PulseClub activity catalog v1.0.0 & idempotent import plan', () => {
 
     assert.equal(second.totalToCreate, 0);
     assert.equal(second.skippedCategories, 5);
-    assert.equal(second.skippedSubcategories, 28);
-    assert.equal(second.skippedActivities, 422);
-    assert.equal(second.totalSkipped, 455);
+    assert.equal(second.skippedSubcategories, 30);
+    assert.equal(second.skippedActivities, 530);
+    assert.equal(second.totalSkipped, 565);
   });
 
   it('skips legacy duplicates by both ID and accent/case-insensitive French label', () => {
@@ -123,17 +123,17 @@ describe('PulseClub activity catalog v1.0.0 & idempotent import plan', () => {
     });
 
     assert.equal(plan.skippedActivities, 3);
-    assert.equal(plan.activitiesToCreate.length, 419);
+    assert.equal(plan.activitiesToCreate.length, 527);
     assert.ok(!plan.activitiesToCreate.some((d) => d.docId === 'swimming'));
     assert.ok(!plan.activitiesToCreate.some((d) => d.docId === 'padel'));
     assert.ok(!plan.activitiesToCreate.some((d) => d.docId === 'karate'));
   });
 
-  it('chunks 455 writes strictly under Firestore batch limits', () => {
-    const fakeItems = Array.from({ length: 455 }, (_, i) => i);
+  it('chunks 565 writes strictly under Firestore batch limits', () => {
+    const fakeItems = Array.from({ length: 565 }, (_, i) => i);
     const chunks = chunkForFirestoreBatch(fakeItems, FIRESTORE_BATCH_LIMIT);
     assert.equal(chunks.length, 2);
     assert.equal(chunks[0].length, 400);
-    assert.equal(chunks[1].length, 55);
+    assert.equal(chunks[1].length, 165);
   });
 });

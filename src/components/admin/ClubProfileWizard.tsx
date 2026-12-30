@@ -766,7 +766,7 @@ export function ClubProfileWizard({
               })}
             </div>
 
-            {/* Search full 422-activity catalogue or add custom discipline */}
+            {/* Search full 530-activity catalogue or add custom discipline */}
             <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-4">
               <DisciplineAutocompleteMulti
                 id="wiz-disciplines-autocomplete"

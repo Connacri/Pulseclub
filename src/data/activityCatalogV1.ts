@@ -1,12 +1,12 @@
 /**
- * PulseClub — Catalogue complet des activités en Algérie (v1.0.0)
- * Généré depuis public/assets/aistudio/LISTE_COMPLETE_ACTIVITES_6448890f.md
- * 5 catégories · 28 sous-catégories · 422 activités
+ * PulseClub — Catalogue complet des activités en Algérie (v1.1.0)
+ * Généré depuis public/assets/aistudio/LISTE_COMPLETE_ACTIVITES_cf575ad2.md
+ * 5 catégories · 30 sous-catégories · 530 activités
  * Identifiants techniques : slugs stables, non traduits.
  */
 
-export const ACTIVITY_CATALOG_VERSION = '1.0.0';
-export const ACTIVITY_CATALOG_SOURCE = 'pulseclub_catalog_v1';
+export const ACTIVITY_CATALOG_VERSION = '1.1.0';
+export const ACTIVITY_CATALOG_SOURCE = 'pulseclub_catalog_v1_1';
 
 export interface ActivityCategorySeed {
   id: string;
@@ -275,12 +275,20 @@ export const ACTIVITY_SUBCATEGORIES_V1: readonly ActivitySubcategorySeed[] = [
     "sortOrder": 25
   },
   {
+    "id": "esports",
+    "categoryId": "leisure",
+    "fr": "Sports électroniques et jeux vidéo",
+    "en": "Esports and video games",
+    "ar": "الرياضات الإلكترونية وألعاب الفيديو",
+    "sortOrder": 26
+  },
+  {
     "id": "science-and-technology",
     "categoryId": "education",
     "fr": "Sciences et technologies",
     "en": "Science and technology",
     "ar": "العلوم والتكنولوجيا",
-    "sortOrder": 26
+    "sortOrder": 27
   },
   {
     "id": "learning-and-skills",
@@ -288,7 +296,7 @@ export const ACTIVITY_SUBCATEGORIES_V1: readonly ActivitySubcategorySeed[] = [
     "fr": "Apprentissage et compétences",
     "en": "Learning and skills",
     "ar": "التعلم والمهارات",
-    "sortOrder": 27
+    "sortOrder": 28
   },
   {
     "id": "culinary-arts",
@@ -296,7 +304,15 @@ export const ACTIVITY_SUBCATEGORIES_V1: readonly ActivitySubcategorySeed[] = [
     "fr": "Cuisine et arts culinaires",
     "en": "Culinary arts",
     "ar": "الطبخ وفنون الطهي",
-    "sortOrder": 28
+    "sortOrder": 29
+  },
+  {
+    "id": "volunteering",
+    "categoryId": "education",
+    "fr": "Bénévolat et engagement citoyen",
+    "en": "Volunteering and civic engagement",
+    "ar": "التطوع والعمل المواطني",
+    "sortOrder": 30
   }
 ];
 
@@ -473,13 +489,58 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "sortOrder": 19
   },
   {
+    "id": "sepak-takraw",
+    "categoryId": "sports",
+    "subcategoryId": "team-sports",
+    "fr": "Sepak takraw",
+    "en": "Sepak takraw",
+    "ar": "سيباك تاكرو",
+    "sortOrder": 20
+  },
+  {
+    "id": "netball",
+    "categoryId": "sports",
+    "subcategoryId": "team-sports",
+    "fr": "Netball",
+    "en": "Netball",
+    "ar": "كرة الشبكة",
+    "sortOrder": 21
+  },
+  {
+    "id": "ultimate",
+    "categoryId": "sports",
+    "subcategoryId": "team-sports",
+    "fr": "Ultimate frisbee",
+    "en": "Ultimate frisbee",
+    "ar": "الفريسبي الجماعي",
+    "sortOrder": 22
+  },
+  {
+    "id": "flag-football",
+    "categoryId": "sports",
+    "subcategoryId": "team-sports",
+    "fr": "Flag football",
+    "en": "Flag football",
+    "ar": "كرة القدم الأمريكية بالأعلام",
+    "sortOrder": 23
+  },
+  {
+    "id": "american-football",
+    "categoryId": "sports",
+    "subcategoryId": "team-sports",
+    "fr": "Football américain",
+    "en": "American football",
+    "ar": "كرة القدم الأمريكية",
+    "sortOrder": 24
+  },
+  {
     "id": "boxing",
     "categoryId": "sports",
     "subcategoryId": "combat-sports",
     "fr": "Boxe anglaise",
     "en": "Boxing",
     "ar": "الملاكمة",
-    "sortOrder": 20
+    "sortOrder": 25
   },
   {
     "id": "kickboxing",
@@ -488,7 +549,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Kick-boxing",
     "en": "Kickboxing",
     "ar": "الكيك بوكسينغ",
-    "sortOrder": 21
+    "sortOrder": 26
   },
   {
     "id": "muay-thai",
@@ -497,7 +558,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Muay-thaï",
     "en": "Muay Thai",
     "ar": "المواي تاي",
-    "sortOrder": 22
+    "sortOrder": 27
   },
   {
     "id": "mma",
@@ -506,7 +567,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "MMA",
     "en": "MMA",
     "ar": "الفنون القتالية المختلطة",
-    "sortOrder": 23
+    "sortOrder": 28
   },
   {
     "id": "full-contact",
@@ -515,7 +576,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Full-contact",
     "en": "Full-contact",
     "ar": "القتال الكامل",
-    "sortOrder": 24
+    "sortOrder": 29
   },
   {
     "id": "savate",
@@ -524,7 +585,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Savate",
     "en": "French boxing (Savate)",
     "ar": "السافات",
-    "sortOrder": 25
+    "sortOrder": 30
   },
   {
     "id": "judo",
@@ -533,7 +594,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Judo",
     "en": "Judo",
     "ar": "الجودو",
-    "sortOrder": 26
+    "sortOrder": 31
   },
   {
     "id": "karate",
@@ -542,7 +603,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Karaté",
     "en": "Karate",
     "ar": "الكاراتيه",
-    "sortOrder": 27
+    "sortOrder": 32
   },
   {
     "id": "taekwondo",
@@ -551,7 +612,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Taekwondo",
     "en": "Taekwondo",
     "ar": "التايكواندو",
-    "sortOrder": 28
+    "sortOrder": 33
   },
   {
     "id": "kung-fu",
@@ -560,7 +621,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Kung-fu",
     "en": "Kung fu",
     "ar": "الكونغ فو",
-    "sortOrder": 29
+    "sortOrder": 34
   },
   {
     "id": "wushu",
@@ -569,7 +630,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Wushu",
     "en": "Wushu",
     "ar": "الووشو",
-    "sortOrder": 30
+    "sortOrder": 35
   },
   {
     "id": "sanda",
@@ -578,7 +639,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Sanda",
     "en": "Sanda",
     "ar": "الساندا",
-    "sortOrder": 31
+    "sortOrder": 36
   },
   {
     "id": "aikido",
@@ -587,7 +648,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Aïkido",
     "en": "Aikido",
     "ar": "الأيكيدو",
-    "sortOrder": 32
+    "sortOrder": 37
   },
   {
     "id": "jiu-jitsu",
@@ -596,7 +657,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Jiu-jitsu",
     "en": "Jujutsu",
     "ar": "الجوجيتسو",
-    "sortOrder": 33
+    "sortOrder": 38
   },
   {
     "id": "brazilian-jiu-jitsu",
@@ -605,7 +666,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Jiu-jitsu brésilien",
     "en": "Brazilian jiu-jitsu",
     "ar": "الجوجيتسو البرازيلية",
-    "sortOrder": 34
+    "sortOrder": 39
   },
   {
     "id": "wrestling",
@@ -614,7 +675,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Lutte",
     "en": "Wrestling",
     "ar": "المصارعة",
-    "sortOrder": 35
+    "sortOrder": 40
   },
   {
     "id": "greco-roman-wrestling",
@@ -623,7 +684,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Lutte gréco-romaine",
     "en": "Greco-Roman wrestling",
     "ar": "المصارعة الإغريقية الرومانية",
-    "sortOrder": 36
+    "sortOrder": 41
   },
   {
     "id": "freestyle-wrestling",
@@ -632,7 +693,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Lutte libre",
     "en": "Freestyle wrestling",
     "ar": "المصارعة الحرة",
-    "sortOrder": 37
+    "sortOrder": 42
   },
   {
     "id": "sambo",
@@ -641,7 +702,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Sambo",
     "en": "Sambo",
     "ar": "السامبو",
-    "sortOrder": 38
+    "sortOrder": 43
   },
   {
     "id": "kendo",
@@ -650,7 +711,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Kendo",
     "en": "Kendo",
     "ar": "الكيندو",
-    "sortOrder": 39
+    "sortOrder": 44
   },
   {
     "id": "krav-maga",
@@ -659,7 +720,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Krav Maga",
     "en": "Krav Maga",
     "ar": "كراف ماغا",
-    "sortOrder": 40
+    "sortOrder": 45
   },
   {
     "id": "capoeira",
@@ -668,7 +729,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Capoeira",
     "en": "Capoeira",
     "ar": "الكابويرا",
-    "sortOrder": 41
+    "sortOrder": 46
   },
   {
     "id": "self-defense",
@@ -677,7 +738,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Self-défense",
     "en": "Self-defense",
     "ar": "الدفاع عن النفس",
-    "sortOrder": 42
+    "sortOrder": 47
   },
   {
     "id": "vovinam",
@@ -686,7 +747,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Vovinam Viet Vo Dao",
     "en": "Vovinam",
     "ar": "الفوفينام",
-    "sortOrder": 43
+    "sortOrder": 48
   },
   {
     "id": "kempo",
@@ -695,7 +756,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Kempo",
     "en": "Kempo",
     "ar": "الكيمبو",
-    "sortOrder": 44
+    "sortOrder": 49
   },
   {
     "id": "yoseikan-budo",
@@ -704,7 +765,70 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Yoseikan Budo",
     "en": "Yoseikan Budo",
     "ar": "يوسيكان بودو",
-    "sortOrder": 45
+    "sortOrder": 50
+  },
+  {
+    "id": "kyokushin",
+    "categoryId": "sports",
+    "subcategoryId": "combat-sports",
+    "fr": "Karaté Kyokushin",
+    "en": "Kyokushin karate",
+    "ar": "كاراتيه كيوكوشنكاي",
+    "sortOrder": 51
+  },
+  {
+    "id": "hapkido",
+    "categoryId": "sports",
+    "subcategoryId": "combat-sports",
+    "fr": "Hapkido",
+    "en": "Hapkido",
+    "ar": "الهابكيدو",
+    "sortOrder": 52
+  },
+  {
+    "id": "kudo",
+    "categoryId": "sports",
+    "subcategoryId": "combat-sports",
+    "fr": "Kudo",
+    "en": "Kudo",
+    "ar": "الكودو",
+    "sortOrder": 53
+  },
+  {
+    "id": "grappling",
+    "categoryId": "sports",
+    "subcategoryId": "combat-sports",
+    "fr": "Grappling",
+    "en": "Grappling",
+    "ar": "الغرابلينغ",
+    "sortOrder": 54
+  },
+  {
+    "id": "arm-wrestling",
+    "categoryId": "sports",
+    "subcategoryId": "combat-sports",
+    "fr": "Bras de fer sportif",
+    "en": "Arm wrestling",
+    "ar": "مصارعة الأذرع",
+    "sortOrder": 55
+  },
+  {
+    "id": "fencing",
+    "categoryId": "sports",
+    "subcategoryId": "combat-sports",
+    "fr": "Escrime",
+    "en": "Fencing",
+    "ar": "المبارزة",
+    "sortOrder": 56
+  },
+  {
+    "id": "tai-chi",
+    "categoryId": "sports",
+    "subcategoryId": "combat-sports",
+    "fr": "Tai-chi-chuan",
+    "en": "Tai chi",
+    "ar": "التاي تشي",
+    "sortOrder": 57
   },
   {
     "id": "fitness",
@@ -713,7 +837,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Fitness",
     "en": "Fitness",
     "ar": "الفتنس",
-    "sortOrder": 46
+    "sortOrder": 58
   },
   {
     "id": "bodybuilding",
@@ -722,7 +846,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Musculation et bodybuilding",
     "en": "Bodybuilding",
     "ar": "كمال الأجسام",
-    "sortOrder": 47
+    "sortOrder": 59
   },
   {
     "id": "powerlifting",
@@ -731,7 +855,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Powerlifting",
     "en": "Powerlifting",
     "ar": "رفع القوة",
-    "sortOrder": 48
+    "sortOrder": 60
   },
   {
     "id": "weightlifting",
@@ -740,7 +864,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Haltérophilie",
     "en": "Weightlifting",
     "ar": "رفع الأثقال",
-    "sortOrder": 49
+    "sortOrder": 61
   },
   {
     "id": "crossfit",
@@ -749,7 +873,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "CrossFit",
     "en": "CrossFit",
     "ar": "كروس فيت",
-    "sortOrder": 50
+    "sortOrder": 62
   },
   {
     "id": "cross-training",
@@ -758,7 +882,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Cross-training",
     "en": "Cross-training",
     "ar": "التدريب المتنوع",
-    "sortOrder": 51
+    "sortOrder": 63
   },
   {
     "id": "street-workout",
@@ -767,7 +891,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Street workout",
     "en": "Street workout",
     "ar": "التمارين في الهواء الطلق",
-    "sortOrder": 52
+    "sortOrder": 64
   },
   {
     "id": "calisthenics",
@@ -776,7 +900,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Calisthenics",
     "en": "Calisthenics",
     "ar": "تمارين وزن الجسم",
-    "sortOrder": 53
+    "sortOrder": 65
   },
   {
     "id": "pilates",
@@ -785,7 +909,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Pilates",
     "en": "Pilates",
     "ar": "البيلاتس",
-    "sortOrder": 54
+    "sortOrder": 66
   },
   {
     "id": "yoga",
@@ -794,7 +918,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Yoga",
     "en": "Yoga",
     "ar": "اليوغا",
-    "sortOrder": 55
+    "sortOrder": 67
   },
   {
     "id": "zumba",
@@ -803,7 +927,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Zumba",
     "en": "Zumba",
     "ar": "الزومبا",
-    "sortOrder": 56
+    "sortOrder": 68
   },
   {
     "id": "aerobics",
@@ -812,7 +936,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Aérobic",
     "en": "Aerobics",
     "ar": "الأيروبيك",
-    "sortOrder": 57
+    "sortOrder": 69
   },
   {
     "id": "step",
@@ -821,7 +945,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Step",
     "en": "Step aerobics",
     "ar": "تمارين الستيب",
-    "sortOrder": 58
+    "sortOrder": 70
   },
   {
     "id": "spinning",
@@ -830,7 +954,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Spinning",
     "en": "Spinning",
     "ar": "سبينينغ",
-    "sortOrder": 59
+    "sortOrder": 71
   },
   {
     "id": "hiit",
@@ -839,7 +963,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "HIIT",
     "en": "HIIT",
     "ar": "التدريب المتواتر عالي الكثافة",
-    "sortOrder": 60
+    "sortOrder": 72
   },
   {
     "id": "cardio",
@@ -848,7 +972,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Cardio-training",
     "en": "Cardio training",
     "ar": "تمارين القلب",
-    "sortOrder": 61
+    "sortOrder": 73
   },
   {
     "id": "circuit-training",
@@ -857,7 +981,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Circuit training",
     "en": "Circuit training",
     "ar": "التدريب الدائري",
-    "sortOrder": 62
+    "sortOrder": 74
   },
   {
     "id": "stretching",
@@ -866,7 +990,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Stretching",
     "en": "Stretching",
     "ar": "تمارين التمدد",
-    "sortOrder": 63
+    "sortOrder": 75
   },
   {
     "id": "mobility",
@@ -875,7 +999,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Mobilité articulaire",
     "en": "Mobility training",
     "ar": "تمارين المرونة الحركية",
-    "sortOrder": 64
+    "sortOrder": 76
   },
   {
     "id": "gymnastics",
@@ -884,7 +1008,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Gymnastique",
     "en": "Gymnastics",
     "ar": "الجمباز",
-    "sortOrder": 65
+    "sortOrder": 77
   },
   {
     "id": "artistic-gymnastics",
@@ -893,7 +1017,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Gymnastique artistique",
     "en": "Artistic gymnastics",
     "ar": "الجمباز الفني",
-    "sortOrder": 66
+    "sortOrder": 78
   },
   {
     "id": "rhythmic-gymnastics",
@@ -902,7 +1026,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Gymnastique rythmique",
     "en": "Rhythmic gymnastics",
     "ar": "الجمباز الإيقاعي",
-    "sortOrder": 67
+    "sortOrder": 79
   },
   {
     "id": "aerobic-gymnastics",
@@ -911,7 +1035,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Gymnastique aérobic",
     "en": "Aerobic gymnastics",
     "ar": "جمباز الأيروبيك",
-    "sortOrder": 68
+    "sortOrder": 80
   },
   {
     "id": "physical-preparation",
@@ -920,7 +1044,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Préparation physique",
     "en": "Athletic conditioning",
     "ar": "الإعداد البدني",
-    "sortOrder": 69
+    "sortOrder": 81
   },
   {
     "id": "sports-rehabilitation",
@@ -929,7 +1053,79 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Réathlétisation",
     "en": "Sports rehabilitation",
     "ar": "إعادة التأهيل الرياضي",
-    "sortOrder": 70
+    "sortOrder": 82
+  },
+  {
+    "id": "nordic-walking",
+    "categoryId": "sports",
+    "subcategoryId": "fitness",
+    "fr": "Marche nordique",
+    "en": "Nordic walking",
+    "ar": "المشي النوردي",
+    "sortOrder": 83
+  },
+  {
+    "id": "brisk-walking",
+    "categoryId": "sports",
+    "subcategoryId": "fitness",
+    "fr": "Marche sportive",
+    "en": "Fitness walking",
+    "ar": "المشي الرياضي",
+    "sortOrder": 84
+  },
+  {
+    "id": "pole-fitness",
+    "categoryId": "sports",
+    "subcategoryId": "fitness",
+    "fr": "Pole fitness",
+    "en": "Pole fitness",
+    "ar": "لياقة العمود",
+    "sortOrder": 85
+  },
+  {
+    "id": "aquabike",
+    "categoryId": "sports",
+    "subcategoryId": "fitness",
+    "fr": "Aquabike",
+    "en": "Aqua cycling",
+    "ar": "الدراجة المائية",
+    "sortOrder": 86
+  },
+  {
+    "id": "prenatal-fitness",
+    "categoryId": "sports",
+    "subcategoryId": "fitness",
+    "fr": "Gymnastique prénatale",
+    "en": "Prenatal fitness",
+    "ar": "رياضة الحوامل",
+    "sortOrder": 87
+  },
+  {
+    "id": "meditation",
+    "categoryId": "sports",
+    "subcategoryId": "fitness",
+    "fr": "Méditation",
+    "en": "Meditation",
+    "ar": "التأمل",
+    "sortOrder": 88
+  },
+  {
+    "id": "sophrology",
+    "categoryId": "sports",
+    "subcategoryId": "fitness",
+    "fr": "Sophrologie",
+    "en": "Sophrology",
+    "ar": "السوفرولوجيا",
+    "sortOrder": 89
+  },
+  {
+    "id": "trampoline",
+    "categoryId": "sports",
+    "subcategoryId": "fitness",
+    "fr": "Trampoline",
+    "en": "Trampoline",
+    "ar": "الترامبولين",
+    "sortOrder": 90
   },
   {
     "id": "swimming",
@@ -938,7 +1134,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Natation",
     "en": "Swimming",
     "ar": "السباحة",
-    "sortOrder": 71
+    "sortOrder": 91
   },
   {
     "id": "open-water-swimming",
@@ -947,7 +1143,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Nage en eau libre",
     "en": "Open-water swimming",
     "ar": "السباحة في المياه المفتوحة",
-    "sortOrder": 72
+    "sortOrder": 92
   },
   {
     "id": "artistic-swimming",
@@ -956,7 +1152,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Natation artistique",
     "en": "Artistic swimming",
     "ar": "السباحة الفنية",
-    "sortOrder": 73
+    "sortOrder": 93
   },
   {
     "id": "diving",
@@ -965,7 +1161,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Plongeon",
     "en": "Diving",
     "ar": "الغطس",
-    "sortOrder": 74
+    "sortOrder": 94
   },
   {
     "id": "scuba-diving",
@@ -974,7 +1170,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Plongée sous-marine",
     "en": "Scuba diving",
     "ar": "الغوص تحت الماء",
-    "sortOrder": 75
+    "sortOrder": 95
   },
   {
     "id": "freediving",
@@ -983,7 +1179,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Apnée",
     "en": "Freediving",
     "ar": "الغوص الحر",
-    "sortOrder": 76
+    "sortOrder": 96
   },
   {
     "id": "lifesaving",
@@ -992,7 +1188,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Sauvetage aquatique",
     "en": "Lifesaving",
     "ar": "الإنقاذ المائي",
-    "sortOrder": 77
+    "sortOrder": 97
   },
   {
     "id": "aquagym",
@@ -1001,7 +1197,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Aquagym",
     "en": "Water aerobics",
     "ar": "التمارين المائية",
-    "sortOrder": 78
+    "sortOrder": 98
   },
   {
     "id": "surf",
@@ -1010,7 +1206,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Surf",
     "en": "Surfing",
     "ar": "ركوب الأمواج",
-    "sortOrder": 79
+    "sortOrder": 99
   },
   {
     "id": "bodyboard",
@@ -1019,7 +1215,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Bodyboard",
     "en": "Bodyboarding",
     "ar": "بودي بورد",
-    "sortOrder": 80
+    "sortOrder": 100
   },
   {
     "id": "windsurf",
@@ -1028,7 +1224,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Planche à voile",
     "en": "Windsurfing",
     "ar": "ركوب الأمواج الشراعي",
-    "sortOrder": 81
+    "sortOrder": 101
   },
   {
     "id": "kitesurf",
@@ -1037,7 +1233,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Kitesurf",
     "en": "Kitesurfing",
     "ar": "كايت سيرف",
-    "sortOrder": 82
+    "sortOrder": 102
   },
   {
     "id": "sup",
@@ -1046,7 +1242,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Stand-up paddle",
     "en": "Stand-up paddleboarding",
     "ar": "التجديف وقوفاً",
-    "sortOrder": 83
+    "sortOrder": 103
   },
   {
     "id": "kayak",
@@ -1055,7 +1251,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Kayak",
     "en": "Kayaking",
     "ar": "الكياك",
-    "sortOrder": 84
+    "sortOrder": 104
   },
   {
     "id": "canoe",
@@ -1064,7 +1260,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Canoë",
     "en": "Canoeing",
     "ar": "التجديف بالقارب",
-    "sortOrder": 85
+    "sortOrder": 105
   },
   {
     "id": "rowing",
@@ -1073,7 +1269,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Aviron",
     "en": "Rowing",
     "ar": "التجديف",
-    "sortOrder": 86
+    "sortOrder": 106
   },
   {
     "id": "sailing",
@@ -1082,7 +1278,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Voile",
     "en": "Sailing",
     "ar": "الإبحار الشراعي",
-    "sortOrder": 87
+    "sortOrder": 107
   },
   {
     "id": "waterski",
@@ -1091,7 +1287,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Ski nautique",
     "en": "Water skiing",
     "ar": "التزلج على الماء",
-    "sortOrder": 88
+    "sortOrder": 108
   },
   {
     "id": "wakeboard",
@@ -1100,7 +1296,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Wakeboard",
     "en": "Wakeboarding",
     "ar": "ويك بورد",
-    "sortOrder": 89
+    "sortOrder": 109
   },
   {
     "id": "jetski",
@@ -1109,7 +1305,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Jet-ski",
     "en": "Jet skiing",
     "ar": "الدراجات المائية",
-    "sortOrder": 90
+    "sortOrder": 110
   },
   {
     "id": "sport-fishing",
@@ -1118,7 +1314,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Pêche sportive",
     "en": "Sport fishing",
     "ar": "الصيد الرياضي",
-    "sortOrder": 91
+    "sortOrder": 111
   },
   {
     "id": "underwater-fishing",
@@ -1127,7 +1323,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Pêche sous-marine",
     "en": "Spearfishing",
     "ar": "الصيد تحت الماء",
-    "sortOrder": 92
+    "sortOrder": 112
   },
   {
     "id": "rafting",
@@ -1136,7 +1332,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Rafting",
     "en": "White-water rafting",
     "ar": "التجديف النهري",
-    "sortOrder": 93
+    "sortOrder": 113
   },
   {
     "id": "canyoning",
@@ -1145,7 +1341,34 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Canyoning",
     "en": "Canyoning",
     "ar": "الكانيونينغ",
-    "sortOrder": 94
+    "sortOrder": 114
+  },
+  {
+    "id": "finswimming",
+    "categoryId": "sports",
+    "subcategoryId": "aquatic-sports",
+    "fr": "Nage avec palmes",
+    "en": "Finswimming",
+    "ar": "السباحة بالزعانف",
+    "sortOrder": 115
+  },
+  {
+    "id": "snorkeling",
+    "categoryId": "sports",
+    "subcategoryId": "aquatic-sports",
+    "fr": "Randonnée palmée",
+    "en": "Snorkelling",
+    "ar": "الغطس السطحي",
+    "sortOrder": 116
+  },
+  {
+    "id": "dragon-boat",
+    "categoryId": "sports",
+    "subcategoryId": "aquatic-sports",
+    "fr": "Bateau-dragon",
+    "en": "Dragon boat",
+    "ar": "قوارب التنين",
+    "sortOrder": 117
   },
   {
     "id": "athletics",
@@ -1154,7 +1377,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Athlétisme",
     "en": "Athletics",
     "ar": "ألعاب القوى",
-    "sortOrder": 95
+    "sortOrder": 118
   },
   {
     "id": "running",
@@ -1163,7 +1386,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Course à pied",
     "en": "Running",
     "ar": "الجري",
-    "sortOrder": 96
+    "sortOrder": 119
   },
   {
     "id": "marathon",
@@ -1172,7 +1395,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Marathon",
     "en": "Marathon",
     "ar": "الماراثون",
-    "sortOrder": 97
+    "sortOrder": 120
   },
   {
     "id": "trail-running",
@@ -1181,7 +1404,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Trail",
     "en": "Trail running",
     "ar": "الجري الجبلي",
-    "sortOrder": 98
+    "sortOrder": 121
   },
   {
     "id": "triathlon",
@@ -1190,7 +1413,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Triathlon",
     "en": "Triathlon",
     "ar": "الترياثلون",
-    "sortOrder": 99
+    "sortOrder": 122
   },
   {
     "id": "modern-pentathlon",
@@ -1199,7 +1422,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Pentathlon moderne",
     "en": "Modern pentathlon",
     "ar": "الخماسي الحديث",
-    "sortOrder": 100
+    "sortOrder": 123
   },
   {
     "id": "tennis",
@@ -1208,7 +1431,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Tennis",
     "en": "Tennis",
     "ar": "التنس",
-    "sortOrder": 101
+    "sortOrder": 124
   },
   {
     "id": "table-tennis",
@@ -1217,7 +1440,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Tennis de table",
     "en": "Table tennis",
     "ar": "تنس الطاولة",
-    "sortOrder": 102
+    "sortOrder": 125
   },
   {
     "id": "badminton",
@@ -1226,7 +1449,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Badminton",
     "en": "Badminton",
     "ar": "الريشة الطائرة",
-    "sortOrder": 103
+    "sortOrder": 126
   },
   {
     "id": "padel",
@@ -1235,7 +1458,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Padel",
     "en": "Padel",
     "ar": "البادل",
-    "sortOrder": 104
+    "sortOrder": 127
   },
   {
     "id": "squash",
@@ -1244,7 +1467,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Squash",
     "en": "Squash",
     "ar": "الإسكواش",
-    "sortOrder": 105
+    "sortOrder": 128
   },
   {
     "id": "pickleball",
@@ -1253,7 +1476,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Pickleball",
     "en": "Pickleball",
     "ar": "بيكل بول",
-    "sortOrder": 106
+    "sortOrder": 129
   },
   {
     "id": "racquetball",
@@ -1262,7 +1485,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Racquetball",
     "en": "Racquetball",
     "ar": "راكيت بول",
-    "sortOrder": 107
+    "sortOrder": 130
   },
   {
     "id": "archery",
@@ -1271,7 +1494,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Tir à l’arc",
     "en": "Archery",
     "ar": "الرماية بالقوس",
-    "sortOrder": 108
+    "sortOrder": 131
   },
   {
     "id": "sport-shooting",
@@ -1280,7 +1503,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Tir sportif",
     "en": "Sport shooting",
     "ar": "الرماية الرياضية",
-    "sortOrder": 109
+    "sortOrder": 132
   },
   {
     "id": "golf",
@@ -1289,7 +1512,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Golf",
     "en": "Golf",
     "ar": "الغولف",
-    "sortOrder": 110
+    "sortOrder": 133
   },
   {
     "id": "mini-golf",
@@ -1298,7 +1521,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Mini-golf",
     "en": "Mini golf",
     "ar": "الغولف المصغر",
-    "sortOrder": 111
+    "sortOrder": 134
   },
   {
     "id": "bowling",
@@ -1307,7 +1530,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Bowling",
     "en": "Bowling",
     "ar": "البولينغ",
-    "sortOrder": 112
+    "sortOrder": 135
   },
   {
     "id": "billiards",
@@ -1316,7 +1539,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Billard",
     "en": "Billiards",
     "ar": "البلياردو",
-    "sortOrder": 113
+    "sortOrder": 136
   },
   {
     "id": "chess",
@@ -1325,7 +1548,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Échecs",
     "en": "Chess",
     "ar": "الشطرنج",
-    "sortOrder": 114
+    "sortOrder": 137
   },
   {
     "id": "draughts",
@@ -1334,7 +1557,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Jeu de dames",
     "en": "Draughts",
     "ar": "لعبة الداما",
-    "sortOrder": 115
+    "sortOrder": 138
   },
   {
     "id": "bridge",
@@ -1343,7 +1566,43 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Bridge",
     "en": "Contract bridge",
     "ar": "البريدج",
-    "sortOrder": 116
+    "sortOrder": 139
+  },
+  {
+    "id": "cross-country",
+    "categoryId": "sports",
+    "subcategoryId": "individual-and-racket",
+    "fr": "Cross-country",
+    "en": "Cross-country running",
+    "ar": "العدو الريفي",
+    "sortOrder": 140
+  },
+  {
+    "id": "beach-tennis",
+    "categoryId": "sports",
+    "subcategoryId": "individual-and-racket",
+    "fr": "Beach tennis",
+    "en": "Beach tennis",
+    "ar": "التنس الشاطئي",
+    "sortOrder": 141
+  },
+  {
+    "id": "darts",
+    "categoryId": "sports",
+    "subcategoryId": "individual-and-racket",
+    "fr": "Fléchettes",
+    "en": "Darts",
+    "ar": "رمي السهام",
+    "sortOrder": 142
+  },
+  {
+    "id": "table-football",
+    "categoryId": "sports",
+    "subcategoryId": "individual-and-racket",
+    "fr": "Baby-foot",
+    "en": "Table football",
+    "ar": "كرة الطاولة المصغرة",
+    "sortOrder": 143
   },
   {
     "id": "road-cycling",
@@ -1352,7 +1611,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Cyclisme sur route",
     "en": "Road cycling",
     "ar": "سباق الدراجات على الطريق",
-    "sortOrder": 117
+    "sortOrder": 144
   },
   {
     "id": "track-cycling",
@@ -1361,7 +1620,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Cyclisme sur piste",
     "en": "Track cycling",
     "ar": "سباق الدراجات على المضمار",
-    "sortOrder": 118
+    "sortOrder": 145
   },
   {
     "id": "mountain-biking",
@@ -1370,7 +1629,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "VTT",
     "en": "Mountain biking",
     "ar": "الدراجات الجبلية",
-    "sortOrder": 119
+    "sortOrder": 146
   },
   {
     "id": "bmx",
@@ -1379,7 +1638,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "BMX",
     "en": "BMX",
     "ar": "بي إم إكس",
-    "sortOrder": 120
+    "sortOrder": 147
   },
   {
     "id": "cycle-touring",
@@ -1388,7 +1647,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Cyclotourisme",
     "en": "Cycle touring",
     "ar": "السياحة بالدراجات",
-    "sortOrder": 121
+    "sortOrder": 148
   },
   {
     "id": "skateboarding",
@@ -1397,7 +1656,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Skateboard",
     "en": "Skateboarding",
     "ar": "التزلج على اللوح",
-    "sortOrder": 122
+    "sortOrder": 149
   },
   {
     "id": "roller-skating",
@@ -1406,7 +1665,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Roller",
     "en": "Roller skating",
     "ar": "التزلج بالعجلات",
-    "sortOrder": 123
+    "sortOrder": 150
   },
   {
     "id": "speed-skating",
@@ -1415,7 +1674,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Patinage de vitesse",
     "en": "Speed skating",
     "ar": "التزلج السريع",
-    "sortOrder": 124
+    "sortOrder": 151
   },
   {
     "id": "figure-skating",
@@ -1424,7 +1683,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Patinage artistique",
     "en": "Figure skating",
     "ar": "التزلج الفني",
-    "sortOrder": 125
+    "sortOrder": 152
   },
   {
     "id": "parkour",
@@ -1433,7 +1692,25 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Parkour",
     "en": "Parkour",
     "ar": "الباركور",
-    "sortOrder": 126
+    "sortOrder": 153
+  },
+  {
+    "id": "scooter-freestyle",
+    "categoryId": "sports",
+    "subcategoryId": "cycling-and-wheels",
+    "fr": "Trottinette freestyle",
+    "en": "Freestyle scooter",
+    "ar": "السكوتر الحر",
+    "sortOrder": 154
+  },
+  {
+    "id": "roller-hockey",
+    "categoryId": "sports",
+    "subcategoryId": "cycling-and-wheels",
+    "fr": "Roller hockey",
+    "en": "Roller hockey",
+    "ar": "هوكي العجلات",
+    "sortOrder": 155
   },
   {
     "id": "karting",
@@ -1442,7 +1719,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Karting",
     "en": "Karting",
     "ar": "الكارتينغ",
-    "sortOrder": 127
+    "sortOrder": 156
   },
   {
     "id": "auto-racing",
@@ -1451,7 +1728,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Course automobile",
     "en": "Auto racing",
     "ar": "سباق السيارات",
-    "sortOrder": 128
+    "sortOrder": 157
   },
   {
     "id": "rally",
@@ -1460,7 +1737,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Rallye automobile",
     "en": "Rally racing",
     "ar": "الراليات",
-    "sortOrder": 129
+    "sortOrder": 158
   },
   {
     "id": "drifting",
@@ -1469,7 +1746,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Drift",
     "en": "Drifting",
     "ar": "الدريفت",
-    "sortOrder": 130
+    "sortOrder": 159
   },
   {
     "id": "motocross",
@@ -1478,7 +1755,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Motocross",
     "en": "Motocross",
     "ar": "موتوكروس",
-    "sortOrder": 131
+    "sortOrder": 160
   },
   {
     "id": "enduro-motorcycle",
@@ -1487,7 +1764,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Enduro moto",
     "en": "Motorcycle enduro",
     "ar": "إندورو الدراجات النارية",
-    "sortOrder": 132
+    "sortOrder": 161
   },
   {
     "id": "motorcycle-trial",
@@ -1495,8 +1772,8 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "subcategoryId": "motor-sports",
     "fr": "Trial moto",
     "en": "Motorcycle trials",
-    "ar": "تجارب الدراجات النارية",
-    "sortOrder": 133
+    "ar": "ترايل الدراجات النارية",
+    "sortOrder": 162
   },
   {
     "id": "motorcycle-racing",
@@ -1505,7 +1782,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Course de vitesse moto",
     "en": "Motorcycle road racing",
     "ar": "سباق الدراجات النارية",
-    "sortOrder": 134
+    "sortOrder": 163
   },
   {
     "id": "quad",
@@ -1514,7 +1791,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Quad",
     "en": "Quad biking",
     "ar": "الدراجات رباعية الدفع",
-    "sortOrder": 135
+    "sortOrder": 164
   },
   {
     "id": "offroad-racing",
@@ -1523,7 +1800,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Rallye tout-terrain",
     "en": "Off-road racing",
     "ar": "سباقات الطرق الوعرة",
-    "sortOrder": 136
+    "sortOrder": 165
   },
   {
     "id": "hillclimb",
@@ -1532,7 +1809,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Course de côte",
     "en": "Hill climb",
     "ar": "سباق المرتفعات",
-    "sortOrder": 137
+    "sortOrder": 166
   },
   {
     "id": "model-aeronautics",
@@ -1541,7 +1818,25 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Aéromodélisme",
     "en": "Aeromodelling",
     "ar": "نمذجة الطائرات",
-    "sortOrder": 138
+    "sortOrder": 167
+  },
+  {
+    "id": "drone-racing",
+    "categoryId": "sports",
+    "subcategoryId": "motor-sports",
+    "fr": "Course de drones",
+    "en": "Drone racing",
+    "ar": "سباق الطائرات المسيرة",
+    "sortOrder": 168
+  },
+  {
+    "id": "sim-racing",
+    "categoryId": "sports",
+    "subcategoryId": "motor-sports",
+    "fr": "Simulation automobile",
+    "en": "Sim racing",
+    "ar": "محاكاة سباق السيارات",
+    "sortOrder": 169
   },
   {
     "id": "horse-riding",
@@ -1550,7 +1845,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Équitation",
     "en": "Horse riding",
     "ar": "الفروسية",
-    "sortOrder": 139
+    "sortOrder": 170
   },
   {
     "id": "show-jumping",
@@ -1559,7 +1854,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Saut d’obstacles",
     "en": "Show jumping",
     "ar": "قفز الحواجز",
-    "sortOrder": 140
+    "sortOrder": 171
   },
   {
     "id": "dressage",
@@ -1568,7 +1863,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Dressage",
     "en": "Dressage",
     "ar": "الترويض",
-    "sortOrder": 141
+    "sortOrder": 172
   },
   {
     "id": "eventing",
@@ -1577,7 +1872,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Concours complet",
     "en": "Eventing",
     "ar": "الفروسية الثلاثية",
-    "sortOrder": 142
+    "sortOrder": 173
   },
   {
     "id": "endurance-riding",
@@ -1586,7 +1881,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Endurance équestre",
     "en": "Endurance riding",
     "ar": "القدرة والتحمل للفروسية",
-    "sortOrder": 143
+    "sortOrder": 174
   },
   {
     "id": "vaulting",
@@ -1595,7 +1890,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Voltige équestre",
     "en": "Equestrian vaulting",
     "ar": "الجمباز على الخيل",
-    "sortOrder": 144
+    "sortOrder": 175
   },
   {
     "id": "polo",
@@ -1604,7 +1899,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Polo",
     "en": "Polo",
     "ar": "البولو",
-    "sortOrder": 145
+    "sortOrder": 176
   },
   {
     "id": "carriage-driving",
@@ -1613,7 +1908,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Attelage",
     "en": "Carriage driving",
     "ar": "قيادة العربات",
-    "sortOrder": 146
+    "sortOrder": 177
   },
   {
     "id": "equestrian-hiking",
@@ -1622,7 +1917,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Randonnée équestre",
     "en": "Horse trekking",
     "ar": "الرحلات على الخيل",
-    "sortOrder": 147
+    "sortOrder": 178
   },
   {
     "id": "dog-agility",
@@ -1631,7 +1926,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Agility canine",
     "en": "Dog agility",
     "ar": "رشاقة الكلاب",
-    "sortOrder": 148
+    "sortOrder": 179
   },
   {
     "id": "dog-sports",
@@ -1640,7 +1935,34 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Sports cynophiles",
     "en": "Dog sports",
     "ar": "رياضات الكلاب",
-    "sortOrder": 149
+    "sortOrder": 180
+  },
+  {
+    "id": "fantasia",
+    "categoryId": "sports",
+    "subcategoryId": "equestrian-and-animal",
+    "fr": "Fantasia (tbourida)",
+    "en": "Fantasia equestrian show",
+    "ar": "الفنتازيا",
+    "sortOrder": 181
+  },
+  {
+    "id": "camel-racing",
+    "categoryId": "sports",
+    "subcategoryId": "equestrian-and-animal",
+    "fr": "Course de méharis",
+    "en": "Camel racing",
+    "ar": "سباق الإبل (المهاري)",
+    "sortOrder": 182
+  },
+  {
+    "id": "falconry",
+    "categoryId": "sports",
+    "subcategoryId": "equestrian-and-animal",
+    "fr": "Fauconnerie",
+    "en": "Falconry",
+    "ar": "الصقارة",
+    "sortOrder": 183
   },
   {
     "id": "hiking",
@@ -1649,7 +1971,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Randonnée",
     "en": "Hiking",
     "ar": "المشي الجبلي",
-    "sortOrder": 150
+    "sortOrder": 184
   },
   {
     "id": "trekking",
@@ -1658,7 +1980,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Trekking",
     "en": "Trekking",
     "ar": "الرحلات الطويلة",
-    "sortOrder": 151
+    "sortOrder": 185
   },
   {
     "id": "mountaineering",
@@ -1667,7 +1989,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Alpinisme",
     "en": "Mountaineering",
     "ar": "تسلق الجبال",
-    "sortOrder": 152
+    "sortOrder": 186
   },
   {
     "id": "climbing",
@@ -1676,7 +1998,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Escalade",
     "en": "Climbing",
     "ar": "تسلق الصخور",
-    "sortOrder": 153
+    "sortOrder": 187
   },
   {
     "id": "bouldering",
@@ -1685,7 +2007,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Escalade de bloc",
     "en": "Bouldering",
     "ar": "تسلق الصخور القصيرة",
-    "sortOrder": 154
+    "sortOrder": 188
   },
   {
     "id": "via-ferrata",
@@ -1694,7 +2016,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Via ferrata",
     "en": "Via ferrata",
     "ar": "المسار الحديدي الجبلي",
-    "sortOrder": 155
+    "sortOrder": 189
   },
   {
     "id": "skiing",
@@ -1703,7 +2025,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Ski",
     "en": "Skiing",
     "ar": "التزلج",
-    "sortOrder": 156
+    "sortOrder": 190
   },
   {
     "id": "snowboarding",
@@ -1712,7 +2034,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Snowboard",
     "en": "Snowboarding",
     "ar": "التزلج على اللوح الثلجي",
-    "sortOrder": 157
+    "sortOrder": 191
   },
   {
     "id": "paragliding",
@@ -1720,8 +2042,8 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "subcategoryId": "outdoor-and-mountain",
     "fr": "Parapente",
     "en": "Paragliding",
-    "ar": "الطيران الشراعي",
-    "sortOrder": 158
+    "ar": "الطيران المظلي",
+    "sortOrder": 192
   },
   {
     "id": "skydiving",
@@ -1730,7 +2052,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Parachutisme",
     "en": "Skydiving",
     "ar": "القفز بالمظلات",
-    "sortOrder": 159
+    "sortOrder": 193
   },
   {
     "id": "hang-gliding",
@@ -1738,8 +2060,8 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "subcategoryId": "outdoor-and-mountain",
     "fr": "Deltaplane",
     "en": "Hang gliding",
-    "ar": "الطيران المظلي",
-    "sortOrder": 160
+    "ar": "الطيران الشراعي المعلق",
+    "sortOrder": 194
   },
   {
     "id": "ultralight-aviation",
@@ -1748,7 +2070,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "ULM",
     "en": "Microlight aviation",
     "ar": "الطيران الخفيف",
-    "sortOrder": 161
+    "sortOrder": 195
   },
   {
     "id": "orienteering",
@@ -1757,7 +2079,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Course d’orientation",
     "en": "Orienteering",
     "ar": "رياضة التوجيه",
-    "sortOrder": 162
+    "sortOrder": 196
   },
   {
     "id": "caving",
@@ -1766,7 +2088,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Spéléologie",
     "en": "Caving",
     "ar": "استكشاف الكهوف",
-    "sortOrder": 163
+    "sortOrder": 197
   },
   {
     "id": "adventure-racing",
@@ -1775,7 +2097,43 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Course aventure",
     "en": "Adventure racing",
     "ar": "سباقات المغامرة",
-    "sortOrder": 164
+    "sortOrder": 198
+  },
+  {
+    "id": "sandboarding",
+    "categoryId": "sports",
+    "subcategoryId": "outdoor-and-mountain",
+    "fr": "Sandboard",
+    "en": "Sandboarding",
+    "ar": "التزلج على الرمال",
+    "sortOrder": 199
+  },
+  {
+    "id": "desert-trekking",
+    "categoryId": "sports",
+    "subcategoryId": "outdoor-and-mountain",
+    "fr": "Méharée et trek saharien",
+    "en": "Desert trekking",
+    "ar": "الرحلات الصحراوية",
+    "sortOrder": 200
+  },
+  {
+    "id": "zipline",
+    "categoryId": "sports",
+    "subcategoryId": "outdoor-and-mountain",
+    "fr": "Tyrolienne",
+    "en": "Zip lining",
+    "ar": "الانزلاق بالحبل",
+    "sortOrder": 201
+  },
+  {
+    "id": "slackline",
+    "categoryId": "sports",
+    "subcategoryId": "outdoor-and-mountain",
+    "fr": "Slackline",
+    "en": "Slacklining",
+    "ar": "المشي على الحبل المرن",
+    "sortOrder": 202
   },
   {
     "id": "petanque",
@@ -1784,7 +2142,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Pétanque",
     "en": "Pétanque",
     "ar": "البيتانك",
-    "sortOrder": 165
+    "sortOrder": 203
   },
   {
     "id": "boules-lyonnaise",
@@ -1793,7 +2151,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Boules lyonnaises",
     "en": "Lyonnaise bowls",
     "ar": "الكرة الحديدية",
-    "sortOrder": 166
+    "sortOrder": 204
   },
   {
     "id": "boccia",
@@ -1802,7 +2160,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Boccia",
     "en": "Boccia",
     "ar": "البوتشيا",
-    "sortOrder": 167
+    "sortOrder": 205
   },
   {
     "id": "traditional-algerian-games",
@@ -1811,7 +2169,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Jeux traditionnels algériens",
     "en": "Traditional Algerian games",
     "ar": "الألعاب التقليدية الجزائرية",
-    "sortOrder": 168
+    "sortOrder": 206
   },
   {
     "id": "traditional-wrestling",
@@ -1820,7 +2178,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Lutte traditionnelle",
     "en": "Traditional wrestling",
     "ar": "المصارعة التقليدية",
-    "sortOrder": 169
+    "sortOrder": 207
   },
   {
     "id": "strength-games",
@@ -1829,7 +2187,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Jeux de force traditionnels",
     "en": "Traditional strength games",
     "ar": "ألعاب القوة التقليدية",
-    "sortOrder": 170
+    "sortOrder": 208
   },
   {
     "id": "snooker",
@@ -1838,7 +2196,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Snooker",
     "en": "Snooker",
     "ar": "السنوكر",
-    "sortOrder": 171
+    "sortOrder": 209
   },
   {
     "id": "pool",
@@ -1847,7 +2205,25 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Billard américain",
     "en": "Pool",
     "ar": "البلياردو الأمريكي",
-    "sortOrder": 172
+    "sortOrder": 210
+  },
+  {
+    "id": "el-kora",
+    "categoryId": "sports",
+    "subcategoryId": "traditional-and-board-sports",
+    "fr": "Koura (jeu de crosse traditionnel)",
+    "en": "Traditional Algerian stick game",
+    "ar": "لعبة الكرة التقليدية",
+    "sortOrder": 211
+  },
+  {
+    "id": "kharbga",
+    "categoryId": "sports",
+    "subcategoryId": "traditional-and-board-sports",
+    "fr": "Kharbga",
+    "en": "Kharbga board game",
+    "ar": "الخربقة",
+    "sortOrder": 212
   },
   {
     "id": "para-athletics",
@@ -1856,7 +2232,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Athlétisme handisport",
     "en": "Para athletics",
     "ar": "ألعاب القوى البارالمبية",
-    "sortOrder": 173
+    "sortOrder": 213
   },
   {
     "id": "wheelchair-basketball",
@@ -1865,7 +2241,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Basket fauteuil",
     "en": "Wheelchair basketball",
     "ar": "كرة السلة على الكراسي",
-    "sortOrder": 174
+    "sortOrder": 214
   },
   {
     "id": "wheelchair-rugby",
@@ -1874,7 +2250,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Rugby fauteuil",
     "en": "Wheelchair rugby",
     "ar": "الرجبي على الكراسي",
-    "sortOrder": 175
+    "sortOrder": 215
   },
   {
     "id": "wheelchair-tennis",
@@ -1883,7 +2259,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Tennis fauteuil",
     "en": "Wheelchair tennis",
     "ar": "التنس على الكراسي",
-    "sortOrder": 176
+    "sortOrder": 216
   },
   {
     "id": "blind-football",
@@ -1892,7 +2268,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Cécifoot",
     "en": "Blind football",
     "ar": "كرة القدم للمكفوفين",
-    "sortOrder": 177
+    "sortOrder": 217
   },
   {
     "id": "amputee-football",
@@ -1901,7 +2277,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Football pour amputés",
     "en": "Amputee football",
     "ar": "كرة القدم للمبتورين",
-    "sortOrder": 178
+    "sortOrder": 218
   },
   {
     "id": "goalball",
@@ -1910,7 +2286,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Goalball",
     "en": "Goalball",
     "ar": "كرة الهدف",
-    "sortOrder": 179
+    "sortOrder": 219
   },
   {
     "id": "para-swimming",
@@ -1919,7 +2295,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Natation handisport",
     "en": "Para swimming",
     "ar": "السباحة البارالمبية",
-    "sortOrder": 180
+    "sortOrder": 220
   },
   {
     "id": "para-judo",
@@ -1928,7 +2304,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Judo handisport",
     "en": "Para judo",
     "ar": "الجودو البارالمبي",
-    "sortOrder": 181
+    "sortOrder": 221
   },
   {
     "id": "para-taekwondo",
@@ -1937,7 +2313,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Para-taekwondo",
     "en": "Para taekwondo",
     "ar": "التايكواندو البارالمبي",
-    "sortOrder": 182
+    "sortOrder": 222
   },
   {
     "id": "para-cycling",
@@ -1946,7 +2322,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Para-cyclisme",
     "en": "Para cycling",
     "ar": "الدراجات البارالمبية",
-    "sortOrder": 183
+    "sortOrder": 223
   },
   {
     "id": "para-badminton",
@@ -1955,7 +2331,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Para-badminton",
     "en": "Para badminton",
     "ar": "الريشة الطائرة البارالمبية",
-    "sortOrder": 184
+    "sortOrder": 224
   },
   {
     "id": "deaf-sports",
@@ -1964,7 +2340,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Sports pour sourds",
     "en": "Deaf sports",
     "ar": "رياضة الصم",
-    "sortOrder": 185
+    "sortOrder": 225
   },
   {
     "id": "adapted-physical-activity",
@@ -1973,7 +2349,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Activités physiques adaptées",
     "en": "Adapted physical activity",
     "ar": "النشاط البدني المكيف",
-    "sortOrder": 186
+    "sortOrder": 226
   },
   {
     "id": "school-sports",
@@ -1982,7 +2358,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Sport scolaire",
     "en": "School sports",
     "ar": "الرياضة المدرسية",
-    "sortOrder": 187
+    "sortOrder": 227
   },
   {
     "id": "university-sports",
@@ -1991,7 +2367,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Sport universitaire",
     "en": "University sports",
     "ar": "الرياضة الجامعية",
-    "sortOrder": 188
+    "sortOrder": 228
   },
   {
     "id": "multisport-initiation",
@@ -2000,7 +2376,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Initiation multisport",
     "en": "Multi-sport introduction",
     "ar": "التعريف بالرياضات المتعددة",
-    "sortOrder": 189
+    "sortOrder": 229
   },
   {
     "id": "baby-sport",
@@ -2009,7 +2385,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Baby-sport",
     "en": "Baby sports",
     "ar": "رياضة الرضع والأطفال الصغار",
-    "sortOrder": 190
+    "sortOrder": 230
   },
   {
     "id": "sports-for-all",
@@ -2018,7 +2394,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Sport pour tous",
     "en": "Sports for all",
     "ar": "الرياضة للجميع",
-    "sortOrder": 191
+    "sortOrder": 231
   },
   {
     "id": "corporate-sport",
@@ -2027,7 +2403,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Sport en entreprise",
     "en": "Corporate sports",
     "ar": "الرياضة في العمل",
-    "sortOrder": 192
+    "sortOrder": 232
   },
   {
     "id": "senior-fitness",
@@ -2036,7 +2412,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Sport pour seniors",
     "en": "Senior fitness",
     "ar": "رياضة كبار السن",
-    "sortOrder": 193
+    "sortOrder": 233
   },
   {
     "id": "health-sport",
@@ -2045,7 +2421,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Sport santé",
     "en": "Health-oriented exercise",
     "ar": "الرياضة الصحية",
-    "sortOrder": 194
+    "sortOrder": 234
   },
   {
     "id": "rai",
@@ -2054,7 +2430,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Raï",
     "en": "Raï",
     "ar": "الراي",
-    "sortOrder": 195
+    "sortOrder": 235
   },
   {
     "id": "chaabi",
@@ -2063,7 +2439,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Chaâbi",
     "en": "Chaâbi",
     "ar": "الشعبي",
-    "sortOrder": 196
+    "sortOrder": 236
   },
   {
     "id": "andalusian-music",
@@ -2072,7 +2448,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Musique andalouse",
     "en": "Andalusian music",
     "ar": "الموسيقى الأندلسية",
-    "sortOrder": 197
+    "sortOrder": 237
   },
   {
     "id": "hawzi",
@@ -2081,7 +2457,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Hawzi",
     "en": "Hawzi",
     "ar": "الحوزي",
-    "sortOrder": 198
+    "sortOrder": 238
   },
   {
     "id": "aaroubi",
@@ -2090,7 +2466,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Aâroubi",
     "en": "Aâroubi",
     "ar": "العروبي",
-    "sortOrder": 199
+    "sortOrder": 239
   },
   {
     "id": "malouf",
@@ -2099,7 +2475,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Malouf",
     "en": "Malouf",
     "ar": "المالوف",
-    "sortOrder": 200
+    "sortOrder": 240
   },
   {
     "id": "gharnati",
@@ -2108,7 +2484,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Gharnati",
     "en": "Gharnati",
     "ar": "الغرناطي",
-    "sortOrder": 201
+    "sortOrder": 241
   },
   {
     "id": "sanaa",
@@ -2117,7 +2493,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Sanâa",
     "en": "Sanâa",
     "ar": "الصنعة",
-    "sortOrder": 202
+    "sortOrder": 242
   },
   {
     "id": "melhoun",
@@ -2126,7 +2502,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Melhoun",
     "en": "Melhoun",
     "ar": "الملحون",
-    "sortOrder": 203
+    "sortOrder": 243
   },
   {
     "id": "ahellil",
@@ -2135,7 +2511,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Ahellil",
     "en": "Ahellil",
     "ar": "أهليل",
-    "sortOrder": 204
+    "sortOrder": 244
   },
   {
     "id": "diwan-gnawa",
@@ -2144,7 +2520,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Diwan / Gnawa",
     "en": "Diwan / Gnawa",
     "ar": "ديوان / كناوة",
-    "sortOrder": 205
+    "sortOrder": 245
   },
   {
     "id": "kabyle-music",
@@ -2153,7 +2529,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Musique kabyle",
     "en": "Kabyle music",
     "ar": "الموسيقى القبائلية",
-    "sortOrder": 206
+    "sortOrder": 246
   },
   {
     "id": "chaoui-music",
@@ -2162,7 +2538,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Musique chaouie",
     "en": "Chaoui music",
     "ar": "الموسيقى الشاوية",
-    "sortOrder": 207
+    "sortOrder": 247
   },
   {
     "id": "tuareg-music",
@@ -2171,7 +2547,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Musique targuie",
     "en": "Tuareg music",
     "ar": "الموسيقى التارقية",
-    "sortOrder": 208
+    "sortOrder": 248
   },
   {
     "id": "mozabite-music",
@@ -2180,7 +2556,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Musique mozabite",
     "en": "Mozabite music",
     "ar": "الموسيقى المزابية",
-    "sortOrder": 209
+    "sortOrder": 249
   },
   {
     "id": "bedouin-music",
@@ -2189,7 +2565,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Musique bédouine",
     "en": "Bedouin music",
     "ar": "الموسيقى البدوية",
-    "sortOrder": 210
+    "sortOrder": 250
   },
   {
     "id": "staifi",
@@ -2198,7 +2574,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Staïfi",
     "en": "Staïfi",
     "ar": "السطايفي",
-    "sortOrder": 211
+    "sortOrder": 251
   },
   {
     "id": "wahrani",
@@ -2207,7 +2583,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Wahrani",
     "en": "Wahrani",
     "ar": "الوهراني",
-    "sortOrder": 212
+    "sortOrder": 252
   },
   {
     "id": "zendani",
@@ -2216,7 +2592,43 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Zendani",
     "en": "Zendani",
     "ar": "الزنداني",
-    "sortOrder": 213
+    "sortOrder": 253
+  },
+  {
+    "id": "imzad-music",
+    "categoryId": "culture",
+    "subcategoryId": "traditional-music",
+    "fr": "Musique de l’imzad",
+    "en": "Imzad music",
+    "ar": "موسيقى الإمزاد",
+    "sortOrder": 254
+  },
+  {
+    "id": "tindi",
+    "categoryId": "culture",
+    "subcategoryId": "traditional-music",
+    "fr": "Tindi",
+    "en": "Tindi",
+    "ar": "التندي",
+    "sortOrder": 255
+  },
+  {
+    "id": "achewiq",
+    "categoryId": "culture",
+    "subcategoryId": "traditional-music",
+    "fr": "Chant achewiq",
+    "en": "Achewiq singing",
+    "ar": "غناء أشويق",
+    "sortOrder": 256
+  },
+  {
+    "id": "aissawa",
+    "categoryId": "culture",
+    "subcategoryId": "traditional-music",
+    "fr": "Aïssaoua",
+    "en": "Aissawa",
+    "ar": "العيساوة",
+    "sortOrder": 257
   },
   {
     "id": "rap",
@@ -2225,7 +2637,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Rap",
     "en": "Rap",
     "ar": "الراب",
-    "sortOrder": 214
+    "sortOrder": 258
   },
   {
     "id": "hip-hop",
@@ -2234,7 +2646,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Hip-hop",
     "en": "Hip-hop",
     "ar": "الهيب هوب",
-    "sortOrder": 215
+    "sortOrder": 259
   },
   {
     "id": "rnb",
@@ -2243,7 +2655,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "R&B",
     "en": "R&B",
     "ar": "آر أند بي",
-    "sortOrder": 216
+    "sortOrder": 260
   },
   {
     "id": "pop",
@@ -2252,7 +2664,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Pop",
     "en": "Pop",
     "ar": "البوب",
-    "sortOrder": 217
+    "sortOrder": 261
   },
   {
     "id": "rock",
@@ -2261,7 +2673,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Rock",
     "en": "Rock",
     "ar": "الروك",
-    "sortOrder": 218
+    "sortOrder": 262
   },
   {
     "id": "jazz",
@@ -2270,7 +2682,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Jazz",
     "en": "Jazz",
     "ar": "الجاز",
-    "sortOrder": 219
+    "sortOrder": 263
   },
   {
     "id": "blues",
@@ -2279,7 +2691,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Blues",
     "en": "Blues",
     "ar": "البلوز",
-    "sortOrder": 220
+    "sortOrder": 264
   },
   {
     "id": "reggae",
@@ -2288,7 +2700,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Reggae",
     "en": "Reggae",
     "ar": "الريغي",
-    "sortOrder": 221
+    "sortOrder": 265
   },
   {
     "id": "electronic-music",
@@ -2297,7 +2709,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Musique électronique",
     "en": "Electronic music",
     "ar": "الموسيقى الإلكترونية",
-    "sortOrder": 222
+    "sortOrder": 266
   },
   {
     "id": "classical-music",
@@ -2306,7 +2718,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Musique classique",
     "en": "Classical music",
     "ar": "الموسيقى الكلاسيكية",
-    "sortOrder": 223
+    "sortOrder": 267
   },
   {
     "id": "instrumental-music",
@@ -2315,7 +2727,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Musique instrumentale",
     "en": "Instrumental music",
     "ar": "الموسيقى الآلية",
-    "sortOrder": 224
+    "sortOrder": 268
   },
   {
     "id": "religious-singing",
@@ -2324,7 +2736,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Chant religieux",
     "en": "Religious singing",
     "ar": "الإنشاد الديني",
-    "sortOrder": 225
+    "sortOrder": 269
   },
   {
     "id": "choir",
@@ -2333,7 +2745,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Chorale",
     "en": "Choir",
     "ar": "الجوقة",
-    "sortOrder": 226
+    "sortOrder": 270
   },
   {
     "id": "opera-singing",
@@ -2342,7 +2754,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Chant lyrique",
     "en": "Opera singing",
     "ar": "الغناء الأوبرالي",
-    "sortOrder": 227
+    "sortOrder": 271
   },
   {
     "id": "djing",
@@ -2351,7 +2763,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "DJing",
     "en": "DJing",
     "ar": "دي جي",
-    "sortOrder": 228
+    "sortOrder": 272
   },
   {
     "id": "music-production",
@@ -2360,7 +2772,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Production musicale",
     "en": "Music production",
     "ar": "الإنتاج الموسيقي",
-    "sortOrder": 229
+    "sortOrder": 273
   },
   {
     "id": "songwriting",
@@ -2369,7 +2781,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Composition musicale",
     "en": "Songwriting",
     "ar": "التأليف الموسيقي",
-    "sortOrder": 230
+    "sortOrder": 274
   },
   {
     "id": "beatmaking",
@@ -2378,7 +2790,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Beatmaking",
     "en": "Beatmaking",
     "ar": "صناعة الإيقاعات",
-    "sortOrder": 231
+    "sortOrder": 275
   },
   {
     "id": "oud",
@@ -2387,7 +2799,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Oud",
     "en": "Oud",
     "ar": "العود",
-    "sortOrder": 232
+    "sortOrder": 276
   },
   {
     "id": "mandole",
@@ -2396,7 +2808,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Mandole",
     "en": "Mandole",
     "ar": "المندول",
-    "sortOrder": 233
+    "sortOrder": 277
   },
   {
     "id": "guitar",
@@ -2405,7 +2817,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Guitare",
     "en": "Guitar",
     "ar": "الغيتار",
-    "sortOrder": 234
+    "sortOrder": 278
   },
   {
     "id": "violin",
@@ -2414,7 +2826,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Violon",
     "en": "Violin",
     "ar": "الكمان",
-    "sortOrder": 235
+    "sortOrder": 279
   },
   {
     "id": "piano",
@@ -2423,7 +2835,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Piano",
     "en": "Piano",
     "ar": "البيانو",
-    "sortOrder": 236
+    "sortOrder": 280
   },
   {
     "id": "flute",
@@ -2432,7 +2844,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Flûte",
     "en": "Flute",
     "ar": "الناي",
-    "sortOrder": 237
+    "sortOrder": 281
   },
   {
     "id": "gasba",
@@ -2441,7 +2853,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Gasba",
     "en": "Gasba",
     "ar": "القصبة",
-    "sortOrder": 238
+    "sortOrder": 282
   },
   {
     "id": "ney",
@@ -2450,7 +2862,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Ney",
     "en": "Ney",
     "ar": "الناي الشرقي",
-    "sortOrder": 239
+    "sortOrder": 283
   },
   {
     "id": "bendir",
@@ -2459,7 +2871,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Bendir",
     "en": "Bendir",
     "ar": "البندير",
-    "sortOrder": 240
+    "sortOrder": 284
   },
   {
     "id": "derbouka",
@@ -2468,7 +2880,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Derbouka",
     "en": "Darbuka",
     "ar": "الدربوكة",
-    "sortOrder": 241
+    "sortOrder": 285
   },
   {
     "id": "qanun",
@@ -2477,7 +2889,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Qanun",
     "en": "Qanun",
     "ar": "القانون",
-    "sortOrder": 242
+    "sortOrder": 286
   },
   {
     "id": "drums",
@@ -2486,7 +2898,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Batterie",
     "en": "Drums",
     "ar": "الطبول",
-    "sortOrder": 243
+    "sortOrder": 287
   },
   {
     "id": "synthesizer",
@@ -2495,7 +2907,97 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Synthétiseur",
     "en": "Synthesizer",
     "ar": "آلة المزج الموسيقي",
-    "sortOrder": 244
+    "sortOrder": 288
+  },
+  {
+    "id": "imzad",
+    "categoryId": "culture",
+    "subcategoryId": "traditional-instruments",
+    "fr": "Imzad",
+    "en": "Imzad",
+    "ar": "الإمزاد",
+    "sortOrder": 289
+  },
+  {
+    "id": "zorna",
+    "categoryId": "culture",
+    "subcategoryId": "traditional-instruments",
+    "fr": "Zorna",
+    "en": "Zurna",
+    "ar": "الزرنة",
+    "sortOrder": 290
+  },
+  {
+    "id": "tbal",
+    "categoryId": "culture",
+    "subcategoryId": "traditional-instruments",
+    "fr": "T’bel",
+    "en": "Tbel drum",
+    "ar": "الطبل",
+    "sortOrder": 291
+  },
+  {
+    "id": "karkabou",
+    "categoryId": "culture",
+    "subcategoryId": "traditional-instruments",
+    "fr": "Karkabou",
+    "en": "Qraqeb",
+    "ar": "القرقابو",
+    "sortOrder": 292
+  },
+  {
+    "id": "guembri",
+    "categoryId": "culture",
+    "subcategoryId": "traditional-instruments",
+    "fr": "Guembri",
+    "en": "Guembri",
+    "ar": "القمبري",
+    "sortOrder": 293
+  },
+  {
+    "id": "rebab",
+    "categoryId": "culture",
+    "subcategoryId": "traditional-instruments",
+    "fr": "Rebab",
+    "en": "Rebab",
+    "ar": "الرباب",
+    "sortOrder": 294
+  },
+  {
+    "id": "kouitra",
+    "categoryId": "culture",
+    "subcategoryId": "traditional-instruments",
+    "fr": "Kouitra",
+    "en": "Kouitra",
+    "ar": "الكويترة",
+    "sortOrder": 295
+  },
+  {
+    "id": "banjo",
+    "categoryId": "culture",
+    "subcategoryId": "traditional-instruments",
+    "fr": "Banjo",
+    "en": "Banjo",
+    "ar": "البانجو",
+    "sortOrder": 296
+  },
+  {
+    "id": "accordion",
+    "categoryId": "culture",
+    "subcategoryId": "traditional-instruments",
+    "fr": "Accordéon",
+    "en": "Accordion",
+    "ar": "الأكورديون",
+    "sortOrder": 297
+  },
+  {
+    "id": "saxophone",
+    "categoryId": "culture",
+    "subcategoryId": "traditional-instruments",
+    "fr": "Saxophone",
+    "en": "Saxophone",
+    "ar": "الساكسوفون",
+    "sortOrder": 298
   },
   {
     "id": "classical-dance",
@@ -2504,7 +3006,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Danse classique",
     "en": "Classical dance",
     "ar": "الرقص الكلاسيكي",
-    "sortOrder": 245
+    "sortOrder": 299
   },
   {
     "id": "contemporary-dance",
@@ -2513,7 +3015,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Danse contemporaine",
     "en": "Contemporary dance",
     "ar": "الرقص المعاصر",
-    "sortOrder": 246
+    "sortOrder": 300
   },
   {
     "id": "modern-dance",
@@ -2522,7 +3024,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Danse moderne",
     "en": "Modern dance",
     "ar": "الرقص الحديث",
-    "sortOrder": 247
+    "sortOrder": 301
   },
   {
     "id": "jazz-dance",
@@ -2531,7 +3033,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Danse jazz",
     "en": "Jazz dance",
     "ar": "رقص الجاز",
-    "sortOrder": 248
+    "sortOrder": 302
   },
   {
     "id": "hip-hop-dance",
@@ -2540,7 +3042,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Hip-hop dance",
     "en": "Hip-hop dance",
     "ar": "رقص الهيب هوب",
-    "sortOrder": 249
+    "sortOrder": 303
   },
   {
     "id": "breakdance",
@@ -2549,7 +3051,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Breakdance",
     "en": "Breakdancing",
     "ar": "البريك دانس",
-    "sortOrder": 250
+    "sortOrder": 304
   },
   {
     "id": "belly-dance",
@@ -2558,7 +3060,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Danse orientale",
     "en": "Belly dance",
     "ar": "الرقص الشرقي",
-    "sortOrder": 251
+    "sortOrder": 305
   },
   {
     "id": "algerian-folk-dance",
@@ -2567,7 +3069,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Danse folklorique algérienne",
     "en": "Algerian folk dance",
     "ar": "الرقص الفلكلوري الجزائري",
-    "sortOrder": 252
+    "sortOrder": 306
   },
   {
     "id": "kabyle-dance",
@@ -2576,7 +3078,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Danse kabyle",
     "en": "Kabyle dance",
     "ar": "الرقص القبائلي",
-    "sortOrder": 253
+    "sortOrder": 307
   },
   {
     "id": "chaoui-dance",
@@ -2585,7 +3087,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Danse chaouie",
     "en": "Chaoui dance",
     "ar": "الرقص الشاوي",
-    "sortOrder": 254
+    "sortOrder": 308
   },
   {
     "id": "tuareg-dance",
@@ -2594,7 +3096,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Danse targuie",
     "en": "Tuareg dance",
     "ar": "الرقص التارقي",
-    "sortOrder": 255
+    "sortOrder": 309
   },
   {
     "id": "saharan-dance",
@@ -2603,7 +3105,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Danse saharienne",
     "en": "Saharan dance",
     "ar": "الرقص الصحراوي",
-    "sortOrder": 256
+    "sortOrder": 310
   },
   {
     "id": "gnawa-dance",
@@ -2612,7 +3114,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Danse gnawa",
     "en": "Gnawa dance",
     "ar": "رقص كناوة",
-    "sortOrder": 257
+    "sortOrder": 311
   },
   {
     "id": "ballet",
@@ -2621,7 +3123,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Ballet",
     "en": "Ballet",
     "ar": "الباليه",
-    "sortOrder": 258
+    "sortOrder": 312
   },
   {
     "id": "african-dance",
@@ -2630,7 +3132,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Danse africaine",
     "en": "African dance",
     "ar": "الرقص الإفريقي",
-    "sortOrder": 259
+    "sortOrder": 313
   },
   {
     "id": "salsa",
@@ -2639,7 +3141,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Salsa",
     "en": "Salsa",
     "ar": "السالسا",
-    "sortOrder": 260
+    "sortOrder": 314
   },
   {
     "id": "bachata",
@@ -2648,7 +3150,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Bachata",
     "en": "Bachata",
     "ar": "الباتشاتا",
-    "sortOrder": 261
+    "sortOrder": 315
   },
   {
     "id": "tango",
@@ -2657,7 +3159,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Tango",
     "en": "Tango",
     "ar": "التانغو",
-    "sortOrder": 262
+    "sortOrder": 316
   },
   {
     "id": "ballroom-dance",
@@ -2665,8 +3167,8 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "subcategoryId": "folklore-and-dance",
     "fr": "Danse de salon",
     "en": "Ballroom dance",
-    "ar": "الرقص الاجتماعي",
-    "sortOrder": 263
+    "ar": "رقص الصالونات",
+    "sortOrder": 317
   },
   {
     "id": "choreography",
@@ -2675,7 +3177,43 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Chorégraphie",
     "en": "Choreography",
     "ar": "تصميم الرقص",
-    "sortOrder": 264
+    "sortOrder": 318
+  },
+  {
+    "id": "alaoui-dance",
+    "categoryId": "culture",
+    "subcategoryId": "folklore-and-dance",
+    "fr": "Danse alaoui",
+    "en": "Alaoui dance",
+    "ar": "رقصة العلاوي",
+    "sortOrder": 319
+  },
+  {
+    "id": "nayli-dance",
+    "categoryId": "culture",
+    "subcategoryId": "folklore-and-dance",
+    "fr": "Danse naïlie",
+    "en": "Ouled Naïl dance",
+    "ar": "الرقص النايلي",
+    "sortOrder": 320
+  },
+  {
+    "id": "sbeiba",
+    "categoryId": "culture",
+    "subcategoryId": "folklore-and-dance",
+    "fr": "Sebeïba",
+    "en": "Sebiba",
+    "ar": "السبيبة",
+    "sortOrder": 321
+  },
+  {
+    "id": "baroud-dance",
+    "categoryId": "culture",
+    "subcategoryId": "folklore-and-dance",
+    "fr": "Danse du baroud",
+    "en": "Gunpowder dance",
+    "ar": "رقصة البارود",
+    "sortOrder": 322
   },
   {
     "id": "theatre",
@@ -2684,7 +3222,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Théâtre",
     "en": "Theatre",
     "ar": "المسرح",
-    "sortOrder": 265
+    "sortOrder": 323
   },
   {
     "id": "children-theatre",
@@ -2693,7 +3231,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Théâtre pour enfants",
     "en": "Children’s theatre",
     "ar": "مسرح الأطفال",
-    "sortOrder": 266
+    "sortOrder": 324
   },
   {
     "id": "puppet-theatre",
@@ -2702,7 +3240,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Théâtre de marionnettes",
     "en": "Puppet theatre",
     "ar": "مسرح العرائس",
-    "sortOrder": 267
+    "sortOrder": 325
   },
   {
     "id": "street-theatre",
@@ -2711,7 +3249,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Théâtre de rue",
     "en": "Street theatre",
     "ar": "مسرح الشارع",
-    "sortOrder": 268
+    "sortOrder": 326
   },
   {
     "id": "improvisation",
@@ -2720,7 +3258,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Improvisation théâtrale",
     "en": "Theatre improvisation",
     "ar": "الارتجال المسرحي",
-    "sortOrder": 269
+    "sortOrder": 327
   },
   {
     "id": "stand-up",
@@ -2729,7 +3267,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Stand-up",
     "en": "Stand-up comedy",
     "ar": "ستاند أب كوميدي",
-    "sortOrder": 270
+    "sortOrder": 328
   },
   {
     "id": "storytelling",
@@ -2738,7 +3276,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Art du conte",
     "en": "Storytelling",
     "ar": "فن الحكاية",
-    "sortOrder": 271
+    "sortOrder": 329
   },
   {
     "id": "clowning",
@@ -2747,7 +3285,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Art du clown",
     "en": "Clowning",
     "ar": "فن المهرج",
-    "sortOrder": 272
+    "sortOrder": 330
   },
   {
     "id": "mime",
@@ -2756,7 +3294,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Mime",
     "en": "Mime",
     "ar": "التمثيل الصامت",
-    "sortOrder": 273
+    "sortOrder": 331
   },
   {
     "id": "circus",
@@ -2765,7 +3303,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Cirque",
     "en": "Circus arts",
     "ar": "فنون السيرك",
-    "sortOrder": 274
+    "sortOrder": 332
   },
   {
     "id": "magic",
@@ -2774,7 +3312,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Magie et illusionnisme",
     "en": "Magic and illusion",
     "ar": "السحر وخفة اليد",
-    "sortOrder": 275
+    "sortOrder": 333
   },
   {
     "id": "stage-performance",
@@ -2783,7 +3321,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Performance artistique",
     "en": "Performance art",
     "ar": "الأداء الفني",
-    "sortOrder": 276
+    "sortOrder": 334
   },
   {
     "id": "directing",
@@ -2792,7 +3330,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Mise en scène",
     "en": "Stage directing",
     "ar": "الإخراج المسرحي",
-    "sortOrder": 277
+    "sortOrder": 335
   },
   {
     "id": "playwriting",
@@ -2801,7 +3339,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Écriture dramatique",
     "en": "Playwriting",
     "ar": "الكتابة المسرحية",
-    "sortOrder": 278
+    "sortOrder": 336
   },
   {
     "id": "algerian-history",
@@ -2810,7 +3348,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Histoire de l’Algérie",
     "en": "Algerian history",
     "ar": "تاريخ الجزائر",
-    "sortOrder": 279
+    "sortOrder": 337
   },
   {
     "id": "numidian-history",
@@ -2819,7 +3357,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Histoire numide",
     "en": "Numidian history",
     "ar": "تاريخ نوميديا",
-    "sortOrder": 280
+    "sortOrder": 338
   },
   {
     "id": "ancient-history",
@@ -2828,7 +3366,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Histoire antique",
     "en": "Ancient history",
     "ar": "التاريخ القديم",
-    "sortOrder": 281
+    "sortOrder": 339
   },
   {
     "id": "islamic-history",
@@ -2837,7 +3375,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Histoire islamique",
     "en": "Islamic history",
     "ar": "التاريخ الإسلامي",
-    "sortOrder": 282
+    "sortOrder": 340
   },
   {
     "id": "ottoman-history",
@@ -2846,7 +3384,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Histoire ottomane",
     "en": "Ottoman history",
     "ar": "التاريخ العثماني",
-    "sortOrder": 283
+    "sortOrder": 341
   },
   {
     "id": "resistance-history",
@@ -2855,7 +3393,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Histoire de la résistance",
     "en": "History of resistance",
     "ar": "تاريخ المقاومة",
-    "sortOrder": 284
+    "sortOrder": 342
   },
   {
     "id": "liberation-history",
@@ -2864,7 +3402,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Histoire de la guerre de libération",
     "en": "War of Independence history",
     "ar": "تاريخ حرب التحرير",
-    "sortOrder": 285
+    "sortOrder": 343
   },
   {
     "id": "amazigh-heritage",
@@ -2873,7 +3411,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Patrimoine amazigh",
     "en": "Amazigh heritage",
     "ar": "التراث الأمازيغي",
-    "sortOrder": 286
+    "sortOrder": 344
   },
   {
     "id": "saharan-heritage",
@@ -2882,7 +3420,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Patrimoine saharien",
     "en": "Saharan heritage",
     "ar": "التراث الصحراوي",
-    "sortOrder": 287
+    "sortOrder": 345
   },
   {
     "id": "architecture-heritage",
@@ -2891,7 +3429,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Patrimoine architectural",
     "en": "Architectural heritage",
     "ar": "التراث المعماري",
-    "sortOrder": 288
+    "sortOrder": 346
   },
   {
     "id": "archaeology",
@@ -2900,7 +3438,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Patrimoine archéologique",
     "en": "Archaeological heritage",
     "ar": "التراث الأثري",
-    "sortOrder": 289
+    "sortOrder": 347
   },
   {
     "id": "museology",
@@ -2909,7 +3447,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Muséologie",
     "en": "Museology",
     "ar": "علم المتاحف",
-    "sortOrder": 290
+    "sortOrder": 348
   },
   {
     "id": "genealogy",
@@ -2918,7 +3456,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Généalogie",
     "en": "Genealogy",
     "ar": "علم الأنساب",
-    "sortOrder": 291
+    "sortOrder": 349
   },
   {
     "id": "popular-traditions",
@@ -2927,7 +3465,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Traditions populaires",
     "en": "Folk traditions",
     "ar": "التقاليد الشعبية",
-    "sortOrder": 292
+    "sortOrder": 350
   },
   {
     "id": "traditional-costumes",
@@ -2936,7 +3474,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Costumes traditionnels",
     "en": "Traditional clothing",
     "ar": "الأزياء التقليدية",
-    "sortOrder": 293
+    "sortOrder": 351
   },
   {
     "id": "old-trades",
@@ -2945,7 +3483,34 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Métiers anciens",
     "en": "Traditional occupations",
     "ar": "الحرف القديمة",
-    "sortOrder": 294
+    "sortOrder": 352
+  },
+  {
+    "id": "heritage-tours",
+    "categoryId": "culture",
+    "subcategoryId": "history-and-heritage",
+    "fr": "Visites patrimoniales",
+    "en": "Heritage tours",
+    "ar": "الجولات التراثية",
+    "sortOrder": 353
+  },
+  {
+    "id": "intangible-heritage",
+    "categoryId": "culture",
+    "subcategoryId": "history-and-heritage",
+    "fr": "Patrimoine immatériel",
+    "en": "Intangible heritage",
+    "ar": "التراث غير المادي",
+    "sortOrder": 354
+  },
+  {
+    "id": "heritage-restoration",
+    "categoryId": "culture",
+    "subcategoryId": "history-and-heritage",
+    "fr": "Restauration du patrimoine",
+    "en": "Heritage restoration",
+    "ar": "ترميم التراث",
+    "sortOrder": 355
   },
   {
     "id": "arabic-literature",
@@ -2954,7 +3519,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Littérature arabe",
     "en": "Arabic literature",
     "ar": "الأدب العربي",
-    "sortOrder": 295
+    "sortOrder": 356
   },
   {
     "id": "amazigh-literature",
@@ -2963,7 +3528,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Littérature amazighe",
     "en": "Amazigh literature",
     "ar": "الأدب الأمازيغي",
-    "sortOrder": 296
+    "sortOrder": 357
   },
   {
     "id": "french-literature",
@@ -2972,7 +3537,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Littérature française",
     "en": "French literature",
     "ar": "الأدب الفرنسي",
-    "sortOrder": 297
+    "sortOrder": 358
   },
   {
     "id": "english-literature",
@@ -2981,7 +3546,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Littérature anglaise",
     "en": "English literature",
     "ar": "الأدب الإنجليزي",
-    "sortOrder": 298
+    "sortOrder": 359
   },
   {
     "id": "poetry",
@@ -2990,7 +3555,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Poésie",
     "en": "Poetry",
     "ar": "الشعر",
-    "sortOrder": 299
+    "sortOrder": 360
   },
   {
     "id": "popular-poetry",
@@ -2999,7 +3564,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Poésie populaire",
     "en": "Folk poetry",
     "ar": "الشعر الشعبي",
-    "sortOrder": 300
+    "sortOrder": 361
   },
   {
     "id": "novel-writing",
@@ -3008,7 +3573,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Roman",
     "en": "Novel writing",
     "ar": "كتابة الرواية",
-    "sortOrder": 301
+    "sortOrder": 362
   },
   {
     "id": "short-story",
@@ -3017,7 +3582,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Nouvelle",
     "en": "Short story",
     "ar": "القصة القصيرة",
-    "sortOrder": 302
+    "sortOrder": 363
   },
   {
     "id": "creative-writing",
@@ -3026,7 +3591,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Écriture créative",
     "en": "Creative writing",
     "ar": "الكتابة الإبداعية",
-    "sortOrder": 303
+    "sortOrder": 364
   },
   {
     "id": "reading-club",
@@ -3035,7 +3600,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Club de lecture",
     "en": "Reading club",
     "ar": "نادي القراءة",
-    "sortOrder": 304
+    "sortOrder": 365
   },
   {
     "id": "slam",
@@ -3044,7 +3609,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Slam",
     "en": "Slam poetry",
     "ar": "الشعر الإلقائي",
-    "sortOrder": 305
+    "sortOrder": 366
   },
   {
     "id": "translation",
@@ -3053,7 +3618,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Traduction",
     "en": "Translation",
     "ar": "الترجمة",
-    "sortOrder": 306
+    "sortOrder": 367
   },
   {
     "id": "linguistics",
@@ -3062,7 +3627,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Linguistique",
     "en": "Linguistics",
     "ar": "علم اللغة",
-    "sortOrder": 307
+    "sortOrder": 368
   },
   {
     "id": "language-learning",
@@ -3071,7 +3636,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Apprentissage des langues",
     "en": "Language learning",
     "ar": "تعلم اللغات",
-    "sortOrder": 308
+    "sortOrder": 369
   },
   {
     "id": "publishing",
@@ -3080,7 +3645,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Édition",
     "en": "Publishing",
     "ar": "النشر",
-    "sortOrder": 309
+    "sortOrder": 370
   },
   {
     "id": "library-science",
@@ -3089,7 +3654,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Bibliothèque et documentation",
     "en": "Library and information science",
     "ar": "المكتبات والتوثيق",
-    "sortOrder": 310
+    "sortOrder": 371
   },
   {
     "id": "cinema",
@@ -3098,7 +3663,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Cinéma",
     "en": "Cinema",
     "ar": "السينما",
-    "sortOrder": 311
+    "sortOrder": 372
   },
   {
     "id": "film-directing",
@@ -3107,7 +3672,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Réalisation cinématographique",
     "en": "Film directing",
     "ar": "الإخراج السينمائي",
-    "sortOrder": 312
+    "sortOrder": 373
   },
   {
     "id": "short-film",
@@ -3116,7 +3681,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Court-métrage",
     "en": "Short film",
     "ar": "الفيلم القصير",
-    "sortOrder": 313
+    "sortOrder": 374
   },
   {
     "id": "documentary",
@@ -3125,7 +3690,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Documentaire",
     "en": "Documentary",
     "ar": "الفيلم الوثائقي",
-    "sortOrder": 314
+    "sortOrder": 375
   },
   {
     "id": "animation-film",
@@ -3134,7 +3699,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Film d’animation",
     "en": "Animated film",
     "ar": "فيلم الرسوم المتحركة",
-    "sortOrder": 315
+    "sortOrder": 376
   },
   {
     "id": "screenwriting",
@@ -3143,7 +3708,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Scénario",
     "en": "Screenwriting",
     "ar": "كتابة السيناريو",
-    "sortOrder": 316
+    "sortOrder": 377
   },
   {
     "id": "video-editing",
@@ -3152,7 +3717,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Montage vidéo",
     "en": "Video editing",
     "ar": "مونتاج الفيديو",
-    "sortOrder": 317
+    "sortOrder": 378
   },
   {
     "id": "dubbing",
@@ -3161,7 +3726,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Doublage",
     "en": "Dubbing",
     "ar": "الدبلجة",
-    "sortOrder": 318
+    "sortOrder": 379
   },
   {
     "id": "audiovisual-production",
@@ -3170,7 +3735,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Production audiovisuelle",
     "en": "Audiovisual production",
     "ar": "الإنتاج السمعي البصري",
-    "sortOrder": 319
+    "sortOrder": 380
   },
   {
     "id": "photography",
@@ -3179,7 +3744,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Photographie",
     "en": "Photography",
     "ar": "التصوير الفوتوغرافي",
-    "sortOrder": 320
+    "sortOrder": 381
   },
   {
     "id": "videography",
@@ -3188,7 +3753,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Vidéographie",
     "en": "Videography",
     "ar": "تصوير الفيديو",
-    "sortOrder": 321
+    "sortOrder": 382
   },
   {
     "id": "journalism",
@@ -3197,7 +3762,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Journalisme",
     "en": "Journalism",
     "ar": "الصحافة",
-    "sortOrder": 322
+    "sortOrder": 383
   },
   {
     "id": "podcasting",
@@ -3206,7 +3771,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Podcast",
     "en": "Podcasting",
     "ar": "البودكاست",
-    "sortOrder": 323
+    "sortOrder": 384
   },
   {
     "id": "radio",
@@ -3215,7 +3780,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Radio",
     "en": "Radio",
     "ar": "الإذاعة",
-    "sortOrder": 324
+    "sortOrder": 385
   },
   {
     "id": "television",
@@ -3224,7 +3789,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Production télévisuelle",
     "en": "Television production",
     "ar": "الإنتاج التلفزيوني",
-    "sortOrder": 325
+    "sortOrder": 386
   },
   {
     "id": "content-creation",
@@ -3233,7 +3798,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Création de contenu",
     "en": "Content creation",
     "ar": "صناعة المحتوى",
-    "sortOrder": 326
+    "sortOrder": 387
   },
   {
     "id": "2d-animation",
@@ -3242,7 +3807,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Animation 2D",
     "en": "2D animation",
     "ar": "الرسوم المتحركة ثنائية الأبعاد",
-    "sortOrder": 327
+    "sortOrder": 388
   },
   {
     "id": "3d-animation",
@@ -3251,7 +3816,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Animation 3D",
     "en": "3D animation",
     "ar": "الرسوم المتحركة ثلاثية الأبعاد",
-    "sortOrder": 328
+    "sortOrder": 389
   },
   {
     "id": "motion-design",
@@ -3260,7 +3825,43 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Motion design",
     "en": "Motion design",
     "ar": "موشن ديزاين",
-    "sortOrder": 329
+    "sortOrder": 390
+  },
+  {
+    "id": "film-club",
+    "categoryId": "culture",
+    "subcategoryId": "cinema-and-media",
+    "fr": "Ciné-club",
+    "en": "Film club",
+    "ar": "نادي السينما",
+    "sortOrder": 391
+  },
+  {
+    "id": "acting-for-camera",
+    "categoryId": "culture",
+    "subcategoryId": "cinema-and-media",
+    "fr": "Jeu face à la caméra",
+    "en": "Screen acting",
+    "ar": "التمثيل أمام الكاميرا",
+    "sortOrder": 392
+  },
+  {
+    "id": "voice-over",
+    "categoryId": "culture",
+    "subcategoryId": "cinema-and-media",
+    "fr": "Voix off",
+    "en": "Voice-over",
+    "ar": "التعليق الصوتي",
+    "sortOrder": 393
+  },
+  {
+    "id": "drone-imaging",
+    "categoryId": "culture",
+    "subcategoryId": "cinema-and-media",
+    "fr": "Prise de vue par drone",
+    "en": "Drone filming",
+    "ar": "التصوير بالطائرة المسيرة",
+    "sortOrder": 394
   },
   {
     "id": "drawing",
@@ -3269,7 +3870,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Dessin",
     "en": "Drawing",
     "ar": "الرسم",
-    "sortOrder": 330
+    "sortOrder": 395
   },
   {
     "id": "painting",
@@ -3278,7 +3879,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Peinture",
     "en": "Painting",
     "ar": "التصوير والرسم",
-    "sortOrder": 331
+    "sortOrder": 396
   },
   {
     "id": "oil-painting",
@@ -3287,7 +3888,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Peinture à l’huile",
     "en": "Oil painting",
     "ar": "الرسم الزيتي",
-    "sortOrder": 332
+    "sortOrder": 397
   },
   {
     "id": "watercolor",
@@ -3296,7 +3897,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Aquarelle",
     "en": "Watercolor",
     "ar": "الألوان المائية",
-    "sortOrder": 333
+    "sortOrder": 398
   },
   {
     "id": "acrylic-painting",
@@ -3305,7 +3906,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Peinture acrylique",
     "en": "Acrylic painting",
     "ar": "الرسم بالأكريليك",
-    "sortOrder": 334
+    "sortOrder": 399
   },
   {
     "id": "arabic-calligraphy",
@@ -3314,7 +3915,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Calligraphie arabe",
     "en": "Arabic calligraphy",
     "ar": "الخط العربي",
-    "sortOrder": 335
+    "sortOrder": 400
   },
   {
     "id": "amazigh-calligraphy",
@@ -3323,7 +3924,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Calligraphie amazighe",
     "en": "Amazigh calligraphy",
     "ar": "الخط الأمازيغي",
-    "sortOrder": 336
+    "sortOrder": 401
   },
   {
     "id": "sculpture",
@@ -3332,7 +3933,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Sculpture",
     "en": "Sculpture",
     "ar": "النحت",
-    "sortOrder": 337
+    "sortOrder": 402
   },
   {
     "id": "ceramic-art",
@@ -3341,7 +3942,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Céramique artistique",
     "en": "Art ceramics",
     "ar": "الخزف الفني",
-    "sortOrder": 338
+    "sortOrder": 403
   },
   {
     "id": "pottery",
@@ -3350,7 +3951,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Poterie",
     "en": "Pottery",
     "ar": "الفخار",
-    "sortOrder": 339
+    "sortOrder": 404
   },
   {
     "id": "engraving",
@@ -3359,7 +3960,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Gravure",
     "en": "Engraving",
     "ar": "الحفر",
-    "sortOrder": 340
+    "sortOrder": 405
   },
   {
     "id": "abstract-art",
@@ -3368,7 +3969,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Art abstrait",
     "en": "Abstract art",
     "ar": "الفن التجريدي",
-    "sortOrder": 341
+    "sortOrder": 406
   },
   {
     "id": "contemporary-art",
@@ -3377,7 +3978,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Art contemporain",
     "en": "Contemporary art",
     "ar": "الفن المعاصر",
-    "sortOrder": 342
+    "sortOrder": 407
   },
   {
     "id": "digital-art",
@@ -3386,7 +3987,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Art numérique",
     "en": "Digital art",
     "ar": "الفن الرقمي",
-    "sortOrder": 343
+    "sortOrder": 408
   },
   {
     "id": "illustration",
@@ -3395,7 +3996,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Illustration",
     "en": "Illustration",
     "ar": "الرسم التوضيحي",
-    "sortOrder": 344
+    "sortOrder": 409
   },
   {
     "id": "comic-art",
@@ -3404,7 +4005,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Bande dessinée",
     "en": "Comic art",
     "ar": "فن القصص المصورة",
-    "sortOrder": 345
+    "sortOrder": 410
   },
   {
     "id": "manga",
@@ -3413,7 +4014,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Manga",
     "en": "Manga",
     "ar": "المانغا",
-    "sortOrder": 346
+    "sortOrder": 411
   },
   {
     "id": "street-art",
@@ -3422,7 +4023,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Street art et graffiti",
     "en": "Street art and graffiti",
     "ar": "فن الشارع والغرافيتي",
-    "sortOrder": 347
+    "sortOrder": 412
   },
   {
     "id": "mosaic",
@@ -3431,7 +4032,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Mosaïque",
     "en": "Mosaic",
     "ar": "الفسيفساء",
-    "sortOrder": 348
+    "sortOrder": 413
   },
   {
     "id": "stained-glass",
@@ -3440,7 +4041,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Vitrail",
     "en": "Stained glass",
     "ar": "الزجاج المعشق",
-    "sortOrder": 349
+    "sortOrder": 414
   },
   {
     "id": "graphic-design",
@@ -3449,7 +4050,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Design graphique",
     "en": "Graphic design",
     "ar": "التصميم الغرافيكي",
-    "sortOrder": 350
+    "sortOrder": 415
   },
   {
     "id": "photographic-art",
@@ -3458,7 +4059,43 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Photographie artistique",
     "en": "Fine-art photography",
     "ar": "التصوير الفني",
-    "sortOrder": 351
+    "sortOrder": 416
+  },
+  {
+    "id": "miniature-painting",
+    "categoryId": "arts",
+    "subcategoryId": "visual-arts",
+    "fr": "Miniature et enluminure",
+    "en": "Miniature painting and illumination",
+    "ar": "المنمنمات والزخرفة",
+    "sortOrder": 417
+  },
+  {
+    "id": "glass-painting",
+    "categoryId": "arts",
+    "subcategoryId": "visual-arts",
+    "fr": "Peinture sur verre",
+    "en": "Glass painting",
+    "ar": "الرسم على الزجاج",
+    "sortOrder": 418
+  },
+  {
+    "id": "collage",
+    "categoryId": "arts",
+    "subcategoryId": "visual-arts",
+    "fr": "Collage",
+    "en": "Collage",
+    "ar": "فن الكولاج",
+    "sortOrder": 419
+  },
+  {
+    "id": "origami",
+    "categoryId": "arts",
+    "subcategoryId": "visual-arts",
+    "fr": "Origami",
+    "en": "Origami",
+    "ar": "الأوريغامي",
+    "sortOrder": 420
   },
   {
     "id": "weaving",
@@ -3467,7 +4104,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Tissage traditionnel",
     "en": "Traditional weaving",
     "ar": "النسيج التقليدي",
-    "sortOrder": 352
+    "sortOrder": 421
   },
   {
     "id": "berber-carpet",
@@ -3476,7 +4113,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Tapis berbère",
     "en": "Berber carpet weaving",
     "ar": "صناعة الزرابي الأمازيغية",
-    "sortOrder": 353
+    "sortOrder": 422
   },
   {
     "id": "ghardaia-carpet",
@@ -3485,7 +4122,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Tapis de Ghardaïa",
     "en": "Ghardaïa carpet",
     "ar": "زرابي غرداية",
-    "sortOrder": 354
+    "sortOrder": 423
   },
   {
     "id": "embroidery",
@@ -3494,7 +4131,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Broderie traditionnelle",
     "en": "Traditional embroidery",
     "ar": "التطريز التقليدي",
-    "sortOrder": 355
+    "sortOrder": 424
   },
   {
     "id": "tlemcen-embroidery",
@@ -3503,7 +4140,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Broderie de Tlemcen",
     "en": "Tlemcen embroidery",
     "ar": "طرز تلمسان",
-    "sortOrder": 356
+    "sortOrder": 425
   },
   {
     "id": "traditional-sewing",
@@ -3512,7 +4149,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Couture traditionnelle",
     "en": "Traditional sewing",
     "ar": "الخياطة التقليدية",
-    "sortOrder": 357
+    "sortOrder": 426
   },
   {
     "id": "karakou-making",
@@ -3521,7 +4158,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Confection de karakou",
     "en": "Karakou tailoring",
     "ar": "صناعة الكاراكو",
-    "sortOrder": 358
+    "sortOrder": 427
   },
   {
     "id": "gandoura-making",
@@ -3530,7 +4167,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Confection de gandoura",
     "en": "Gandoura tailoring",
     "ar": "صناعة القندورة",
-    "sortOrder": 359
+    "sortOrder": 428
   },
   {
     "id": "burnous-making",
@@ -3539,7 +4176,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Fabrication de burnous",
     "en": "Burnous making",
     "ar": "صناعة البرنوس",
-    "sortOrder": 360
+    "sortOrder": 429
   },
   {
     "id": "traditional-jewelry",
@@ -3548,7 +4185,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Bijouterie traditionnelle",
     "en": "Traditional jewelry",
     "ar": "المجوهرات التقليدية",
-    "sortOrder": 361
+    "sortOrder": 430
   },
   {
     "id": "kabyle-jewelry",
@@ -3557,7 +4194,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Bijouterie kabyle",
     "en": "Kabyle jewelry",
     "ar": "الحلي القبائلية",
-    "sortOrder": 362
+    "sortOrder": 431
   },
   {
     "id": "silverwork",
@@ -3566,7 +4203,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Travail de l’argent",
     "en": "Silversmithing",
     "ar": "صياغة الفضة",
-    "sortOrder": 363
+    "sortOrder": 432
   },
   {
     "id": "goldsmithing",
@@ -3575,7 +4212,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Travail de l’or",
     "en": "Goldsmithing",
     "ar": "صياغة الذهب",
-    "sortOrder": 364
+    "sortOrder": 433
   },
   {
     "id": "coppersmithing",
@@ -3584,7 +4221,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Travail du cuivre",
     "en": "Copper work",
     "ar": "النقش على النحاس",
-    "sortOrder": 365
+    "sortOrder": 434
   },
   {
     "id": "metal-engraving",
@@ -3593,7 +4230,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Gravure sur métal",
     "en": "Metal engraving",
     "ar": "النقش على المعادن",
-    "sortOrder": 366
+    "sortOrder": 435
   },
   {
     "id": "kabyle-pottery",
@@ -3602,7 +4239,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Poterie kabyle",
     "en": "Kabyle pottery",
     "ar": "الفخار القبائلي",
-    "sortOrder": 367
+    "sortOrder": 436
   },
   {
     "id": "zellige",
@@ -3611,7 +4248,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Zellige",
     "en": "Zellige tilework",
     "ar": "الزليج",
-    "sortOrder": 368
+    "sortOrder": 437
   },
   {
     "id": "wood-carving",
@@ -3620,7 +4257,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Sculpture sur bois",
     "en": "Wood carving",
     "ar": "النقش على الخشب",
-    "sortOrder": 369
+    "sortOrder": 438
   },
   {
     "id": "basketry",
@@ -3629,7 +4266,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Vannerie",
     "en": "Basketry",
     "ar": "صناعة السلال",
-    "sortOrder": 370
+    "sortOrder": 439
   },
   {
     "id": "leatherwork",
@@ -3638,7 +4275,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Travail du cuir",
     "en": "Leatherworking",
     "ar": "صناعة الجلد",
-    "sortOrder": 371
+    "sortOrder": 440
   },
   {
     "id": "tanning",
@@ -3647,7 +4284,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Tannerie",
     "en": "Tanning",
     "ar": "الدباغة",
-    "sortOrder": 372
+    "sortOrder": 441
   },
   {
     "id": "instrument-making",
@@ -3656,7 +4293,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Fabrication d’instruments",
     "en": "Musical instrument making",
     "ar": "صناعة الآلات الموسيقية",
-    "sortOrder": 373
+    "sortOrder": 442
   },
   {
     "id": "henna-art",
@@ -3665,7 +4302,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Henné",
     "en": "Henna art",
     "ar": "فن الحناء",
-    "sortOrder": 374
+    "sortOrder": 443
   },
   {
     "id": "palm-craft",
@@ -3674,7 +4311,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Artisanat du palmier",
     "en": "Palm craft",
     "ar": "صناعة سعف النخيل",
-    "sortOrder": 375
+    "sortOrder": 444
   },
   {
     "id": "traditional-decoration",
@@ -3683,7 +4320,61 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Décoration traditionnelle",
     "en": "Traditional decoration",
     "ar": "الزخرفة التقليدية",
-    "sortOrder": 376
+    "sortOrder": 445
+  },
+  {
+    "id": "tamanrasset-leather",
+    "categoryId": "arts",
+    "subcategoryId": "traditional-crafts",
+    "fr": "Maroquinerie targuie",
+    "en": "Tuareg leathercraft",
+    "ar": "الجلود التارقية",
+    "sortOrder": 446
+  },
+  {
+    "id": "medjboud",
+    "categoryId": "arts",
+    "subcategoryId": "traditional-crafts",
+    "fr": "Broderie medjboud",
+    "en": "Medjboud gold embroidery",
+    "ar": "طرز المجبود",
+    "sortOrder": 447
+  },
+  {
+    "id": "fetla",
+    "categoryId": "arts",
+    "subcategoryId": "traditional-crafts",
+    "fr": "Broderie fetla",
+    "en": "Fetla embroidery",
+    "ar": "طرز الفتلة",
+    "sortOrder": 448
+  },
+  {
+    "id": "crochet-knitting",
+    "categoryId": "arts",
+    "subcategoryId": "traditional-crafts",
+    "fr": "Crochet et tricot",
+    "en": "Crochet and knitting",
+    "ar": "الكروشيه والحياكة",
+    "sortOrder": 449
+  },
+  {
+    "id": "soap-candle-making",
+    "categoryId": "arts",
+    "subcategoryId": "traditional-crafts",
+    "fr": "Savons et bougies artisanaux",
+    "en": "Soap and candle making",
+    "ar": "صناعة الصابون والشموع",
+    "sortOrder": 450
+  },
+  {
+    "id": "perfume-distillation",
+    "categoryId": "arts",
+    "subcategoryId": "traditional-crafts",
+    "fr": "Distillation d’eau de fleur",
+    "en": "Flower water distillation",
+    "ar": "تقطير ماء الزهر",
+    "sortOrder": 451
   },
   {
     "id": "board-games",
@@ -3692,7 +4383,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Jeux de société",
     "en": "Board games",
     "ar": "ألعاب الطاولة",
-    "sortOrder": 377
+    "sortOrder": 452
   },
   {
     "id": "strategy-games",
@@ -3701,7 +4392,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Jeux de stratégie",
     "en": "Strategy games",
     "ar": "ألعاب الاستراتيجية",
-    "sortOrder": 378
+    "sortOrder": 453
   },
   {
     "id": "role-playing-games",
@@ -3710,7 +4401,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Jeux de rôle",
     "en": "Role-playing games",
     "ar": "ألعاب تقمص الأدوار",
-    "sortOrder": 379
+    "sortOrder": 454
   },
   {
     "id": "puzzles",
@@ -3719,7 +4410,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Puzzles et casse-têtes",
     "en": "Puzzles and brainteasers",
     "ar": "الألغاز",
-    "sortOrder": 380
+    "sortOrder": 455
   },
   {
     "id": "escape-games",
@@ -3728,7 +4419,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Escape game",
     "en": "Escape rooms",
     "ar": "ألعاب الهروب",
-    "sortOrder": 381
+    "sortOrder": 456
   },
   {
     "id": "trivia",
@@ -3737,7 +4428,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Quiz et culture générale",
     "en": "Trivia and general knowledge",
     "ar": "المسابقات الثقافية",
-    "sortOrder": 382
+    "sortOrder": 457
   },
   {
     "id": "tabletop-miniatures",
@@ -3746,7 +4437,43 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Jeux de figurines",
     "en": "Miniature wargames",
     "ar": "ألعاب المجسمات",
-    "sortOrder": 383
+    "sortOrder": 458
+  },
+  {
+    "id": "dominoes",
+    "categoryId": "leisure",
+    "subcategoryId": "board-and-social-games",
+    "fr": "Dominos",
+    "en": "Dominoes",
+    "ar": "الدومينو",
+    "sortOrder": 459
+  },
+  {
+    "id": "card-games",
+    "categoryId": "leisure",
+    "subcategoryId": "board-and-social-games",
+    "fr": "Jeux de cartes",
+    "en": "Card games",
+    "ar": "ألعاب الورق",
+    "sortOrder": 460
+  },
+  {
+    "id": "speedcubing",
+    "categoryId": "leisure",
+    "subcategoryId": "board-and-social-games",
+    "fr": "Rubik’s Cube",
+    "en": "Speedcubing",
+    "ar": "مكعب روبيك",
+    "sortOrder": 461
+  },
+  {
+    "id": "construction-games",
+    "categoryId": "leisure",
+    "subcategoryId": "board-and-social-games",
+    "fr": "Jeux de construction",
+    "en": "Construction toys",
+    "ar": "ألعاب التركيب",
+    "sortOrder": 462
   },
   {
     "id": "camping",
@@ -3755,7 +4482,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Camping",
     "en": "Camping",
     "ar": "التخييم",
-    "sortOrder": 384
+    "sortOrder": 463
   },
   {
     "id": "nature-walks",
@@ -3764,7 +4491,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Balades nature",
     "en": "Nature walks",
     "ar": "النزهات الطبيعية",
-    "sortOrder": 385
+    "sortOrder": 464
   },
   {
     "id": "birdwatching",
@@ -3773,7 +4500,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Observation des oiseaux",
     "en": "Birdwatching",
     "ar": "مراقبة الطيور",
-    "sortOrder": 386
+    "sortOrder": 465
   },
   {
     "id": "gardening",
@@ -3782,7 +4509,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Jardinage",
     "en": "Gardening",
     "ar": "البستنة",
-    "sortOrder": 387
+    "sortOrder": 466
   },
   {
     "id": "urban-gardening",
@@ -3791,7 +4518,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Jardinage urbain",
     "en": "Urban gardening",
     "ar": "البستنة الحضرية",
-    "sortOrder": 388
+    "sortOrder": 467
   },
   {
     "id": "fishing-leisure",
@@ -3800,7 +4527,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Pêche de loisir",
     "en": "Recreational fishing",
     "ar": "الصيد الترفيهي",
-    "sortOrder": 389
+    "sortOrder": 468
   },
   {
     "id": "picnic-activities",
@@ -3809,7 +4536,43 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Activités de plein air",
     "en": "Outdoor activities",
     "ar": "أنشطة الهواء الطلق",
-    "sortOrder": 390
+    "sortOrder": 469
+  },
+  {
+    "id": "beekeeping",
+    "categoryId": "leisure",
+    "subcategoryId": "outdoor-leisure",
+    "fr": "Apiculture de loisir",
+    "en": "Hobby beekeeping",
+    "ar": "تربية النحل",
+    "sortOrder": 470
+  },
+  {
+    "id": "foraging",
+    "categoryId": "leisure",
+    "subcategoryId": "outdoor-leisure",
+    "fr": "Cueillette de plantes",
+    "en": "Foraging",
+    "ar": "جمع النباتات",
+    "sortOrder": 471
+  },
+  {
+    "id": "stargazing",
+    "categoryId": "leisure",
+    "subcategoryId": "outdoor-leisure",
+    "fr": "Soirées d’observation du ciel",
+    "en": "Stargazing outings",
+    "ar": "سهرات رصد النجوم",
+    "sortOrder": 472
+  },
+  {
+    "id": "kite-flying",
+    "categoryId": "leisure",
+    "subcategoryId": "outdoor-leisure",
+    "fr": "Cerf-volant",
+    "en": "Kite flying",
+    "ar": "الطائرة الورقية",
+    "sortOrder": 473
   },
   {
     "id": "social-dance",
@@ -3818,7 +4581,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Danse sociale",
     "en": "Social dance",
     "ar": "الرقص الاجتماعي",
-    "sortOrder": 391
+    "sortOrder": 474
   },
   {
     "id": "karaoke",
@@ -3827,7 +4590,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Karaoké",
     "en": "Karaoke",
     "ar": "الكاريوكي",
-    "sortOrder": 392
+    "sortOrder": 475
   },
   {
     "id": "amateur-choir",
@@ -3836,7 +4599,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Chorale amateur",
     "en": "Amateur choir",
     "ar": "الجوقة للهواة",
-    "sortOrder": 393
+    "sortOrder": 476
   },
   {
     "id": "community-events",
@@ -3845,7 +4608,43 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Animation communautaire",
     "en": "Community activities",
     "ar": "الأنشطة المجتمعية",
-    "sortOrder": 394
+    "sortOrder": 477
+  },
+  {
+    "id": "esports",
+    "categoryId": "leisure",
+    "subcategoryId": "esports",
+    "fr": "E-sport",
+    "en": "Esports",
+    "ar": "الرياضة الإلكترونية",
+    "sortOrder": 478
+  },
+  {
+    "id": "football-gaming",
+    "categoryId": "leisure",
+    "subcategoryId": "esports",
+    "fr": "Jeux vidéo de football",
+    "en": "Football video games",
+    "ar": "ألعاب فيديو كرة القدم",
+    "sortOrder": 479
+  },
+  {
+    "id": "retro-gaming",
+    "categoryId": "leisure",
+    "subcategoryId": "esports",
+    "fr": "Rétrogaming",
+    "en": "Retro gaming",
+    "ar": "الألعاب الكلاسيكية",
+    "sortOrder": 480
+  },
+  {
+    "id": "virtual-reality",
+    "categoryId": "leisure",
+    "subcategoryId": "esports",
+    "fr": "Réalité virtuelle",
+    "en": "Virtual reality",
+    "ar": "الواقع الافتراضي",
+    "sortOrder": 481
   },
   {
     "id": "robotics",
@@ -3854,7 +4653,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Robotique",
     "en": "Robotics",
     "ar": "الروبوتيك",
-    "sortOrder": 395
+    "sortOrder": 482
   },
   {
     "id": "programming",
@@ -3863,7 +4662,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Programmation",
     "en": "Programming",
     "ar": "البرمجة",
-    "sortOrder": 396
+    "sortOrder": 483
   },
   {
     "id": "electronics",
@@ -3872,7 +4671,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Électronique",
     "en": "Electronics",
     "ar": "الإلكترونيات",
-    "sortOrder": 397
+    "sortOrder": 484
   },
   {
     "id": "maker-workshop",
@@ -3881,7 +4680,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Atelier maker et fabrication",
     "en": "Maker and fabrication workshop",
     "ar": "ورشات التصنيع والابتكار",
-    "sortOrder": 398
+    "sortOrder": 485
   },
   {
     "id": "astronomy",
@@ -3890,7 +4689,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Astronomie",
     "en": "Astronomy",
     "ar": "علم الفلك",
-    "sortOrder": 399
+    "sortOrder": 486
   },
   {
     "id": "science-experiments",
@@ -3899,7 +4698,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Sciences expérimentales",
     "en": "Experimental science",
     "ar": "التجارب العلمية",
-    "sortOrder": 400
+    "sortOrder": 487
   },
   {
     "id": "environmental-education",
@@ -3908,7 +4707,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Éducation environnementale",
     "en": "Environmental education",
     "ar": "التربية البيئية",
-    "sortOrder": 401
+    "sortOrder": 488
   },
   {
     "id": "digital-literacy",
@@ -3917,7 +4716,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Culture numérique",
     "en": "Digital literacy",
     "ar": "الثقافة الرقمية",
-    "sortOrder": 402
+    "sortOrder": 489
   },
   {
     "id": "ai-workshops",
@@ -3926,7 +4725,61 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Ateliers d’intelligence artificielle",
     "en": "Artificial intelligence workshops",
     "ar": "ورشات الذكاء الاصطناعي",
-    "sortOrder": 403
+    "sortOrder": 490
+  },
+  {
+    "id": "cybersecurity",
+    "categoryId": "education",
+    "subcategoryId": "science-and-technology",
+    "fr": "Cybersécurité",
+    "en": "Cybersecurity",
+    "ar": "الأمن السيبراني",
+    "sortOrder": 491
+  },
+  {
+    "id": "3d-printing",
+    "categoryId": "education",
+    "subcategoryId": "science-and-technology",
+    "fr": "Impression 3D",
+    "en": "3D printing",
+    "ar": "الطباعة ثلاثية الأبعاد",
+    "sortOrder": 492
+  },
+  {
+    "id": "web-development",
+    "categoryId": "education",
+    "subcategoryId": "science-and-technology",
+    "fr": "Développement web et mobile",
+    "en": "Web and mobile development",
+    "ar": "تطوير الويب والهاتف",
+    "sortOrder": 493
+  },
+  {
+    "id": "game-development",
+    "categoryId": "education",
+    "subcategoryId": "science-and-technology",
+    "fr": "Création de jeux vidéo",
+    "en": "Game development",
+    "ar": "تطوير ألعاب الفيديو",
+    "sortOrder": 494
+  },
+  {
+    "id": "drone-building",
+    "categoryId": "education",
+    "subcategoryId": "science-and-technology",
+    "fr": "Construction de drones",
+    "en": "Drone building",
+    "ar": "صناعة الطائرات المسيرة",
+    "sortOrder": 495
+  },
+  {
+    "id": "mental-math",
+    "categoryId": "education",
+    "subcategoryId": "science-and-technology",
+    "fr": "Calcul mental",
+    "en": "Mental arithmetic",
+    "ar": "الحساب الذهني",
+    "sortOrder": 496
   },
   {
     "id": "language-courses",
@@ -3935,7 +4788,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Cours de langues",
     "en": "Language classes",
     "ar": "دروس اللغات",
-    "sortOrder": 404
+    "sortOrder": 497
   },
   {
     "id": "academic-support",
@@ -3944,7 +4797,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Soutien scolaire",
     "en": "Academic tutoring",
     "ar": "الدعم المدرسي",
-    "sortOrder": 405
+    "sortOrder": 498
   },
   {
     "id": "early-learning",
@@ -3953,7 +4806,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Éveil éducatif",
     "en": "Early learning",
     "ar": "التعليم المبكر",
-    "sortOrder": 406
+    "sortOrder": 499
   },
   {
     "id": "public-speaking",
@@ -3962,7 +4815,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Prise de parole en public",
     "en": "Public speaking",
     "ar": "فن الإلقاء",
-    "sortOrder": 407
+    "sortOrder": 500
   },
   {
     "id": "debate",
@@ -3971,7 +4824,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Débat et éloquence",
     "en": "Debate and rhetoric",
     "ar": "المناظرة والخطابة",
-    "sortOrder": 408
+    "sortOrder": 501
   },
   {
     "id": "creative-workshops",
@@ -3980,7 +4833,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Ateliers créatifs",
     "en": "Creative workshops",
     "ar": "ورشات إبداعية",
-    "sortOrder": 409
+    "sortOrder": 502
   },
   {
     "id": "personal-development",
@@ -3989,7 +4842,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Développement personnel",
     "en": "Personal development",
     "ar": "التنمية الذاتية",
-    "sortOrder": 410
+    "sortOrder": 503
   },
   {
     "id": "leadership",
@@ -3998,7 +4851,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Leadership",
     "en": "Leadership",
     "ar": "القيادة",
-    "sortOrder": 411
+    "sortOrder": 504
   },
   {
     "id": "first-aid-training",
@@ -4007,7 +4860,61 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Formation aux premiers secours",
     "en": "First aid training",
     "ar": "التدريب على الإسعافات الأولية",
-    "sortOrder": 412
+    "sortOrder": 505
+  },
+  {
+    "id": "entrepreneurship",
+    "categoryId": "education",
+    "subcategoryId": "learning-and-skills",
+    "fr": "Entrepreneuriat",
+    "en": "Entrepreneurship",
+    "ar": "ريادة الأعمال",
+    "sortOrder": 506
+  },
+  {
+    "id": "office-skills",
+    "categoryId": "education",
+    "subcategoryId": "learning-and-skills",
+    "fr": "Bureautique",
+    "en": "Office software skills",
+    "ar": "الإعلام الآلي المكتبي",
+    "sortOrder": 507
+  },
+  {
+    "id": "memorization-techniques",
+    "categoryId": "education",
+    "subcategoryId": "learning-and-skills",
+    "fr": "Techniques de mémorisation",
+    "en": "Memory techniques",
+    "ar": "تقنيات الحفظ",
+    "sortOrder": 508
+  },
+  {
+    "id": "quran-recitation",
+    "categoryId": "education",
+    "subcategoryId": "learning-and-skills",
+    "fr": "Apprentissage du Coran et tajwid",
+    "en": "Quran recitation and tajweed",
+    "ar": "تحفيظ القرآن والتجويد",
+    "sortOrder": 509
+  },
+  {
+    "id": "sign-language",
+    "categoryId": "education",
+    "subcategoryId": "learning-and-skills",
+    "fr": "Langue des signes",
+    "en": "Sign language",
+    "ar": "لغة الإشارة",
+    "sortOrder": 510
+  },
+  {
+    "id": "road-safety",
+    "categoryId": "education",
+    "subcategoryId": "learning-and-skills",
+    "fr": "Sécurité routière",
+    "en": "Road safety",
+    "ar": "السلامة المرورية",
+    "sortOrder": 511
   },
   {
     "id": "algerian-cuisine",
@@ -4016,7 +4923,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Cuisine traditionnelle algérienne",
     "en": "Traditional Algerian cuisine",
     "ar": "المطبخ الجزائري التقليدي",
-    "sortOrder": 413
+    "sortOrder": 512
   },
   {
     "id": "regional-cuisine",
@@ -4025,7 +4932,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Cuisines régionales algériennes",
     "en": "Regional Algerian cuisine",
     "ar": "المطابخ الجزائرية المحلية",
-    "sortOrder": 414
+    "sortOrder": 513
   },
   {
     "id": "international-cuisine",
@@ -4034,7 +4941,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Cuisine internationale",
     "en": "International cuisine",
     "ar": "المطبخ العالمي",
-    "sortOrder": 415
+    "sortOrder": 514
   },
   {
     "id": "pastry",
@@ -4043,7 +4950,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Pâtisserie",
     "en": "Pastry making",
     "ar": "صناعة الحلويات",
-    "sortOrder": 416
+    "sortOrder": 515
   },
   {
     "id": "algerian-pastry",
@@ -4052,7 +4959,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Pâtisserie algérienne",
     "en": "Algerian pastry",
     "ar": "الحلويات الجزائرية",
-    "sortOrder": 417
+    "sortOrder": 516
   },
   {
     "id": "breadmaking",
@@ -4061,7 +4968,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Boulangerie",
     "en": "Breadmaking",
     "ar": "صناعة الخبز",
-    "sortOrder": 418
+    "sortOrder": 517
   },
   {
     "id": "chocolate-making",
@@ -4070,7 +4977,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Chocolaterie",
     "en": "Chocolate making",
     "ar": "صناعة الشوكولاتة",
-    "sortOrder": 419
+    "sortOrder": 518
   },
   {
     "id": "cake-decoration",
@@ -4079,7 +4986,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Décoration de gâteaux",
     "en": "Cake decorating",
     "ar": "تزيين الكعك",
-    "sortOrder": 420
+    "sortOrder": 519
   },
   {
     "id": "cooking-workshops",
@@ -4088,7 +4995,7 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Ateliers culinaires",
     "en": "Cooking workshops",
     "ar": "ورشات الطبخ",
-    "sortOrder": 421
+    "sortOrder": 520
   },
   {
     "id": "vegetarian-cooking",
@@ -4097,7 +5004,88 @@ export const ACTIVITY_ITEMS_V1: readonly ActivitySeed[] = [
     "fr": "Cuisine végétarienne",
     "en": "Vegetarian cooking",
     "ar": "الطبخ النباتي",
-    "sortOrder": 422
+    "sortOrder": 521
+  },
+  {
+    "id": "couscous-making",
+    "categoryId": "education",
+    "subcategoryId": "culinary-arts",
+    "fr": "Roulage du couscous",
+    "en": "Couscous making",
+    "ar": "فتل الكسكس",
+    "sortOrder": 522
+  },
+  {
+    "id": "preserves",
+    "categoryId": "education",
+    "subcategoryId": "culinary-arts",
+    "fr": "Conserves et confitures",
+    "en": "Preserves and jams",
+    "ar": "المصبرات والمربى",
+    "sortOrder": 523
+  },
+  {
+    "id": "barista",
+    "categoryId": "education",
+    "subcategoryId": "culinary-arts",
+    "fr": "Barista",
+    "en": "Barista skills",
+    "ar": "تحضير القهوة",
+    "sortOrder": 524
+  },
+  {
+    "id": "nutrition-workshops",
+    "categoryId": "education",
+    "subcategoryId": "culinary-arts",
+    "fr": "Ateliers de nutrition",
+    "en": "Nutrition workshops",
+    "ar": "ورشات التغذية",
+    "sortOrder": 525
+  },
+  {
+    "id": "volunteering",
+    "categoryId": "education",
+    "subcategoryId": "volunteering",
+    "fr": "Bénévolat associatif",
+    "en": "Volunteering",
+    "ar": "العمل التطوعي",
+    "sortOrder": 526
+  },
+  {
+    "id": "scouting",
+    "categoryId": "education",
+    "subcategoryId": "volunteering",
+    "fr": "Scoutisme",
+    "en": "Scouting",
+    "ar": "الكشافة",
+    "sortOrder": 527
+  },
+  {
+    "id": "beach-cleanup",
+    "categoryId": "education",
+    "subcategoryId": "volunteering",
+    "fr": "Nettoyage de plages et forêts",
+    "en": "Beach and forest clean-ups",
+    "ar": "حملات تنظيف الشواطئ والغابات",
+    "sortOrder": 528
+  },
+  {
+    "id": "reforestation",
+    "categoryId": "education",
+    "subcategoryId": "volunteering",
+    "fr": "Reboisement",
+    "en": "Tree planting",
+    "ar": "التشجير",
+    "sortOrder": 529
+  },
+  {
+    "id": "blood-drive",
+    "categoryId": "education",
+    "subcategoryId": "volunteering",
+    "fr": "Collecte de sang",
+    "en": "Blood drives",
+    "ar": "حملات التبرع بالدم",
+    "sortOrder": 530
   }
 ];
 

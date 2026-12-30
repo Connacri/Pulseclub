@@ -75,7 +75,7 @@ export function ActivityCatalogImportCard({
       : 0;
 
   const buttonLabel = (() => {
-    if (!importing) return 'Importer le catalogue complet (422)';
+    if (!importing) return 'Importer le catalogue complet (530)';
     if (progress?.phase === 'scan') return 'Vérification des doublons…';
     if (progress?.phase === 'write' && progress.totalToWrite > 0) {
       return `Importation… ${progress.written}/${progress.totalToWrite}`;
@@ -141,7 +141,7 @@ export function ActivityCatalogImportCard({
             Catalogue complet des activités &amp; sports
           </h2>
           <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
-            Ajoute les 5 catégories, 28 sous-catégories et 422 activités (FR, EN, AR) dans le Cloud sans doublons si vous recliquez.
+            Ajoute les 5 catégories, 30 sous-catégories et 530 activités (FR, EN, AR) dans le Cloud sans doublons si vous recliquez.
           </p>
         </div>
 
@@ -153,7 +153,7 @@ export function ActivityCatalogImportCard({
             className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full border border-petrol-200 bg-white px-4 text-xs font-extrabold text-petrol-900 transition hover:bg-petrol-50 cursor-pointer"
           >
             <List className="h-4 w-4 text-petrol-700" />
-            <span>{showList ? 'Masquer la liste' : 'Voir la liste (422)'}</span>
+            <span>{showList ? 'Masquer la liste' : 'Voir la liste (530)'}</span>
           </button>
 
           <button

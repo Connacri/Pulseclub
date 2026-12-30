@@ -6,14 +6,16 @@ import {
   pickCompactVisibleDisciplines,
 } from './disciplineCatalogSource';
 
-describe('disciplineCatalogSource — Firestore + local 422-activity fallback', () => {
-  it('exposes all 422 local catalog activity labels when Firestore is empty', () => {
+describe('disciplineCatalogSource — Firestore + local 530-activity fallback', () => {
+  it('exposes all 530 local catalog activity labels when Firestore is empty', () => {
     const merged = mergeDisciplineCatalogWithLocalFallback({});
-    assert.equal(LOCAL_CATALOG_DISCIPLINE_LABELS.length, 422);
-    assert.equal(merged.length, 422);
+    assert.equal(LOCAL_CATALOG_DISCIPLINE_LABELS.length, 530);
+    assert.equal(merged.length, 530);
     assert.ok(merged.includes('Football'));
     assert.ok(merged.includes('Raï'));
     assert.ok(merged.includes('Robotique'));
+    assert.ok(merged.includes('Aïssaoua'));
+    assert.ok(merged.includes('Bénévolat associatif'));
   });
 
   it('prefers Firestore order/labels, deduplicates accent-insensitively, and excludes disabled items', () => {
@@ -31,7 +33,7 @@ describe('disciplineCatalogSource — Firestore + local 422-activity fallback', 
     assert.equal(merged.filter((d) => d.toLowerCase() === 'padel').length, 1);
   });
 
-  it('keeps quick-pick grids compact even with a 422-item catalog while always keeping selected items', () => {
+  it('keeps quick-pick grids compact even with a 530-item catalog while always keeping selected items', () => {
     const selected = ['Karakou', 'Tapis berbère'];
     const visible = pickCompactVisibleDisciplines({
       catalog: LOCAL_CATALOG_DISCIPLINE_LABELS,
