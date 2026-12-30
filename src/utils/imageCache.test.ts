@@ -11,7 +11,7 @@ import {
 
 test('isCacheableImageUrl accepts local and http(s) URLs and rejects inline or unsafe schemes', () => {
   assert.equal(isCacheableImageUrl('/assets/photo.jpg'), true);
-  assert.equal(isCacheableImageUrl('./public/images/sports/a.jpg'), true);
+  assert.equal(isCacheableImageUrl('./images/sports/a.jpg'), true);
   assert.equal(isCacheableImageUrl('../images/b.webp'), true);
   assert.equal(isCacheableImageUrl('https://cdn.example.com/club.png'), true);
   assert.equal(isCacheableImageUrl('http://localhost:3000/a.jpg'), true);

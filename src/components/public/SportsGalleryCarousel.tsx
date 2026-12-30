@@ -54,7 +54,7 @@ export function SportsGalleryCarousel({
     [images]
   );
   const imageUrls = useMemo(
-    () => uniqueImages.map((image) => `${baseUrl}public/images/sports/${image}`),
+    () => uniqueImages.map((image) => `${baseUrl}images/sports/${image}`),
     [uniqueImages, baseUrl]
   );
 

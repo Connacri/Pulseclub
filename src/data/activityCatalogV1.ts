@@ -1,6 +1,6 @@
 /**
  * PulseClub — Catalogue complet des activités en Algérie (v1.1.0)
- * Généré depuis public/assets/aistudio/LISTE_COMPLETE_ACTIVITES_cf575ad2.md
+ * Généré depuis docs/LISTE_COMPLETE_ACTIVITES_v1.1.0.md
  * 5 catégories · 30 sous-catégories · 530 activités
  * Identifiants techniques : slugs stables, non traduits.
  */

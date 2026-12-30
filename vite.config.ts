@@ -51,7 +51,7 @@ export default defineConfig(() => {
         workbox: {
           // Precache core app shell & icons for fast install; cache images on demand below.
           globPatterns: ['**/*.{js,css,html,ico,woff,woff2}', 'pwa-*.png', 'favicon.png', 'apple-touch-icon.png', 'icon.svg'],
-          globIgnores: ['**/assets/aistudio/**', '**/public/images/sports/**', '**/images/sports/**', '**/assets/videos/**'],
+          globIgnores: ['**/assets/aistudio/**', '**/images/sports/**', '**/assets/videos/**'],
           maximumFileSizeToCacheInBytes: 14 * 1024 * 1024,
           runtimeCaching: [
             {
