@@ -36,8 +36,8 @@ export function GreetingPillBar({
   actionLabel?: string;
 }) {
   return (
-    <div className="flex items-center gap-3 min-w-0">
-      <div className="relative h-12 w-12 sm:h-14 sm:w-14 shrink-0 overflow-hidden rounded-full bg-petrol-100 ring-2 ring-white shadow-sm">
+    <div className="flex items-center gap-3.5 rounded-3xl border border-petrol-900/10 bg-[#FFFDF9] p-3 sm:px-5 sm:py-3.5 shadow-[0_10px_28px_-18px_rgba(7,62,70,0.18)] min-w-0">
+      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl bg-petrol-900 ring-1 ring-petrol-900/10 shadow-xs">
         {avatarUrl ? (
           <img
             src={avatarUrl}
@@ -46,31 +46,29 @@ export function GreetingPillBar({
             className="h-full w-full object-cover"
           />
         ) : (
-          <span className="flex h-full w-full items-center justify-center font-display text-base font-extrabold text-petrol-900">
+          <span className="flex h-full w-full items-center justify-center font-display text-sm font-extrabold text-apricot-300">
             {avatarFallback}
           </span>
         )}
       </div>
-      <div className="bento-accent-card flex min-w-0 flex-1 items-center justify-between gap-2 rounded-full px-5 py-2.5 sm:py-3">
-        <div className="min-w-0">
-          <p className="font-display text-sm sm:text-base font-extrabold text-petrol-950 truncate leading-tight">
-            {greeting}
-          </p>
-          <p className="text-xs font-semibold text-petrol-950/75 truncate leading-tight mt-0.5 tabular-nums">
-            {subtitle}
-          </p>
-        </div>
-        {onAction && (
-          <button
-            type="button"
-            onClick={onAction}
-            aria-label={actionLabel}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-petrol-950 hover:bg-petrol-950/10 transition-colors cursor-pointer"
-          >
-            <MoreVertical className="h-4 w-4" />
-          </button>
-        )}
+      <div className="min-w-0 flex-1">
+        <p className="font-display text-base sm:text-lg font-extrabold text-petrol-950 tracking-tight leading-snug">
+          {greeting}
+        </p>
+        <p className="text-xs sm:text-sm font-medium text-petrol-800/75 leading-snug mt-0.5 tabular-nums">
+          {subtitle}
+        </p>
       </div>
+      {onAction && (
+        <button
+          type="button"
+          onClick={onAction}
+          aria-label={actionLabel}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-petrol-900/10 bg-petrol-50/70 text-petrol-900 hover:bg-petrol-100 transition-colors cursor-pointer"
+        >
+          <MoreVertical className="h-4 w-4" />
+        </button>
+      )}
     </div>
   );
 }

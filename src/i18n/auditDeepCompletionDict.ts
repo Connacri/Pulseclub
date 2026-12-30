@@ -1041,4 +1041,11 @@ export const AUDIT_DEEP_COMPLETION_DICT: Record<string, TranslationTriplet> = {
     es: 'Iniciar sesión, registro o cuenta de Google',
     zh: '登录、注册或使用 Google 账号',
   },
+  'Adhérent actif': { ar: 'عضو نشط', en: 'Active member', es: 'Socio activo', zh: '活跃会员' },
+  'Adhérents actifs': { ar: 'أعضاء نشطون', en: 'Active members', es: 'Socios activos', zh: '活跃会员' },
+  'Club': { ar: 'نادٍ', en: 'Club', es: 'Club', zh: '俱乐部' },
+  'Clubs': { ar: 'الأندية', en: 'Clubs', es: 'Clubes', zh: '俱乐部' },
+  'Dossier en attente': { ar: 'ملف قيد الانتظار', en: 'Pending file', es: 'Expediente pendiente', zh: '待处理档案' },
+  'Dossiers en attente': { ar: 'ملفات قيد الانتظار', en: 'Pending files', es: 'Expedientes pendientes', zh: '待处理档案' },
+  'Ouvrir les notifications': { ar: 'فتح الإشعارات', en: 'Open notifications', es: 'Abrir notificaciones', zh: '打开通知' },
 };
