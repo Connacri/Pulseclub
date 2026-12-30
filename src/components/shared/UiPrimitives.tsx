@@ -30,6 +30,19 @@ export interface ToastMessage {
   tone: 'success' | 'error' | 'info';
 }
 
+function trapFocus(e: KeyboardEvent, anchor: HTMLElement | null) {
+  const root = anchor?.closest('[role="dialog"]');
+  if (e.key !== 'Tab' || !root) return;
+  const items = Array.from(root.querySelectorAll<HTMLElement>(
+    'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+  )).filter((el) => !el.hasAttribute('disabled') && el.offsetParent !== null);
+  const edge = e.shiftKey ? items[0] : items[items.length - 1];
+  if (items.length && document.activeElement === edge) {
+    e.preventDefault();
+    items[e.shiftKey ? items.length - 1 : 0].focus();
+  }
+}
+
 export function ToastHost({
   toasts,
   onDismiss,
@@ -48,29 +61,33 @@ export function ToastHost({
         {toasts.map((toast) => (
           <motion.div
             key={toast.id}
-            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.96 }}
-            transition={{ duration: 0.2, ease: EASE_SMOOTH }}
-            className={`pointer-events-auto flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm shadow-lg backdrop-blur-md ${
+            exit={{ opacity: 0, y: 10, scale: 0.97 }}
+            transition={{ duration: 0.18, ease: EASE_SMOOTH }}
+            className={`pointer-events-auto flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-sm shadow-[0_14px_34px_-14px_rgba(7,62,70,0.3)] backdrop-blur-md ${
               toast.tone === 'error'
                 ? 'border-red-200 bg-red-50/95 text-red-900'
                 : toast.tone === 'success'
-                ? 'border-petrol-100 bg-white/95 text-slate-900'
-                : 'border-slate-200 bg-white/95 text-slate-900'
+                ? 'border-emerald-200/80 bg-[#FFFDF9]/95 text-petrol-950'
+                : 'border-petrol-900/12 bg-[#FFFDF9]/95 text-petrol-950'
             }`}
           >
             {toast.tone === 'error' ? (
-              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-600" />
+              <AlertCircle className="h-4.5 w-4.5 shrink-0 mt-0.5 text-red-600" />
             ) : (
-              <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-apricot-600" />
+              <CheckCircle2
+                className={`h-4.5 w-4.5 shrink-0 mt-0.5 ${
+                  toast.tone === 'success' ? 'text-emerald-600' : 'text-apricot-600'
+                }`}
+              />
             )}
-            <span className="flex-1 leading-snug">{toast.text}</span>
+            <span className="flex-1 leading-snug font-medium">{toast.text}</span>
             <button
               type="button"
               onClick={() => onDismiss(toast.id)}
               aria-label="Fermer la notification"
-              className="-m-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-slate-400 hover:bg-black/5 hover:text-slate-700 transition-colors cursor-pointer"
+              className="-my-1.5 -me-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-slate-500 hover:bg-petrol-900/6 hover:text-petrol-950 transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -98,6 +115,7 @@ export function Modal({
 }) {
   const titleId = useId();
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const dialogPanelRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const onCloseRef = useRef(onClose);
 
@@ -111,10 +129,11 @@ export function Modal({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const focusTimer = window.setTimeout(() => {
-      closeBtnRef.current?.focus({ preventScroll: true });
+      dialogPanelRef.current?.focus({ preventScroll: true });
     }, 20);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onCloseRef.current();
+      trapFocus(e, dialogPanelRef.current || closeBtnRef.current);
     };
     window.addEventListener('keydown', onKey);
     return () => {
@@ -140,25 +159,27 @@ export function Modal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: 0.16 }}
             onClick={onClose}
-            className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"
+            className="absolute inset-0 bg-petrol-950/50 backdrop-blur-sm"
           />
           <motion.div
-            initial={{ opacity: 0, scale: 0.98, y: 36 }}
+            ref={dialogPanelRef}
+            tabIndex={-1}
+            initial={{ opacity: 0, scale: 0.985, y: 28 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.98, y: 28 }}
-            transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-            className={`relative z-10 w-full ${maxWidth} max-h-[calc(100dvh-max(0.75rem,env(safe-area-inset-top)))] sm:max-h-[90dvh] min-h-0 flex flex-col rounded-t-[28px] sm:rounded-[28px] border border-petrol-900/10 bg-white shadow-[0_24px_60px_-16px_rgba(13,15,17,0.45)] overflow-hidden`}
+            exit={{ opacity: 0, scale: 0.985, y: 20 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+            className={`relative z-10 w-full ${maxWidth} max-h-[calc(100dvh-max(0.75rem,env(safe-area-inset-top)))] sm:max-h-[90dvh] min-h-0 flex flex-col rounded-t-[28px] sm:rounded-[28px] border border-petrol-900/12 bg-[#FFFDF9] shadow-[0_28px_70px_-18px_rgba(7,62,70,0.42)] overflow-hidden outline-none`}
           >
-            <div className="sm:hidden mx-auto mt-2.5 mb-0.5 h-1.5 w-11 rounded-full bg-petrol-900/15 shrink-0" />
-            <div className="relative z-10 flex items-start justify-between gap-3 border-b border-petrol-900/8 bg-white px-4 sm:px-6 py-3.5 sm:py-4 shrink-0">
-              <div className="min-w-0">
-                <h2 id={titleId} className="font-display text-base sm:text-xl font-extrabold text-petrol-900 leading-snug">
+            <div className="sm:hidden mx-auto mt-2.5 mb-0.5 h-1.5 w-11 rounded-full bg-petrol-900/20 shrink-0" aria-hidden="true" />
+            <div className="relative z-10 flex items-start justify-between gap-3 border-b border-petrol-900/8 bg-[#FFFDF9] px-4 sm:px-6 py-3.5 sm:py-4 shrink-0">
+              <div className="min-w-0 pt-0.5">
+                <h2 id={titleId} className="font-display text-base sm:text-xl font-extrabold text-petrol-950 leading-snug tracking-tight">
                   {title}
                 </h2>
                 {subtitle && (
-                  <p className="mt-0.5 text-xs sm:text-sm text-petrol-600 leading-snug">{subtitle}</p>
+                  <p className="mt-1 text-xs sm:text-sm text-petrol-800/75 leading-snug [text-wrap:pretty]">{subtitle}</p>
                 )}
               </div>
               <button
@@ -166,7 +187,7 @@ export function Modal({
                 type="button"
                 onClick={onClose}
                 aria-label="Fermer la fenêtre"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-petrol-50 text-petrol-700 hover:bg-petrol-100 hover:text-petrol-950 active:scale-95 transition cursor-pointer"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-petrol-900/10 bg-petrol-50/80 text-petrol-800 hover:bg-petrol-100 hover:text-petrol-950 active:scale-95 transition cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -195,7 +216,9 @@ export function SlideOver({
 }) {
   const titleId = useId();
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const isRtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
 
   useEffect(() => {
     if (!open) return;
@@ -203,10 +226,11 @@ export function SlideOver({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const focusTimer = window.setTimeout(() => {
-      closeBtnRef.current?.focus({ preventScroll: true });
+      panelRef.current?.focus({ preventScroll: true });
     }, 20);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      trapFocus(e, panelRef.current || closeBtnRef.current);
     };
     window.addEventListener('keydown', onKey);
     return () => {
@@ -232,24 +256,26 @@ export function SlideOver({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: 0.16 }}
             onClick={onClose}
-            className="absolute inset-0 bg-slate-950/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-petrol-950/45 backdrop-blur-sm"
           />
           <motion.div
-            initial={{ x: '100%' }}
+            ref={panelRef}
+            tabIndex={-1}
+            initial={{ x: isRtl ? '-100%' : '100%' }}
             animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ duration: 0.28, ease: EASE_SMOOTH }}
-            className="relative z-10 flex h-full w-full max-w-full sm:max-w-lg flex-col border-l border-petrol-900/10 bg-white shadow-2xl"
+            exit={{ x: isRtl ? '-100%' : '100%' }}
+            transition={{ duration: 0.24, ease: EASE_SMOOTH }}
+            className="relative z-10 flex h-full w-full max-w-full sm:max-w-lg flex-col border-s border-petrol-900/12 bg-[#FFFDF9] shadow-[0_0_50px_-10px_rgba(7,62,70,0.35)] outline-none"
           >
-            <div className="flex items-start justify-between gap-3 border-b border-petrol-900/8 px-4 sm:px-6 py-4 pt-[max(1rem,env(safe-area-inset-top))] shrink-0">
-              <div className="min-w-0">
-                <h2 id={titleId} className="font-display text-lg font-bold text-petrol-900 truncate">
+            <div className="flex items-start justify-between gap-3 border-b border-petrol-900/8 bg-[#FFFDF9] px-4 sm:px-6 py-4 pt-[max(1rem,env(safe-area-inset-top))] shrink-0">
+              <div className="min-w-0 pt-0.5">
+                <h2 id={titleId} className="font-display text-lg font-extrabold text-petrol-950 leading-snug tracking-tight">
                   {title}
                 </h2>
                 {subtitle && (
-                  <p className="mt-0.5 text-sm text-petrol-600 truncate">
+                  <p className="mt-1 text-sm text-petrol-800/75 leading-snug [text-wrap:pretty]">
                     {subtitle}
                   </p>
                 )}
@@ -259,7 +285,7 @@ export function SlideOver({
                 type="button"
                 onClick={onClose}
                 aria-label="Fermer le panneau"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-slate-500 hover:bg-slate-100 hover:text-slate-900 active:scale-95 transition-colors cursor-pointer"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-petrol-900/10 bg-petrol-50/80 text-petrol-800 hover:bg-petrol-100 hover:text-petrol-950 active:scale-95 transition cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -533,21 +559,21 @@ export function EmptyState({
 }) {
   return (
     <div
-      className={`flex flex-col items-center justify-center rounded-2xl border border-dashed border-petrol-200 bg-petrol-50/40 px-6 py-10 text-center ${className}`}
+      className={`flex flex-col items-center justify-center rounded-3xl border border-dashed border-petrol-200 bg-[#FFFDF9]/80 px-6 py-11 text-center ${className}`}
     >
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-petrol-100 text-petrol-700">
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-petrol-100/90 text-petrol-800 border border-petrol-900/6">
         <Icon className="h-6 w-6" />
       </div>
-      <h3 className="mt-4 font-display text-base font-bold text-petrol-950">
+      <h3 className="mt-4 font-display text-base font-extrabold text-petrol-950 tracking-tight">
         {title}
       </h3>
-      <p className="mt-1.5 max-w-md text-sm text-slate-600">{description}</p>
+      <p className="mt-1.5 max-w-md text-sm text-petrol-800/75 leading-relaxed">{description}</p>
       {actionLabel && onAction && (
         <button
           type="button"
           data-keep-label="true"
           onClick={onAction}
-          className="mt-5 inline-flex min-h-[42px] items-center justify-center rounded-full bg-petrol-800 px-5 text-sm font-bold text-white hover:bg-petrol-700 transition-colors cursor-pointer"
+          className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-petrol-800 px-5 text-sm font-bold text-white hover:bg-petrol-700 transition-colors cursor-pointer"
         >
           {actionLabel}
         </button>

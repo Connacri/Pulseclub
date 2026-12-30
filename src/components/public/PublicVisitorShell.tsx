@@ -430,24 +430,19 @@ export function PublicVisitorShell({
       <GhibliBackdrop enabled />
 
       {/* Clean Public Visitor Header (NO role selector, NO internal tools) */}
-      <header className="sticky top-0 z-30 h-14 sm:h-16 border-b border-petrol-900/10 bg-white/92 backdrop-blur-xl px-3 sm:px-6">
+      <header className="sticky top-0 z-30 h-16 border-b border-petrol-900/10 bg-[#FFFDF9]/92 backdrop-blur-xl px-3 sm:px-6">
         <div className="max-w-[1440px] mx-auto h-full flex items-center justify-between gap-2 sm:gap-4 min-w-0">
           <button
             type="button"
             onClick={() => openTab('home')}
-            className="flex items-center gap-2.5 min-w-0 cursor-pointer shrink"
+            className="flex min-h-[44px] items-center gap-2.5 px-1 -ms-1 rounded-xl min-w-0 cursor-pointer shrink-0"
             aria-label="PulseClub — Accueil"
           >
-            <div className="min-w-0 text-start">
-              <PulseClubLogo className="h-[19px] min-[390px]:h-[22px] sm:h-[26px] lg:h-[28px] w-auto max-w-full" />
-              <span className="hidden sm:block text-[10px] font-semibold text-petrol-600 leading-none mt-1 truncate">
-                Espace visiteur public
-              </span>
-            </div>
+            <PulseClubLogo className="h-[21px] min-[390px]:h-[23px] sm:h-[26px] lg:h-[28px] w-auto max-w-full" />
           </button>
 
           {/* Desktop Public Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 bg-petrol-50/80 p-1 rounded-2xl border border-petrol-900/8">
+          <nav className="hidden lg:flex items-center gap-1 bg-petrol-50/85 p-1 rounded-2xl border border-petrol-900/8">
             {visibleVisitorTabs.map((item) => {
               const Icon = item.icon;
               const active = !selectedAd && tab === item.id;
@@ -456,10 +451,11 @@ export function PublicVisitorShell({
                   key={item.id}
                   type="button"
                   onClick={() => openTab(item.id)}
-                  className={`relative flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer whitespace-nowrap ${
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative flex h-9 items-center gap-2 px-3.5 rounded-xl text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-petrol-800 text-white shadow-sm'
-                      : 'text-petrol-800 hover:bg-white'
+                      : 'text-petrol-900 hover:bg-white'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -470,7 +466,7 @@ export function PublicVisitorShell({
           </nav>
 
           {/* Minimalist Public Controls: Audio + Language (sm+) + Sign In CTA + Mobile Menu */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <div className="hidden sm:flex items-center gap-2">
               <AmbientAudioToggle />
               <LanguageSwitcher compact />
@@ -481,7 +477,7 @@ export function PublicVisitorShell({
               onClick={onRequestAuth}
               aria-label="Connexion"
               title="Connexion"
-              className="group inline-flex h-9 sm:h-10 items-center justify-center gap-2 rounded-xl bg-apricot-500 px-3 sm:px-4 text-xs font-extrabold tracking-wide text-petrol-950 shadow-[0_8px_18px_-8px_rgba(248,131,36,0.75)] ring-1 ring-inset ring-white/25 hover:bg-apricot-400 hover:-translate-y-[1px] hover:shadow-[0_10px_22px_-8px_rgba(248,131,36,0.85)] active:translate-y-0 transition-all cursor-pointer whitespace-nowrap shrink-0"
+              className="group inline-flex h-11 sm:h-10 items-center justify-center gap-2 rounded-xl bg-apricot-500 px-3.5 sm:px-4 text-xs font-extrabold tracking-wide text-petrol-950 shadow-[0_8px_18px_-8px_rgba(248,131,36,0.72)] ring-1 ring-inset ring-white/25 hover:bg-apricot-400 hover:-translate-y-[1px] hover:shadow-[0_10px_22px_-8px_rgba(248,131,36,0.82)] active:translate-y-0 transition-all cursor-pointer whitespace-nowrap shrink-0"
             >
               <LogIn className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
               <span className="hidden min-[360px]:inline">Connexion</span>
@@ -492,7 +488,7 @@ export function PublicVisitorShell({
               aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
               aria-expanded={mobileMenuOpen}
               aria-controls="visitor-mobile-menu"
-              className="lg:hidden inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-petrol-900/12 bg-white/85 text-petrol-900 hover:bg-petrol-50 hover:border-petrol-900/25 transition cursor-pointer shrink-0"
+              className="lg:hidden inline-flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-petrol-900/12 bg-white/90 text-petrol-900 hover:bg-petrol-50 hover:border-petrol-900/25 transition cursor-pointer shrink-0"
             >
               {mobileMenuOpen ? (
                 <X className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -530,11 +526,11 @@ export function PublicVisitorShell({
               className="fixed inset-y-0 end-0 flex w-[min(100vw-2.25rem,340px)] flex-col bg-[#FFFDF9] border-s border-petrol-900/10 shadow-2xl"
             >
               {/* Drawer Header */}
-              <div className="flex h-14 sm:h-16 items-center justify-between gap-3 border-b border-petrol-900/10 px-4 shrink-0">
+              <div className="flex h-16 items-center justify-between gap-3 border-b border-petrol-900/10 px-4 shrink-0">
                 <button
                   type="button"
                   onClick={() => openTab('home')}
-                  className="flex items-center min-w-0 cursor-pointer"
+                  className="flex min-h-[44px] items-center min-w-0 cursor-pointer"
                   aria-label="PulseClub — Accueil"
                 >
                   <PulseClubLogo className="h-[22px] w-auto max-w-full" />
@@ -543,7 +539,7 @@ export function PublicVisitorShell({
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Fermer le menu"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-petrol-900/10 bg-petrol-50/70 text-petrol-900 hover:bg-petrol-100 transition cursor-pointer shrink-0"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-petrol-900/10 bg-petrol-50/80 text-petrol-900 hover:bg-petrol-100 transition cursor-pointer shrink-0"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -724,12 +720,12 @@ export function PublicVisitorShell({
                   <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-2xl">
                     Explorez librement le réseau sportif : trouvez une salle proche de vous, consultez les créneaux ouverts et parcourez les annonces publiées. Connectez-vous uniquement pour accéder à votre espace personnel.
                   </p>
-                  <div className="flex flex-wrap gap-3 pt-1">
+                  <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
                     <button
                       type="button"
                       data-keep-label="true"
                       onClick={() => openTab('clubs')}
-                      className="btn-amber w-full sm:w-auto max-w-full min-w-0 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-apricot-500 px-5 sm:px-6 py-2.5 text-sm font-extrabold text-petrol-950 hover:bg-apricot-400 transition cursor-pointer"
+                      className="btn-amber w-full sm:w-auto max-w-full min-w-0 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-apricot-500 px-6 py-2.5 text-sm font-extrabold text-petrol-950 hover:bg-apricot-400 transition cursor-pointer whitespace-nowrap"
                     >
                       <Compass className="h-4 w-4 shrink-0" />
                       <span className="truncate">Découvrir les clubs</span>
@@ -738,7 +734,7 @@ export function PublicVisitorShell({
                       type="button"
                       data-keep-label="true"
                       onClick={onRequestAuth}
-                      className="w-full sm:w-auto max-w-full min-w-0 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/30 bg-white/12 px-5 sm:px-6 py-2.5 text-sm font-bold text-white hover:bg-white/22 transition cursor-pointer"
+                      className="w-full sm:w-auto max-w-full min-w-0 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/12 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/20 backdrop-blur-sm transition cursor-pointer whitespace-nowrap"
                     >
                       <LogIn className="h-4 w-4 shrink-0" />
                       <span className="sm:hidden truncate">Se connecter</span>
@@ -748,7 +744,7 @@ export function PublicVisitorShell({
                       type="button"
                       data-keep-label="true"
                       onClick={openAppShareTicket}
-                      className="w-full sm:w-auto max-w-full min-w-0 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-apricot-300/50 bg-apricot-500/15 px-5 py-2.5 text-sm font-bold text-apricot-300 hover:bg-apricot-500/25 transition cursor-pointer"
+                      className="w-full sm:w-auto max-w-full min-w-0 inline-flex min-h-[44px] sm:min-h-[48px] items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-apricot-200 hover:text-white hover:bg-white/10 transition cursor-pointer whitespace-nowrap"
                     >
                       <Share2 className="h-4 w-4 shrink-0" />
                       <span className="truncate">Partager le ticket</span>

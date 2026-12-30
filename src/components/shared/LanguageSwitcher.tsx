@@ -139,8 +139,8 @@ export function LanguageSwitcher({
         title={current.nativeLabel}
         className={
           compact
-            ? 'flex h-9 sm:h-10 items-center gap-1.5 rounded-xl border border-petrol-900/12 bg-white/80 px-2.5 text-xs font-bold text-petrol-900 hover:border-petrol-900/25 hover:bg-petrol-50/90 transition cursor-pointer shadow-xs'
-            : 'flex w-full min-h-[42px] items-center justify-between gap-2 rounded-xl border border-petrol-200 bg-white px-3 py-2 text-xs font-extrabold text-petrol-900 hover:bg-petrol-50 transition cursor-pointer'
+            ? 'flex h-10 items-center gap-1.5 rounded-xl border border-petrol-900/12 bg-white/90 px-2.5 text-xs font-bold text-petrol-900 hover:border-petrol-900/25 hover:bg-petrol-50/90 transition cursor-pointer shadow-xs'
+            : 'flex w-full min-h-[44px] items-center justify-between gap-2 rounded-xl border border-petrol-900/12 bg-white px-3.5 py-2 text-xs font-extrabold text-petrol-900 hover:bg-petrol-50 transition cursor-pointer'
         }
       >
         {compact ? (
@@ -149,13 +149,13 @@ export function LanguageSwitcher({
           <span className="flex items-center gap-2.5 min-w-0">
             <LocaleFlag code={current.code} />
             <span className="truncate">{current.nativeLabel}</span>
-            <span className="rounded-md bg-petrol-50 px-1.5 py-0.5 text-[10px] font-bold text-petrol-700 shrink-0">
+            <span className="rounded-md bg-petrol-50 px-1.5 py-0.5 text-[11px] font-bold text-petrol-800 shrink-0">
               {current.shortLabel}
             </span>
           </span>
         )}
         <ChevronDown
-          className={`${compact ? 'h-3 w-3 opacity-50' : 'h-3.5 w-3.5 opacity-60'} shrink-0 transition-transform ${
+          className={`${compact ? 'h-3.5 w-3.5 opacity-60' : 'h-4 w-4 opacity-60'} shrink-0 transition-transform ${
             open ? (openUpward ? '' : 'rotate-180') : openUpward ? 'rotate-180' : ''
           }`}
         />
@@ -170,7 +170,7 @@ export function LanguageSwitcher({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: openUpward ? -4 : 4, scale: 0.96 }}
             transition={{ duration: 0.14 }}
-            className={`absolute z-50 rounded-2xl border border-petrol-900/10 bg-white p-1.5 shadow-xl ${
+            className={`absolute z-50 rounded-2xl border border-petrol-900/12 bg-[#FFFDF9] p-1.5 shadow-[0_18px_40px_-14px_rgba(7,62,70,0.28)] ${
               compact ? 'end-0 w-48' : 'start-0 w-full min-w-48'
             } ${openUpward ? 'bottom-full mb-2' : 'top-full mt-2'}`}
           >
@@ -186,7 +186,7 @@ export function LanguageSwitcher({
                     setLocale(loc.code);
                     setOpen(false);
                   }}
-                  className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-bold transition cursor-pointer ${
+                  className={`flex w-full min-h-[42px] items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-bold transition cursor-pointer ${
                     active
                       ? 'bg-petrol-800 text-white'
                       : 'text-petrol-900 hover:bg-petrol-50'
@@ -196,7 +196,7 @@ export function LanguageSwitcher({
                     <LocaleFlag code={loc.code} />
                     <span>{loc.nativeLabel}</span>
                   </span>
-                  {active && <Check className="h-3.5 w-3.5 text-apricot-400" />}
+                  {active && <Check className="h-4 w-4 text-apricot-400" />}
                 </button>
               );
             })}

@@ -133,33 +133,21 @@ import {
   ToastHost,
   type ToastMessage,
 } from './components/shared/UiPrimitives';
-import { DashboardView } from './components/admin/DashboardView';
 import { MembersView, type NewMemberPayload } from './components/admin/MembersView';
 import { ExtrasView, type NewExtraPayload } from './components/admin/ExtrasView';
 import { ScheduleView, type NewEventPayload } from './components/admin/ScheduleView';
-import { TrackingView } from './components/admin/TrackingView';
-import { PaymentsView } from './components/admin/PaymentsView';
 import { ClubsView, type PrefillClubCoords } from './components/admin/ClubsView';
-import { ClubsMapView } from './components/shared/ClubsMapView';
-import { AdminPlacesDiscoveryView } from './components/admin/AdminPlacesDiscoveryView';
 import {
   NotificationsView,
   SettingsView,
 } from './components/admin/NotificationsSettingsViews';
-import { ClientPortal } from './components/client/ClientPortal';
 import {
   ScheduleOrganizerPanel,
   type SaveEventPayload,
 } from './components/panels/ScheduleOrganizerPanel';
-import { TournamentsView } from './components/admin/TournamentsView';
 import { GhibliBackdrop } from './components/shared/GhibliBackdrop';
 import { Companion3D } from './components/shared/Companion3D';
-import { HolidaysView } from './components/admin/HolidaysView';
 import { MobileDock } from './components/shared/MobileDock';
-import { FeedbackView } from './components/shared/FeedbackView';
-import { GroupsView } from './components/shared/GroupsView';
-import { EnrollmentView } from './components/shared/EnrollmentView';
-import { BadgesView } from './components/shared/BadgesView';
 import { AdsView, type CreateAdPayload, type UpdateAdPayload } from './components/shared/AdsView';
 import { AdDetailPage } from './components/shared/AdDetailPage';
 import { ProfileHomeAds } from './components/shared/AdSlotBanner';
@@ -185,7 +173,6 @@ import {
   attachPersonalCoachToMember,
   resolveClubReviewStatus,
 } from './utils/membershipRequests';
-import { PrintableListsView } from './components/admin/PrintableListsView';
 import { PRIVACY_CLAUSES, buildDefaultEnrollments } from './data/privacyClauses';
 import { AlgerianLawsSection } from './components/shared/AlgerianLawsSection';
 import { AD_FORBIDDEN_REASON, buildDefaultAds, canRoleCreateAds } from './data/adsConfig';
@@ -239,15 +226,7 @@ import {
   type CreateAuditLogInput,
 } from './utils/auditLog';
 import { AuthModal } from './components/shared/AuthModal';
-import { ProfileManagerView } from './components/shared/ProfileManagerView';
 import { CatalogView, type CatalogOrderPayload } from './components/shared/CatalogView';
-import { KioskView } from './components/admin/KioskView';
-import { CashRegisterView } from './components/admin/CashRegisterView';
-import { TrainingLogView } from './components/shared/TrainingLogView';
-import { ChallengesView } from './components/shared/ChallengesView';
-import { InnovationHubView } from './components/innovation/InnovationHubView';
-import { TutorialHubView } from './components/shared/TutorialHubView';
-import { AboutForslogView } from './components/shared/AboutForslogView';
 import { PulseClubLogo } from './components/shared/PulseClubLogo';
 import { VisitorVotesPanel } from './components/shared/VisitorVotesPanel';
 import { PublicProfilePreview } from './components/shared/PublicProfilePreview';
@@ -326,7 +305,6 @@ import {
 } from './utils/governance';
 import { GovernanceView, type GovernanceTab } from './components/admin/GovernanceView';
 import { FounderFeatureVisibilityPanel } from './components/admin/FounderFeatureVisibilityPanel';
-import { FounderDataManagerView } from './components/admin/FounderDataManagerView';
 import { FreshnessBadge } from './components/shared/FreshnessBadge';
 import {
   PendingRequestsHeaderBell,
@@ -355,6 +333,30 @@ import {
   sanitizeFeatureVisibility,
 } from './utils/featureVisibility';
 import type { FeatureVisibilityConfig } from './types/pulseclub';
+import { lazyView } from './components/shared/lazyView';
+
+const DashboardView = lazyView(() => import('./components/admin/DashboardView'), 'DashboardView');
+const TrackingView = lazyView(() => import('./components/admin/TrackingView'), 'TrackingView');
+const PaymentsView = lazyView(() => import('./components/admin/PaymentsView'), 'PaymentsView');
+const ClubsMapView = lazyView(() => import('./components/shared/ClubsMapView'), 'ClubsMapView');
+const AdminPlacesDiscoveryView = lazyView(() => import('./components/admin/AdminPlacesDiscoveryView'), 'AdminPlacesDiscoveryView');
+const ClientPortal = lazyView(() => import('./components/client/ClientPortal'), 'ClientPortal');
+const TournamentsView = lazyView(() => import('./components/admin/TournamentsView'), 'TournamentsView');
+const HolidaysView = lazyView(() => import('./components/admin/HolidaysView'), 'HolidaysView');
+const FeedbackView = lazyView(() => import('./components/shared/FeedbackView'), 'FeedbackView');
+const GroupsView = lazyView(() => import('./components/shared/GroupsView'), 'GroupsView');
+const EnrollmentView = lazyView(() => import('./components/shared/EnrollmentView'), 'EnrollmentView');
+const BadgesView = lazyView(() => import('./components/shared/BadgesView'), 'BadgesView');
+const PrintableListsView = lazyView(() => import('./components/admin/PrintableListsView'), 'PrintableListsView');
+const ProfileManagerView = lazyView(() => import('./components/shared/ProfileManagerView'), 'ProfileManagerView');
+const KioskView = lazyView(() => import('./components/admin/KioskView'), 'KioskView');
+const CashRegisterView = lazyView(() => import('./components/admin/CashRegisterView'), 'CashRegisterView');
+const TrainingLogView = lazyView(() => import('./components/shared/TrainingLogView'), 'TrainingLogView');
+const ChallengesView = lazyView(() => import('./components/shared/ChallengesView'), 'ChallengesView');
+const InnovationHubView = lazyView(() => import('./components/innovation/InnovationHubView'), 'InnovationHubView');
+const TutorialHubView = lazyView(() => import('./components/shared/TutorialHubView'), 'TutorialHubView');
+const AboutForslogView = lazyView(() => import('./components/shared/AboutForslogView'), 'AboutForslogView');
+const FounderDataManagerView = lazyView(() => import('./components/admin/FounderDataManagerView'), 'FounderDataManagerView');
 
 function getSafeMembershipPlan(
   plans: PulseClubDatabase['plans'] | null | undefined,
@@ -524,6 +526,12 @@ export default function App() {
   );
   const [proDraftVersion, setProDraftVersion] = useState(0);
   const [membershipModalOpen, setMembershipModalOpen] = useState(false);
+
+  // Entrée unique des demandes de rôle ; les administrateurs gardent leur écran de revue.
+  const openRoleRequests = () => {
+    if (isAdmin) setRoleAssistantOpen(true);
+    else openProOnboarding(null);
+  };
 
   const openProOnboarding = (track?: ProTrack | null) => {
     if (!user) {
@@ -7560,7 +7568,7 @@ export default function App() {
             }}
             onOpenRoleAssistant={() => {
               setAccountModalOpen(false);
-              setRoleAssistantOpen(true);
+              openRoleRequests();
             }}
             onToast={pushToast}
           />
@@ -7860,7 +7868,7 @@ export default function App() {
           'Une validation est requise avant d’activer ce rôle. Utilisez l’assistant de demande.',
           'info'
         );
-        setRoleAssistantOpen(true);
+        openRoleRequests();
       }
       return;
     }
@@ -8275,7 +8283,7 @@ export default function App() {
                     type="button"
                     onClick={() => {
                       setMobileMenuOpen(false);
-                      setRoleAssistantOpen(true);
+                      openRoleRequests();
                     }}
                     className="w-full flex min-h-[42px] items-center justify-between gap-2 rounded-xl bg-petrol-800 px-3.5 text-xs font-bold text-white hover:bg-petrol-700 cursor-pointer"
                   >
@@ -8317,8 +8325,8 @@ export default function App() {
         {/* Main Column */}
         <div className="relative z-10 flex-1 flex flex-col min-w-0">
           {/* Clean Top Bar (Single Row, uncluttered on mobile) */}
-          <header className="sticky top-0 z-30 h-14 sm:h-16 border-b border-petrol-900/8 bg-white/92 backdrop-blur-xl px-2.5 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 min-w-0 max-w-full">
-            <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 flex-1">
+          <header className="sticky top-0 z-30 h-16 border-b border-petrol-900/8 bg-[#FFFDF9]/92 backdrop-blur-xl px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 min-w-0 max-w-full">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
               {mode !== 'client' && (
                 <button
                   type="button"
@@ -8327,7 +8335,7 @@ export default function App() {
                     setMobileMenuOpen(true);
                   }}
                   aria-label="Ouvrir le menu"
-                  className="lg:hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl text-petrol-800 hover:bg-petrol-50 shrink-0 cursor-pointer"
+                  className="lg:hidden flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-petrol-900/10 bg-white/80 text-petrol-900 hover:bg-petrol-50 shrink-0 cursor-pointer"
                 >
                   <Menu className="h-5 w-5" />
                 </button>
@@ -8349,9 +8357,9 @@ export default function App() {
                 onClick={() => setCommandPaletteOpen(true)}
                 aria-label="Recherche rapide (Ctrl+K)"
                 title="Recherche rapide (Ctrl+K)"
-                className="hidden sm:flex h-9 w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 rounded-xl border border-petrol-200 text-xs font-bold text-petrol-800 hover:bg-petrol-50 transition-colors cursor-pointer shrink-0"
+                className="hidden sm:flex h-10 w-10 xl:w-auto xl:px-3 items-center justify-center gap-1.5 rounded-xl border border-petrol-900/12 bg-white/85 text-xs font-bold text-petrol-900 hover:bg-petrol-50 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
               >
-                <Search className="h-3.5 w-3.5 shrink-0" />
+                <Search className="h-4 w-4 shrink-0" />
                 <span className="hidden xl:inline text-[11px] opacity-65 font-mono">Ctrl+K</span>
               </button>
 
@@ -8361,9 +8369,9 @@ export default function App() {
                   onClick={() => setAppearanceModalOpen(true)}
                   aria-label="Apparence des cards & profils"
                   title="Apparence des cards & profils"
-                  className="flex h-9 w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 rounded-xl border border-petrol-200 bg-apricot-50/70 text-xs font-bold text-petrol-900 hover:border-apricot-500 transition-colors cursor-pointer shrink-0"
+                  className="flex h-11 w-11 sm:h-10 sm:w-10 xl:w-auto xl:px-3 items-center justify-center gap-1.5 rounded-xl border border-petrol-900/12 bg-apricot-50/80 text-xs font-bold text-petrol-900 hover:border-apricot-500 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                 >
-                  <Palette className="h-3.5 w-3.5 shrink-0 text-apricot-500" />
+                  <Palette className="h-4 w-4 shrink-0 text-apricot-600" />
                   <span className="hidden xl:inline text-[11px] font-bold">Apparence</span>
                 </button>
               )}
@@ -8380,7 +8388,7 @@ export default function App() {
                 }}
                 aria-label="Comme le public me voit"
                 title="Comme le public me voit"
-                className="hidden md:flex h-9 w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition-colors cursor-pointer shrink-0"
+                className="hidden md:flex h-10 w-10 xl:w-auto xl:px-3 items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
               >
                 <Eye className="h-4 w-4 shrink-0" />
                 <span className="hidden xl:inline text-[11px] font-bold">Vue publique</span>
@@ -8396,7 +8404,7 @@ export default function App() {
                   onClick={() => setFullscreenQrOpen(true)}
                   aria-label="Afficher le Pass QR plein écran"
                   title="Pass QR tourniquet plein écran"
-                  className="hidden sm:flex h-9 w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 rounded-xl border border-petrol-200 bg-petrol-50/70 text-petrol-900 hover:border-apricot-500 transition-colors cursor-pointer shrink-0"
+                  className="hidden sm:flex h-10 w-10 xl:w-auto xl:px-3 items-center justify-center gap-1.5 rounded-xl border border-petrol-900/12 bg-petrol-50/75 text-petrol-900 hover:border-apricot-500 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                 >
                   <QrCode className="h-4 w-4 shrink-0" />
                   <span className="hidden xl:inline text-[11px] font-bold">Pass</span>
@@ -8435,7 +8443,7 @@ export default function App() {
                       : 'En ligne'
                     : 'Hors-ligne'
                 }
-                className="hidden lg:flex h-9 w-9 items-center justify-center rounded-xl hover:bg-petrol-50 transition-colors cursor-pointer shrink-0"
+                className="hidden lg:flex h-10 w-10 items-center justify-center rounded-xl hover:bg-petrol-50 transition-colors cursor-pointer shrink-0"
               >
                 <span
                   className={`h-2.5 w-2.5 rounded-full ${
@@ -8453,7 +8461,7 @@ export default function App() {
                 onClick={() => setPrivacyModalOpen(true)}
                 aria-label="Clauses de confidentialité"
                 title="Confidentialité · Loi 18-07 & RGPD"
-                className="hidden lg:flex h-9 w-9 items-center justify-center rounded-xl border border-petrol-200 text-petrol-800 hover:bg-petrol-50 transition-colors cursor-pointer shrink-0"
+                className="hidden lg:flex h-10 w-10 items-center justify-center rounded-xl border border-petrol-900/12 bg-white/85 text-petrol-800 hover:bg-petrol-50 transition-colors cursor-pointer shrink-0"
               >
                 <Lock className="h-4 w-4" />
               </button>
@@ -8466,10 +8474,10 @@ export default function App() {
                 }}
                 aria-label={user ? 'Compte Cloud connecté' : 'Connexion Google / Cloud'}
                 title={user ? `Connecté : ${user.email || user.displayName}` : 'Synchronisation Cloud'}
-                className={`flex h-9 w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 rounded-xl border text-xs font-bold transition-colors cursor-pointer shrink-0 ${
+                className={`flex h-11 w-11 sm:h-10 sm:w-10 xl:w-auto xl:px-3 items-center justify-center gap-1.5 rounded-xl border text-xs font-bold transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
                   user
                     ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
-                    : 'border-petrol-200 text-petrol-800 hover:bg-petrol-50'
+                    : 'border-petrol-900/12 bg-white/85 text-petrol-900 hover:bg-petrol-50'
                 }`}
               >
                 {user?.photoURL ? (
@@ -8488,7 +8496,7 @@ export default function App() {
                   onClick={() => handleRoleSwitch('admin')}
                   title="Revenir au tableau de bord principal"
                   aria-label="Revenir au tableau de bord principal"
-                  className="hidden md:flex h-9 w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 text-[11px] font-bold text-amber-900 hover:bg-amber-100 transition-colors cursor-pointer shrink-0"
+                  className="hidden md:flex h-10 w-10 xl:w-auto xl:px-3 items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 text-[11px] font-bold text-amber-900 hover:bg-amber-100 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                 >
                   <LayoutDashboard className="h-3.5 w-3.5 shrink-0" />
                   <span className="hidden xl:inline">Tableau de bord</span>
@@ -8497,9 +8505,9 @@ export default function App() {
 
               <button
                 type="button"
-                onClick={() => setRoleAssistantOpen(true)}
+                onClick={() => openRoleRequests()}
                 aria-label="Assistant de statut et changement de rôle"
-                className="hidden md:inline-flex h-9 items-center gap-1.5 rounded-xl bg-petrol-800 px-3 text-[11px] sm:text-xs font-bold text-white hover:bg-petrol-700 transition-colors cursor-pointer shrink-0"
+                className="hidden md:inline-flex h-10 items-center gap-1.5 rounded-xl bg-petrol-800 px-3.5 text-xs font-bold text-white hover:bg-petrol-700 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
               >
                 <UserCog className="h-3.5 w-3.5 text-apricot-400 shrink-0" />
                 <span className="max-w-[96px] xl:max-w-[130px] truncate">{roleLabel}</span>
@@ -8514,13 +8522,13 @@ export default function App() {
                   aria-expanded={mobileHeaderMenuOpen}
                   aria-haspopup="menu"
                   title="Plus d'actions"
-                  className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-colors cursor-pointer ${
+                  className={`flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition-colors cursor-pointer ${
                     mobileHeaderMenuOpen
                       ? 'border-petrol-800 bg-petrol-800 text-white'
-                      : 'border-petrol-200 bg-white text-petrol-800 hover:bg-petrol-50'
+                      : 'border-petrol-900/12 bg-white text-petrol-900 hover:bg-petrol-50'
                   }`}
                 >
-                  {mobileHeaderMenuOpen ? <X className="h-4 w-4" /> : <MoreVertical className="h-4 w-4" />}
+                  {mobileHeaderMenuOpen ? <X className="h-5 w-5" /> : <MoreVertical className="h-5 w-5" />}
                 </button>
 
                 <AnimatePresence>
@@ -8532,14 +8540,14 @@ export default function App() {
                       transition={{ duration: 0.14, ease: EASE_SMOOTH }}
                       role="menu"
                       aria-label="Actions rapides"
-                      className="fixed inset-x-3 top-[60px] sm:top-[68px] z-50 rounded-2xl border border-petrol-900/12 bg-white p-3 shadow-2xl space-y-2.5 max-w-[380px] ms-auto"
+                      className="fixed inset-x-3 top-[68px] z-50 rounded-2xl border border-petrol-900/12 bg-[#FFFDF9] p-3.5 shadow-[0_22px_48px_-16px_rgba(7,62,70,0.34)] space-y-3 max-w-[380px] ms-auto"
                     >
-                      <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                      <div className="flex items-center justify-between gap-2 border-b border-petrol-900/8 pb-2.5">
                         <div className="min-w-0">
-                          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-petrol-800/70">
                             Actions rapides
                           </p>
-                          <p className="text-xs font-bold text-petrol-950 truncate">
+                          <p className="text-sm font-extrabold text-petrol-950 truncate">
                             {roleLabel}
                           </p>
                         </div>
@@ -8577,7 +8585,7 @@ export default function App() {
                             setMobileHeaderMenuOpen(false);
                             setCommandPaletteOpen(true);
                           }}
-                          className="flex min-h-[42px] items-center gap-2 rounded-xl border border-petrol-200 bg-petrol-50/50 px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-100 cursor-pointer"
+                          className="flex min-h-[44px] items-center gap-2 rounded-xl border border-petrol-900/12 bg-petrol-50/60 px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-100 cursor-pointer"
                         >
                           <Search className="h-4 w-4 shrink-0 text-petrol-700" />
                           <span className="truncate">Recherche</span>
@@ -8595,7 +8603,7 @@ export default function App() {
                               setAdminView('public_preview');
                             }
                           }}
-                          className="flex min-h-[42px] items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 text-xs font-bold text-emerald-900 hover:bg-emerald-100 cursor-pointer"
+                          className="flex min-h-[44px] items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 text-xs font-bold text-emerald-900 hover:bg-emerald-100 cursor-pointer"
                         >
                           <Eye className="h-4 w-4 shrink-0" />
                           <span className="truncate">Vue publique</span>
@@ -8609,7 +8617,7 @@ export default function App() {
                               setMobileHeaderMenuOpen(false);
                               setFullscreenQrOpen(true);
                             }}
-                            className="flex min-h-[42px] items-center gap-2 rounded-xl border border-petrol-200 bg-petrol-50/70 px-3 text-xs font-bold text-petrol-900 hover:border-apricot-500 cursor-pointer"
+                            className="flex min-h-[44px] items-center gap-2 rounded-xl border border-petrol-900/12 bg-petrol-50/75 px-3 text-xs font-bold text-petrol-900 hover:border-apricot-500 cursor-pointer"
                           >
                             <QrCode className="h-4 w-4 shrink-0" />
                             <span className="truncate">Pass QR</span>
@@ -8623,7 +8631,7 @@ export default function App() {
                             setMobileHeaderMenuOpen(false);
                             setSyncModalOpen(true);
                           }}
-                          className="flex min-h-[42px] items-center gap-2 rounded-xl border border-petrol-200 bg-white px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-50 cursor-pointer"
+                          className="flex min-h-[44px] items-center gap-2 rounded-xl border border-petrol-900/12 bg-white px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-50 cursor-pointer"
                         >
                           {isOnline ? (
                             <Wifi className="h-4 w-4 shrink-0 text-emerald-600" />
@@ -8640,7 +8648,7 @@ export default function App() {
                             setMobileHeaderMenuOpen(false);
                             setPrivacyModalOpen(true);
                           }}
-                          className="flex min-h-[42px] items-center gap-2 rounded-xl border border-petrol-200 bg-white px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-50 cursor-pointer"
+                          className="flex min-h-[44px] items-center gap-2 rounded-xl border border-petrol-900/12 bg-white px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-50 cursor-pointer"
                         >
                           <Lock className="h-4 w-4 shrink-0" />
                           <span className="truncate">Confidentialité</span>
@@ -8651,9 +8659,9 @@ export default function App() {
                           role="menuitem"
                           onClick={() => {
                             setMobileHeaderMenuOpen(false);
-                            setRoleAssistantOpen(true);
+                            openRoleRequests();
                           }}
-                          className="flex min-h-[42px] items-center gap-2 rounded-xl bg-petrol-800 px-3 text-xs font-bold text-white hover:bg-petrol-700 cursor-pointer"
+                          className="flex min-h-[44px] items-center gap-2 rounded-xl bg-petrol-800 px-3 text-xs font-bold text-white hover:bg-petrol-700 cursor-pointer"
                         >
                           <UserCog className="h-4 w-4 shrink-0 text-apricot-400" />
                           <span className="truncate">Rôle</span>
@@ -8668,7 +8676,7 @@ export default function App() {
                             setMobileHeaderMenuOpen(false);
                             handleRoleSwitch('admin');
                           }}
-                          className="w-full flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 text-xs font-bold text-amber-900 hover:bg-amber-100 cursor-pointer"
+                          className="w-full flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 text-xs font-bold text-amber-900 hover:bg-amber-100 cursor-pointer"
                         >
                           <LayoutDashboard className="h-4 w-4 shrink-0" />
                           <span>Revenir au tableau de bord</span>
@@ -8691,10 +8699,10 @@ export default function App() {
                                 setLocale(loc.code);
                                 setMobileHeaderMenuOpen(false);
                               }}
-                              className={`min-h-[34px] rounded-lg text-[11px] font-extrabold transition-colors cursor-pointer ${
+                              className={`min-h-[40px] rounded-lg text-[11px] font-extrabold transition-colors cursor-pointer ${
                                 active
                                   ? 'bg-petrol-900 text-white'
-                                  : 'text-petrol-800 hover:bg-white'
+                                  : 'text-petrol-900 hover:bg-white'
                               }`}
                             >
                               {loc.shortLabel}
@@ -8753,7 +8761,7 @@ export default function App() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setRoleAssistantOpen(true)}
+                      onClick={() => openRoleRequests()}
                       className="btn-amber min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-full bg-apricot-500 px-4 text-xs font-bold text-petrol-950 hover:bg-apricot-400 cursor-pointer"
                     >
                       <UserCog className="h-3.5 w-3.5 shrink-0" />
@@ -9543,7 +9551,7 @@ export default function App() {
                       }
                       onOpenAuthModal={() => setAccountModalOpen(true)}
                       onSwitchRole={handleRoleSwitch}
-                      onOpenRoleAssistant={() => setRoleAssistantOpen(true)}
+                      onOpenRoleAssistant={() => openRoleRequests()}
                       onNavigateView={(view) => setAdminView(view)}
                       onToast={pushToast}
                     />
@@ -9741,7 +9749,7 @@ export default function App() {
                     onChangeSeasonTheme={handleChangeSeasonTheme}
                     onOpenAuthModal={() => setAccountModalOpen(true)}
                     onSwitchRole={handleRoleSwitch}
-                    onOpenRoleAssistant={() => setRoleAssistantOpen(true)}
+                    onOpenRoleAssistant={() => openRoleRequests()}
                     onOpenMembershipRequest={() => setMembershipModalOpen(true)}
                     onToggleMasterclassInterestMember={handleToggleMasterclassInterestMember}
                     onUpdateMemberDisciplines={handleUpdateMemberDisciplines}
@@ -10092,7 +10100,7 @@ export default function App() {
           }}
           onOpenRoleAssistant={() => {
             setAccountModalOpen(false);
-            setRoleAssistantOpen(true);
+            openRoleRequests();
           }}
           pendingProTrack={pendingProTrackAfterAuth}
           onCancelProTrack={handleCancelPendingProTrack}

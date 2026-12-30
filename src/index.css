@@ -69,8 +69,12 @@
   }
 
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2.5px solid #f88324;
+    outline: 2px solid #f88324;
     outline-offset: 2px;
+  }
+
+  :where([role="dialog"]):focus {
+    outline: none;
   }
 
   .tabular-nums {
@@ -214,24 +218,31 @@
     font-size: 0.9375rem;
     line-height: 1.4;
     color: #073e46;
+    box-shadow: 0 1px 2px rgba(7, 62, 70, 0.04);
     transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
   }
 
   .field-input::placeholder {
-    color: #7d7982;
+    color: #6b7280;
+  }
+
+  .field-input:hover:not(:disabled),
+  .field-select:hover:not(:disabled) {
+    border-color: #bfa988;
   }
 
   .field-input:focus,
   .field-select:focus {
     outline: none;
     border-color: #073e46;
-    box-shadow: 0 0 0 3px rgba(248, 131, 36, 0.25);
+    box-shadow: 0 0 0 3px rgba(248, 131, 36, 0.28);
   }
 
   .field-input:disabled,
   .field-select:disabled {
     opacity: 0.65;
     cursor: not-allowed;
+    background-color: #f4eee1;
   }
 }
 
@@ -690,4 +701,38 @@ html[lang="zh"] input,
 html[lang="zh"] select,
 html[lang="zh"] textarea {
   font-family: "Noto Sans SC", "DM Sans", system-ui, sans-serif;
+}
+
+/* Lisibilité : planchers appliqués à toute la plateforme */
+.text-\[8px\], .text-\[9px\] { font-size: 11px; }
+.text-\[10px\], .text-\[11px\] { font-size: 12px; }
+
+/* Champs à 16px sur tactile : évite le zoom automatique d’iOS */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px; }
+  button { touch-action: manipulation; }
+}
+
+/* Échelle typographique mobile (le bureau ne change pas, hormis les planchers ci-dessus) */
+@media (max-width: 639px) {
+  :root {
+    --text-xs: 0.8125rem;                 /* 13px : légendes, badges */
+    --text-xs--line-height: 1.45;
+    --text-sm: 0.9375rem;                 /* 15px : texte courant */
+    --text-sm--line-height: 1.5;
+    --text-base: 1rem;                    /* 16px */
+    --text-2xl: 1.375rem;                 /* 22px : titres d’écran */
+    --text-3xl: 1.625rem;                 /* 26px */
+    --text-4xl: 1.875rem;                 /* 30px : grands titres */
+    --text-4xl--line-height: 1.15;
+  }
+  .text-\[12px\] { font-size: 13px; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; overflow-wrap: anywhere; }
+}
+
+/* Tactile buttons: accessible touch targets >= 44px on coarse pointers */
+@media (pointer: coarse) {
+  button[class*="px-"]:not([role="switch"]) { min-height: 44px; }
+  button:not(:disabled):active { transform: scale(0.98); filter: brightness(0.96); }
 }

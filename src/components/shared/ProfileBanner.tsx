@@ -248,7 +248,7 @@ export function ProfileBanner({
       </svg>
 
       {/* Main Banner Content Row */}
-      <div className={`relative z-10 flex ${size === 'hero' ? 'flex-wrap sm:flex-nowrap' : ''} items-center justify-between gap-2.5 sm:gap-3 ${paddingClass}`}>
+      <div className={`relative z-10 flex items-center justify-between gap-2.5 sm:gap-3 ${paddingClass}`}>
         <div className="flex items-center gap-2.5 min-w-0">
           <span
             className={`flex shrink-0 items-center justify-center ring-1 backdrop-blur-xs shadow-xs ${crestSizeClass} ${theme.crestBg}`}
@@ -263,7 +263,7 @@ export function ProfileBanner({
                 className={`h-1.5 w-1.5 shrink-0 rotate-45 ${theme.diamondColor}`}
               />
               <span
-                className={`font-display font-extrabold tracking-tight text-white whitespace-nowrap ${
+                className={`font-display font-extrabold tracking-tight text-white truncate ${
                   size === 'hero'
                     ? 'text-[13px] sm:text-sm'
                     : size === 'compact'
@@ -277,13 +277,13 @@ export function ProfileBanner({
 
             {hasSecondary && (
               <>
-                <span aria-hidden="true" className="text-white/40 text-xs">
+                <span aria-hidden="true" className={`${size === 'hero' ? 'hidden sm:inline' : ''} text-white/40 text-xs`}>
                   ·
                 </span>
                 <span
                   className={`font-medium ${
                     size === 'hero'
-                      ? 'text-xs break-words'
+                      ? 'hidden sm:inline text-xs break-words'
                       : size === 'compact'
                         ? 'text-[11px] truncate max-w-[24ch] sm:max-w-[44ch]'
                         : 'text-xs truncate max-w-[24ch] sm:max-w-[44ch]'
@@ -313,7 +313,7 @@ export function ProfileBanner({
 
         <div className="flex items-center shrink-0">
           <span
-            className={`inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[10px] sm:text-[11px] font-bold tracking-wide whitespace-nowrap backdrop-blur-xs ${visibilitySealClass}`}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold tracking-wide whitespace-nowrap backdrop-blur-xs ${visibilitySealClass}`}
           >
             <VisibilityIcon className="h-3 w-3 shrink-0" />
             <span className={size === 'compact' ? 'hidden sm:inline' : ''}>

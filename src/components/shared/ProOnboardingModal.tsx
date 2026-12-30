@@ -1,3 +1,5 @@
+import { ClubDossierSection } from './ClubDossierSection';
+import type { ClubVerificationDossier } from '../../types/pulseclub';
 import React, { useEffect, useMemo, useRef, useState} from'react';
 import {
   ArrowLeft,
@@ -79,6 +81,11 @@ import {
   resolveCanonicalDiscipline,
 } from'../../utils/disciplineSuggestions';
 import type { RoleRequestPayload} from'./RoleAssistantModal';
+
+const STATUS_LABELS: Record<string, string> = {
+  en_attente: 'En attente', valide: 'Acceptée', refusee: 'Refusée',
+  pause: 'En pause', suspendu: 'Suspendue', revoque: 'Révoquée',
+};
 
 export interface ProOnboardingModalProps {
   open: boolean;
@@ -168,6 +175,12 @@ export function ProOnboardingModal({
     })
   );
   const [step, setStep] = useState<number>(0);
+  const [dossier, setDossier] = useState<ClubVerificationDossier>({ documents: [], isComplete: false });
+  useEffect(() => {
+    if (!open) return;
+    const prev = (db.clubRoleRequests || []).find((r) => user && r.userId === user.uid)?.verificationDossier;
+    setDossier(prev || { documents: [], isComplete: false });
+  }, [open, user?.uid]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [savedNotice, setSavedNotice] = useState(false);
   const [logoUploading, setLogoUploading] = useState(false);
@@ -238,6 +251,10 @@ export function ProOnboardingModal({
           fullName: user?.displayName,
           photoUrl: user?.photoURL,
         });
+
+    // Pas de double saisie : on reprend l’identité déjà saisie dans un autre parcours.
+    loadedAdherent.city ||= loadedCoach.city;
+    loadedCoach.city ||= loadedAdherent.city;
 
     setAdherentDraft(loadedAdherent);
     setClubDraft(loadedClub);
@@ -474,6 +491,19 @@ export function ProOnboardingModal({
     onClose();
   };
 
+  const myRequests = [
+    ...(db.clubRoleRequests || [])
+      .filter((r) => user && r.userId === user.uid)
+      .map((r) => ({ id: r.id, label: `Club · ${r.clubName}`, status: r.status as string,
+        reason: r.moderationReason, track: 'club' as ProTrack | null })),
+    ...(db.roleRequests || [])
+      .filter((r) => user && r.userId === user.uid)
+      .map((r) => ({ id: r.id,
+        label: r.requestedRole === 'client' ? 'Adhérent' : r.requestedRole === 'coach' ? 'Coach' : r.requestedRole,
+        status: r.status as string, reason: r.moderationReason,
+        track: (r.requestedRole === 'client' ? 'adherent' : r.requestedRole === 'coach' ? 'coach' : null) as ProTrack | null })),
+  ];
+
   const handleSubmit = () => {
     if (!activeTrack) return;
     if (activeTrack ==='adherent') {
@@ -515,6 +545,9 @@ export function ProOnboardingModal({
         return;
       }
       const payload = buildRoleRequestPayloadFromClubDraft(clubDraft, user);
+      const hasDossier = dossier.documents.length > 0
+        || [dossier.registrationNumber, dossier.taxId, dossier.address, dossier.phone].some(Boolean);
+      if (hasDossier) payload.verificationDossier = dossier;
       onSubmitRoleRequest(payload);
       persistClub({ ...clubDraft, status:'en_attente'}, 4);
       trackProOnboardingEvent('professional_profile_completed', {
@@ -628,6 +661,80 @@ export function ProOnboardingModal({
     >
       {!activeTrack ? (
         <div className="space-y-5">
+          {user && myRequests.length > 0 && (
+            <section aria-label="Mes demandes" className="space-y-2.5">
+              <div className="flex items-center justify-between">
+                <h3 className="font-display text-sm font-extrabold text-petrol-950">Mes demandes</h3>
+                <span className="text-xs font-semibold text-petrol-800/70 tabular-nums">
+                  {myRequests.length}
+                </span>
+              </div>
+              <div className="space-y-2">
+                {myRequests.map((r) => {
+                  const isAccepted = r.status === 'valide';
+                  const isRejected = r.status === 'refusee' || r.status === 'revoque';
+                  const statusTone = isAccepted
+                    ? 'text-emerald-700'
+                    : isRejected
+                    ? 'text-rose-700'
+                    : 'text-apricot-700';
+                  const cardTone = isAccepted
+                    ? 'border-emerald-200 bg-emerald-50/45'
+                    : isRejected
+                    ? 'border-rose-200 bg-rose-50/45'
+                    : 'border-petrol-900/10 bg-white';
+                  return (
+                    <div
+                      key={r.id}
+                      className={`rounded-2xl border p-3.5 text-sm text-petrol-950 space-y-2 ${cardTone}`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-bold leading-snug">{r.label}</span>
+                        <span className={`inline-flex items-center gap-1.5 text-xs font-bold whitespace-nowrap ${statusTone}`}>
+                          {isAccepted ? (
+                            <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                          ) : isRejected ? (
+                            <Info className="h-3.5 w-3.5 shrink-0" />
+                          ) : (
+                            <Clock3 className="h-3.5 w-3.5 shrink-0" />
+                          )}
+                          {STATUS_LABELS[r.status] || r.status}
+                        </span>
+                      </div>
+                      {r.reason && (
+                        <p className="text-xs leading-relaxed text-petrol-900/80">
+                          Motif : {r.reason}
+                        </p>
+                      )}
+                      {r.track && r.status === 'refusee' && (
+                        <button
+                          type="button"
+                          onClick={() => { setErrors({}); setStep(0); setActiveTrack(r.track); }}
+                          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-rose-300 bg-white px-4 text-xs font-extrabold text-rose-800 hover:bg-rose-50 transition cursor-pointer whitespace-nowrap"
+                        >
+                          <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+                          <span>Corriger et renvoyer</span>
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+          {onOpenAdminDossier && user && (
+            <button
+              type="button"
+              onClick={() => { onClose(); onOpenAdminDossier(); }}
+              className="flex min-h-[46px] w-full items-center justify-between gap-3 rounded-2xl border border-petrol-900/12 bg-white px-4 text-sm font-bold text-petrol-950 hover:bg-petrol-50 hover:border-petrol-700/30 transition cursor-pointer"
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <ShieldCheck className="h-4.5 w-4.5 text-petrol-700 shrink-0" />
+                <span className="truncate">Mon dossier et les autres rôles</span>
+              </span>
+              <ArrowRight className="h-4 w-4 text-petrol-500 shrink-0 rtl:rotate-180" />
+            </button>
+          )}
           {resumable && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-apricot-300 bg-apricot-50 p-4">
               <div className="min-w-0 space-y-1">
@@ -1722,6 +1829,7 @@ export function ProOnboardingModal({
                         </p>
                       </div>
                     </div>
+                    {user && <ClubDossierSection value={dossier} ownerId={user.uid} onChange={setDossier} />}
                     {onOpenAdminDossier && user && (
                       <button
                         type="button"
@@ -2312,23 +2420,23 @@ export function ProOnboardingModal({
           )}
 
           {/* Sticky mobile-friendly footer */}
-          <div className="sticky -bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-20 -mx-4 sm:-mx-6 -mb-[max(1.5rem,env(safe-area-inset-bottom))] mt-2 border-t border-petrol-200/80 bg-white px-4 sm:px-6 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-8px_20px_-12px_rgba(7,62,70,0.18)]">
+          <div className="sticky -bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-20 -mx-4 sm:-mx-6 -mb-[max(1.5rem,env(safe-area-inset-bottom))] mt-2 border-t border-petrol-900/10 bg-[#FFFDF9]/95 backdrop-blur-md px-4 sm:px-6 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-10px_24px_-14px_rgba(7,62,70,0.2)]">
             <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={handleBack}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-petrol-200 bg-white px-4 text-xs font-bold text-petrol-900 hover:bg-petrol-50 cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-petrol-900/12 bg-white px-4 text-xs font-bold text-petrol-900 hover:bg-petrol-50 transition cursor-pointer whitespace-nowrap"
                 >
-                  <ArrowLeft className="h-4 w-4" />
+                  <ArrowLeft className="h-4 w-4 shrink-0 rtl:rotate-180" />
                   <span>Retour</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleSaveAndExit}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-petrol-200/80 bg-petrol-50 px-4 text-xs font-bold text-petrol-800 hover:bg-petrol-100 cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-petrol-900/10 bg-petrol-50/90 px-4 text-xs font-bold text-petrol-900 hover:bg-petrol-100 transition cursor-pointer whitespace-nowrap"
                 >
-                  <Save className="h-3.5 w-3.5" />
+                  <Save className="h-3.5 w-3.5 shrink-0" />
                   <span>Enregistrer le brouillon</span>
                 </button>
               </div>
@@ -2338,25 +2446,25 @@ export function ProOnboardingModal({
                   type="button"
                   disabled={logoUploading || coverUploading}
                   onClick={handleNext}
-                  className="btn-amber inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-apricot-500 px-6 text-sm font-extrabold text-petrol-950 hover:bg-apricot-400 disabled:opacity-60 cursor-pointer"
+                  className="btn-amber inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-apricot-500 px-6 text-sm font-extrabold text-petrol-950 hover:bg-apricot-400 disabled:opacity-60 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>{currentMeta.optional ?'Continuer / Passer' :'Continuer'}</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" />
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={handleSubmit}
-                  className="btn-amber inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-apricot-500 px-6 text-sm font-extrabold text-petrol-950 hover:bg-apricot-400 cursor-pointer"
+                  className="btn-amber inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-apricot-500 px-6 text-sm font-extrabold text-petrol-950 hover:bg-apricot-400 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   {user ? (
                     <>
-                      <CheckCircle2 className="h-4 w-4" />
+                      <CheckCircle2 className="h-4 w-4 shrink-0" />
                       <span>Envoyer pour validation</span>
                     </>
                   ) : (
                     <>
-                      <LogIn className="h-4 w-4" />
+                      <LogIn className="h-4 w-4 shrink-0" />
                       <span>Continuer et créer mon compte</span>
                     </>
                   )}

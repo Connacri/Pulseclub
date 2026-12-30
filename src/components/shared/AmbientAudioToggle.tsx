@@ -155,10 +155,10 @@ export function AmbientAudioToggle() {
       aria-label={playing ? labels.on : labels.off}
       aria-pressed={playing}
       title={playing ? labels.on : labels.titleOff}
-      className={`inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition cursor-pointer shrink-0 ${
+      className={`inline-flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition cursor-pointer shrink-0 ${
         playing
-          ?'border-apricot-500/70 bg-apricot-500/18 text-apricot-700  shadow-xs'
-          :'border-petrol-900/12 bg-white/80 text-petrol-800 hover:border-petrol-900/25 hover:bg-petrol-50/90'
+          ? 'border-apricot-500/70 bg-apricot-500/18 text-apricot-800 shadow-xs'
+          : 'border-petrol-900/12 bg-white/90 text-petrol-800 hover:border-petrol-900/25 hover:bg-petrol-50/90'
       }`}
     >
       {playing ? (

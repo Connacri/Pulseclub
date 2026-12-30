@@ -77,11 +77,11 @@ export function MobileDock({
                 <span className="relative flex items-center justify-center shrink-0">
                   <Icon
                     className={`h-[20px] w-[20px] shrink-0 ${
-                      active ? 'stroke-[2.3]' : 'stroke-[1.85]'
+                      active ? 'stroke-[2.3]' : 'stroke-[1.9]'
                     }`}
                   />
                   {item.badgeCount && item.badgeCount > 0 ? (
-                    <span className="absolute -right-2 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-extrabold text-white ring-2 ring-white tabular-nums">
+                    <span className="absolute -right-2 -top-1.5 flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-rose-600 px-1 text-[11px] font-extrabold text-white ring-2 ring-white tabular-nums">
                       {item.badgeCount > 9 ? '9+' : item.badgeCount}
                     </span>
                   ) : null}
@@ -97,7 +97,7 @@ export function MobileDock({
           })}
         </div>
 
-        {/* Detached Circular Floating Action Button (Ref Image 5 right circle) */}
+        {/* Detached Circular Floating Action Button */}
         {onCenterAction && (
           <div className="relative flex shrink-0 items-center justify-center">
             <motion.span
@@ -124,7 +124,7 @@ export function MobileDock({
                 <ActionIcon className="h-5 w-5 stroke-[2.3]" />
               </span>
               {totalBadges > 0 && (
-                <span className="absolute right-0.5 top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-petrol-950 px-1 text-[10px] font-extrabold text-white ring-2 ring-white tabular-nums">
+                <span className="absolute right-0.5 top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-petrol-950 px-1 text-[11px] font-extrabold text-white ring-2 ring-white tabular-nums">
                   {totalBadges > 9 ? '9+' : totalBadges}
                 </span>
               )}

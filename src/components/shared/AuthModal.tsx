@@ -260,8 +260,8 @@ export function AuthModal({
       title={user ? 'Mon compte Cloud' : 'Authentification PulseClub'}
       subtitle={
         user
-          ? 'Gérez votre session, vos vérifications et vos bases Cloud'
-          : 'Connexion, inscription, réinitialisation et Google Sign-In'
+          ? 'Session Cloud, vérifications et synchronisation'
+          : 'Connexion, inscription ou compte Google'
       }
       maxWidth="max-w-md"
     >
@@ -543,7 +543,7 @@ export function AuthModal({
           )}
 
           {/* Tabs */}
-          <div className="grid grid-cols-3 gap-1 rounded-2xl bg-petrol-50 p-1">
+          <div role="tablist" aria-label="Mode d'authentification" className="grid grid-cols-3 gap-1 rounded-2xl border border-petrol-900/8 bg-petrol-50 p-1">
             {(
               [
                 { id: 'signin', label: 'Connexion' },
@@ -554,11 +554,13 @@ export function AuthModal({
               <button
                 key={item.id}
                 type="button"
+                role="tab"
+                aria-selected={tab === item.id}
                 onClick={() => switchTab(item.id)}
-                className={`min-h-[38px] rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                className={`min-h-[42px] rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                   tab === item.id
                     ? 'bg-petrol-800 text-white shadow-sm'
-                    : 'text-petrol-700 hover:bg-white/70'
+                    : 'text-petrol-800 hover:bg-white/80'
                 }`}
               >
                 {item.label}
@@ -634,7 +636,7 @@ export function AuthModal({
                     type="button"
                     aria-label={showPassword ? 'Masquer' : 'Afficher'}
                     onClick={() => setShowPassword((v) => !v)}
-                    className="absolute end-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-petrol-800 cursor-pointer"
+                    className="absolute end-1 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-xl text-petrol-800/70 hover:bg-petrol-50 hover:text-petrol-950 transition cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -649,7 +651,7 @@ export function AuthModal({
                 type="submit"
                 data-keep-label="true"
                 disabled={signingIn}
-                className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-petrol-800 px-5 text-sm font-bold text-white hover:bg-petrol-700 disabled:opacity-60 cursor-pointer"
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-petrol-800 px-5 text-sm font-bold text-white hover:bg-petrol-700 disabled:opacity-60 cursor-pointer"
               >
                 <LogIn className="h-4 w-4 text-apricot-400 shrink-0" />
                 <span>{signingIn ? 'Connexion…' : 'Se connecter'}</span>
@@ -783,7 +785,7 @@ export function AuthModal({
                 type="submit"
                 data-keep-label="true"
                 disabled={signingIn}
-                className="btn-amber w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-apricot-500 px-5 text-sm font-bold text-petrol-950 hover:bg-apricot-400 disabled:opacity-60 cursor-pointer"
+                className="btn-amber w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-apricot-500 px-5 text-sm font-extrabold text-petrol-950 hover:bg-apricot-400 disabled:opacity-60 cursor-pointer"
               >
                 <UserPlus className="h-4 w-4 shrink-0" />
                 <span>{signingIn ? 'Création…' : 'Créer mon compte'}</span>
@@ -844,7 +846,7 @@ export function AuthModal({
                     type="submit"
                     data-keep-label="true"
                     disabled={signingIn}
-                    className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-petrol-800 px-5 text-sm font-bold text-white hover:bg-petrol-700 disabled:opacity-60 cursor-pointer"
+                    className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-petrol-800 px-5 text-sm font-bold text-white hover:bg-petrol-700 disabled:opacity-60 cursor-pointer"
                   >
                     <KeyRound className="h-4 w-4 text-apricot-400 shrink-0" />
                     <span>{signingIn ? 'Envoi…' : 'Envoyer le lien de réinitialisation'}</span>
@@ -857,11 +859,11 @@ export function AuthModal({
           {tab !== 'forgot' && (
             <>
               <div className="relative flex items-center py-1">
-                <div className="flex-1 border-t border-slate-200" />
-                <span className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <div className="flex-1 border-t border-petrol-900/10" />
+                <span className="px-3 text-[11px] font-semibold uppercase tracking-wider text-petrol-800/60">
                   ou
                 </span>
-                <div className="flex-1 border-t border-slate-200" />
+                <div className="flex-1 border-t border-petrol-900/10" />
               </div>
 
               <button
@@ -877,9 +879,9 @@ export function AuthModal({
                     );
                   }
                 }}
-                className="w-full min-h-[46px] inline-flex items-center justify-center gap-2.5 rounded-full border border-slate-200 bg-white px-5 text-sm font-bold text-petrol-900 shadow-sm hover:bg-petrol-50 disabled:opacity-60 cursor-pointer"
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2.5 rounded-xl border border-petrol-900/12 bg-white px-5 text-sm font-bold text-petrol-950 shadow-xs hover:bg-petrol-50 hover:border-petrol-900/20 disabled:opacity-60 transition cursor-pointer"
               >
-                <Cloud className="h-4 w-4 text-apricot-500" />
+                <Cloud className="h-4 w-4 text-apricot-600" />
                 <span>{signingIn ? 'Connexion Google…' : 'Continuer avec Google'}</span>
               </button>
             </>
