@@ -33,12 +33,14 @@ import { MonthlyScheduleCalendar } from '../shared/MonthlyScheduleCalendar';
 import { useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
 import { useMergedClubs, useMergedMembers, useSyncClubId } from '../../hooks/useSyncClubId';
 import { AutocompleteField } from '../shared/AutocompleteField';
+import { DisciplineAutocompleteMulti } from '../shared/DisciplineAutocompleteMulti';
 import { MediaImagePicker } from '../shared/MediaImagePicker';
 import { AutoImageCarousel } from '../shared/AutoImageCarousel';
 export interface NewEventPayload {
   title: string;
   clubId: string;
   discipline: Discipline;
+  disciplines?: Discipline[];
   kind: SessionKind;
   coach: string;
   room: string;
@@ -88,7 +90,7 @@ export function ScheduleView({
   const [title, setTitle] = useState('');
   const [clubId, setClubId] = useState(scopedClubId || availableClubs[0]?.id || '');
   useSyncClubId(availableClubs, clubId, setClubId, scopedClubId);
-  const [discipline, setDiscipline] = useState<Discipline>('');
+  const [disciplines, setDisciplines] = useState<Discipline[]>([]);
   const [kind, setKind] = useState<SessionKind>('cours');
   const [coach, setCoach] = useState(db.coaches?.[0]?.name || 'Amira Benali');
   const [room, setRoom] = useState('Studio Principal');
@@ -115,7 +117,11 @@ export function ScheduleView({
       .filter((ev) => {
         if (selectedDay !== 'all' && ev.date !== selectedDay) return false;
         if (effectiveClubFilter !== 'all' && ev.clubId !== effectiveClubFilter) return false;
-        if (disciplineFilter !== 'all' && ev.discipline !== disciplineFilter) return false;
+        if (disciplineFilter !== 'all') {
+          const evDiscs =
+            ev.disciplines && ev.disciplines.length > 0 ? ev.disciplines : [ev.discipline];
+          if (!evDiscs.includes(disciplineFilter as Discipline)) return false;
+        }
         if (kindFilter !== 'all' && ev.kind !== kindFilter) return false;
         return true;
       })
@@ -154,8 +160,8 @@ export function ScheduleView({
     e.preventDefault();
     if (readOnly || !onCreateEvent) return;
     setFormError('');
-    if (!discipline) {
-      setFormError('Sélectionnez une discipline active du catalogue.');
+    if (disciplines.length === 0) {
+      setFormError('Sélectionnez au moins une discipline.');
       return;
     }
     if (!title.trim() || !coach.trim()) {
@@ -173,7 +179,8 @@ export function ScheduleView({
     const res = onCreateEvent({
       title: title.trim(),
       clubId,
-      discipline,
+      discipline: disciplines[0],
+      disciplines,
       kind,
       coach: coach.trim(),
       room: room.trim() || 'Salle 1',
@@ -192,6 +199,7 @@ export function ScheduleView({
       return;
     }
     setTitle('');
+    setDisciplines([]);
     setEventImageUrl('');
     setShowCreateModal(false);
   };
@@ -431,12 +439,23 @@ export function ScheduleView({
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
-                          <span
-                            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${theme.badgeClass}`}
-                          >
-                            <span className={`h-1.5 w-1.5 rounded-full ${theme.dotClass}`} />
-                            {ev.discipline}
-                          </span>
+                          {(ev.disciplines && ev.disciplines.length > 0
+                            ? ev.disciplines
+                            : [ev.discipline]
+                          )
+                            .filter(Boolean)
+                            .map((disc) => {
+                              const discTheme = getDisciplineColor(disc);
+                              return (
+                                <span
+                                  key={disc}
+                                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${discTheme.badgeClass}`}
+                                >
+                                  <span className={`h-1.5 w-1.5 rounded-full ${discTheme.dotClass}`} />
+                                  {disc}
+                                </span>
+                              );
+                            })}
                           <span>
                             {ev.kind === 'tournoi' ? 'Tournoi' : ev.kind === 'libre' ? 'Séance libre' : 'Cours collectif'} · {ev.level}
                           </span>
@@ -624,7 +643,7 @@ export function ScheduleView({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
+            <div className="sm:col-span-2">
               <label htmlFor="ev-club" className="field-label">
                 Club
               </label>
@@ -644,22 +663,21 @@ export function ScheduleView({
                   ))}
               </select>
             </div>
-            <div>
-              <label htmlFor="ev-disc" className="field-label">
-                Discipline
-              </label>
-              <select
+            <div className="sm:col-span-2">
+              <DisciplineAutocompleteMulti
                 id="ev-disc"
-                value={discipline}
-                onChange={(e) => setDiscipline(e.target.value as Discipline)}
-                className="field-select"
-              >
-                {disciplineOptions.map((d) => (
-                  <option key={d} value={d}>
-                    {d}
-                  </option>
-                ))}
-              </select>
+                label="Disciplines"
+                helperText="Recherchez parmi le catalogue complet (Cloud / local) ou ajoutez une nouvelle discipline."
+                placeholder="Ex : Padel, Escalade, CrossFit…"
+                values={disciplines}
+                onChange={(next) => {
+                  setDisciplines(next as Discipline[]);
+                  setFormError('');
+                }}
+                catalog={disciplineOptions}
+                extraOptions={db.settings.customDisciplines}
+                maxSelections={12}
+              />
             </div>
           </div>
 

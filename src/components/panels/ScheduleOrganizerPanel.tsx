@@ -39,14 +39,16 @@ import { HorizontalPillCalendar } from '../shared/HorizontalPillCalendar';
 import { ProfileHomeAds } from '../shared/AdSlotBanner';
 import { WeeklyClubTimetable } from './WeeklyClubTimetable';
 
-import { useDisciplineCatalog, registerCustomDiscipline } from '../../hooks/useDisciplineCatalog';
+import { useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
 import { useMergedClubs, useMergedCoaches, useSyncClubId } from '../../hooks/useSyncClubId';
 import { MediaGalleryPicker } from '../shared/MediaGalleryPicker';
+import { DisciplineAutocompleteMulti } from '../shared/DisciplineAutocompleteMulti';
 export interface SaveEventPayload {
   id?: string;
   title: string;
   clubId: string;
   discipline: Discipline;
+  disciplines?: Discipline[];
   kind: SessionKind;
   coach: string;
   room: string;
@@ -155,7 +157,7 @@ export function ScheduleOrganizerPanel({
   const [title, setTitle] = useState('');
   const [clubId, setClubId] = useState(activeClub?.id || mergedClubs[0]?.id || '');
   useSyncClubId(mergedClubs, clubId, setClubId, activeClub?.id);
-  const [discipline, setDiscipline] = useState<Discipline>('');
+  const [disciplines, setDisciplines] = useState<Discipline[]>([]);
   const [kind, setKind] = useState<SessionKind>('cours');
   const [coachName, setCoachName] = useState(activeCoach?.name || coaches[0]?.name || '');
   const [room, setRoom] = useState(
@@ -170,7 +172,7 @@ export function ScheduleOrganizerPanel({
   const [imageUrls, setImageUrls] = useState<string[]>([]);
   const [galleryUploading, setGalleryUploading] = useState(false);
   const [submitError, setSubmitError] = useState('');
-  const [addingField, setAddingField] = useState<'coach' | 'room' | 'discipline' | 'kind' | null>(null);
+  const [addingField, setAddingField] = useState<'coach' | 'room' | 'kind' | null>(null);
   const [newFieldValue, setNewFieldValue] = useState('');
 
   const clubMap = useMemo(
@@ -225,16 +227,17 @@ export function ScheduleOrganizerPanel({
     return Array.from(known);
   }, [db.events, db.settings.customRoomsByClub, clubId, room]);
 
-  const availableDisciplines = useMemo(() => {
+  const extraDisciplineOptions = useMemo(() => {
     return Array.from(
       new Set([
-        ...disciplineOptions,
         ...(db.settings.customDisciplines || []),
-        ...db.events.map((e) => e.discipline),
-        ...(discipline ? [discipline] : []),
+        ...db.events.flatMap((e) =>
+          e.disciplines && e.disciplines.length > 0 ? e.disciplines : e.discipline ? [e.discipline] : []
+        ),
+        ...disciplines,
       ].filter(Boolean))
     );
-  }, [disciplineOptions, db.settings.customDisciplines, db.events, discipline]);
+  }, [db.settings.customDisciplines, db.events, disciplines]);
 
   const availableKinds = useMemo(() => {
     const base: Array<{ value: string; label: string }> = [
@@ -272,10 +275,6 @@ export function ScheduleOrganizerPanel({
     } else if (addingField === 'room') {
       setRoom(val);
       onCreateRoom?.(clubId, val);
-    } else if (addingField === 'discipline') {
-      const clean = registerCustomDiscipline(val) || val;
-      setDiscipline(clean as Discipline);
-      onCreateDiscipline?.(clean);
     } else if (addingField === 'kind') {
       setKind(val as SessionKind);
       onCreateSessionKind?.(val);
@@ -340,17 +339,19 @@ export function ScheduleOrganizerPanel({
   const openCreateModal = (presetDate?: string, presetStartTime?: string) => {
     const defaultClub = scopeRole === 'club' && activeClub ? activeClub.id : activeCoach?.primaryClubId || db.clubs[0]?.id || '';
     const defaultCoach = scopeRole === 'coach' && activeCoach ? activeCoach.name : coaches[0]?.name || 'Amira Benali';
-    const defaultDisc =
-      scopeRole === 'coach' && activeCoach?.specialties[0]
-        ? activeCoach.specialties[0]
-        : disciplineOptions[0] || '';
+    const defaultDiscs: Discipline[] =
+      scopeRole === 'coach' && activeCoach?.specialties?.length
+        ? (activeCoach.specialties.slice(0, 1) as Discipline[])
+        : disciplineOptions[0]
+        ? [disciplineOptions[0]]
+        : [];
     const startSlot = presetStartTime || '10:00';
     const endSlot = computeEndTimeAfterStart(startSlot, 60);
     setEditingId(undefined);
     setTitle('');
     setClubId(defaultClub);
     setCoachName(defaultCoach);
-    setDiscipline(defaultDisc);
+    setDisciplines(defaultDiscs);
     setKind('cours');
     setRoom(DEFAULT_ROOMS_BY_CLUB[defaultClub]?.[0] || 'Studio Principal');
     setDate(presetDate && presetDate !== 'all' ? presetDate : today);
@@ -384,6 +385,7 @@ export function ScheduleOrganizerPanel({
       title: ev.title,
       clubId: ev.clubId,
       discipline: ev.discipline,
+      disciplines: ev.disciplines?.length ? ev.disciplines : ev.discipline ? [ev.discipline] : undefined,
       kind: ev.kind,
       coach: ev.coach,
       room: ev.room,
@@ -431,7 +433,13 @@ export function ScheduleOrganizerPanel({
     setEditingId(ev.id);
     setTitle(ev.title);
     setClubId(ev.clubId);
-    setDiscipline(ev.discipline);
+    setDisciplines(
+      ev.disciplines && ev.disciplines.length > 0
+        ? ev.disciplines
+        : ev.discipline
+        ? [ev.discipline]
+        : []
+    );
     setKind(ev.kind);
     setCoachName(ev.coach);
     setRoom(ev.room);
@@ -454,8 +462,8 @@ export function ScheduleOrganizerPanel({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitError('');
-    if (!discipline) {
-      setSubmitError('Sélectionnez une discipline active du catalogue.');
+    if (disciplines.length === 0) {
+      setSubmitError('Sélectionnez au moins une discipline.');
       return;
     }
     if (!title.trim()) {
@@ -476,7 +484,8 @@ export function ScheduleOrganizerPanel({
       id: editingId,
       title: title.trim(),
       clubId: effectiveClubId,
-      discipline,
+      discipline: disciplines[0],
+      disciplines,
       kind,
       coach: coachName.trim(),
       room: room.trim(),
@@ -816,12 +825,23 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
                             </div>
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                                <span
-                                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${theme.badgeClass}`}
-                                >
-                                  <span className={`h-1.5 w-1.5 rounded-full ${theme.dotClass}`} />
-                                  {ev.discipline}
-                                </span>
+                                {(ev.disciplines && ev.disciplines.length > 0
+                                  ? ev.disciplines
+                                  : [ev.discipline]
+                                )
+                                  .filter(Boolean)
+                                  .map((disc) => {
+                                    const discTheme = getDisciplineColor(disc);
+                                    return (
+                                      <span
+                                        key={disc}
+                                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${discTheme.badgeClass}`}
+                                      >
+                                        <span className={`h-1.5 w-1.5 rounded-full ${discTheme.dotClass}`} />
+                                        {disc}
+                                      </span>
+                                    );
+                                  })}
                                 <span>{ev.kind === 'tournoi' ? 'Tournoi' : ev.kind === 'libre' ? 'Libre' : 'Cours'}</span>
                                 <span aria-hidden="true">·</span>
                                 <span>{(clubMap[ev.clubId] || '').replace('PulseClub ', '')}</span>
@@ -1151,53 +1171,22 @@ referrerPolicy="no-referrer"               src={scopeRole === 'club' ? getClubLo
               )}
             </div>
 
-            <div className={`min-w-0 ${scopeRole === 'club' ? 'sm:col-span-2' : ''}`}>
-              <div className="flex items-center justify-between gap-2 mb-1">
-                <label htmlFor="org-disc" className="field-label mb-0">
-                  Discipline
-                </label>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAddingField((cur) => (cur === 'discipline' ? null : 'discipline'));
-                    setNewFieldValue('');
-                  }}
-                  className="text-[11px] font-bold text-apricot-600 hover:underline cursor-pointer"
-                >
-                  + Nouvelle discipline
-                </button>
-              </div>
-              <select
+            <div className="min-w-0 sm:col-span-2">
+              <DisciplineAutocompleteMulti
                 id="org-disc"
-                value={discipline}
-                onChange={(e) => setDiscipline(e.target.value as Discipline)}
-                className="field-select"
-              >
-                {!discipline && <option value="">Choisir une discipline…</option>}
-                {availableDisciplines.map((d) => (
-                  <option key={d} value={d}>
-                    {d}
-                  </option>
-                ))}
-              </select>
-              {addingField === 'discipline' && (
-                <div className="mt-1.5 flex gap-1.5">
-                  <input
-                    type="text"
-                    value={newFieldValue}
-                    onChange={(e) => setNewFieldValue(e.target.value)}
-                    placeholder="Ex: Hyrox, Calisthénie…"
-                    className="field-input py-1.5 text-xs"
-                  />
-                  <button
-                    type="button"
-                    onClick={commitInlineNew}
-                    className="shrink-0 rounded-xl bg-petrol-800 px-3 text-xs font-bold text-white cursor-pointer"
-                  >
-                    Ajouter
-                  </button>
-                </div>
-              )}
+                label="Disciplines"
+                helperText="Recherchez parmi le catalogue complet (Cloud / local) ou ajoutez une nouvelle discipline."
+                placeholder="Ex : Padel, Escalade, CrossFit…"
+                values={disciplines}
+                onChange={(next) => {
+                  setDisciplines(next as Discipline[]);
+                  setSubmitError('');
+                }}
+                catalog={disciplineOptions}
+                extraOptions={extraDisciplineOptions}
+                onCreateCustomDiscipline={(label) => onCreateDiscipline?.(label)}
+                maxSelections={12}
+              />
             </div>
           </div>
 

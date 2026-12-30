@@ -45,8 +45,17 @@ function formatAuthErrorFr(err: unknown): string {
       return 'Trop de tentatives. Veuillez réessayer dans quelques minutes.';
     case 'auth/operation-not-allowed':
       return 'La connexion E-mail/Mot de passe n’est pas encore activée dans le service Cloud (Authentication → Sign-in method).';
+    case 'auth/unauthorized-domain': {
+      const host =
+        typeof window !== 'undefined' && window.location?.hostname
+          ? window.location.hostname
+          : 'ce domaine';
+      return `Domaine non autorisé pour Google Sign-In : ${host}. Ajoutez-le dans Authentication → Settings → Authorized domains et dans les origines JavaScript autorisées du client OAuth (avec https://).`;
+    }
     case 'auth/popup-blocked':
-      return 'La fenêtre Google a été bloquée par le navigateur. Autorisez les fenêtres pop-up.';
+      return 'La fenêtre Google a été bloquée par le navigateur. Autorisez les fenêtres pop-up ou ouvrez l’aperçu dans un nouvel onglet.';
+    case 'auth/cancelled-popup-request':
+      return '';
     case 'auth/network-request-failed':
       return 'Erreur réseau. Vérifiez votre connexion Internet.';
     case 'auth/requires-recent-login':

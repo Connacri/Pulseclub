@@ -140,7 +140,17 @@ export function WeeklyClubTimetable({
   }, [coaches]);
 
   const visibleDisciplines = useMemo(
-    () => Array.from(new Set([...disciplineOptions, ...scopedEvents.map((event) => event.discipline)])),
+    () =>
+      Array.from(
+        new Set([
+          ...disciplineOptions,
+          ...scopedEvents.flatMap((event) =>
+            event.disciplines && event.disciplines.length > 0
+              ? event.disciplines
+              : [event.discipline]
+          ),
+        ].filter(Boolean))
+      ),
     [disciplineOptions, scopedEvents]
   );
 
@@ -154,7 +164,11 @@ export function WeeklyClubTimetable({
     return scopedEvents
       .filter((ev) => {
         if (!weekSet.has(ev.date)) return false;
-        if (disciplineFilter !== 'all' && ev.discipline !== disciplineFilter) return false;
+        if (disciplineFilter !== 'all') {
+          const evDiscs =
+            ev.disciplines && ev.disciplines.length > 0 ? ev.disciplines : [ev.discipline];
+          if (!evDiscs.includes(disciplineFilter as Discipline)) return false;
+        }
         return true;
       })
       .sort((a, b) => `${a.date} ${a.startTime}`.localeCompare(`${b.date} ${b.startTime}`));
@@ -557,7 +571,12 @@ export function WeeklyClubTimetable({
                                     className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-extrabold truncate max-w-[100%] ${theme.badgeClass}`}
                                   >
                                     <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${theme.dotClass}`} />
-                                    <span className="truncate">{ev.discipline}</span>
+                                    <span className="truncate">
+                                      {ev.discipline}
+                                      {ev.disciplines && ev.disciplines.length > 1
+                                        ? ` +${ev.disciplines.length - 1}`
+                                        : ''}
+                                    </span>
                                   </span>
                                   {canEdit && (
                                     <GripVertical className="hidden lg:block h-3.5 w-3.5 shrink-0 text-slate-400 opacity-50 group-hover:opacity-100" />

@@ -187,6 +187,7 @@ export interface ScheduleEvent {
   title: string;
   clubId: string;
   discipline: Discipline;
+  disciplines?: Discipline[];
   kind: SessionKind;
   coach: string;
   room: string;

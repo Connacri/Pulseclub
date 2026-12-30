@@ -2750,6 +2750,7 @@ export default function App() {
         title: item.title,
         clubId: item.clubId,
         discipline: item.discipline,
+        disciplines: item.disciplines,
         kind: item.kind,
         coach: item.coach,
         room: item.room,

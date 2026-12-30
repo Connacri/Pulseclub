@@ -1883,11 +1883,25 @@ export function subscribePublicScheduleEvents(
       const items: ScheduleEvent[] = snap.docs.map((d) => {
         const data = d.data();
         const kind = data.kind === 'tournoi' || data.kind === 'libre' ? data.kind : 'cours';
+        const primaryDisc = String(data.discipline || '').trim() as Discipline;
+        const parsedDiscs = Array.isArray(data.disciplines)
+          ? Array.from(
+              new Set(
+                data.disciplines
+                  .map((x: unknown) => String(x || '').trim())
+                  .filter(Boolean)
+                  .slice(0, 12)
+              )
+            ) as Discipline[]
+          : primaryDisc
+          ? [primaryDisc]
+          : [];
         return {
           id: d.id,
           title: String(data.title || 'Séance'),
           clubId: String(data.clubId || 'club-centre'),
-          discipline: (String(data.discipline || '') as Discipline),
+          discipline: (parsedDiscs[0] || primaryDisc || '') as Discipline,
+          disciplines: parsedDiscs.length > 0 ? parsedDiscs : undefined,
           kind,
           coach: String(data.coach || 'Coach'),
           room: String(data.room || 'Salle A'),
@@ -1919,10 +1933,18 @@ export async function saveScheduleEventToCloud(
   const safeId = sanitizeId(ev.id);
   const path = `schedule_events/${safeId}`;
   const kind = ev.kind === 'tournoi' || ev.kind === 'libre' ? ev.kind : 'cours';
+  const normalizedDisciplines = Array.from(
+    new Set(
+      (ev.disciplines && ev.disciplines.length > 0 ? ev.disciplines : [ev.discipline])
+        .map((d) => clampString(String(d || ''), 60))
+        .filter(Boolean)
+    )
+  ).slice(0, 12);
+  const primaryDiscipline = normalizedDisciplines[0] || clampString(ev.discipline, 60, '');
   const payload: Record<string, unknown> = {
     title: clampString(ev.title, 140, 'Séance'),
     clubId: sanitizeId(ev.clubId || 'club-centre'),
-    discipline: clampString(ev.discipline, 60, ''),
+    discipline: primaryDiscipline,
     kind,
     coach: clampString(ev.coach, 120, 'Coach'),
     room: clampString(ev.room, 80, 'Salle A'),
@@ -1935,6 +1957,9 @@ export async function saveScheduleEventToCloud(
     isPublic: true,
     updatedAt: serverTimestamp(),
   };
+  if (normalizedDisciplines.length > 0) {
+    payload.disciplines = normalizedDisciplines;
+  }
   const safeImageUrl = safeUrlOrUndefined(ev.imageUrl);
   if (safeImageUrl) payload.imageUrl = safeImageUrl;
   if (Array.isArray(ev.imageUrls)) {

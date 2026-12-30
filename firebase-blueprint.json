@@ -908,6 +908,15 @@
           "type": "string",
           "maxLength": 60
         },
+        "disciplines": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "maxItems": 12,
+          "description": "Bounded list of up to 12 disciplines for multi-discipline schedule slots."
+        },
         "kind": {
           "type": "string",
           "enum": ["cours", "libre", "tournoi"]
