@@ -63,6 +63,7 @@ import { CoachServicesEditor } from './CoachServicesEditor';
 import { WeeklyClubTimetable } from './WeeklyClubTimetable';
 import { uploadMediaWithFallback } from '../../lib/supabaseStorage';
 import { MediaImagePicker } from '../shared/MediaImagePicker';
+import { DisciplineAutocompleteMulti } from '../shared/DisciplineAutocompleteMulti';
 
 import { useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
 export interface SubmitCoachApplicationPayload {
@@ -296,12 +297,6 @@ export function CoachHubView({
     }
     return list;
   }, [db.masterclasses, scopeRole, activeClub]);
-
-  const toggleDiscipline = (disc: Discipline) => {
-    setAppDisciplines((prev) =>
-      prev.includes(disc) ? prev.filter((d) => d !== disc) : [...prev, disc]
-    );
-  };
 
   const handleDossierPick = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
@@ -788,30 +783,17 @@ export function CoachHubView({
               </div>
             </div>
 
-            <div>
-              <span className="field-label block mb-2">Disciplines proposées *</span>
-              <div className="flex flex-wrap gap-1.5">
-                {disciplineOptions.map((disc) => {
-                  const active = appDisciplines.includes(disc);
-                  const theme = getDisciplineColor(disc);
-                  return (
-                    <button
-                      key={disc}
-                      type="button"
-                      onClick={() => toggleDiscipline(disc)}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
-                        active
-                          ? theme.legendActiveClass
-                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-                      }`}
-                    >
-                      <span className={`h-2 w-2 rounded-full ${active ? 'bg-white' : theme.dotClass}`} />
-                      {disc}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            <DisciplineAutocompleteMulti
+              id="ch-disciplines-autocomplete"
+              label="Disciplines proposées *"
+              helperText="Recherchez parmi le catalogue complet (Cloud / local) ou ajoutez votre spécialité."
+              placeholder="Ex : Padel, Boxe anglaise, Yoga…"
+              values={appDisciplines}
+              onChange={(next) => setAppDisciplines(next as Discipline[])}
+              catalog={disciplineOptions}
+              extraOptions={db.settings.customDisciplines}
+              maxSelections={12}
+            />
 
             {/* Extended freelance details when requesting club integration */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1569,28 +1551,17 @@ export function CoachHubView({
               />
             </div>
           </div>
-          <div>
-            <span className="field-label block mb-1.5">Disciplines</span>
-            <div className="flex flex-wrap gap-1.5">
-              {disciplineOptions.map((d) => {
-                const active = appDisciplines.includes(d);
-                return (
-                  <button
-                    key={d}
-                    type="button"
-                    onClick={() => toggleDiscipline(d)}
-                    className={`rounded-full border px-2.5 py-1 text-[11px] font-bold cursor-pointer ${
-                      active
-                        ? getDisciplineColor(d).legendActiveClass
-                        : 'border-slate-200 bg-white text-slate-700'
-                    }`}
-                  >
-                    {d}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          <DisciplineAutocompleteMulti
+            id="sm-disciplines-autocomplete"
+            label="Disciplines"
+            helperText="Recherchez parmi le catalogue complet (Cloud / local) ou ajoutez votre spécialité."
+            placeholder="Ex : Padel, Boxe anglaise, Yoga…"
+            values={appDisciplines}
+            onChange={(next) => setAppDisciplines(next as Discipline[])}
+            catalog={disciplineOptions}
+            extraOptions={db.settings.customDisciplines}
+            maxSelections={12}
+          />
           <div className="flex justify-end gap-2 pt-1">
             <button
               type="button"

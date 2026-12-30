@@ -1,11 +1,12 @@
 import { useId, useMemo, useRef, useState} from'react';
-import { Check, Plus, Search, Sparkles} from'lucide-react';
+import { Check, Plus, Search, Sparkles, X } from 'lucide-react';
 import { useI18n} from'../../i18n/I18nContext';
 import {
   findDisciplineSuggestions,
   normalizeDisciplineKey,
   resolveCanonicalDiscipline,
-} from'../../utils/disciplineSuggestions';
+} from '../../utils/disciplineSuggestions';
+import { pickCompactVisibleDisciplines } from '../../utils/disciplineCatalogSource';
 
 export interface DisciplinePickerSectionProps {
   label: string;
@@ -41,11 +42,16 @@ export function DisciplinePickerSection({
   );
 
   const suggestions = useMemo(
-    () => findDisciplineSuggestions(query, catalog, selected, 6),
+    () => findDisciplineSuggestions(query, catalog, selected, 10),
     [query, catalog, selected]
   );
 
-  const trimmedQuery = query.trim().replace(/\s+/g,'');
+  const visibleDisciplines = useMemo(
+    () => pickCompactVisibleDisciplines({ catalog, selected, maxUnselected: 12 }),
+    [catalog, selected]
+  );
+
+  const trimmedQuery = query.trim().replace(/\s+/g, ' ');
   const exactMatch = useMemo(
     () => (trimmedQuery ? resolveCanonicalDiscipline(trimmedQuery, catalog) : null),
     [trimmedQuery, catalog]
@@ -55,7 +61,7 @@ export function DisciplinePickerSection({
   const totalOptions = suggestions.length + (showCreateOption ? 1 : 0);
 
   const commitDiscipline = (raw: string) => {
-    const clean = raw.trim().replace(/\s+/g,'');
+    const clean = raw.trim().replace(/\s+/g, ' ');
     if (!clean) return;
     const result = onAddOrSelect(clean);
     if (!result.label) return;
@@ -102,7 +108,7 @@ export function DisciplinePickerSection({
       </p>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-        {catalog.map((disc) => {
+        {visibleDisciplines.map((disc) => {
           const isSelected = selectedKeys.has(normalizeDisciplineKey(disc));
           return (
             <button
@@ -114,8 +120,8 @@ export function DisciplinePickerSection({
               }}
               className={`flex min-h-[44px] items-center justify-between gap-2 rounded-2xl border px-3 py-2 text-start text-xs font-bold transition cursor-pointer ${
                 isSelected
-                  ?'border-petrol-900 bg-petrol-900 text-white'
-                  :'border-petrol-200/80 bg-white text-petrol-800 hover:border-apricot-400'
+                  ? 'border-petrol-900 bg-petrol-900 text-white'
+                  : 'border-petrol-200/80 bg-white text-petrol-800 hover:border-apricot-400'
               }`}
             >
               <span className="truncate">{disc}</span>
@@ -124,6 +130,38 @@ export function DisciplinePickerSection({
           );
         })}
       </div>
+      {catalog.length > visibleDisciplines.length && (
+        <p className="mt-1.5 text-[11px] font-medium text-petrol-600">
+          {t('Recherchez parmi tout le catalogue ci-dessous')} ({catalog.length})
+        </p>
+      )}
+
+      {selected.length > 0 && (
+        <div
+          className="mt-2.5 flex flex-wrap gap-1.5"
+          aria-label={t('Disciplines sélectionnées')}
+        >
+          {selected.map((disc) => (
+            <span
+              key={normalizeDisciplineKey(disc)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-petrol-900 px-3 py-1 text-xs font-semibold text-white"
+            >
+              <span>{disc}</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setFeedback('');
+                  onToggle(disc);
+                }}
+                aria-label={`${t('Retirer')} ${disc}`}
+                className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-white/20 hover:bg-white/35 transition cursor-pointer"
+              >
+                <X className="h-3 w-3" />
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
 
       <div className="relative mt-2.5">
         <div className="flex gap-2">

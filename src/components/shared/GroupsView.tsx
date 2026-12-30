@@ -35,6 +35,7 @@ import { MediaImagePicker } from './MediaImagePicker';
 import { ClubLocationPicker } from './ClubLocationPicker';
 
 import { useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
+import { DisciplineAutocompleteMulti } from './DisciplineAutocompleteMulti';
 interface GroupsViewProps {
   db: PulseClubDatabase;
   role: AppRole;
@@ -149,7 +150,6 @@ export function GroupsView({
   const [level, setLevel] = useState<InterestGroup['level']>('Tous niveaux');
   const [scheduleNote, setScheduleNote] = useState('Sam · 10h00 – 11h30');
   const [disciplines, setDisciplines] = useState<Discipline[]>([]);
-  const createdDisciplines = disciplineOptions;
   useEffect(() => {
     if (role === 'club' && scopedClubId) {
       if (clubId !== scopedClubId) setClubId(scopedClubId);
@@ -211,12 +211,6 @@ export function GroupsView({
     setMaxCapacity(Math.max(10, bucket.members.length + 6));
     setSelectedMemberIds(bucket.members.map((m) => m.id));
     setShowCreate(true);
-  };
-
-  const toggleDiscipline = (d: Discipline) => {
-    setDisciplines((prev) =>
-      prev.includes(d) ? prev.filter((x) => x !== d) : [...prev, d]
-    );
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -758,28 +752,17 @@ referrerPolicy="no-referrer"                             key={id}
             </div>
           </div>
 
-          <div>
-            <label className="field-label">Disciplines</label>
-            <div className="flex flex-wrap gap-1.5">
-              {createdDisciplines.map((d) => {
-                const active = disciplines.includes(d);
-                return (
-                  <button
-                    key={d}
-                    type="button"
-                    onClick={() => toggleDiscipline(d)}
-                    className={`min-h-[36px] rounded-full px-3 text-xs font-bold cursor-pointer ${
-                      active
-                        ? 'bg-petrol-800 text-white'
-                        : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100'
-                    }`}
-                  >
-                    {d}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          <DisciplineAutocompleteMulti
+            id="group-disciplines-autocomplete"
+            label="Disciplines *"
+            helperText="Recherchez parmi le catalogue complet (Cloud / local) ou ajoutez une nouvelle discipline."
+            placeholder="Ex : Padel, Running, Yoga, CrossFit…"
+            values={disciplines}
+            onChange={(next) => setDisciplines(next as Discipline[])}
+            catalog={disciplineOptions}
+            extraOptions={db.settings.customDisciplines}
+            maxSelections={12}
+          />
 
           {/* Cover artwork choice */}
           <div className="space-y-2.5">

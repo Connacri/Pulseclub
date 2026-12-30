@@ -20,6 +20,7 @@ import type {
 import { useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
 import { useMergedClubs, useSyncClubId } from '../../hooks/useSyncClubId';
 import { AutocompleteField } from '../shared/AutocompleteField';
+import { DisciplineAutocompleteMulti } from '../shared/DisciplineAutocompleteMulti';
 import {
   addDays,
   buildMembersCsv,
@@ -124,7 +125,6 @@ export function MembersView({
   const [clubId, setClubId] = useState(scopedClubId || visibleClubs[0]?.id || '');
   useSyncClubId(visibleClubs, clubId, setClubId, scopedClubId);
   const [disciplines, setDisciplines] = useState<Discipline[]>([]);
-  const createdDisciplines = disciplineOptions;
   useEffect(() => {
     if (disciplines.length === 0 && disciplineOptions.length > 0) setDisciplines([disciplineOptions[0]]);
   }, [disciplines.length, disciplineOptions]);
@@ -185,12 +185,6 @@ export function MembersView({
       return true;
     });
   }, [visibleMembers, scopedClubId, search, clubFilter, statusFilter]);
-
-  const toggleDiscipline = (disc: Discipline) => {
-    setDisciplines((prev) =>
-      prev.includes(disc) ? prev.filter((d) => d !== disc) : [...prev, disc]
-    );
-  };
 
   const handleCreateSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -587,30 +581,17 @@ referrerPolicy="no-referrer"                             src={getMemberAvatar(m)
             </div>
           </div>
 
-          <div>
-            <span className="block text-xs font-medium text-slate-700 mb-2">
-              Disciplines choisies *
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {createdDisciplines.map((disc) => {
-                const active = disciplines.includes(disc);
-                return (
-                  <button
-                    key={disc}
-                    type="button"
-                    onClick={() => toggleDiscipline(disc)}
-                    className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                      active
-                        ? 'border-petrol-800 bg-petrol-800 text-white'
-                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                    }`}
-                  >
-                    {disc}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          <DisciplineAutocompleteMulti
+            id="m-disciplines-autocomplete"
+            label="Disciplines choisies *"
+            helperText="Recherchez parmi le catalogue complet (Cloud / local) ou ajoutez une nouvelle discipline."
+            placeholder="Ex : Musculation, Padel, Boxe, Natation…"
+            values={disciplines}
+            onChange={(next) => setDisciplines(next as Discipline[])}
+            catalog={disciplineOptions}
+            extraOptions={db.settings.customDisciplines}
+            maxSelections={12}
+          />
 
           <div>
             <span className="block text-xs font-medium text-slate-700 mb-2">

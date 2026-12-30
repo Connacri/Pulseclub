@@ -1,12 +1,16 @@
 import { useSyncExternalStore } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
-import { collection, onSnapshot, query, where } from 'firebase/firestore';
+import { collection, onSnapshot } from 'firebase/firestore';
 import { auth, firestoreDb } from '../lib/firebase';
 import { normalizeDisciplineKey } from '../utils/disciplineSuggestions';
+import { mergeDisciplineCatalogWithLocalFallback } from '../utils/disciplineCatalogSource';
 
 const CACHE_KEY = 'pulseclub:catalog:disciplines:v1';
 const CUSTOM_CACHE_KEY = 'pulseclub:catalog:disciplines:custom:v1';
-let activeDisciplines: string[] = [];
+
+let activeDisciplines: string[] = mergeDisciplineCatalogWithLocalFallback({});
+let cloudActiveCache: string[] = [];
+let cloudDisabledCache: string[] = [];
 let listeners = new Set<() => void>();
 let stopAuth: (() => void) | undefined;
 let stopCatalog: (() => void) | undefined;
@@ -23,22 +27,36 @@ function readArrayCache(key: string): string[] {
   }
 }
 
-function readCache(): string[] {
-  return [...readArrayCache(CACHE_KEY), ...readArrayCache(CUSTOM_CACHE_KEY)];
-}
-
-function publish(values: string[], persist = false) {
-  const custom = readArrayCache(CUSTOM_CACHE_KEY);
-  activeDisciplines = Array.from(
-    new Set([...values, ...custom].map((value) => value.trim()).filter(Boolean))
-  );
-  if (persist) {
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify(values.map((v) => v.trim()).filter(Boolean))); } catch { /* cache facultatif */ }
+function publish(options?: {
+  cloudActive?: string[];
+  cloudDisabled?: string[];
+  persistCloud?: boolean;
+}) {
+  if (options?.cloudActive !== undefined) {
+    cloudActiveCache = options.cloudActive;
   }
+  if (options?.cloudDisabled !== undefined) {
+    cloudDisabledCache = options.cloudDisabled;
+  }
+  if (options?.persistCloud) {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify(cloudActiveCache));
+    } catch {
+      /* cache facultatif */
+    }
+  }
+  const cached = readArrayCache(CACHE_KEY);
+  const custom = readArrayCache(CUSTOM_CACHE_KEY);
+  activeDisciplines = mergeDisciplineCatalogWithLocalFallback({
+    cloudActive: cloudActiveCache,
+    cloudDisabled: cloudDisabledCache,
+    cached,
+    custom,
+  });
   listeners.forEach((listener) => listener());
 }
 
-/** Register a club-created discipline so it is immediately available across all dropdowns. */
+/** Register a club/user-created discipline so it is immediately available across all forms. */
 export function registerCustomDiscipline(label: string): string {
   const clean = label.trim().replace(/\s+/g, ' ');
   if (!clean) return '';
@@ -48,7 +66,7 @@ export function registerCustomDiscipline(label: string): string {
   const currentCustom = readArrayCache(CUSTOM_CACHE_KEY);
   const existingInCustom = currentCustom.find((d) => normalizeDisciplineKey(d) === key);
   if (existingInCustom) {
-    publish(activeDisciplines);
+    publish();
     return existingInCustom;
   }
   const nextCustom = [...currentCustom, clean];
@@ -57,46 +75,52 @@ export function registerCustomDiscipline(label: string): string {
   } catch {
     /* cache facultatif */
   }
-  publish(activeDisciplines);
+  publish();
   return clean;
 }
 
 function startCatalogSubscription() {
   if (stopAuth) return;
-  const initialCached = readCache();
-  if (initialCached.length) publish(initialCached);
+  publish();
   stopAuth = onAuthStateChanged(auth, (user) => {
     stopCatalog?.();
     stopCatalog = undefined;
-    const cached = readCache();
-    if (cached.length) publish(cached);
-    if (!user) return;
+    if (!user) {
+      publish({ cloudActive: [], cloudDisabled: [] });
+      return;
+    }
 
-    // Une seule écoute partagée entre tous les écrans, puis cache local
-    // pour éviter de relire le catalogue à chaque navigation.
-    const catalogQuery = query(
-      collection(firestoreDb, 'platform_catalogs', 'disciplines', 'items'),
-      where('active', '==', true)
-    );
+    // Une seule écoute partagée entre tous les écrans, puis repli local (cache + catalogue v1.0.0 422 activités).
+    // On lit aussi active === false afin de masquer les éléments désactivés par le Fondateur.
+    const catalogRef = collection(firestoreDb, 'platform_catalogs', 'disciplines', 'items');
     stopCatalog = onSnapshot(
-      catalogQuery,
+      catalogRef,
       (snapshot) => {
-        const values = snapshot.docs
-          .map((item) => {
-            const data = item.data();
-            return {
-              label: typeof data.label === 'string' ? data.label.trim() : '',
-              sortOrder: Number.isFinite(Number(data.sortOrder)) ? Number(data.sortOrder) : 0,
-            };
-          })
-          .filter((item) => item.label.length > 0)
-          .sort((a, b) => a.sortOrder - b.sortOrder || a.label.localeCompare(b.label, 'fr'))
-          .map((item) => item.label);
-        publish(values, true);
+        const activeRows: Array<{ label: string; sortOrder: number }> = [];
+        const disabledLabels: string[] = [];
+        for (const item of snapshot.docs) {
+          const data = item.data();
+          const label = typeof data.label === 'string' ? data.label.trim() : '';
+          if (!label) continue;
+          if (data.active === false) {
+            disabledLabels.push(label);
+            continue;
+          }
+          activeRows.push({
+            label,
+            sortOrder: Number.isFinite(Number(data.sortOrder)) ? Number(data.sortOrder) : 0,
+          });
+        }
+        activeRows.sort((a, b) => a.sortOrder - b.sortOrder || a.label.localeCompare(b.label, 'fr'));
+        publish({
+          cloudActive: activeRows.map((row) => row.label),
+          cloudDisabled: disabledLabels,
+          persistCloud: true,
+        });
       },
       () => {
-        // En cas de refus réseau/droits, le dernier cache reste disponible.
-        if (!cached.length) publish([]);
+        // En cas de refus réseau/droits, le cache + le catalogue local v1.0.0 (422) restent disponibles.
+        publish();
       }
     );
   });
@@ -107,7 +131,6 @@ function subscribe(listener: () => void) {
   startCatalogSubscription();
   listener();
   // Keep the single session-level listener alive across route changes.
-  // This prevents each screen remount from triggering another catalogue read.
   return () => {
     listeners.delete(listener);
   };
@@ -117,7 +140,7 @@ function getSnapshot() {
   return activeDisciplines;
 }
 
-/** Catalogue central partagé et mis en cache localement entre les écrans. */
+/** Catalogue central partagé : Firestore (prioritaire) + cache + catalogue local v1.0.0 (422 activités). */
 export function useDisciplineCatalog(): string[] {
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 }

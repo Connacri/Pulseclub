@@ -45,6 +45,7 @@ import { DisciplineAutocompleteMulti } from './DisciplineAutocompleteMulti';
 import { mergeUniqueDisciplineLabels } from '../../utils/disciplineSuggestions';
 import { AppearanceSelectorPanel } from './AppearanceSelector';
 import { resolveUnifiedSessionScope } from '../../utils/identityModel';
+import { ActivityCatalogImportCard } from '../admin/ActivityCatalogImportCard';
 
 const ROLE_META: Record<
   Exclude<AppRole, 'extra'>,
@@ -115,6 +116,7 @@ export function ProfileManagerView({
     user,
     authReady,
     isAdmin,
+    isPrimaryAdmin,
     sendPasswordReset,
     updateAuthProfile,
     deleteAuthAccount,
@@ -211,9 +213,6 @@ export function ProfileManagerView({
       setProfileForm(buildCleanProfileForm(null));
     }
   }, [authReady, user?.uid, loadProfile, buildCleanProfileForm]);
-
-  const toggleDiscipline = (target: Discipline[], item: Discipline): Discipline[] =>
-    target.includes(item) ? target.filter((d) => d !== item) : [...target, item];
 
   const handleSaveMyProfile = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -534,6 +533,8 @@ export function ProfileManagerView({
         </div>
       )}
 
+      {isPrimaryAdmin && <ActivityCatalogImportCard onToast={onToast} />}
+
       {/* My Personal Cloud Profile CRUD */}
       <form
         onSubmit={handleSaveMyProfile}
@@ -712,32 +713,6 @@ export function ProfileManagerView({
               extraOptions={db.settings.customDisciplines}
               maxSelections={16}
             />
-            {disciplineOptions.length > 0 && (
-              <div className="flex flex-wrap gap-1.5">
-                {disciplineOptions.map((disc) => {
-                  const active = profileForm.disciplines.includes(disc);
-                  return (
-                    <button
-                      key={disc}
-                      type="button"
-                      onClick={() =>
-                        setProfileForm((p) => ({
-                          ...p,
-                          disciplines: toggleDiscipline(p.disciplines, disc),
-                        }))
-                      }
-                      className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                        active
-                          ? 'bg-petrol-800 text-white'
-                          : 'bg-petrol-50 text-petrol-700 hover:bg-petrol-100'
-                      }`}
-                    >
-                      {disc}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
           </div>
 
           <div className="flex justify-end">

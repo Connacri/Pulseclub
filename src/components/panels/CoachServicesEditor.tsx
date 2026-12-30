@@ -25,11 +25,11 @@ import {
   getCoachAffiliationType,
   parseCommaList,
 } from '../../utils/coachProfile';
-import { getDisciplineColor } from '../../utils/disciplineColors';
 import { getCoachCoords, type LatLngPoint } from '../../utils/geo';
 import { formatCurrency } from '../../utils/logic';
 import { ClubLocationPicker } from '../shared/ClubLocationPicker';
 import { MediaImagePicker } from '../shared/MediaImagePicker';
+import { DisciplineAutocompleteMulti } from '../shared/DisciplineAutocompleteMulti';
 
 interface CoachServicesEditorProps {
   db: PulseClubDatabase;
@@ -113,12 +113,6 @@ export function CoachServicesEditor({
   const [srvPrice, setSrvPrice] = useState<number>(2500);
   const [srvDescription, setSrvDescription] = useState('');
   const [feedback, setFeedback] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
-
-  const toggleDiscipline = (disc: Discipline) => {
-    setSpecialties((prev) =>
-      prev.includes(disc) ? prev.filter((d) => d !== disc) : [...prev, disc]
-    );
-  };
 
   const handleAddService = () => {
     if (!srvTitle.trim()) {
@@ -436,30 +430,17 @@ export function CoachServicesEditor({
         </div>
 
         {/* Disciplines */}
-        <div>
-          <span className="field-label block mb-2">Disciplines enseignées</span>
-          <div className="flex flex-wrap gap-1.5">
-            {disciplineOptions.map((disc) => {
-              const active = specialties.includes(disc);
-              const theme = getDisciplineColor(disc);
-              return (
-                <button
-                  key={disc}
-                  type="button"
-                  onClick={() => toggleDiscipline(disc)}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
-                    active
-                      ? theme.legendActiveClass
-                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-                  }`}
-                >
-                  <span className={`h-2 w-2 rounded-full ${active ? 'bg-white' : theme.dotClass}`} />
-                  {disc}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <DisciplineAutocompleteMulti
+          id="cs-disciplines-autocomplete"
+          label="Disciplines enseignées"
+          helperText="Recherchez parmi le catalogue complet (Cloud / local) ou ajoutez votre spécialité."
+          placeholder="Ex : Fitness, Natation, Musculation…"
+          values={specialties}
+          onChange={(next) => setSpecialties(next as Discipline[])}
+          catalog={disciplineOptions}
+          extraOptions={db.settings.customDisciplines}
+          maxSelections={16}
+        />
 
         <div>
           <label htmlFor="cs-bio" className="field-label">Présentation &amp; approche pédagogique</label>

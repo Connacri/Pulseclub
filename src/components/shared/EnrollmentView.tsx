@@ -47,6 +47,7 @@ import { getClubLogo, getMemberAvatar } from '../../utils/seasons';
 import { DatePickerField } from './FormWidgets';
 import { EASE_SMOOTH, Modal, QrBadge } from './UiPrimitives';
 import { ImageCropModal } from './ImageCropModal';
+import { DisciplineAutocompleteMulti } from './DisciplineAutocompleteMulti';
 import {
   MembershipRequestsQueue,
   type ClubReviewOptions,
@@ -437,8 +438,6 @@ export function EnrollmentView({
   const [disciplines, setDisciplines] = useState<Discipline[]>(
     role === 'client' && activeMember ? activeMember.disciplines : []
   );
-
-  const createdDisciplines = disciplineOptions;
   const [planType, setPlanType] = useState<MembershipPlanType>(
     role === 'client' && activeMember ? activeMember.planType : 'trimestriel'
   );
@@ -952,32 +951,17 @@ export function EnrollmentView({
                 </div>
               </div>
 
-              <div>
-                <label className="field-label">Disciplines souhaitées *</label>
-                <div className="flex flex-wrap gap-2">
-                  {createdDisciplines.map((d) => {
-                    const active = disciplines.includes(d);
-                    return (
-                      <button
-                        key={d}
-                        type="button"
-                        onClick={() =>
-                          setDisciplines((prev) =>
-                            prev.includes(d) ? prev.filter((x) => x !== d) : [...prev, d]
-                          )
-                        }
-                        className={`min-h-[38px] rounded-full px-3.5 text-xs font-bold cursor-pointer transition-colors ${
-                          active
-                            ? 'bg-petrol-800 text-white'
-                            : 'bg-petrol-50 text-petrol-800 hover:bg-petrol-100'
-                        }`}
-                      >
-                        {d}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              <DisciplineAutocompleteMulti
+                id="enroll-disciplines-autocomplete"
+                label="Disciplines souhaitées *"
+                helperText="Recherchez parmi le catalogue complet (Cloud / local) ou ajoutez une nouvelle discipline."
+                placeholder="Ex : Musculation, Natation, Karaté, Padel…"
+                values={disciplines}
+                onChange={(next) => setDisciplines(next as Discipline[])}
+                catalog={disciplineOptions}
+                extraOptions={db.settings.customDisciplines}
+                maxSelections={12}
+              />
 
               {/* Insurance Selector */}
               <div className="rounded-3xl bg-[#F4EAD7] p-4 sm:p-5 space-y-3">

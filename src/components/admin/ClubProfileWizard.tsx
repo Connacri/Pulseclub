@@ -30,7 +30,8 @@ import {
 import type { Club, Discipline, PulseClubDatabase } from '../../types/pulseclub';
 import type { SaveEventPayload } from '../panels/ScheduleOrganizerPanel';
 import { CLUB_IMAGES } from '../../data/seedData';
-import { registerCustomDiscipline, useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
+import { useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
+import { DisciplineAutocompleteMulti } from '../shared/DisciplineAutocompleteMulti';
 import { DEFAULT_MAP_CENTER, getClubCoords, type LatLngPoint } from '../../utils/geo';
 import { getDisciplineColor } from '../../utils/disciplineColors';
 import {
@@ -150,7 +151,6 @@ export function ClubProfileWizard({
   const [worksOnHolidays, setWorksOnHolidays] = useState(true);
   const [holidayHours, setHolidayHours] = useState('09h00 – 14h00');
   const [disciplines, setDisciplines] = useState<Discipline[]>([]);
-  const [customDisciplineInput, setCustomDisciplineInput] = useState('');
   const [logoUrl, setLogoUrl] = useState('');
   const [logoUploading, setLogoUploading] = useState(false);
   const [coverUrl, setCoverUrl] = useState('');
@@ -177,7 +177,6 @@ export function ClubProfileWizard({
     setStepError('');
     setShowCustomProgram(false);
     setShowStylePanel(false);
-    setCustomDisciplineInput('');
 
     if (editingClub) {
       setName(editingClub.name);
@@ -230,8 +229,8 @@ export function ClubProfileWizard({
   }, [disciplines, open, customProgDisc]);
 
   const disciplineCards = useMemo(
-    () => getAvailableDisciplineCatalog(cloudDisciplines, disciplines),
-    [cloudDisciplines, disciplines]
+    () => getAvailableDisciplineCatalog([], disciplines),
+    [disciplines]
   );
 
   const currentStepIndex = CLUB_WIZARD_STEPS.findIndex((s) => s.id === step);
@@ -249,17 +248,6 @@ export function ClubProfileWizard({
         ? prev.filter((item) => item !== discName)
         : [...prev, discName]
     );
-  };
-
-  const handleAddCustomDiscipline = () => {
-    const clean = customDisciplineInput.trim();
-    if (!clean) return;
-    const saved = registerCustomDiscipline(clean) || clean;
-    if (!disciplines.some((d) => d.toLowerCase() === saved.toLowerCase())) {
-      setDisciplines((prev) => [...prev, saved]);
-    }
-    setCustomDisciplineInput('');
-    setStepError('');
   };
 
   const toggleProgramSelection = (templateId: string) => {
@@ -778,35 +766,22 @@ export function ClubProfileWizard({
               })}
             </div>
 
-            {/* Add custom discipline */}
+            {/* Search full 422-activity catalogue or add custom discipline */}
             <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-4">
-              <label htmlFor="wiz-custom-disc" className="block text-xs font-bold text-[#073E46] mb-2">
-                Votre sport n’est pas dans la liste ? Ajoutez-le en 1 clic :
-              </label>
-              <div className="flex flex-col sm:flex-row gap-2">
-                <input
-                  id="wiz-custom-disc"
-                  type="text"
-                  value={customDisciplineInput}
-                  onChange={(e) => setCustomDisciplineInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
-                      e.preventDefault();
-                      handleAddCustomDiscipline();
-                    }
-                  }}
-                  placeholder="Ex : Escalade, Athlétisme, Aquabike…"
-                  className="field-input min-h-[44px] flex-1"
-                />
-                <button
-                  type="button"
-                  onClick={handleAddCustomDiscipline}
-                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#073E46] px-5 text-xs font-bold text-white hover:bg-[#2a3054] cursor-pointer whitespace-nowrap"
-                >
-                  <Plus className="h-4 w-4" />
-                  <span>Ajouter</span>
-                </button>
-              </div>
+              <DisciplineAutocompleteMulti
+                id="wiz-disciplines-autocomplete"
+                label="Rechercher parmi tout le catalogue ou ajouter une discipline :"
+                helperText="Toutes les activités du catalogue (Cloud / local) sont disponibles en autocomplétion."
+                placeholder="Ex : Escalade, Karaté, Aquagym, Échecs…"
+                values={disciplines}
+                onChange={(next) => {
+                  setStepError('');
+                  setDisciplines(next as Discipline[]);
+                }}
+                catalog={cloudDisciplines}
+                extraOptions={db.settings.customDisciplines}
+                maxSelections={24}
+              />
             </div>
           </div>
         )}

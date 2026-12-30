@@ -15,7 +15,7 @@ import {
   type QueryDocumentSnapshot,
   type DocumentData,
 } from 'firebase/firestore';
-import { Database, ScrollText } from 'lucide-react';
+import { Database, List, ScrollText } from 'lucide-react';
 import { auth, firestoreDb } from '../../lib/firebase';
 import { PRIMARY_ADMIN_EMAIL } from '../../utils/governance';
 import { DEFAULT_PLANS } from '../../data/seedData';
@@ -23,6 +23,8 @@ import type { AuditLogEntry, Club } from '../../types/pulseclub';
 import type { CreateAuditLogInput } from '../../utils/auditLog';
 import { FounderAuditLogView } from './FounderAuditLogView';
 import { FounderDangerZone } from './FounderDangerZone';
+import { ActivityCatalogImportCard } from './ActivityCatalogImportCard';
+import { ActivityCatalogBrowser } from './ActivityCatalogBrowser';
 import { getActiveDateLocale } from '../../utils/logic';
 
 type CatalogCategory = {
@@ -42,6 +44,8 @@ type CatalogEntry = {
 
 const CATEGORIES: CatalogCategory[] = [
   { id: 'disciplines', label: 'Disciplines sportives', description: 'Sports, activités et disciplines proposées dans les clubs.' },
+  { id: 'activity_categories', label: 'Catégories d’activités', description: 'Grandes familles du catalogue officiel (Sports, Culture, Arts, Loisirs, Éducation).' },
+  { id: 'activity_subcategories', label: 'Sous-catégories d’activités', description: 'Sous-familles du catalogue officiel reliées aux catégories.' },
   { id: 'membership_plans', label: 'Formules d’abonnement', description: 'Modèles globaux de formules et durées.' },
   { id: 'payment_methods', label: 'Moyens de paiement', description: 'Modes de règlement autorisés dans PulseClub.' },
   { id: 'cash_categories', label: 'Catégories de caisse', description: 'Catégories de recettes et de dépenses.' },
@@ -149,7 +153,7 @@ export interface FounderDataManagerViewProps {
   auditLogs?: AuditLogEntry[];
   clubs?: Club[];
   isPrimaryAdmin?: boolean;
-  initialTab?: 'referentiels' | 'journal';
+  initialTab?: 'referentiels' | 'catalogue' | 'journal';
   onLogAuditEvent?: (
     input: Omit<CreateAuditLogInput, 'actorUid' | 'actorEmail' | 'actorName' | 'actorRole'>
   ) => void;
@@ -164,7 +168,7 @@ export function FounderDataManagerView({
   onLogAuditEvent,
   onDataWiped,
 }: FounderDataManagerViewProps = {}) {
-  const [activeTab, setActiveTab] = useState<'referentiels' | 'journal'>(initialTab);
+  const [activeTab, setActiveTab] = useState<'referentiels' | 'catalogue' | 'journal'>(initialTab);
   const [categoryId, setCategoryId] = useState(CATEGORIES[0].id);
   const [items, setItems] = useState<CatalogEntry[]>([]);
   const [cursor, setCursor] = useState<QueryDocumentSnapshot<DocumentData> | null>(null);
@@ -414,6 +418,27 @@ export function FounderDataManagerView({
         </button>
         <button
           type="button"
+          onClick={() => setActiveTab('catalogue')}
+          data-testid="founder-tab-catalogue"
+          className={`inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-xs font-extrabold transition sm:flex-none cursor-pointer ${
+            activeTab === 'catalogue'
+              ? 'bg-[#073E46] text-white shadow-sm'
+              : 'text-slate-600 hover:bg-slate-100'
+          }`}
+        >
+          <List className="h-4 w-4" />
+          Catalogue activités
+          <span
+            data-no-translate="true"
+            className={`rounded-full px-2 py-0.5 text-[10px] font-black tabular-nums ${
+              activeTab === 'catalogue' ? 'bg-amber-400 text-slate-950' : 'bg-petrol-50 text-petrol-800'
+            }`}
+          >
+            422
+          </span>
+        </button>
+        <button
+          type="button"
           onClick={() => setActiveTab('journal')}
           className={`inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-xs font-extrabold transition sm:flex-none ${
             activeTab === 'journal'
@@ -431,7 +456,25 @@ export function FounderDataManagerView({
         </button>
       </div>
 
-      {activeTab === 'journal' ? (
+      {activeTab === 'catalogue' ? (
+        <ActivityCatalogBrowser
+          isPrimaryAdmin={isPrimaryAdmin}
+          onImported={(res) => {
+            onLogAuditEvent?.({
+              category: 'data',
+              severity: 'info',
+              action: 'Import catalogue complet des activités',
+              summary: `${res.totalCreated} créé(s) (${res.categoriesCreated} cat., ${res.subcategoriesCreated} sous-cat., ${res.activitiesCreated} act.), ${res.totalSkipped} déjà présent(s) conservé(s).`,
+              targetType: 'platform_catalogs',
+              metadata: {
+                catalogVersion: res.catalogVersion,
+                totalCreated: res.totalCreated,
+                totalSkipped: res.totalSkipped,
+              },
+            });
+          }}
+        />
+      ) : activeTab === 'journal' ? (
         <FounderAuditLogView
           localLogs={auditLogs}
           clubs={clubs}
@@ -444,6 +487,34 @@ export function FounderDataManagerView({
         <h1 className="mt-2 text-2xl font-black sm:text-3xl">Référentiels & données métier</h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-white/75">Gérez les listes communes de PulseClub. Les éléments sont enregistrés dans le Cloud, avec pagination progressive et historique des actions.</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
+          {isPrimaryAdmin && (
+            <ActivityCatalogImportCard
+              variant="header"
+              onImported={(res) => {
+                onLogAuditEvent?.({
+                  category: 'data',
+                  severity: 'info',
+                  action: 'Import catalogue complet des activités',
+                  summary: `${res.totalCreated} créé(s) (${res.categoriesCreated} cat., ${res.subcategoriesCreated} sous-cat., ${res.activitiesCreated} act.), ${res.totalSkipped} déjà présent(s) conservé(s).`,
+                  targetType: 'platform_catalogs',
+                  metadata: {
+                    catalogVersion: res.catalogVersion,
+                    totalCreated: res.totalCreated,
+                    totalSkipped: res.totalSkipped,
+                  },
+                });
+                setNotice(
+                  res.totalCreated > 0
+                    ? `Catalogue v${res.catalogVersion} importé : ${res.totalCreated} élément(s) créé(s), ${res.totalSkipped} déjà présent(s) conservé(s).`
+                    : `Catalogue v${res.catalogVersion} déjà à jour : ${res.totalSkipped} élément(s) présent(s), aucun doublon créé.`
+                );
+                setItems([]);
+                setCursor(null);
+                setHasMore(true);
+                void loadPage(true);
+              }}
+            />
+          )}
           <button type="button" disabled={saving} onClick={() => void importInitialCatalog()} className="min-h-10 rounded-full bg-amber-400 px-4 text-xs font-extrabold text-slate-950 disabled:opacity-50">
             {saving ? 'Traitement…' : 'Importer les valeurs initiales'}
           </button>
