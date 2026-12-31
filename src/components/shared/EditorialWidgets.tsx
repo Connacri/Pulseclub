@@ -4,6 +4,7 @@ import { ArrowUpRight, BadgeCheck, Bookmark, Eye, EyeOff, Zap } from 'lucide-rea
 import { useAppearance } from '../../contexts/AppearanceContext';
 import type { AdAppearanceId, ProfileAppearanceId } from '../../utils/appearancePresets';
 import { EASE_SMOOTH } from './UiPrimitives';
+import { FittedPhrase, FittedText } from './FittedText';
 
 /* ============================================================================
  * 1. Liquid Area KPI Card (Ref Image 1 — Balance / Metric + Area Curve + 24H/7D/30D)
@@ -73,14 +74,17 @@ export function LiquidAreaKpiCard({
     >
       <div className="relative z-10 px-5 sm:px-6">
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="text-sm font-medium text-[#E6D5B7]/80 truncate">{title}</span>
+          <div className="flex items-center gap-2 min-w-0 flex-1">
+            <FittedPhrase
+              text={title}
+              className="text-sm font-medium text-[#E6D5B7]/80 leading-snug"
+            />
             {allowHide && (
               <button
                 type="button"
                 onClick={() => setHidden((h) => !h)}
                 aria-label={hidden ? 'Afficher la valeur' : 'Masquer la valeur'}
-                className="p-1 rounded-full text-[#E6D5B7]/65 hover:text-[#E6D5B7] hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-1 shrink-0 rounded-full text-[#E6D5B7]/65 hover:text-[#E6D5B7] hover:bg-white/10 transition-colors cursor-pointer"
               >
                 {hidden ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
               </button>
@@ -97,9 +101,12 @@ export function LiquidAreaKpiCard({
           )}
         </div>
 
-        <p className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white tabular-nums leading-none">
+        <FittedText
+          as="p"
+          className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white tabular-nums leading-none"
+        >
           {hidden ? '••••••' : active.value}
-        </p>
+        </FittedText>
 
         <div className="mt-2.5 flex flex-wrap items-center gap-2.5 text-xs font-semibold tabular-nums">
           <span className="text-[#FA9D52]">{hidden ? '•••' : active.delta}</span>
@@ -110,17 +117,23 @@ export function LiquidAreaKpiCard({
         </div>
       </div>
 
-      <div className={`relative w-full ${hasData ? 'mt-4 h-32' : 'mt-3 h-12'}`}>
-        {hasData && (
-          <>
-            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-full w-full block">
-              <defs>
-                <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#F88324" stopOpacity="0.52" />
-                  <stop offset="65%" stopColor="#F88324" stopOpacity="0.16" />
-                  <stop offset="100%" stopColor="#062328" stopOpacity="0.02" />
-                </linearGradient>
-              </defs>
+      <div className={`relative w-full ${hasData ? 'mt-4 h-32' : 'mt-4 h-24'}`}>
+        {prefs.animatedBg && (
+          <div
+            aria-hidden="true"
+            className="pc-aura-animate pointer-events-none absolute -bottom-10 left-1/4 h-28 w-1/2 rounded-full bg-[#F88324]/24 blur-2xl"
+          />
+        )}
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-full w-full block">
+          <defs>
+            <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#F88324" stopOpacity={hasData ? '0.52' : '0.26'} />
+              <stop offset="65%" stopColor="#F88324" stopOpacity={hasData ? '0.16' : '0.09'} />
+              <stop offset="100%" stopColor="#062328" stopOpacity="0.02" />
+            </linearGradient>
+          </defs>
+          {hasData ? (
+            <>
               <path d={areaPath} fill={`url(#${gradId})`} />
               <path
                 d={linePath}
@@ -130,16 +143,23 @@ export function LiquidAreaKpiCard({
                 strokeLinecap="round"
                 vectorEffect="non-scaling-stroke"
               />
-            </svg>
-
-            {prefs.animatedBg && (
-              <div
-                aria-hidden="true"
-                className="pc-aura-animate pointer-events-none absolute -bottom-10 left-1/4 h-28 w-1/2 rounded-full bg-[#F88324]/22 blur-2xl"
+            </>
+          ) : (
+            <>
+              <path d={`M 0 ${H - 18} L ${W} ${H - 18} L ${W} ${H} L 0 ${H} Z`} fill={`url(#${gradId})`} />
+              <path
+                d={`M 0 ${H - 18} L ${W} ${H - 18}`}
+                fill="none"
+                stroke="#FA9D52"
+                strokeOpacity="0.55"
+                strokeWidth="2.2"
+                strokeDasharray="6 6"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
               />
-            )}
-          </>
-        )}
+            </>
+          )}
+        </svg>
 
         {/* Segmented timeframe controls */}
         <div className="absolute inset-x-0 bottom-3 flex items-center justify-center gap-1.5 px-3">
@@ -185,6 +205,7 @@ export function HatchedSparkWidgetCard({
   onClick?: () => void;
   tone?: 'dark' | 'light';
 }) {
+  const { prefs } = useAppearance();
   const hatchId = useId();
   const clipId = useId();
   const pts = points;
@@ -209,9 +230,11 @@ export function HatchedSparkWidgetCard({
           return `C ${cx} ${p.y}, ${cx} ${pt.y}, ${pt.x} ${pt.y}`;
         })
         .join(' ')
-    : '';
-  const areaPath = hasData ? `${linePath} L ${W} ${H} L 0 ${H} Z` : '';
-  const focusPt = hasData ? coords[Math.floor(coords.length * 0.45)] : null;
+    : `M 0 ${H - 22} L ${W} ${H - 22}`;
+  const areaPath = hasData
+    ? `${linePath} L ${W} ${H} L 0 ${H} Z`
+    : `M 0 ${H - 22} L ${W} ${H - 22} L ${W} ${H} L 0 ${H} Z`;
+  const focusPt = hasData ? coords[Math.floor(coords.length * 0.45)] : { x: W * 0.45, y: H - 22 };
   const isDark = tone === 'dark';
   const Tag = onClick ? 'button' : 'div';
 
@@ -222,19 +245,32 @@ export function HatchedSparkWidgetCard({
         onClick ? 'cursor-pointer hover:-translate-y-0.5' : ''
       } ${
         isDark
-          ? 'bg-[#073E46] text-[#E6D5B7] border border-[#E6D5B7]/14 shadow-md'
-          : 'bento-surface text-[#073E46]'
+          ? 'bg-[#073E46] pc-hatch-surface-dark text-[#E6D5B7] border border-[#E6D5B7]/16 shadow-md'
+          : 'bento-surface pc-hatch-surface text-[#073E46]'
       }`}
     >
+      {prefs.animatedBg && (
+        <span
+          aria-hidden="true"
+          className={`pc-aura-animate pointer-events-none absolute -end-8 -top-8 h-28 w-28 rounded-full blur-2xl ${
+            isDark ? 'bg-[#F88324]/24' : 'bg-[#F88324]/16'
+          }`}
+        />
+      )}
+
       <div className="relative z-10 flex items-start justify-between gap-2 w-full">
-        <div className="min-w-0">
-          <p className={`font-display text-sm sm:text-base font-extrabold leading-tight ${isDark ? 'text-white' : 'text-[#073E46]'}`}>
-            {title}
-          </p>
+        <div className="min-w-0 flex-1">
+          <FittedPhrase
+            as="p"
+            text={title}
+            className={`font-display text-sm sm:text-base font-extrabold leading-tight ${isDark ? 'text-white' : 'text-[#073E46]'}`}
+          />
           {value && (
-            <p className={`mt-1 text-xs font-bold tabular-nums ${isDark ? 'text-[#FA9D52]' : 'text-[#F88324]'}`}>
-              {value}
-            </p>
+            <FittedPhrase
+              as="p"
+              text={value}
+              className={`mt-1 text-xs font-bold tabular-nums leading-snug ${isDark ? 'text-[#FA9D52]' : 'text-[#F88324]'}`}
+            />
           )}
         </div>
         <span
@@ -248,31 +284,44 @@ export function HatchedSparkWidgetCard({
         </span>
       </div>
 
-      {hasData && focusPt && (
-        <div className="relative -mx-4 sm:-mx-5 -mb-4 sm:-mb-5 mt-2 h-24 w-[calc(100%+2rem)] sm:w-[calc(100%+2.5rem)] flex items-end justify-center">
-          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-full w-full block">
-            <defs>
-              <pattern id={hatchId} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
-                <line
-                  x1="0"
-                  y1="0"
-                  x2="0"
-                  y2="8"
-                  stroke={isDark ? '#E6D5B7' : '#073E46'}
-                  strokeOpacity={isDark ? '0.28' : '0.16'}
-                  strokeWidth="2.2"
-                />
-              </pattern>
-              <clipPath id={clipId}>
-                <path d={areaPath} />
-              </clipPath>
-            </defs>
-            <rect width={W} height={H} fill={`url(#${hatchId})`} clipPath={`url(#${clipId})`} />
-            <path d={linePath} fill="none" stroke="#F88324" strokeWidth="3.2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-            <circle cx={focusPt.x} cy={focusPt.y} r="5.5" fill="#F88324" stroke="#E6D5B7" strokeWidth="2.5" />
-          </svg>
-        </div>
-      )}
+      <div className="relative z-10 -mx-4 sm:-mx-5 -mb-4 sm:-mb-5 mt-2 h-20 w-[calc(100%+2rem)] sm:w-[calc(100%+2.5rem)] flex items-end justify-center">
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-full w-full block">
+          <defs>
+            <pattern id={hatchId} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+              <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="8"
+                stroke={isDark ? '#E6D5B7' : '#073E46'}
+                strokeOpacity={isDark ? '0.32' : '0.18'}
+                strokeWidth="2.2"
+              />
+            </pattern>
+            <clipPath id={clipId}>
+              <path d={areaPath} />
+            </clipPath>
+          </defs>
+          <rect width={W} height={H} fill={`url(#${hatchId})`} clipPath={`url(#${clipId})`} />
+          <path
+            d={linePath}
+            fill="none"
+            stroke="#F88324"
+            strokeOpacity={hasData ? '1' : '0.72'}
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+          />
+          <circle
+            cx={focusPt.x}
+            cy={focusPt.y}
+            r="5.5"
+            fill="#F88324"
+            stroke={isDark ? '#E6D5B7' : '#FFFDF9'}
+            strokeWidth="2.5"
+          />
+        </svg>
+      </div>
     </Tag>
   );
 }
@@ -294,6 +343,7 @@ export function SilhouetteProgressWidgetCard({
   icon: React.ComponentType<{ className?: string }>;
   onClick?: () => void;
 }) {
+  const { prefs } = useAppearance();
   const clamped = Math.max(0, Math.min(100, Math.round(percent)));
   const Tag = onClick ? 'button' : 'div';
   return (
@@ -303,26 +353,36 @@ export function SilhouetteProgressWidgetCard({
         onClick ? 'cursor-pointer hover:-translate-y-0.5' : ''
       }`}
     >
-      {/* Subtle geometric silhouette backdrop (only when data exists) */}
-      {clamped > 0 && (
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 220 120"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full opacity-60"
+      {/* Animated soft wave/mountain silhouette backdrop (always visible, calm opacity at 0%) */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 h-28 overflow-hidden ${
+          clamped > 0 ? 'opacity-70' : 'opacity-45'
+        }`}
+      >
+        <div
+          className={`h-full w-[200%] ${prefs.animatedBg ? 'pc-wave-animate-slow' : ''}`}
         >
-          <path
-            d="M0 105 C42 42, 76 92, 118 38 C154 -2, 186 54, 220 28 L220 120 L0 120 Z"
-            fill="#E6D5B7"
-            fillOpacity="0.65"
-          />
-        </svg>
-      )}
+          <svg
+            viewBox="0 0 880 120"
+            preserveAspectRatio="none"
+            className="h-full w-full block"
+          >
+            <path
+              d="M0 95 C55 48, 110 88, 165 44 C220 12, 275 68, 330 36 C385 16, 440 95, 495 48 C550 88, 605 44, 660 12 C715 68, 770 36, 825 16 L880 95 L880 120 L0 120 Z"
+              fill="#E6D5B7"
+              fillOpacity="0.65"
+            />
+          </svg>
+        </div>
+      </div>
 
       <div className="relative z-10 flex items-start justify-between gap-2 w-full">
-        <p className="font-display text-sm sm:text-base font-extrabold text-[#073E46] leading-tight">
-          {title}
-        </p>
+        <FittedPhrase
+          as="p"
+          text={title}
+          className="flex-1 font-display text-sm sm:text-base font-extrabold text-[#073E46] leading-tight"
+        />
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F4EAD7] text-[#073E46]">
           <Icon className="h-4 w-4" />
         </span>
@@ -330,10 +390,11 @@ export function SilhouetteProgressWidgetCard({
 
       <div className="relative z-10 space-y-2.5 pt-4 w-full">
         <div className="flex items-end justify-between gap-2">
-          <span className="text-xs font-semibold text-[#6A6D85]">
-            {progressLabel}
-          </span>
-          <span className="font-display text-lg font-extrabold text-[#073E46] tabular-nums leading-none">
+          <FittedPhrase
+            text={progressLabel}
+            className="flex-1 text-xs font-semibold text-[#6A6D85] leading-snug"
+          />
+          <span className="shrink-0 font-display text-lg font-extrabold text-[#073E46] tabular-nums leading-none whitespace-nowrap">
             {clamped}%
           </span>
         </div>
@@ -370,6 +431,7 @@ export function DotMatrixPercentCard({
   icon: React.ComponentType<{ className?: string }>;
   onClick?: () => void;
 }) {
+  const { prefs } = useAppearance();
   const clamped = Math.max(0, Math.min(100, Math.round(percent)));
   const totalDots = 24;
   const filledDots = Math.round((clamped / 100) * totalDots);
@@ -382,37 +444,47 @@ export function DotMatrixPercentCard({
         onClick ? 'cursor-pointer hover:-translate-y-0.5' : ''
       }`}
     >
-      <div className="flex items-start justify-between gap-2 w-full">
-        <div className="min-w-0">
-          <p className="font-display text-2xl sm:text-3xl font-extrabold text-[#073E46] tabular-nums leading-none">
+      {prefs.animatedBg && (
+        <span
+          aria-hidden="true"
+          className="pc-aura-animate pointer-events-none absolute -bottom-10 -start-10 h-28 w-28 rounded-full bg-[#F88324]/14 blur-2xl"
+        />
+      )}
+
+      <div className="relative z-10 flex items-start justify-between gap-2 w-full">
+        <div className="min-w-0 flex-1">
+          <FittedText
+            as="p"
+            className="font-display text-2xl sm:text-3xl font-extrabold text-[#073E46] tabular-nums leading-none"
+          >
             {clamped}%
-          </p>
-          <p className="mt-1 text-xs font-semibold text-[#6A6D85] truncate">
-            {title}
-          </p>
+          </FittedText>
+          <FittedPhrase
+            as="p"
+            text={title}
+            className="mt-1 text-xs font-semibold text-[#6A6D85] leading-snug"
+          />
         </div>
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F4EAD7] text-[#073E46]">
           <Icon className="h-4 w-4" />
         </span>
       </div>
 
-      {clamped > 0 && (
-        <div className="grid grid-cols-6 gap-1.5 pt-3 w-full" aria-hidden="true">
-          {Array.from({ length: totalDots }).map((_, idx) => {
-            const filled = idx < filledDots;
-            return (
-              <span
-                key={idx}
-                className={`aspect-square w-full rounded-full transition-colors ${
-                  filled
-                    ? 'bg-[#F88324]'
-                    : 'pc-hatch-surface border border-[#073E46]/15'
-                }`}
-              />
-            );
-          })}
-        </div>
-      )}
+      <div className="relative z-10 grid grid-cols-6 gap-1.5 pt-3 w-full" aria-hidden="true">
+        {Array.from({ length: totalDots }).map((_, idx) => {
+          const filled = idx < filledDots;
+          return (
+            <span
+              key={idx}
+              className={`aspect-square w-full rounded-full transition-colors ${
+                filled
+                  ? 'bg-[#F88324]'
+                  : 'pc-hatch-surface border border-[#073E46]/15'
+              }`}
+            />
+          );
+        })}
+      </div>
     </Tag>
   );
 }
@@ -438,6 +510,7 @@ export function HatchedRadialSplitCard({
   icon: React.ComponentType<{ className?: string }>;
   onClick?: () => void;
 }) {
+  const { prefs } = useAppearance();
   const hatchId = useId();
   const p1 = Math.max(0, Math.min(100, Math.round(Number.isFinite(primaryPercent) ? primaryPercent : 0)));
   const p2 = Math.max(0, Math.min(100 - p1, Math.round(Number.isFinite(secondaryPercent) ? secondaryPercent : 0)));
@@ -452,71 +525,78 @@ export function HatchedRadialSplitCard({
         onClick ? 'cursor-pointer hover:-translate-y-0.5' : ''
       }`}
     >
-      <div className="flex items-start justify-between gap-2 w-full">
-        <p className="font-display text-xs sm:text-sm font-extrabold text-[#073E46] leading-tight truncate">
-          {title}
-        </p>
+      {prefs.animatedBg && (
+        <span
+          aria-hidden="true"
+          className="pc-aura-animate pointer-events-none absolute -bottom-10 -end-10 h-28 w-28 rounded-full bg-[#1398A3]/14 blur-2xl"
+        />
+      )}
+
+      <div className="relative z-10 flex items-start justify-between gap-2 w-full">
+        <FittedPhrase
+          as="p"
+          text={title}
+          className="flex-1 font-display text-xs sm:text-sm font-extrabold text-[#073E46] leading-tight"
+        />
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F4EAD7] text-[#073E46]">
           <Icon className="h-3.5 w-3.5" />
         </span>
       </div>
 
-      {(p1 > 0 || p2 > 0) && (
-        <div className="flex items-center gap-3 pt-2 w-full">
-          <div className="relative h-24 w-24 shrink-0">
-            <svg viewBox="0 0 112 112" className="h-full w-full -rotate-90">
-              <defs>
-                <pattern id={hatchId} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
-                  <line x1="0" y1="0" x2="0" y2="6" stroke="#073E46" strokeOpacity="0.32" strokeWidth="1.8" />
-                </pattern>
-              </defs>
-              <circle cx="56" cy="56" r={r} fill="none" stroke={`url(#${hatchId})`} strokeWidth="14" />
-              {p2 > 0 && (
-                <circle
-                  cx="56"
-                  cy="56"
-                  r={r}
-                  fill="none"
-                  stroke="#E6D5B7"
-                  strokeWidth="16"
-                  strokeDasharray={`${(p2 / 100) * c} ${c}`}
-                  strokeDashoffset="0"
-                />
-              )}
-              {p1 > 0 && (
-                <circle
-                  cx="56"
-                  cy="56"
-                  r={r}
-                  fill="none"
-                  stroke="#F88324"
-                  strokeWidth="18"
-                  strokeDasharray={`${(p1 / 100) * c} ${c}`}
-                  strokeDashoffset={`${-((p2 > 0 ? p2 + 4 : 0) / 100) * c}`}
-                />
-              )}
-            </svg>
-            <span className="absolute inset-0 flex items-center justify-center font-display text-sm font-extrabold text-[#073E46] tabular-nums">
-              {p1}%
-            </span>
-          </div>
+      <div className="relative z-10 flex items-center gap-2 sm:gap-3 pt-2 w-full">
+        <div className="relative h-16 w-16 sm:h-20 sm:w-20 xl:h-24 xl:w-24 shrink-0">
+          <svg viewBox="0 0 112 112" className="h-full w-full -rotate-90">
+            <defs>
+              <pattern id={hatchId} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#073E46" strokeOpacity="0.32" strokeWidth="1.8" />
+              </pattern>
+            </defs>
+            <circle cx="56" cy="56" r={r} fill="none" stroke={`url(#${hatchId})`} strokeWidth="14" />
+            {p2 > 0 && (
+              <circle
+                cx="56"
+                cy="56"
+                r={r}
+                fill="none"
+                stroke="#E6D5B7"
+                strokeWidth="16"
+                strokeDasharray={`${(p2 / 100) * c} ${c}`}
+                strokeDashoffset="0"
+              />
+            )}
+            {p1 > 0 && (
+              <circle
+                cx="56"
+                cy="56"
+                r={r}
+                fill="none"
+                stroke="#F88324"
+                strokeWidth="18"
+                strokeDasharray={`${(p1 / 100) * c} ${c}`}
+                strokeDashoffset={`${-((p2 > 0 ? p2 + 4 : 0) / 100) * c}`}
+              />
+            )}
+          </svg>
+          <span className="absolute inset-0 flex items-center justify-center font-display text-sm font-extrabold text-[#073E46] tabular-nums">
+            {p1}%
+          </span>
+        </div>
 
-        <div className="min-w-0 space-y-1.5 text-xs">
+        <div className="min-w-0 flex-1 space-y-1.5 text-xs">
           <div>
-            <span className="font-bold text-[#F88324] tabular-nums">{p1}%</span>
-            <p className="text-[11px] text-[#6A6D85] truncate">
+            <span className="font-bold text-[#F88324] tabular-nums whitespace-nowrap">{p1}%</span>
+            <FittedText as="p" className="text-[11px] text-[#6A6D85]">
               {primaryLabel || 'Actif'}
-            </p>
+            </FittedText>
           </div>
           <div>
-            <span className="font-bold text-[#073E46] tabular-nums">{p2}%</span>
-            <p className="text-[11px] text-[#6A6D85] truncate">
+            <span className="font-bold text-[#073E46] tabular-nums whitespace-nowrap">{p2}%</span>
+            <FittedText as="p" className="text-[11px] text-[#6A6D85]">
               {secondaryLabel || 'En cours'}
-            </p>
-          </div>
+            </FittedText>
           </div>
         </div>
-      )}
+      </div>
     </Tag>
   );
 }
@@ -553,53 +633,59 @@ export function AnimatedWaveFillCard({
         onClick ? 'cursor-pointer hover:-translate-y-0.5 transition-transform' : ''
       }`}
     >
-      {/* Rising liquid wave fill (hidden when 0% so empty data looks empty) */}
-      {clamped > 0 && (
+      {/* Rising liquid wave fill (always alive with subtle low tide when 0% so design & motion stay intact) */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 transition-all duration-700 ${
+          clamped > 0 ? 'opacity-100' : 'opacity-50'
+        }`}
+        style={{ height: clamped > 0 ? `${Math.min(82, Math.max(18, clamped * 0.8))}%` : '15%' }}
+      >
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 transition-all duration-700"
-          style={{ height: `${Math.min(82, Math.max(16, clamped * 0.8))}%` }}
+          className={`absolute inset-x-0 -top-4 h-8 w-[200%] ${
+            prefs.animatedBg ? 'pc-wave-animate-slow' : ''
+          }`}
         >
-          <div
-            className={`absolute inset-x-0 -top-4 h-8 w-[200%] ${
-              prefs.animatedBg ? 'pc-wave-animate-slow' : ''
-            }`}
-          >
-            <svg viewBox="0 0 800 40" preserveAspectRatio="none" className="h-full w-full">
-              <path
-                d="M0 22 Q100 4 200 22 T400 22 T600 22 T800 22 L800 40 L0 40 Z"
-                fill={waveBack}
-                fillOpacity="0.65"
-              />
-            </svg>
-          </div>
-          <div
-            className={`absolute inset-x-0 -top-3 h-7 w-[200%] ${
-              prefs.animatedBg ? 'pc-wave-animate' : ''
-            }`}
-          >
-            <svg viewBox="0 0 800 40" preserveAspectRatio="none" className="h-full w-full">
-              <path
-                d="M0 18 Q100 34 200 18 T400 18 T600 18 T800 18 L800 40 L0 40 Z"
-                fill={waveColor}
-              />
-            </svg>
-          </div>
-          <div className="absolute inset-x-0 top-3 bottom-0" style={{ backgroundColor: waveColor }} />
+          <svg viewBox="0 0 800 40" preserveAspectRatio="none" className="h-full w-full">
+            <path
+              d="M0 22 Q100 4 200 22 T400 22 T600 22 T800 22 L800 40 L0 40 Z"
+              fill={waveBack}
+              fillOpacity="0.65"
+            />
+          </svg>
         </div>
-      )}
+        <div
+          className={`absolute inset-x-0 -top-3 h-7 w-[200%] ${
+            prefs.animatedBg ? 'pc-wave-animate' : ''
+          }`}
+        >
+          <svg viewBox="0 0 800 40" preserveAspectRatio="none" className="h-full w-full">
+            <path
+              d="M0 18 Q100 34 200 18 T400 18 T600 18 T800 18 L800 40 L0 40 Z"
+              fill={waveColor}
+            />
+          </svg>
+        </div>
+        <div className="absolute inset-x-0 top-3 bottom-0" style={{ backgroundColor: waveColor }} />
+      </div>
 
-      <p className="relative z-10 text-xs font-semibold text-[#E6D5B7] truncate">{label}</p>
+      <FittedPhrase
+        as="p"
+        text={label}
+        className="relative z-10 text-xs font-semibold text-[#E6D5B7] leading-snug"
+      />
 
-      <div className="relative z-10 flex flex-col items-center justify-center py-2">
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#062328]/80 backdrop-blur-xs px-3.5 py-1.5 font-display text-lg font-extrabold text-[#E6D5B7] ring-1 ring-white/15 tabular-nums shadow-md">
+      <div className="relative z-10 flex flex-col items-center justify-center py-2 w-full">
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#062328]/80 backdrop-blur-xs px-3.5 py-1.5 font-display text-lg font-extrabold text-[#E6D5B7] ring-1 ring-white/15 tabular-nums shadow-md whitespace-nowrap">
           <Zap className="h-4 w-4 text-[#F88324]" />
           {clamped}%
         </span>
         {subLabel && (
-          <span className="mt-1.5 text-[11px] font-semibold text-white/90 drop-shadow-xs truncate max-w-full">
-            {subLabel}
-          </span>
+          <FittedPhrase
+            text={subLabel}
+            align="center"
+            className="mt-1.5 text-[11px] font-semibold text-white/90 drop-shadow-xs leading-snug"
+          />
         )}
       </div>
     </Tag>
@@ -724,13 +810,20 @@ export function PulseWaveMicroCard({
         onClick ? 'cursor-pointer hover:-translate-y-0.5 transition-transform' : ''
       }`}
     >
-      <div className="px-4">
-        <p className="font-display text-2xl font-extrabold text-[#073E46] tabular-nums leading-none">
+      <div className="px-4 w-full">
+        <FittedText
+          as="p"
+          align="center"
+          className="font-display text-2xl font-extrabold text-[#073E46] tabular-nums leading-none"
+        >
           {value}
-        </p>
-        <p className="mt-1 text-[11px] font-semibold text-[#6A6D85]">
-          {unit}
-        </p>
+        </FittedText>
+        <FittedPhrase
+          as="p"
+          align="center"
+          text={unit}
+          className="mt-1 text-[11px] font-semibold text-[#6A6D85]"
+        />
       </div>
       {hasData && (
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="mt-2 h-16 w-full block">

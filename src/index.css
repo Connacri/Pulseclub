@@ -729,8 +729,21 @@ html[lang="zh"] textarea {
     --text-4xl--line-height: 1.15;
   }
   .text-\[12px\] { font-size: 13px; }
-  h1, h2, h3 { text-wrap: balance; }
-  p { text-wrap: pretty; overflow-wrap: anywhere; }
+  h1, h2, h3 { text-wrap: balance; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  p { text-wrap: pretty; overflow-wrap: normal; word-break: normal; hyphens: none; }
+}
+
+/* Mots entiers dans les cartes : retour à la ligne uniquement entre les mots (jamais au milieu d’un mot) */
+.card-petrol,
+.card-peach,
+.card-porcelain,
+.bento-surface,
+.bento-dark-card,
+.bento-accent-card,
+.bento-tray {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
 }
 
 /* Tactile buttons: accessible touch targets >= 44px on coarse pointers */

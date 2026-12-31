@@ -15,6 +15,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { EASE_SMOOTH } from './UiPrimitives';
+import { FittedPhrase, FittedText } from './FittedText';
 
 /**
  * 1. Greeting Pill Bar (Ref Image 1 top-right)
@@ -133,11 +134,17 @@ export function ArcGaugeCard({
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-petrol-50 text-petrol-900">
             <Icon className="h-5 w-5" />
           </div>
-          <div className="min-w-0">
-            <h3 className="font-display text-sm sm:text-base font-extrabold text-petrol-950 truncate">
-              {title}
-            </h3>
-            <p className="text-xs text-slate-500 truncate">{subtitle}</p>
+          <div className="min-w-0 flex-1">
+            <FittedPhrase
+              as="h3"
+              text={title}
+              className="font-display text-sm sm:text-base font-extrabold text-petrol-950 leading-snug"
+            />
+            <FittedPhrase
+              as="p"
+              text={subtitle}
+              className="text-xs text-slate-500 leading-snug"
+            />
           </div>
         </div>
 
@@ -407,11 +414,17 @@ export function SceneQuickTile({
           <span className="h-1.5 w-1.5 rounded-full bg-current opacity-40" />
         </span>
       </div>
-      <div className="min-w-0 pt-4">
-        <p className="font-display text-sm sm:text-base font-extrabold leading-snug truncate">
-          {title}
-        </p>
-        <p className="mt-0.5 text-xs font-medium opacity-75 truncate tabular-nums">{subtitle}</p>
+      <div className="min-w-0 pt-4 w-full">
+        <FittedPhrase
+          as="p"
+          text={title}
+          className="font-display text-sm sm:text-base font-extrabold leading-snug"
+        />
+        <FittedPhrase
+          as="p"
+          text={subtitle}
+          className="mt-0.5 text-xs font-medium opacity-75 leading-snug tabular-nums"
+        />
       </div>
     </motion.button>
   );
@@ -528,9 +541,12 @@ export function WalletAuraCard({
             </button>
           </div>
 
-          <p className="font-display text-3xl sm:text-[40px] font-extrabold tracking-tight text-petrol-950 tabular-nums leading-none truncate">
+          <FittedText
+            as="p"
+            className="font-display text-3xl sm:text-[40px] font-extrabold tracking-tight text-petrol-950 tabular-nums leading-none"
+          >
             {balance}
-          </p>
+          </FittedText>
 
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center -space-x-2 rtl:space-x-reverse">
@@ -632,9 +648,12 @@ export function AllocationRingCard({
       <div className="relative z-10 flex items-center justify-between gap-4">
         <div className="min-w-0 space-y-2">
           <p className="text-xs font-semibold text-slate-500">{label}</p>
-          <p className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-petrol-950 tabular-nums leading-none truncate">
+          <FittedText
+            as="p"
+            className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-petrol-950 tabular-nums leading-none"
+          >
             {value}
-          </p>
+          </FittedText>
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
             <span className="text-xs font-medium text-slate-500 tabular-nums">
               {subValue}
@@ -800,25 +819,30 @@ export function NotchedDarkOfferCard({
             {specs.slice(0, 3).map((spec, idx) => (
               <div
                 key={spec.label}
-                className={idx === 0 ? 'pe-3' : idx === 2 ? 'ps-3' : 'px-3'}
+                className={idx === 0 ? 'pe-3 min-w-0' : idx === 2 ? 'ps-3 min-w-0' : 'px-3 min-w-0'}
               >
-                <p className="text-[11px] text-white/55 truncate">{spec.label}</p>
-                <p className="mt-0.5 text-xs sm:text-sm font-bold text-white truncate tabular-nums">
+                <FittedText as="p" className="text-[11px] text-white/55">
+                  {spec.label}
+                </FittedText>
+                <FittedText as="p" className="mt-0.5 text-xs sm:text-sm font-bold text-white tabular-nums">
                   {spec.value}
-                </p>
+                </FittedText>
               </div>
             ))}
           </div>
 
-          <p className="text-xs sm:text-sm leading-relaxed text-white/70 line-clamp-3">
+          <p className="text-xs sm:text-sm leading-relaxed text-white/70 line-clamp-3 break-normal [overflow-wrap:normal] [word-break:normal]">
             {description}
           </p>
         </div>
 
         <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-          <p className="font-display text-lg sm:text-xl font-extrabold text-white tabular-nums truncate">
+          <FittedText
+            as="p"
+            className="flex-1 font-display text-lg sm:text-xl font-extrabold text-white tabular-nums"
+          >
             {footerValue}
-          </p>
+          </FittedText>
           <button
             type="button"
             onClick={onCta}
@@ -1218,14 +1242,19 @@ export function SoftMetricTile({
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-petrol-900 shadow-xs">
           <Icon className="h-4 w-4" />
         </span>
-        <p className="text-xs font-semibold leading-snug text-petrol-900/80 line-clamp-2">
-          {label}
-        </p>
+        <FittedPhrase
+          as="p"
+          text={label}
+          className="flex-1 text-xs font-semibold leading-snug text-petrol-900/80"
+        />
       </div>
-      <p className="font-display text-3xl sm:text-4xl font-light tracking-tight text-petrol-950 tabular-nums leading-none truncate">
+      <FittedText
+        as="p"
+        className="font-display text-3xl sm:text-4xl font-light tracking-tight text-petrol-950 tabular-nums leading-none"
+      >
         {value}
         {unit && <span className="ms-1 text-lg font-medium opacity-70">{unit}</span>}
-      </p>
+      </FittedText>
     </div>
   );
 }

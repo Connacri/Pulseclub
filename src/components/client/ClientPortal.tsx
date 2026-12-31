@@ -141,6 +141,16 @@ import {
   requestBrowserNotificationPermission,
 } from '../../utils/smartReminders';
 import { isFeatureVisibleForRole } from '../../utils/featureVisibility';
+import { AthleteProgressHome } from './AthleteProgressHome';
+import {
+  ATHLETE_THEMES,
+  ATHLETE_THEME_EVENT,
+  loadAthleteDailyGoalMinutes,
+  loadAthleteThemeId,
+  saveAthleteDailyGoalMinutes,
+  saveAthleteThemeId,
+  type AthleteThemeId,
+} from '../../utils/athleteTheme';
 
 export function ClientPortal({
   db,
@@ -326,6 +336,27 @@ export function ClientPortal({
     tab: 'joy_lab';
     section: 'guerrilla' | 'jukebox';
   } | null>(null);
+  const [athleteThemeId, setAthleteThemeId] = useState<AthleteThemeId>(() => loadAthleteThemeId());
+  const [dailyGoalMinutes, setDailyGoalMinutes] = useState<number>(() =>
+    loadAthleteDailyGoalMinutes()
+  );
+  const athleteTheme = ATHLETE_THEMES[athleteThemeId] || ATHLETE_THEMES.obsidian;
+  const handleSelectAthleteTheme = (nextId: AthleteThemeId) => {
+    setAthleteThemeId(nextId);
+    saveAthleteThemeId(nextId);
+  };
+  const handleChangeDailyGoal = (minutes: number) => {
+    setDailyGoalMinutes(minutes);
+    saveAthleteDailyGoalMinutes(minutes);
+  };
+  useEffect(() => {
+    const syncTheme = (evt: Event) => {
+      const detail = (evt as CustomEvent<AthleteThemeId>).detail;
+      if (detail && detail in ATHLETE_THEMES) setAthleteThemeId(detail);
+    };
+    window.addEventListener(ATHLETE_THEME_EVENT, syncTheme);
+    return () => window.removeEventListener(ATHLETE_THEME_EVENT, syncTheme);
+  }, []);
   useEffect(() => {
     const sync = (evt: Event) => {
       const detail = (evt as CustomEvent<JoyLabState>).detail;
@@ -630,7 +661,13 @@ export function ClientPortal({
             </button>
           </nav>
 
-          <div className="flex items-center justify-between gap-2 min-w-0">
+          <div
+            className={`${
+              activeView === 'home' && selectableMembers.length <= 1
+                ? 'hidden md:flex'
+                : 'flex'
+            } items-center justify-between gap-2 min-w-0`}
+          >
             {selectableMembers.length > 1 ? (
               <select
                 value={member.id}
@@ -742,7 +779,32 @@ export function ClientPortal({
                 />
               )}
 
-              {/* All Active Matching Ads at the top of Client Homepage */}
+              <AthleteProgressHome
+                db={db}
+                member={member}
+                club={club}
+                theme={athleteTheme}
+                onSelectTheme={handleSelectAthleteTheme}
+                dailyGoalMinutes={dailyGoalMinutes}
+                onChangeDailyGoal={handleChangeDailyGoal}
+                unreadCount={(notifications ?? db.notifications).filter((n) => !n.read).length}
+                attendanceRate={attendanceRate}
+                myEvents={myEvents}
+                clubMap={clubMap}
+                onChangeView={onChangeView}
+                onToggleRegister={onToggleRegister}
+                onOpenAvatarModal={() => {
+                  setAvatarDraft(member.avatarUrl || '');
+                  setAvatarModalOpen(true);
+                }}
+                onOpenMembershipRequest={onOpenMembershipRequest}
+                onAddPr={onAddPr}
+                onDeletePr={onDeletePr}
+                onCompleteQuickLog={onCompleteChronoSession}
+                onNotify={onNotify}
+              />
+
+              {/* All Active Matching Ads */}
               <ProfileHomeAds
                 ads={db.ads}
                 audience="client"
@@ -752,376 +814,6 @@ export function ClientPortal({
                 onOpenAdDetail={onOpenAdDetail}
                 onOpenAdsSpace={() => onChangeView('ads')}
               />
-
-              {/* Hero Welcome Split */}
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
-                <div className="lg:col-span-7 relative overflow-hidden rounded-3xl border border-slate-200 min-h-[280px] flex flex-col justify-between">
-                  <AutoImageCarousel
-                    images={[club?.imageUrl || CLUB_IMAGES.centre, ...(club?.galleryUrls || [])]}
-                    alt={club?.name || 'PulseClub'}
-                    className="!absolute inset-0 h-full w-full"
-                    imgClassName="h-full w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/60 to-slate-950/30" />
-                  <ProfileBanner
-                    tone="client"
-                    label="Espace adhérent"
-                    affiliation={affiliationLabel}
-                    visibility="private"
-                    visibilityLabel="Profil privé"
-                    size="strip"
-                    className="relative z-10 border-b border-white/15 backdrop-blur-sm"
-                  />
-                  <div className="relative z-10 p-6 sm:p-8 text-white">
-                    <div className="flex items-center gap-2 text-xs text-apricot-200 font-medium drop-shadow-sm">
-                      <img
-                        referrerPolicy="no-referrer"
-                        src={getClubLogo(club)}
-                        alt={`Logo ${club?.name || 'PulseClub'}`}
-                        className="h-7 w-7 rounded-full border border-white/80 bg-white object-cover shrink-0"
-                      />
-                      <span className="truncate">{affiliationLabel}</span>
-                    </div>
-                    <h1 className="mt-2 font-display text-2xl sm:text-4xl font-bold tracking-tight drop-shadow-sm [text-wrap:balance]">
-                      Bonjour {member.fullName.split(' ')[0]}
-                    </h1>
-                    <p className="mt-2 max-w-md text-sm text-slate-100 drop-shadow-sm">
-                      Formule {plan?.label} · Valide jusqu’au {formatDateShort(member.endDate)}. Réservez vos séances et suivez votre progression.
-                    </p>
-                    <div className="mt-5 flex flex-wrap gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => onChangeView('enrollment')}
-                        className="btn-amber rounded-full bg-apricot-500 px-5 py-2.5 text-sm font-bold text-petrol-950 hover:bg-apricot-400 transition-colors cursor-pointer"
-                      >
-                        Dossier &amp; Attestation
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onChangeView('schedule')}
-                        className="rounded-full bg-white/15 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/25 transition-colors cursor-pointer"
-                      >
-                        Réserver une séance
-                      </button>
-                      {onOpenMembershipRequest && (
-                        <button
-                          type="button"
-                          onClick={onOpenMembershipRequest}
-                          className="rounded-full bg-white/15 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/25 transition-colors cursor-pointer"
-                        >
-                          Coach &amp; Adhésion
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Member Quick Summary */}
-                <div className="lg:col-span-5 overflow-hidden rounded-3xl border border-slate-200 bg-white flex flex-col justify-between">
-                  <ProfileBanner
-                    tone="client"
-                    label="Adhérent"
-                    affiliation={member.memberCode}
-                    visibility="private"
-                    visibilityLabel="Fiche privée"
-                    size="compact"
-                  />
-                  <div className="flex-1 p-6 flex flex-col justify-between gap-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-start gap-3 min-w-0">
-                      {onEditMember ? (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setAvatarDraft(member.avatarUrl || '');
-                            setAvatarModalOpen(true);
-                          }}
-                          title="Modifier la photo de profil"
-                          aria-label="Modifier la photo de profil"
-                          className="group relative shrink-0 rounded-full cursor-pointer"
-                        >
-                          <img
-                            referrerPolicy="no-referrer"
-                            src={getMemberAvatar(member)}
-                            alt={member.fullName}
-                            className="h-14 w-14 rounded-full object-cover ring-2 ring-apricot-400"
-                          />
-                          <span
-                            aria-hidden="true"
-                            className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-apricot-500 text-petrol-950 ring-2 ring-white transition-transform group-hover:scale-110"
-                          >
-                            <Camera className="h-3 w-3" />
-                          </span>
-                        </button>
-                      ) : (
-                        <img
-                          referrerPolicy="no-referrer"
-                          src={getMemberAvatar(member)}
-                          alt={member.fullName}
-                          className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-apricot-400"
-                        />
-                      )}
-                      <div className="min-w-0">
-                        <p className="text-xs text-slate-500">Statut d’adhésion</p>
-                        <div className="mt-1">
-                          <StatusText status={member.status} />
-                        </div>
-                        <p className="mt-2 text-xs text-slate-500">Code membre</p>
-                        <p className="font-mono text-sm font-semibold text-slate-900 truncate">
-                          {member.memberCode}
-                        </p>
-                      </div>
-                    </div>
-                    <QrBadge code={member.memberCode} size={160} />
-                  </div>
-
-                  <div className="flex flex-wrap items-end justify-between gap-4 pt-4 border-t border-slate-100">
-                    <div>
-                      <p className="text-xs text-slate-500">Présence</p>
-                      <p className="font-display text-lg sm:text-xl font-bold tabular-nums whitespace-nowrap text-slate-900">
-                        {attendanceRate}%
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-slate-500">Perf.</p>
-                      <p className="font-display text-lg sm:text-xl font-bold tabular-nums whitespace-nowrap text-petrol-800">
-                        {member.performanceScore}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-slate-500">Prépayé</p>
-                      <p className="font-display text-lg sm:text-xl font-bold tabular-nums whitespace-nowrap text-slate-900">
-                        {card ? formatCurrency(card.balance, currency) : '—'}
-                      </p>
-                    </div>
-                  </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Animated Editorial Widgets — Personal Member Snapshot */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 min-w-0">
-                <AnimatedWaveFillCard
-                  label="Assiduité"
-                  percent={attendanceRate}
-                  subLabel="Présences cumulées"
-                  tone="orange"
-                  onClick={() => onChangeView('training')}
-                />
-                <DotMatrixPercentCard
-                  percent={Math.min(100, Math.round(member.performanceScore))}
-                  title="Score perf."
-                  icon={Activity}
-                  onClick={() => onChangeView('challenges')}
-                />
-                <PulseWaveMicroCard
-                  value={String(member.performanceScore)}
-                  unit="Indice forme"
-                  points={myPerf.length >= 2 ? myPerf.map((p) => p.score) : []}
-                  onClick={() => onChangeView('training')}
-                />
-                <AnimatedWaveFillCard
-                  label="Carte prépayée"
-                  percent={card ? Math.min(100, Math.round((card.balance / 10000) * 100)) : 0}
-                  subLabel={card ? formatCurrency(card.balance, currency) : 'À activer'}
-                  tone="gargoyle"
-                  onClick={() => onChangeView('card')}
-                />
-              </div>
-
-              {myEvents.length > 0 && (
-                <EditorialTicketCard
-                  eyebrow="Prochaine séance"
-                  primaryTitle={myEvents[0].title}
-                  secondaryMeta={`${myEvents[0].date} · ${myEvents[0].startTime}–${myEvents[0].endTime}`}
-                  location={`${myEvents[0].discipline} · ${myEvents[0].room}`}
-                  ctaLabel="Planning"
-                  onCta={() => onChangeView('schedule')}
-                />
-              )}
-
-              {/* Assigned Personal Coach Summary */}
-              {personalCoach && (
-                <div className="rounded-3xl border border-emerald-200 bg-emerald-50/75 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-                  <div className="space-y-0.5 min-w-0">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-                      Mon coach personnel
-                    </p>
-                    <p className="font-display text-base font-bold text-petrol-950 truncate">
-                      {personalCoach.name}
-                    </p>
-                    <p className="text-xs text-emerald-900/80">
-                      {personalCoach.specialties.join(', ')}
-                      {personalCoach.phone ? ` · ${personalCoach.phone}` : ''}
-                    </p>
-                  </div>
-                  {onOpenMembershipRequest && (
-                    <button
-                      type="button"
-                      onClick={onOpenMembershipRequest}
-                      className="min-h-[38px] rounded-full border border-emerald-300 bg-white px-4 text-xs font-bold text-emerald-900 hover:bg-emerald-50 cursor-pointer"
-                    >
-                      Gérer / nouvelle demande
-                    </button>
-                  )}
-                </div>
-              )}
-
-              {/* Behavioral Wellbeing Strip: Dividende Sérénité, Pause Dignité, Peak-End 5s & Calm Mode */}
-              <WellbeingStrip db={db} member={member} onNotify={onNotify} />
-
-              {/* Fresh Start Intention Board & Zeigarnik Curiosity Loop */}
-              <ZeigarnikFreshStartCard
-                memberVisits={
-                  db.attendance.filter((a) => a.memberId === member.id && a.status === 'present')
-                    .length
-                }
-                joyState={joyState}
-                onSelectIntention={(id) => {
-                  playJoyChime('sparkle');
-                  updateJoyState((prev) => ({
-                    ...prev,
-                    freshStartWeekKey: getIsoWeekKey(new Date()),
-                    freshStartIntentionId: id,
-                  }));
-                  onNotify?.('Intention enregistrée — belle semaine en douceur.', 'success');
-                }}
-                onOpenWheel={() => setWheelOpen(true)}
-                onOpenJoySection={(section) => {
-                  setPendingJoyTarget({ tab: 'joy_lab', section });
-                  onChangeView('innovation');
-                }}
-              />
-
-              {/* Season / Event Theme Banner */}
-              <SeasonBanner
-                activeTheme={db.settings.seasonTheme}
-                onChangeTheme={onChangeSeasonTheme}
-              />
-
-              {/* Petrol Progress Hero Card + 2x2 Illustrated Bento Grid (matching reference left screen) */}
-              <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
-                <div className="lg:col-span-5 space-y-5 min-w-0">
-                  <PetrolProgressHeroCard
-                    title={`Bravo ${member.fullName.split(' ')[0]}, objectif presque atteint`}
-                    subtitle={`${myEvents.length} séance${myEvents.length > 1 ? 's' : ''} réservée${myEvents.length > 1 ? 's' : ''} cette semaine · ${attendanceRate}% d’assiduité`}
-                    percent={
-                      member.sessionsGoalPerWeek > 0
-                        ? Math.min(100, (myEvents.length / member.sessionsGoalPerWeek) * 100)
-                        : 80
-                    }
-                    rightBadgeLabel="semaine"
-                    ctaLabel="Voir planning"
-                    onCta={() => onChangeView('schedule')}
-                  />
-
-                  <BentoScheduleWidget
-                    heading="Votre journée"
-                    items={[
-                      {
-                        id: 'bento-training',
-                        title: 'Séances & Places',
-                        meta: `${db.events.length} créneaux`,
-                        tone: 'white',
-                        onClick: () => onChangeView('schedule'),
-                      },
-                      {
-                        id: 'bento-groups',
-                        title: 'Groupes & Cercles',
-                        meta: `${(db.groups || []).length} groupes`,
-                        tone: 'peach',
-                        imageUrl: THEME_ASSETS.groups,
-                        onClick: () => onChangeView('groups'),
-                      },
-                      {
-                        id: 'bento-feedback',
-                        title: 'Donner un avis',
-                        meta: 'Signalement & idée',
-                        tone: 'peach',
-                        imageUrl: THEME_ASSETS.feedback,
-                        onClick: () => onChangeView('feedback'),
-                      },
-                      {
-                        id: 'bento-more',
-                        title: 'Voir plus',
-                        meta: `+${tournaments.length} tournois`,
-                        tone: 'petrol',
-                        onClick: () => onChangeView('tournaments'),
-                      },
-                    ]}
-                  />
-                </div>
-
-                <div className="lg:col-span-7 min-w-0">
-                  <TactileGoalCard
-                    kicker="Objectif hebdomadaire"
-                    bigPrimary={`${Math.min(myEvents.length, Math.max(member.sessionsGoalPerWeek, myEvents.length))}/${member.sessionsGoalPerWeek}`}
-                    bigUnit="séances"
-                    spentLabel="Réservées"
-                    spentValue={`${myEvents.length} séance${myEvents.length > 1 ? 's' : ''}`}
-                    leftLabel="Restant"
-                    leftValue={`${Math.max(0, member.sessionsGoalPerWeek - myEvents.length)} séance${Math.max(0, member.sessionsGoalPerWeek - myEvents.length) > 1 ? 's' : ''}`}
-                    goalLabel="Assiduité"
-                    goalValue={`${attendanceRate}%`}
-                    quotaLabel="Solde"
-                    quotaValue={card ? formatCurrency(card.balance, currency) : formatCurrency(0, currency)}
-                    feedbackText={
-                      myEvents.length >= member.sessionsGoalPerWeek
-                        ? 'Bravo ! Votre objectif de la semaine est atteint.'
-                        : `Encore ${member.sessionsGoalPerWeek - myEvents.length} séance(s) pour valider votre objectif hebdomadaire.`
-                    }
-                    progressRatio={member.sessionsGoalPerWeek > 0 ? Math.min(1, myEvents.length / member.sessionsGoalPerWeek) : 0}
-                    rewardTitle="Badge Régularité Alger"
-                    rewardText="Kibo vous félicite pour votre constance. Gardez le rythme !"
-                  />
-                </div>
-
-                {/* Next bookings */}
-                <div className="lg:col-span-12 rounded-3xl border border-petrol-900/8 bg-white p-5 sm:p-6">
-                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between mb-4">
-                    <h2 className="font-display text-base font-semibold text-slate-900">
-                      Mes prochaines séances &amp; tournois ({myEvents.length})
-                    </h2>
-                    <button
-                      type="button"
-                      onClick={() => onChangeView('schedule')}
-                      className="self-start sm:self-auto text-xs font-medium text-petrol-800 hover:text-petrol-900 whitespace-nowrap cursor-pointer"
-                    >
-                      Explorer le planning
-                    </button>
-                  </div>
-                  {myEvents.length === 0 ? (
-                    <p className="py-6 text-sm text-slate-500">
-                      Aucune réservation active. Choisissez un créneau selon vos disciplines préférées.
-                    </p>
-                  ) : (
-                    <div className="divide-y divide-slate-100">
-                      {myEvents.map((ev) => (
-                        <div key={ev.id} className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                          <div>
-                            <p className="text-xs text-slate-500">
-                              {formatDateShort(ev.date)} · {ev.startTime} – {ev.endTime} · {ev.discipline}
-                            </p>
-                            <p className="font-medium text-sm text-slate-900 mt-0.5">
-                              {ev.title}
-                            </p>
-                            <p className="text-xs text-slate-500">
-                              {(clubMap[ev.clubId] || '').replace('PulseClub ', '')} · {ev.room}
-                            </p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => onToggleRegister(ev.id, member.id)}
-                            className="self-start sm:self-center min-h-[40px] rounded-full border border-slate-200 px-4 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
-                          >
-                            Annuler
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
 
               {/* Independent Coach Stages & Masterclasses matching member disciplines */}
               {(db.masterclasses || []).filter(
@@ -1144,16 +836,16 @@ export function ClientPortal({
                           member.disciplines.some((d) => d.toLowerCase() === mc.discipline.toLowerCase())
                       )
                       .map((mc) => {
-                        const theme = getDisciplineColor(mc.discipline);
+                        const discTheme = getDisciplineColor(mc.discipline);
                         const interested = mc.interestedMemberIds.includes(member.id);
                         return (
                           <div
                             key={mc.id}
-                            style={theme.borderLeftStyle}
+                            style={discTheme.borderLeftStyle}
                             className="rounded-2xl border border-l-4 border-slate-200 bg-white p-4 space-y-2"
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${theme.badgeClass}`}>
+                              <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${discTheme.badgeClass}`}>
                                 {mc.format} · {mc.discipline}
                               </span>
                               <span className="font-mono text-xs font-bold text-petrol-900">
@@ -1871,6 +1563,18 @@ export function ClientPortal({
         }
         centerActionLabel="Ouvrir ma carte et mon QR pass"
         centerActionIcon={CreditCard}
+        customTheme={
+          activeView === 'home'
+            ? {
+                barBg: athleteTheme.dockBg,
+                borderColor: athleteTheme.dockBorder,
+                activeBg: athleteTheme.primaryAccent,
+                activeText: athleteTheme.primaryAccentText,
+                inactiveText: athleteTheme.dockInactive,
+                circleOnlyActive: true,
+              }
+            : undefined
+        }
       />
 
       {/* Quick Month / Date Jump Modal for Infinite Calendar */}

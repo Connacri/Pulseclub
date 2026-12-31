@@ -14,6 +14,7 @@ import {
 import {
   Activity,
   ArrowRight,
+  ArrowUpRight,
   Award,
   Banknote,
   Bell,
@@ -66,6 +67,7 @@ import {
   LiquidAreaKpiCard,
   SilhouetteProgressWidgetCard,
 } from '../shared/EditorialWidgets';
+import { FittedPhrase, FittedText } from '../shared/FittedText';
 
 export function DashboardView({
   db,
@@ -134,6 +136,16 @@ export function DashboardView({
     totalEnrollmentsCount === 0
       ? 0
       : Math.round(((totalEnrollmentsCount - pendingEnrollmentsCount) / totalEnrollmentsCount) * 100);
+  const coachActivePct =
+    coachStats.total > 0 ? Math.round((coachStats.active / coachStats.total) * 100) : 0;
+  const totalClubCapacity = useMemo(
+    () => db.clubs.reduce((sum, c) => sum + (Number(c.capacity) || 0), 0),
+    [db.clubs]
+  );
+  const uniqueCitiesCount = useMemo(
+    () => new Set(db.clubs.map((c) => (c.city || '').trim().toLowerCase()).filter(Boolean)).size,
+    [db.clubs]
+  );
 
   const revenueSum = Math.max(1, metrics.cashRevenue + metrics.prepaidRevenue + metrics.extrasRevenue);
   const cashPct = Math.round((metrics.cashRevenue / revenueSum) * 100);
@@ -256,204 +268,367 @@ export function DashboardView({
 
   return (
     <div className="space-y-6">
-      {/* Executive Dashboard Header */}
-      <section className="relative overflow-hidden rounded-3xl border border-petrol-900/10 bg-[#FFFDF9] shadow-[0_14px_34px_-22px_rgba(7,62,70,0.16)]">
-        {/* Subtle top brand hairline */}
-        <div
-          aria-hidden="true"
-          className="h-[3px] w-full bg-gradient-to-r from-petrol-900 via-petrol-600 to-apricot-500"
-        />
-
-        <div className="p-5 sm:p-6 space-y-5">
-          {/* Top row: identity + date + actions */}
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-              <div className="relative h-14 w-14 sm:h-16 sm:w-16 shrink-0 overflow-hidden rounded-2xl bg-petrol-900 ring-1 ring-petrol-900/10 shadow-xs">
-                <img
-                  src={selectedClub ? getClubLogo(selectedClub) : THEME_ASSETS.analytics}
-                  alt={selectedClub ? selectedClub.name : 'PulseClub'}
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="min-w-0 space-y-1">
-                <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-petrol-800/70 capitalize tabular-nums">
-                  <Calendar className="h-3.5 w-3.5 text-apricot-600 shrink-0" />
-                  <span>
-                    {todayMeta.weekday} {todayMeta.dayNumber} {todayMeta.monthLabel}
-                  </span>
-                </p>
-                <h1 className="font-display text-xl sm:text-2xl lg:text-[26px] font-extrabold tracking-tight text-petrol-950 leading-tight [text-wrap:balance]">
-                  {selectedClub
-                    ? `Bonjour, ${selectedClub.name.replace('PulseClub ', '')}`
-                    : 'Bonjour, Pilotage PulseClub'}
-                </h1>
-              </div>
+      {/* Executive Dashboard Statistics Header */}
+      <section aria-label="En-tête de pilotage" className="space-y-4 sm:space-y-5">
+        {/* Top identity & primary action bar */}
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+            <div className="relative h-14 w-14 sm:h-16 sm:w-16 shrink-0 overflow-hidden rounded-2xl bg-petrol-900 ring-1 ring-petrol-900/12 shadow-[0_10px_24px_-12px_rgba(7,62,70,0.45)]">
+              <img
+                src={selectedClub ? getClubLogo(selectedClub) : THEME_ASSETS.analytics}
+                alt={selectedClub ? selectedClub.name : 'PulseClub'}
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover"
+              />
             </div>
-
-            <div className="flex items-center gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => onNavigate('notifications')}
-                aria-label="Ouvrir les notifications"
-                title="Ouvrir les notifications"
-                className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl border border-petrol-900/12 bg-white text-petrol-900 hover:bg-petrol-50 hover:border-petrol-900/20 transition cursor-pointer shrink-0"
-              >
-                <Bell className="h-4.5 w-4.5" />
-                {unreadRoleNotifications.length > 0 && (
-                  <span className="absolute -top-1 -end-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-apricot-500 px-1 text-[11px] font-extrabold text-petrol-950 ring-2 ring-[#FFFDF9] tabular-nums">
-                    {unreadRoleNotifications.length > 9 ? '9+' : unreadRoleNotifications.length}
-                  </span>
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={onOpenNewMember}
-                className="inline-flex min-h-[44px] flex-1 sm:flex-initial items-center justify-center gap-2 rounded-xl bg-petrol-900 px-5 text-xs sm:text-sm font-bold text-white hover:bg-petrol-800 transition-colors whitespace-nowrap cursor-pointer shadow-xs"
-              >
-                <UserPlus className="h-4 w-4 text-apricot-400 shrink-0" />
-                <span>Nouvel adhérent</span>
-              </button>
+            <div className="min-w-0 space-y-1">
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-petrol-800/80 capitalize tabular-nums">
+                <Calendar className="h-3.5 w-3.5 text-apricot-600 shrink-0" />
+                <span>
+                  {todayMeta.weekday} {todayMeta.dayNumber} {todayMeta.monthLabel}
+                </span>
+                <span aria-hidden="true" className="text-petrol-400">·</span>
+                <span className="normal-case text-petrol-800/70">
+                  {selectedClub ? selectedClub.city : 'Vue réseau'}
+                </span>
+              </p>
+              <h1 className="font-display text-2xl sm:text-[28px] lg:text-[32px] font-extrabold tracking-[-0.025em] text-petrol-950 leading-[1.1] [text-wrap:balance]">
+                {selectedClub
+                  ? `Bonjour, ${selectedClub.name.replace('PulseClub ', '')}`
+                  : 'Bonjour, Pilotage PulseClub'}
+              </h1>
             </div>
           </div>
 
-          {/* Clean interactive summary strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-2xl border border-petrol-900/8 bg-petrol-50/45 divide-y sm:divide-y-0 sm:divide-x divide-petrol-900/8 rtl:sm:divide-x-reverse overflow-hidden">
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
-              onClick={() => onNavigate('members')}
-              className="group flex items-center justify-between gap-3 px-4 py-3.5 text-start hover:bg-white/80 transition cursor-pointer"
+              onClick={() => onNavigate('notifications')}
+              aria-label="Ouvrir les notifications"
+              title="Ouvrir les notifications"
+              className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl border border-petrol-900/12 bg-[#FFFDF9] text-petrol-900 shadow-[0_6px_16px_-10px_rgba(7,62,70,0.2)] hover:bg-white hover:border-petrol-900/25 transition-colors cursor-pointer shrink-0"
             >
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-petrol-900/8 text-petrol-800 group-hover:border-petrol-700/30 transition">
-                  <Users className="h-4.5 w-4.5" />
+              <Bell className="h-4.5 w-4.5" />
+              {unreadRoleNotifications.length > 0 && (
+                <span className="absolute -top-1 -end-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-apricot-500 px-1 text-[11px] font-extrabold text-petrol-950 ring-2 ring-[#f7f3eb] tabular-nums">
+                  {unreadRoleNotifications.length > 9 ? '9+' : unreadRoleNotifications.length}
                 </span>
-                <div className="min-w-0">
-                  <p className="font-display text-xl font-extrabold text-petrol-950 tabular-nums leading-none">
-                    {metrics.activeMembers}
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-petrol-800/75 truncate">
-                    {metrics.activeMembers > 1 ? 'Adhérents actifs' : 'Adhérent actif'}
-                  </p>
-                </div>
-              </div>
-              <ArrowRight className="h-4 w-4 text-petrol-400 group-hover:text-petrol-800 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5 transition shrink-0" />
+              )}
             </button>
-
             <button
               type="button"
-              onClick={() => onNavigate('coach_hub')}
-              className="group flex items-center justify-between gap-3 px-4 py-3.5 text-start hover:bg-white/80 transition cursor-pointer sm:border-t lg:border-t-0 border-petrol-900/8"
+              onClick={onOpenNewMember}
+              className="inline-flex min-h-[44px] flex-1 sm:flex-initial items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-petrol-900 to-petrol-800 px-5 text-xs sm:text-sm font-bold text-white shadow-[0_12px_24px_-14px_rgba(7,62,70,0.55)] hover:from-petrol-800 hover:to-petrol-700 transition-colors whitespace-nowrap cursor-pointer"
             >
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-petrol-900/8 text-emerald-700 group-hover:border-emerald-600/30 transition">
-                  <Award className="h-4.5 w-4.5" />
-                </span>
-                <div className="min-w-0">
-                  <p className="font-display text-xl font-extrabold text-petrol-950 tabular-nums leading-none">
-                    {coachStats.active}
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-petrol-800/75 truncate">
-                    {coachStats.active > 1 ? 'Coachs actifs' : 'Coach actif'}
-                    {coachStats.inactive > 0 ? ` · ${coachStats.total} total` : ''}
-                  </p>
-                </div>
-              </div>
-              <ArrowRight className="h-4 w-4 text-petrol-400 group-hover:text-petrol-800 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5 transition shrink-0" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onNavigate('clubs')}
-              className="group flex items-center justify-between gap-3 px-4 py-3.5 text-start hover:bg-white/80 transition cursor-pointer sm:border-t lg:border-t-0 border-petrol-900/8"
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-petrol-900/8 text-petrol-800 group-hover:border-petrol-700/30 transition">
-                  <Building2 className="h-4.5 w-4.5" />
-                </span>
-                <div className="min-w-0">
-                  <p className="font-display text-xl font-extrabold text-petrol-950 tabular-nums leading-none">
-                    {db.clubs.length}
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-petrol-800/75 truncate">
-                    {db.clubs.length > 1 ? 'Clubs' : 'Club'}
-                  </p>
-                </div>
-              </div>
-              <ArrowRight className="h-4 w-4 text-petrol-400 group-hover:text-petrol-800 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5 transition shrink-0" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onNavigate('enrollments')}
-              className="group flex items-center justify-between gap-3 px-4 py-3.5 text-start hover:bg-white/80 transition cursor-pointer sm:border-t lg:border-t-0 border-petrol-900/8"
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <span
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition ${
-                    pendingEnrollmentsCount > 0
-                      ? 'bg-apricot-50 border-apricot-300 text-apricot-700'
-                      : 'bg-white border-petrol-900/8 text-petrol-800 group-hover:border-petrol-700/30'
-                  }`}
-                >
-                  <Clock className="h-4.5 w-4.5" />
-                </span>
-                <div className="min-w-0">
-                  <p
-                    className={`font-display text-xl font-extrabold tabular-nums leading-none ${
-                      pendingEnrollmentsCount > 0 ? 'text-apricot-700' : 'text-petrol-950'
-                    }`}
-                  >
-                    {pendingEnrollmentsCount}
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-petrol-800/75 truncate">
-                    {pendingEnrollmentsCount > 1 ? 'Dossiers en attente' : 'Dossier en attente'}
-                  </p>
-                </div>
-              </div>
-              <ArrowRight className="h-4 w-4 text-petrol-400 group-hover:text-petrol-800 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5 transition shrink-0" />
+              <UserPlus className="h-4 w-4 text-apricot-300 shrink-0" />
+              <span>Nouvel adhérent</span>
             </button>
           </div>
+        </div>
 
-          {/* Integrated club scope switcher */}
-          <div className="flex items-center gap-1.5 border-t border-petrol-900/8 pt-4 overflow-x-auto no-scrollbar">
-            <button
-              type="button"
-              onClick={() => onSelectClub('all')}
-              aria-pressed={selectedClubId === 'all'}
-              className={`inline-flex min-h-[38px] items-center rounded-xl px-3.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                selectedClubId === 'all'
-                  ? 'bg-petrol-900 text-white shadow-xs'
-                  : 'text-petrol-800 hover:bg-petrol-50'
-              }`}
-            >
-              Tous les clubs
-            </button>
-            {db.clubs.map((club) => {
-              const active = selectedClubId === club.id;
-              return (
-                <button
-                  key={club.id}
-                  type="button"
-                  onClick={() => onSelectClub(club.id)}
-                  aria-pressed={active}
-                  className={`inline-flex min-h-[38px] items-center gap-2 rounded-xl px-3.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    active
-                      ? 'bg-petrol-900 text-white shadow-xs'
-                      : 'text-petrol-800 hover:bg-petrol-50'
-                  }`}
-                >
-                  <img
-                    referrerPolicy="no-referrer"
-                    src={getClubLogo(club)}
-                    alt=""
-                    className="h-4.5 w-4.5 rounded-full object-cover bg-white ring-1 ring-black/10 shrink-0"
+        {/* Modern multi-card statistics grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4">
+          {/* Card 1: Adhérents actifs (Signature Deep Teal Hero) */}
+          <button
+            type="button"
+            onClick={() => onNavigate('members')}
+            className="group relative flex min-h-[154px] flex-col justify-between overflow-hidden rounded-[22px] border border-petrol-900/20 bg-gradient-to-br from-[#063840] via-[#09535E] to-[#0B7480] p-5 text-start text-white shadow-[0_18px_36px_-22px_rgba(7,62,70,0.52)] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol-600 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f3eb] cursor-pointer"
+          >
+            <span
+              aria-hidden="true"
+              className="pc-aura-animate pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_96%_8%,rgba(248,131,36,0.32),transparent_56%)]"
+            />
+            <span
+              aria-hidden="true"
+              className="pc-aura-animate pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_8%_100%,rgba(57,191,191,0.22),transparent_50%)]"
+            />
+
+            <div className="relative flex items-start justify-between gap-3">
+              <FittedPhrase
+                text={metrics.activeMembers > 1 ? 'Adhérents actifs' : 'Adhérent actif'}
+                className="flex-1 text-xs font-semibold tracking-[0.01em] text-white/85 leading-snug"
+              />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/12 text-apricot-300 ring-1 ring-white/18">
+                <Users className="h-4.5 w-4.5" />
+              </span>
+            </div>
+
+            <div className="relative mt-4 space-y-3">
+              <FittedText
+                as="p"
+                className="font-display text-[36px] font-extrabold tracking-[-0.03em] text-white leading-none tabular-nums"
+              >
+                {metrics.activeMembers}
+              </FittedText>
+              <div className="space-y-2">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/15">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-apricot-400 to-apricot-300 transition-[width] duration-300"
+                    style={{ width: `${Math.min(100, Math.max(0, activeMembersPct))}%` }}
                   />
-                  <span>{club.name.replace('PulseClub ', '')}</span>
-                </button>
-              );
-            })}
-          </div>
+                </div>
+                <div className="flex items-center justify-between gap-2 text-xs font-medium text-white/80">
+                  <FittedPhrase
+                    text={
+                      metrics.totalMembers > 0
+                        ? `${activeMembersPct}% actifs · ${metrics.totalMembers} inscrits`
+                        : 'Aucun adhérent inscrit'
+                    }
+                    className="flex-1 leading-snug tabular-nums"
+                  />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-white/70 transition-transform duration-200 group-hover:-translate-y-0.5 ltr:group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 rtl:-scale-x-100" />
+                </div>
+              </div>
+            </div>
+          </button>
+
+          {/* Card 2: Coachs actifs */}
+          <button
+            type="button"
+            onClick={() => onNavigate('coach_hub')}
+            className="group relative flex min-h-[154px] flex-col justify-between overflow-hidden rounded-[22px] border border-petrol-900/10 bg-gradient-to-br from-[#FFFDF9] via-[#FFFDF9] to-[#E8F5F0] p-5 text-start shadow-[0_14px_30px_-22px_rgba(7,62,70,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-700/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol-600 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f3eb] cursor-pointer"
+          >
+            <span
+              aria-hidden="true"
+              className="pc-aura-animate pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_96%_8%,rgba(16,185,129,0.18),transparent_56%)]"
+            />
+
+            <div className="relative flex items-start justify-between gap-3">
+              <FittedPhrase
+                text={coachStats.active > 1 ? 'Coachs actifs' : 'Coach actif'}
+                className="flex-1 text-xs font-semibold tracking-[0.01em] text-petrol-800/85 leading-snug"
+              />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600/12 text-emerald-800 ring-1 ring-emerald-700/15">
+                <Award className="h-4.5 w-4.5" />
+              </span>
+            </div>
+
+            <div className="relative mt-4 space-y-3">
+              <FittedText
+                as="p"
+                className="font-display text-[36px] font-extrabold tracking-[-0.03em] text-petrol-950 leading-none tabular-nums"
+              >
+                {coachStats.active}
+              </FittedText>
+              <div className="space-y-2">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-petrol-900/8">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-emerald-700 to-emerald-500 transition-[width] duration-300"
+                    style={{ width: `${Math.min(100, Math.max(0, coachActivePct))}%` }}
+                  />
+                </div>
+                <div className="flex items-center justify-between gap-2 text-xs font-medium text-petrol-800/75">
+                  <FittedPhrase
+                    text={
+                      coachStats.total > 0
+                        ? coachStats.inactive > 0
+                          ? `${coachStats.total} au total · ${coachStats.inactive} inactif${coachStats.inactive > 1 ? 's' : ''}`
+                          : `${coachStats.total} au total · Tous actifs`
+                        : 'Aucun coach assigné'
+                    }
+                    className="flex-1 leading-snug tabular-nums"
+                  />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-petrol-500 transition-transform duration-200 group-hover:-translate-y-0.5 ltr:group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 rtl:-scale-x-100" />
+                </div>
+              </div>
+            </div>
+          </button>
+
+          {/* Card 3: Clubs */}
+          <button
+            type="button"
+            onClick={() => onNavigate('clubs')}
+            className="group relative flex min-h-[154px] flex-col justify-between overflow-hidden rounded-[22px] border border-petrol-900/10 bg-gradient-to-br from-[#FFFDF9] via-[#FFFDF9] to-[#E6F3F5] p-5 text-start shadow-[0_14px_30px_-22px_rgba(7,62,70,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:border-petrol-700/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol-600 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f3eb] cursor-pointer"
+          >
+            <span
+              aria-hidden="true"
+              className="pc-aura-animate pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_96%_8%,rgba(19,152,163,0.2),transparent_56%)]"
+            />
+
+            <div className="relative flex items-start justify-between gap-3">
+              <FittedPhrase
+                text={db.clubs.length > 1 ? 'Clubs du réseau' : 'Club du réseau'}
+                className="flex-1 text-xs font-semibold tracking-[0.01em] text-petrol-800/85 leading-snug"
+              />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-petrol-600/12 text-petrol-800 ring-1 ring-petrol-700/15">
+                <Building2 className="h-4.5 w-4.5" />
+              </span>
+            </div>
+
+            <div className="relative mt-4 space-y-3">
+              <FittedText
+                as="p"
+                className="font-display text-[36px] font-extrabold tracking-[-0.03em] text-petrol-950 leading-none tabular-nums"
+              >
+                {db.clubs.length}
+              </FittedText>
+              <div className="space-y-2">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-petrol-900/8">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-petrol-800 to-petrol-500 transition-[width] duration-300"
+                    style={{
+                      width: `${
+                        selectedClub && db.clubs.length > 0
+                          ? Math.round((1 / db.clubs.length) * 100)
+                          : db.clubs.length > 0
+                            ? 100
+                            : 0
+                      }%`,
+                    }}
+                  />
+                </div>
+                <div className="flex items-center justify-between gap-2 text-xs font-medium text-petrol-800/75">
+                  <FittedPhrase
+                    text={
+                      selectedClub
+                        ? `Filtré · ${selectedClub.name.replace('PulseClub ', '')}`
+                        : totalClubCapacity > 0
+                          ? `${uniqueCitiesCount > 0 ? `${uniqueCitiesCount} ville${uniqueCitiesCount > 1 ? 's' : ''} · ` : ''}${totalClubCapacity.toLocaleString(dateLocale)} places`
+                          : uniqueCitiesCount > 0
+                            ? `${uniqueCitiesCount} ville${uniqueCitiesCount > 1 ? 's' : ''} couverte${uniqueCitiesCount > 1 ? 's' : ''}`
+                            : 'Aucun club configuré'
+                    }
+                    className="flex-1 leading-snug tabular-nums"
+                  />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-petrol-500 transition-transform duration-200 group-hover:-translate-y-0.5 ltr:group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 group-hover:text-petrol-900 rtl:-scale-x-100" />
+                </div>
+              </div>
+            </div>
+          </button>
+
+          {/* Card 4: Dossiers en attente */}
+          <button
+            type="button"
+            onClick={() => onNavigate('enrollments')}
+            className={`group relative flex min-h-[154px] flex-col justify-between overflow-hidden rounded-[22px] border p-5 text-start transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol-600 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f3eb] cursor-pointer ${
+              pendingEnrollmentsCount > 0
+                ? 'border-apricot-500/30 bg-gradient-to-br from-[#FFFBF6] via-[#FFF4E6] to-[#FCE6CC] shadow-[0_14px_30px_-20px_rgba(176,79,7,0.32)] hover:border-apricot-600/45'
+                : 'border-petrol-900/10 bg-gradient-to-br from-[#FFFDF9] via-[#FFFDF9] to-[#F3EDE2] shadow-[0_14px_30px_-22px_rgba(7,62,70,0.24)] hover:border-petrol-700/25'
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className={`pc-aura-animate pointer-events-none absolute inset-0 ${
+                pendingEnrollmentsCount > 0
+                  ? 'bg-[radial-gradient(circle_at_96%_8%,rgba(248,131,36,0.26),transparent_56%)]'
+                  : 'bg-[radial-gradient(circle_at_96%_8%,rgba(7,62,70,0.09),transparent_56%)]'
+              }`}
+            />
+
+            <div className="relative flex items-start justify-between gap-3">
+              <FittedPhrase
+                text={pendingEnrollmentsCount > 1 ? 'Dossiers en attente' : 'Dossier en attente'}
+                className={`flex-1 text-xs font-semibold tracking-[0.01em] leading-snug ${
+                  pendingEnrollmentsCount > 0 ? 'text-apricot-800' : 'text-petrol-800/85'
+                }`}
+              />
+              <span
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 ${
+                  pendingEnrollmentsCount > 0
+                    ? 'bg-apricot-500/15 text-apricot-800 ring-apricot-600/20'
+                    : 'bg-petrol-900/6 text-petrol-800 ring-petrol-900/10'
+                }`}
+              >
+                <Clock className="h-4.5 w-4.5" />
+              </span>
+            </div>
+
+            <div className="relative mt-4 space-y-3">
+              <FittedText
+                as="p"
+                className={`font-display text-[36px] font-extrabold tracking-[-0.03em] leading-none tabular-nums ${
+                  pendingEnrollmentsCount > 0 ? 'text-[#6E2D02]' : 'text-petrol-950'
+                }`}
+              >
+                {pendingEnrollmentsCount}
+              </FittedText>
+              <div className="space-y-2">
+                <div
+                  className={`h-1.5 w-full overflow-hidden rounded-full ${
+                    pendingEnrollmentsCount > 0 ? 'bg-apricot-800/12' : 'bg-petrol-900/8'
+                  }`}
+                >
+                  <div
+                    className={`h-full rounded-full transition-[width] duration-300 ${
+                      pendingEnrollmentsCount > 0
+                        ? 'bg-gradient-to-r from-apricot-700 to-apricot-500'
+                        : 'bg-gradient-to-r from-petrol-700 to-emerald-600'
+                    }`}
+                    style={{
+                      width: `${
+                        totalEnrollmentsCount > 0 ? Math.min(100, Math.max(0, processedEnrollmentsPct)) : 100
+                      }%`,
+                    }}
+                  />
+                </div>
+                <div
+                  className={`flex items-center justify-between gap-2 text-xs font-medium ${
+                    pendingEnrollmentsCount > 0 ? 'text-apricot-800/90' : 'text-petrol-800/75'
+                  }`}
+                >
+                  <FittedPhrase
+                    text={
+                      totalEnrollmentsCount > 0
+                        ? `${processedEnrollmentsPct}% traités · ${totalEnrollmentsCount} total`
+                        : 'Tout est à jour'
+                    }
+                    className="flex-1 leading-snug tabular-nums"
+                  />
+                  <ArrowUpRight
+                    className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 ltr:group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 rtl:-scale-x-100 ${
+                      pendingEnrollmentsCount > 0
+                        ? 'text-apricot-700'
+                        : 'text-petrol-500 group-hover:text-petrol-900'
+                    }`}
+                  />
+                </div>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        {/* Clean club scope switcher */}
+        <div
+          role="group"
+          aria-label="Filtrer par club"
+          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar rounded-2xl border border-petrol-900/8 bg-[#EFE8DC]/70 p-1.5"
+        >
+          <button
+            type="button"
+            onClick={() => onSelectClub('all')}
+            aria-pressed={selectedClubId === 'all'}
+            className={`inline-flex min-h-[38px] items-center rounded-xl px-3.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              selectedClubId === 'all'
+                ? 'bg-petrol-900 text-white shadow-xs'
+                : 'text-petrol-800 hover:bg-[#FFFDF9]/80'
+            }`}
+          >
+            Tous les clubs
+          </button>
+          {db.clubs.map((club) => {
+            const active = selectedClubId === club.id;
+            return (
+              <button
+                key={club.id}
+                type="button"
+                onClick={() => onSelectClub(club.id)}
+                aria-pressed={active}
+                className={`inline-flex min-h-[38px] items-center gap-2 rounded-xl px-3.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  active
+                    ? 'bg-petrol-900 text-white shadow-xs'
+                    : 'text-petrol-800 hover:bg-[#FFFDF9]/80'
+                }`}
+              >
+                <img
+                  referrerPolicy="no-referrer"
+                  src={getClubLogo(club)}
+                  alt=""
+                  className="h-4.5 w-4.5 rounded-full object-cover bg-white ring-1 ring-black/10 shrink-0"
+                />
+                <span>{club.name.replace('PulseClub ', '')}</span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
