@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { THEME_ASSETS } from '../../data/themeAssets';
+import { getDisciplineSurface } from '../../data/courtSurfaces';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -1426,7 +1427,7 @@ export function PublicVisitorShell({
                     <article key={t.id} className="card-porcelain rounded-3xl overflow-hidden flex flex-col">
                       <div className="h-44 bg-petrol-900 overflow-hidden">
                         <SafeImage
-                          src={t.imageUrl || THEME_ASSETS.tournament}
+                          src={t.imageUrl || getDisciplineSurface(t.discipline).image || THEME_ASSETS.tournament}
                           alt={t.title}
                           className="h-full w-full object-cover"
                         />

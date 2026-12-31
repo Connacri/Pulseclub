@@ -28,8 +28,14 @@ import {
   suggestTournamentConfig,
 } from '../../utils/tournaments';
 import { getClubLogo } from '../../utils/seasons';
+import { getDisciplineSurface } from '../../data/courtSurfaces';
 import { useMergedClubs } from '../../hooks/useSyncClubId';
 import { AdSlotBanner } from '../shared/AdSlotBanner';
+import {
+  LiveScoreboardCard,
+  type ScoreboardCompetitor,
+  type ScoreboardPreviousMatch,
+} from '../shared/LiveScoreboardCard';
 import { EASE_SMOOTH, EmptyState, Modal, SafeImage } from '../shared/UiPrimitives';
 import { CreateTournamentModal } from './CreateTournamentModal';
 
@@ -72,6 +78,7 @@ export function TournamentsView({
   );
   const tournaments = db.tournaments || [];
   const [selectedId, setSelectedId] = useState<string>(tournaments[0]?.id || '');
+  const [featuredMatchId, setFeaturedMatchId] = useState<string>('');
   const activeTournament =
     tournaments.find((t) => t.id === selectedId) || tournaments[0] || null;
 
@@ -165,16 +172,113 @@ export function TournamentsView({
   const runnerUp = getParticipantById(activeTournament?.runnerUpId);
   const thirdPlace = getParticipantById(activeTournament?.thirdPlaceId);
 
+  const activeSurface = activeTournament
+    ? getDisciplineSurface(activeTournament.discipline)
+    : getDisciplineSurface('Padel');
+
+  const playableMatches = useMemo(() => {
+    if (!activeTournament) return [];
+    return activeTournament.matches.filter((m) => !m.isBye && m.slotA && m.slotB);
+  }, [activeTournament]);
+
+  const featuredMatch = useMemo(() => {
+    if (!activeTournament) return null;
+    if (featuredMatchId) {
+      const found = activeTournament.matches.find((m) => m.id === featuredMatchId && !m.isBye);
+      if (found && found.slotA && found.slotB) return found;
+    }
+    const finalMatch = activeTournament.matches.find(
+      (m) => !m.isThirdPlace && !m.nextMatchId && m.slotA && m.slotB
+    );
+    if (finalMatch) return finalMatch;
+    const ready = playableMatches.find((m) => m.status === 'pret');
+    if (ready) return ready;
+    return playableMatches[playableMatches.length - 1] || null;
+  }, [activeTournament, featuredMatchId, playableMatches]);
+
+  const mapParticipantToCompetitor = (
+    p: TournamentMatch['slotA'],
+    fallbackAccent: string,
+    indexSeed?: number
+  ): ScoreboardCompetitor => {
+    const memberRecord = p?.memberId
+      ? db.members.find((m) => m.id === p.memberId)
+      : undefined;
+    const clubRecord = p?.clubId
+      ? availableClubs.find((c) => c.id === p.clubId)
+      : undefined;
+    return {
+      id: p?.id || 'tbd',
+      name: p?.name || 'À déterminer',
+      seed: p?.seed ?? indexSeed,
+      avatarUrl: memberRecord?.avatarUrl || (clubRecord ? getClubLogo(clubRecord) : undefined),
+      badgeText: clubRecord ? clubRecord.name.replace(/^PulseClub\s+/i, '').slice(0, 2).toUpperCase() : undefined,
+      accentBg: fallbackAccent,
+    };
+  };
+
+  const featuredPreviousMatches = useMemo<ScoreboardPreviousMatch[]>(() => {
+    if (!activeTournament || !featuredMatch || !featuredMatch.slotA || !featuredMatch.slotB) {
+      return [];
+    }
+    const idA = featuredMatch.slotA.id;
+    const idB = featuredMatch.slotB.id;
+    const rows: ScoreboardPreviousMatch[] = [];
+    for (const m of activeTournament.matches) {
+      if (m.id === featuredMatch.id || m.isBye || !m.slotA || !m.slotB) continue;
+      const hasA = m.slotA.id === idA || m.slotB.id === idA;
+      const hasB = m.slotA.id === idB || m.slotB.id === idB;
+      if (!hasA && !hasB) continue;
+      rows.push({
+        id: m.id,
+        roundLabel: m.roundLabel,
+        competitorA: mapParticipantToCompetitor(m.slotA, '#EA580C'),
+        competitorB: mapParticipantToCompetitor(m.slotB, '#2563EB'),
+        scoreA: m.scoreA,
+        scoreB: m.scoreB,
+        detail: m.detail,
+        winnerId: m.winnerId,
+        ownerId: hasA && hasB ? 'both' : hasA ? 'A' : 'B',
+      });
+    }
+    // If the featured match is in Round 0 (no prior matches yet for A/B), show other matches from the tournament so the drawer stays useful
+    if (rows.length === 0) {
+      for (const m of playableMatches) {
+        if (m.id === featuredMatch.id || !m.slotA || !m.slotB) continue;
+        rows.push({
+          id: m.id,
+          roundLabel: m.roundLabel,
+          competitorA: mapParticipantToCompetitor(m.slotA, '#EA580C'),
+          competitorB: mapParticipantToCompetitor(m.slotB, '#2563EB'),
+          scoreA: m.scoreA,
+          scoreB: m.scoreB,
+          detail: m.detail,
+          winnerId: m.winnerId,
+          ownerId: 'both',
+        });
+        if (rows.length >= 4) break;
+      }
+    }
+    return rows.slice().reverse();
+  }, [activeTournament, featuredMatch, playableMatches, db.members, availableClubs]);
+
+  const handleCycleFeaturedMatch = () => {
+    if (playableMatches.length <= 1 || !featuredMatch) return;
+    const idx = playableMatches.findIndex((m) => m.id === featuredMatch.id);
+    const next = playableMatches[(idx + 1) % playableMatches.length];
+    setFeaturedMatchId(next.id);
+  };
+
   return (
     <div className="space-y-6">
-      {/* Painterly Ghibli Tournament Hero Banner */}
+      {/* Discipline-Specific Tournament Hero Banner */}
       <div className="relative rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm min-h-[190px] flex items-end">
         <SafeImage
-          src={activeTournament?.imageUrl || CLUB_IMAGES.tournament}
-          alt="Arène de tournoi PulseClub"
+          src={activeTournament?.imageUrl || activeSurface.image || CLUB_IMAGES.tournament}
+          alt={`Surface ${activeSurface.label}`}
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-slate-950/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-slate-950/25" />
         <div className="relative z-10 w-full p-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-apricot-300">
@@ -225,20 +329,30 @@ export function TournamentsView({
             {tournaments.map((tr) => {
               const prog = getTournamentProgress(tr);
               const selected = activeTournament?.id === tr.id;
+              const trSurface = getDisciplineSurface(tr.discipline);
               return (
                 <motion.button
                   key={tr.id}
                   type="button"
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.985 }}
-                  onClick={() => setSelectedId(tr.id)}
-                  className={`text-left rounded-2xl border p-4 transition-colors cursor-pointer ${
+                  onClick={() => {
+                    setSelectedId(tr.id);
+                    setFeaturedMatchId('');
+                  }}
+                  className={`relative overflow-hidden text-left rounded-2xl border p-4 transition-colors cursor-pointer ${
                     selected
-                      ? 'border-petrol-800 bg-white shadow-sm'
+                      ? 'border-petrol-800 bg-white shadow-sm ring-1 ring-petrol-800/15'
                       : 'border-slate-200 bg-white/85 hover:bg-white'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-2">
+                  <img
+                    src={tr.imageUrl || trSurface.image}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 object-cover opacity-20 [mask-image:linear-gradient(to_left,black,transparent)]"
+                  />
+                  <div className="relative z-10 flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <img
 referrerPolicy="no-referrer"                         src={getClubLogo(availableClubs.find((c) => c.id === tr.clubId))}
@@ -413,61 +527,130 @@ referrerPolicy="no-referrer"                         src={getClubLogo(availableC
                 </motion.div>
               )}
 
-              {/* Interactive Knockout Bracket Grid */}
-              <div className="rounded-2xl border border-slate-200 bg-white/95 p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <h3 className="font-display text-base font-semibold text-slate-900">
-                    Tableau à élimination directe
-                  </h3>
-                  <p className="text-xs text-slate-500">
-                    {activeTournamentReadOnly
-                      ? 'Suivi en temps réel des qualifications'
-                      : 'Cliquez sur un match prêt pour saisir le score et qualifier le vainqueur'}
-                  </p>
-                </div>
+              {/* Live Apple-Sports Scoreboard Card + Knockout Bracket Side-by-Side */}
+              <div className="grid grid-cols-1 gap-6 xl:grid-cols-12 items-start">
+                {featuredMatch && featuredMatch.slotA && featuredMatch.slotB && (
+                  <div className="xl:col-span-5 2xl:col-span-4 min-w-0 max-w-lg mx-auto w-full xl:max-w-none">
+                    <LiveScoreboardCard
+                      discipline={activeTournament.discipline}
+                      eyebrow={`${activeTournament.title} · ${activeTournament.venueName || activeSurface.label} · ${featuredMatch.roundLabel}`}
+                      centerStatusLabel={
+                        featuredMatch.status === 'termine'
+                          ? 'Score final'
+                          : featuredMatch.status === 'pret'
+                          ? 'À jouer'
+                          : 'En attente'
+                      }
+                      centerSubLabel={featuredMatch.detail || `${activeTournament.discipline} · ${activeTournament.standardRef}`}
+                      competitorA={mapParticipantToCompetitor(featuredMatch.slotA, '#EA580C', 1)}
+                      competitorB={mapParticipantToCompetitor(featuredMatch.slotB, '#2563EB', 2)}
+                      scoreA={featuredMatch.scoreA}
+                      scoreB={featuredMatch.scoreB}
+                      winnerId={featuredMatch.winnerId}
+                      detail={featuredMatch.detail}
+                      primaryActionLabel={
+                        !activeTournamentReadOnly
+                          ? featuredMatch.status === 'termine'
+                            ? 'Modifier le score'
+                            : 'Saisir le score'
+                          : playableMatches.length > 1
+                          ? 'Match suivant'
+                          : undefined
+                      }
+                      primaryActionIcon={!activeTournamentReadOnly ? 'edit' : 'trophy'}
+                      onPrimaryAction={
+                        !activeTournamentReadOnly
+                          ? () => handleOpenScore(featuredMatch)
+                          : playableMatches.length > 1
+                          ? handleCycleFeaturedMatch
+                          : undefined
+                      }
+                      footerCaption={
+                        activeTournament.refereeName
+                          ? `Arbitre : ${activeTournament.refereeName} · ${activeSurface.label}`
+                          : `Norme ${activeTournament.standardRef} · ${activeSurface.label}`
+                      }
+                      drawerTitle="Matchs précédents"
+                      previousMatches={featuredPreviousMatches}
+                      onSelectMatch={(matchId) => setFeaturedMatchId(matchId)}
+                      onCycleFeatured={playableMatches.length > 1 ? handleCycleFeaturedMatch : undefined}
+                      cycleTooltip="Afficher un autre match sur le terrain"
+                    />
+                  </div>
+                )}
 
-                <div className="overflow-x-auto pb-2">
-                  <div className="flex items-stretch gap-5 min-w-max">
-                    {groupedRounds.map((col, colIdx) => {
-                      const isFinalCol = colIdx === groupedRounds.length - 1;
-                      return (
-                        <div key={col.roundIndex} className="w-[268px] shrink-0 flex flex-col">
-                          <div className="mb-3 pb-2 border-b border-slate-100 flex items-center justify-between">
-                            <span className="font-display text-xs font-bold text-slate-800">
-                              {col.label}
-                            </span>
-                            <span className="font-mono text-[11px] text-slate-400">
-                              {col.matches.filter((m) => m.status === 'termine').length}/{col.matches.length}
-                            </span>
-                          </div>
+                {/* Interactive Knockout Bracket Grid */}
+                <div
+                  className={`${
+                    featuredMatch && featuredMatch.slotA && featuredMatch.slotB
+                      ? 'xl:col-span-7 2xl:col-span-8'
+                      : 'xl:col-span-12'
+                  } rounded-2xl border border-slate-200 bg-white/95 p-5 min-w-0`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 className="font-display text-base font-semibold text-slate-900">
+                      Tableau à élimination directe
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      {activeTournamentReadOnly
+                        ? 'Touchez un match pour l’afficher sur le terrain des scores'
+                        : 'Touchez un match pour le projeter sur le terrain ou saisir son score'}
+                    </p>
+                  </div>
 
-                          <div className="flex-1 flex flex-col justify-around gap-4">
-                            {col.matches.map((match) => (
-                              <BracketMatchCard
-                                key={match.id}
-                                match={match}
-                                readOnly={activeTournamentReadOnly}
-                                onScore={() => handleOpenScore(match)}
-                              />
-                            ))}
+                  <div className="overflow-x-auto pb-2">
+                    <div className="flex items-stretch gap-5 min-w-max">
+                      {groupedRounds.map((col, colIdx) => {
+                        const isFinalCol = colIdx === groupedRounds.length - 1;
+                        return (
+                          <div key={col.roundIndex} className="w-[268px] shrink-0 flex flex-col">
+                            <div className="mb-3 pb-2 border-b border-slate-100 flex items-center justify-between">
+                              <span className="font-display text-xs font-bold text-slate-800">
+                                {col.label}
+                              </span>
+                              <span className="font-mono text-[11px] text-slate-400">
+                                {col.matches.filter((m) => m.status === 'termine').length}/{col.matches.length}
+                              </span>
+                            </div>
 
-                            {/* 3rd place match tucked cleanly beneath the Finale */}
-                            {isFinalCol && thirdPlaceMatch && (
-                              <div className="pt-3 border-t border-dashed border-slate-200">
-                                <p className="text-[11px] font-semibold text-orange-700 mb-2">
-                                  Petite finale · 3e place
-                                </p>
+                            <div className="flex-1 flex flex-col justify-around gap-4">
+                              {col.matches.map((match) => (
                                 <BracketMatchCard
-                                  match={thirdPlaceMatch}
+                                  key={match.id}
+                                  match={match}
+                                  selected={featuredMatch?.id === match.id}
                                   readOnly={activeTournamentReadOnly}
-                                  onScore={() => handleOpenScore(thirdPlaceMatch)}
+                                  onSelect={() => {
+                                    if (match.slotA && match.slotB) setFeaturedMatchId(match.id);
+                                  }}
+                                  onScore={() => handleOpenScore(match)}
                                 />
-                              </div>
-                            )}
+                              ))}
+
+                              {/* 3rd place match tucked cleanly beneath the Finale */}
+                              {isFinalCol && thirdPlaceMatch && (
+                                <div className="pt-3 border-t border-dashed border-slate-200">
+                                  <p className="text-[11px] font-semibold text-orange-700 mb-2">
+                                    Petite finale · 3e place
+                                  </p>
+                                  <BracketMatchCard
+                                    match={thirdPlaceMatch}
+                                    selected={featuredMatch?.id === thirdPlaceMatch.id}
+                                    readOnly={activeTournamentReadOnly}
+                                    onSelect={() => {
+                                      if (thirdPlaceMatch.slotA && thirdPlaceMatch.slotB) {
+                                        setFeaturedMatchId(thirdPlaceMatch.id);
+                                      }
+                                    }}
+                                    onScore={() => handleOpenScore(thirdPlaceMatch)}
+                                  />
+                                </div>
+                              )}
+                            </div>
                           </div>
-                        </div>
-                      );
-                    })}
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -613,22 +796,32 @@ referrerPolicy="no-referrer"                         src={getClubLogo(availableC
 
 function BracketMatchCard({
   match,
+  selected = false,
   readOnly,
+  onSelect,
   onScore,
 }: {
   match: TournamentMatch;
+  selected?: boolean;
   readOnly: boolean;
+  onSelect?: () => void;
   onScore: () => void;
 }) {
   const canScore = !readOnly && !match.isBye && Boolean(match.slotA && match.slotB);
+  const canSelect = Boolean(onSelect && !match.isBye && match.slotA && match.slotB);
   const aWon = Boolean(match.winnerId && match.slotA && match.winnerId === match.slotA.id);
   const bWon = Boolean(match.winnerId && match.slotB && match.winnerId === match.slotB.id);
 
   return (
     <motion.div
-      whileHover={canScore ? { y: -1.5 } : undefined}
+      whileHover={canScore || canSelect ? { y: -1.5 } : undefined}
       transition={{ duration: 0.16, ease: EASE_SMOOTH }}
-      className="rounded-xl border border-slate-200 bg-[#FAFDF9] overflow-hidden shadow-xs"
+      onClick={() => canSelect && onSelect?.()}
+      className={`rounded-xl border bg-[#FAFDF9] overflow-hidden shadow-xs transition-all ${
+        selected
+          ? 'border-petrol-800 ring-2 ring-petrol-800/20 shadow-sm'
+          : 'border-slate-200'
+      } ${canSelect ? 'cursor-pointer' : ''}`}
     >
       <div className="divide-y divide-slate-200/70">
         {/* Slot A */}
@@ -702,7 +895,10 @@ function BracketMatchCard({
         {canScore && (
           <button
             type="button"
-            onClick={onScore}
+            onClick={(e) => {
+              e.stopPropagation();
+              onScore();
+            }}
             className="inline-flex items-center gap-1 font-semibold text-petrol-800 hover:text-petrol-950 cursor-pointer shrink-0"
           >
             <Pencil className="h-2.5 w-2.5" />

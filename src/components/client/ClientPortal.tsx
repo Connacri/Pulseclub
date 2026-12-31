@@ -96,6 +96,7 @@ import { ProfileManagerView } from '../shared/ProfileManagerView';
 import { PublicProfilePreview } from '../shared/PublicProfilePreview';
 import { MediaImagePicker } from '../shared/MediaImagePicker';
 import { getDisciplineColor } from '../../utils/disciplineColors';
+import { getDisciplineSurface } from '../../data/courtSurfaces';
 import { useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
 import { CatalogView, type CatalogOrderPayload } from '../shared/CatalogView';
 import { AboutForslogView } from '../shared/AboutForslogView';
@@ -1094,7 +1095,7 @@ export function ClientPortal({
                       >
                         <div className="relative h-44 w-full">
                           <SafeImage
-                            src={t.imageUrl || CLUB_IMAGES.tournament}
+                            src={t.imageUrl || getDisciplineSurface(t.discipline).image || CLUB_IMAGES.tournament}
                             alt={t.title}
                             className="h-full w-full object-cover"
                           />
