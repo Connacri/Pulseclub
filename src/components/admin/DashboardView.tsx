@@ -14,6 +14,7 @@ import {
 import {
   Activity,
   ArrowRight,
+  Award,
   Banknote,
   Bell,
   Building2,
@@ -37,6 +38,8 @@ import { computeCoachBriefing } from '../../utils/psychology';
 import { CLUB_IMAGES } from '../../data/seedData';
 import { THEME_ASSETS } from '../../data/themeAssets';
 import { getClubLogo } from '../../utils/seasons';
+import { deriveRoleAssignments, filterRoleAssignments } from '../../utils/roleDirectory';
+import { useMergedCoaches } from '../../hooks/useSyncClubId';
 import { EASE_SMOOTH, SafeImage } from '../shared/UiPrimitives';
 import { SeasonBanner } from '../shared/SeasonBanner';
 import { useI18n } from '../../i18n/I18nContext';
@@ -89,6 +92,18 @@ export function DashboardView({
   const dateLocale = LOCALE_MAP[locale].dateLocale;
   const [gaugeShowAttendance, setGaugeShowAttendance] = useState(true);
   const metrics = computeDashboardMetrics(db, selectedClubId);
+  const { coaches: mergedCoaches } = useMergedCoaches(db.coaches || []);
+  const coachStats = useMemo(() => {
+    const assignments = deriveRoleAssignments({ ...db, coaches: mergedCoaches });
+    const scoped = filterRoleAssignments(assignments, {
+      role: 'coach',
+      clubId: selectedClubId === 'all' ? undefined : selectedClubId,
+    });
+    const active = scoped.filter((a) => a.isActive).length;
+    const total = scoped.length;
+    const inactive = Math.max(0, total - active);
+    return { active, total, inactive };
+  }, [db, mergedCoaches, selectedClubId]);
   const currency = db.settings.currency;
 
   const axisColor = '#64748B';
@@ -302,8 +317,8 @@ export function DashboardView({
             </div>
           </div>
 
-          {/* Clean interactive summary strip (replaces cramped concatenated subtitle) */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 rounded-2xl border border-petrol-900/8 bg-petrol-50/45 divide-y sm:divide-y-0 sm:divide-x divide-petrol-900/8 rtl:sm:divide-x-reverse overflow-hidden">
+          {/* Clean interactive summary strip */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-2xl border border-petrol-900/8 bg-petrol-50/45 divide-y sm:divide-y-0 sm:divide-x divide-petrol-900/8 rtl:sm:divide-x-reverse overflow-hidden">
             <button
               type="button"
               onClick={() => onNavigate('members')}
@@ -327,8 +342,30 @@ export function DashboardView({
 
             <button
               type="button"
+              onClick={() => onNavigate('coach_hub')}
+              className="group flex items-center justify-between gap-3 px-4 py-3.5 text-start hover:bg-white/80 transition cursor-pointer sm:border-t lg:border-t-0 border-petrol-900/8"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-petrol-900/8 text-emerald-700 group-hover:border-emerald-600/30 transition">
+                  <Award className="h-4.5 w-4.5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="font-display text-xl font-extrabold text-petrol-950 tabular-nums leading-none">
+                    {coachStats.active}
+                  </p>
+                  <p className="mt-1 text-xs font-medium text-petrol-800/75 truncate">
+                    {coachStats.active > 1 ? 'Coachs actifs' : 'Coach actif'}
+                    {coachStats.inactive > 0 ? ` · ${coachStats.total} total` : ''}
+                  </p>
+                </div>
+              </div>
+              <ArrowRight className="h-4 w-4 text-petrol-400 group-hover:text-petrol-800 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5 transition shrink-0" />
+            </button>
+
+            <button
+              type="button"
               onClick={() => onNavigate('clubs')}
-              className="group flex items-center justify-between gap-3 px-4 py-3.5 text-start hover:bg-white/80 transition cursor-pointer"
+              className="group flex items-center justify-between gap-3 px-4 py-3.5 text-start hover:bg-white/80 transition cursor-pointer sm:border-t lg:border-t-0 border-petrol-900/8"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-petrol-900/8 text-petrol-800 group-hover:border-petrol-700/30 transition">
@@ -349,7 +386,7 @@ export function DashboardView({
             <button
               type="button"
               onClick={() => onNavigate('enrollments')}
-              className="group flex items-center justify-between gap-3 px-4 py-3.5 text-start hover:bg-white/80 transition cursor-pointer"
+              className="group flex items-center justify-between gap-3 px-4 py-3.5 text-start hover:bg-white/80 transition cursor-pointer sm:border-t lg:border-t-0 border-petrol-900/8"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <span
