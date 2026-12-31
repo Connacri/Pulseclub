@@ -37,6 +37,8 @@ import { ClubPublicProfilePage } from './ClubPublicProfilePage';
 import { PulseClubLogo } from './PulseClubLogo';
 import { ProfileBanner, resolveProfileBannerTone } from './ProfileBanner';
 import { isMemberInClub } from '../../utils/affiliations';
+import { isCoachPubliclyVisible } from '../../utils/governance';
+import { ModerationStatusPill } from './FreshnessBadge';
 import { useMergedCoaches } from '../../hooks/useSyncClubId';
 
 interface PublicProfilePreviewProps {
@@ -73,6 +75,7 @@ export function PublicProfilePreview({
   const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
   const [selectedCoachId, setSelectedCoachId] = useState<string | null>(initialCoachId);
   const [selectedClubId, setSelectedClubId] = useState<string | null>(null);
+  const [adminCoachFilter, setAdminCoachFilter] = useState<'all' | 'active' | 'inactive'>('all');
 
   useEffect(() => {
     if (initialCoachId) {
@@ -94,12 +97,24 @@ export function PublicProfilePreview({
     [db, coaches]
   );
 
+  const isAdminView = role === 'admin';
+  const activeCoachesCount = useMemo(
+    () => coaches.filter((c) => isCoachPubliclyVisible(c)).length,
+    [coaches]
+  );
+  const inactiveCoachesCount = coaches.length - activeCoachesCount;
+
   const publicCoaches = useMemo(
     () =>
-      coaches.filter(
-        (c) => c.isPublic !== false && c.status !== 'revoque' && c.status !== 'suspendu'
-      ),
-    [coaches]
+      isAdminView
+        ? coaches.filter((c) => {
+            const active = isCoachPubliclyVisible(c);
+            if (adminCoachFilter === 'active') return active;
+            if (adminCoachFilter === 'inactive') return !active;
+            return true;
+          })
+        : coaches.filter((c) => isCoachPubliclyVisible(c)),
+    [coaches, isAdminView, adminCoachFilter]
   );
 
   const resolvedClubId = activeClubId !== undefined ? activeClubId : role === 'admin' ? db.settings.activeClubManagerId : undefined;
@@ -656,28 +671,67 @@ export function PublicProfilePreview({
             </div>
           )}
 
-          {/* 6. PUBLIC COACHES & SERVICES DIRECTORY (for ALL roles) */}
-          {publicCoaches.length > 0 && (
+          {/* 6. PUBLIC COACHES & SERVICES DIRECTORY (for ALL roles; Admin sees active & inactive) */}
+          {(publicCoaches.length > 0 || (isAdminView && coaches.length > 0)) && (
             <div className="space-y-3 border-t border-slate-100 pt-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-display text-base font-extrabold text-petrol-900 flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-apricot-500" />
-                  <span>Coachs & Services publics ({publicCoaches.length})</span>
+                  <span>
+                    {isAdminView
+                      ? `Coachs actifs & inactifs (${publicCoaches.length})`
+                      : `Coachs & Services publics (${publicCoaches.length})`}
+                  </span>
                 </h3>
-                <span className="text-[11px] text-slate-500">
-                  Club & Indépendants free-lance
-                </span>
+                {isAdminView ? (
+                  <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-slate-100 p-1">
+                    {(
+                      [
+                        { id: 'all', label: `Tous (${coaches.length})` },
+                        { id: 'active', label: `Actifs (${activeCoachesCount})` },
+                        { id: 'inactive', label: `Inactifs (${inactiveCoachesCount})` },
+                      ] as const
+                    ).map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setAdminCoachFilter(opt.id)}
+                        className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                          adminCoachFilter === opt.id
+                            ? 'bg-petrol-900 text-white'
+                            : 'text-slate-600 hover:text-petrol-950'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <span className="text-[11px] text-slate-500">
+                    Club & Indépendants free-lance
+                  </span>
+                )}
               </div>
+              {publicCoaches.length === 0 ? (
+                <p className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-5 text-center text-xs font-semibold text-slate-500">
+                  Aucun coach dans cette catégorie.
+                </p>
+              ) : (
               <div className={`grid gap-3 ${device === 'mobile' ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'}`}>
                 {publicCoaches.map((coach) => {
                   const indep = isCoachIndependant(coach, db.clubs);
                   const affiliation = getCoachAffiliationLabel(coach, db.clubs);
                   const startingPrice = getCoachStartingPrice(coach);
                   const serviceCount = coach.services?.length || 0;
+                  const coachActive = isCoachPubliclyVisible(coach);
                   return (
                     <div
                       key={coach.id}
-                      className="overflow-hidden flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/60"
+                      className={`overflow-hidden flex flex-col justify-between rounded-2xl border ${
+                        coachActive
+                          ? 'border-slate-200 bg-slate-50/60'
+                          : 'border-amber-200 bg-amber-50/50'
+                      }`}
                     >
                       <ProfileBanner
                         tone={indep ? 'coach_indep' : 'coach'}
@@ -687,6 +741,13 @@ export function PublicProfilePreview({
                         visibilityLabel={coach.isPublic !== false ? 'Public' : 'Privé'}
                         size="compact"
                       />
+                      {isAdminView && (
+                        <div className="flex flex-wrap items-center gap-1.5 px-4 pt-3">
+                          <ModerationStatusPill
+                            status={coach.status || (coach.isPublic === false ? 'en_attente' : 'valide')}
+                          />
+                        </div>
+                      )}
                       <div className="flex flex-1 flex-col justify-between gap-3 p-4">
                       <div className="space-y-2.5">
                         <div className="flex items-center gap-3">
@@ -752,6 +813,7 @@ export function PublicProfilePreview({
                   );
                 })}
               </div>
+              )}
             </div>
           )}
             </>

@@ -4506,10 +4506,12 @@ export async function fetchAccessibleCoaches(
             worksOnHolidays: false,
             isPublic: data.isPublic !== false,
             status:
-              data.status === 'suspendu'
-                ? 'suspendu'
-                : data.status === 'en_attente'
-                ? 'en_attente'
+              data.status === 'suspendu' ||
+              data.status === 'en_attente' ||
+              data.status === 'pause' ||
+              data.status === 'revoque' ||
+              data.status === 'refusee'
+                ? (data.status as ModerationStatus)
                 : 'valide',
             avatarUrl: safeUrlOrUndefined(
               typeof data.photoURL === 'string' ? data.photoURL : undefined

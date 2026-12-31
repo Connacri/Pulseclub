@@ -43,6 +43,8 @@ import { InteractiveOsmMap, type OsmMapMarker, type OsmMarkerKind } from './Inte
 import { PlaceSearchInput, type SelectedPlaceResult } from './PlaceSearchInput';
 import { ProfileBanner } from './ProfileBanner';
 import { EntityProfileModal, type ProfileModalTarget } from './EntityProfileModal';
+import { ModerationStatusPill } from './FreshnessBadge';
+import { isCoachPubliclyVisible } from '../../utils/governance';
 
 interface ClubsMapViewProps {
   db: PulseClubDatabase;
@@ -982,6 +984,16 @@ export function ClubsMapView({
                                   <UserCheck className="h-2.5 w-2.5" />
                                   Coach
                                 </span>
+                                {role === 'admin' && !isCoachPubliclyVisible(coach) && (
+                                  <ModerationStatusPill
+                                    status={coach.status || (coach.isPublic === false ? 'en_attente' : 'valide')}
+                                  />
+                                )}
+                                {role === 'admin' && coach.isPublic === false && (
+                                  <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[11px] font-bold text-slate-700 whitespace-nowrap">
+                                    Privé
+                                  </span>
+                                )}
                                 {!hasExactPin && (
                                   <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800 whitespace-nowrap">
                                     Position approx.

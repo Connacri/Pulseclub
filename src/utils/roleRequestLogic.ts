@@ -11,6 +11,7 @@ import type {
   RoleChangeRequest,
 } from '../types/pulseclub';
 import { mergeCoachClubIds, mergeMemberClubIds } from './affiliations';
+import { buildApprovedCoachId } from './clubScope';
 import { PRIMARY_ADMIN_EMAIL } from './governance';
 
 export interface RoleRequestIdentity {
@@ -717,7 +718,13 @@ export function applyRoleRequestModeration(
             : c
         );
       } else {
-        const newCoachId = `coach-${Date.now()}`;
+        let newCoachId = buildApprovedCoachId({
+          userId: identity.userId,
+          requestId,
+        });
+        if (nextCoaches.some((c) => c.id === newCoachId)) {
+          newCoachId = `${newCoachId}-${nextCoaches.length + 1}`;
+        }
         linkedCoachId = newCoachId;
         const createdCoach: CoachProfile = {
           id: newCoachId,

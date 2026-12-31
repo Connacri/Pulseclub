@@ -300,7 +300,7 @@ import {
   resolveSafeManagedClubId,
 } from './utils/clubIsolation';
 import { groupDrawerNavItems } from './utils/drawerNavigation';
-import { scopeDatabaseForClub, backfillClubOwners } from './utils/clubScope';
+import { scopeDatabaseForClub, backfillClubOwners, materializeApprovedCoaches } from './utils/clubScope';
 import { mergeExchangeNotifications } from './utils/exchangeNotifications';
 import { repairClubOwner, sendClubNotices, subscribeClubExchange, type ClubNotice, type ClubStage, type StageApplication } from './lib/clubExchange';
 import { ClubStagesPanel } from './components/panels/ClubStagesPanel';
@@ -2275,8 +2275,13 @@ export default function App() {
 
   useEffect(() => {
     if (!db) return;
-    if (reconcileRoleNotifications(backfillClubOwners(db)) === db) return;
-    updateDb((prev) => reconcileRoleNotifications(backfillClubOwners(prev)));
+    const reconciled = reconcileRoleNotifications(
+      materializeApprovedCoaches(backfillClubOwners(db))
+    );
+    if (reconciled === db) return;
+    updateDb((prev) =>
+      reconcileRoleNotifications(materializeApprovedCoaches(backfillClubOwners(prev)))
+    );
   }, [db, updateDb]);
 
   const [exchange, setExchange] = useState<{ stages: ClubStage[]; applications: StageApplication[]; notices: ClubNotice[] }>(
@@ -2284,6 +2289,7 @@ export default function App() {
   );
   const [exchangeFailed, setExchangeFailed] = useState(false);
   const repairedClubsRef = useRef(new Set<string>());
+  const repairedCoachesRef = useRef(new Set<string>());
 
   useEffect(() => {
     setExchange({ stages: [], applications: [], notices: [] });
@@ -2311,6 +2317,38 @@ export default function App() {
       void repairClubOwner(r.clubId, r.userId).catch(() => repairedClubsRef.current.delete(r.clubId!));
     });
   }, [db?.clubRoleRequests, isPrimaryAdmin, user?.uid]);
+
+  // Auto-publish materialized coach profiles to Firestore so validated coaches appear and count
+  // for everyone even before they complete their profile form.
+  useEffect(() => {
+    if (!db || !user?.emailVerified) return;
+    const approvedCoachRequests = (db.roleRequests || []).filter(
+      (r) => r.requestedRole === 'coach' && r.status === 'valide'
+    );
+    if (approvedCoachRequests.length === 0) return;
+
+    for (const coach of db.coaches || []) {
+      if (repairedCoachesRef.current.has(coach.id)) continue;
+      if (coach.status === 'revoque' || coach.status === 'suspendu') continue;
+      const isOwnCoach = Boolean(coach.ownerUid && coach.ownerUid === user.uid);
+      const matchesApprovedReq = approvedCoachRequests.some(
+        (r) =>
+          (r.userId && coach.ownerUid === r.userId) ||
+          (r.email && coach.email && r.email.trim().toLowerCase() === coach.email.trim().toLowerCase())
+      );
+      if (!matchesApprovedReq) continue;
+      if (!isOwnCoach && !isPrimaryAdmin) continue;
+      repairedCoachesRef.current.add(coach.id);
+      void saveCoachToCloud(user, {
+        ...coach,
+        ownerUid: coach.ownerUid || user.uid,
+        isPublic: coach.isPublic !== false,
+        status: coach.status || 'valide',
+      }).catch(() => {
+        repairedCoachesRef.current.delete(coach.id);
+      });
+    }
+  }, [db?.coaches, db?.roleRequests, isPrimaryAdmin, user?.uid, user?.emailVerified]);
 
   const notifyMembersOnline = (clubId: string, members: Member[], title: string, message: string) => {
     const emails = members.filter((m) => isMemberInClub(m, clubId) && m.email).map((m) => m.email);
@@ -6569,7 +6607,7 @@ export default function App() {
       grantedRole === 'coach' &&
       user &&
       user.emailVerified &&
-      (isAdmin || mode === 'club') &&
+      isAdmin &&
       result.linkedCoachId
     ) {
       const approvedCoach = (result.next.coaches || []).find(

@@ -79,7 +79,8 @@ export function useMergedCoaches(
   localCoaches: CoachProfile[] = [],
   options?: { enabled?: boolean; maxCount?: number; refreshKey?: unknown }
 ): { coaches: CoachProfile[]; loading: boolean } {
-  const { user, authReady, isAdmin } = useFirebase();
+  const { user, authReady, isAdmin, isPrimaryAdmin, adminResolved } = useFirebase();
+  const effectiveAdmin = isAdmin || isPrimaryAdmin;
   const enabled = options?.enabled !== false;
   const maxCount = options?.maxCount ?? 80;
   const [cloudCoaches, setCloudCoaches] = useState<CoachProfile[]>([]);
@@ -89,7 +90,7 @@ export function useMergedCoaches(
     if (!enabled || !authReady) return;
     let active = true;
     setLoading(true);
-    void fetchAccessibleCoaches(user, isAdmin, maxCount)
+    void fetchAccessibleCoaches(user, effectiveAdmin, maxCount)
       .then((list) => {
         if (active && list.length > 0) {
           setCloudCoaches(list);
@@ -104,7 +105,7 @@ export function useMergedCoaches(
     return () => {
       active = false;
     };
-  }, [enabled, authReady, user, isAdmin, maxCount, options?.refreshKey]);
+  }, [enabled, authReady, adminResolved, user, effectiveAdmin, maxCount, options?.refreshKey]);
 
   const coaches = useMemo(() => {
     const byId = new Map<string, CoachProfile>();
