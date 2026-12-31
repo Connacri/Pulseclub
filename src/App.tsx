@@ -224,13 +224,19 @@ import {
   subscribePublicTournaments,
   subscribeRoleRequests,
   saveFeatureVisibilityToCloud,
+  syncRoleAssignmentsBackfill,
   updateAdStatusInCloud,
   updateCatalogOrderStatusCloud,
   updateClubRoleRequestStatusInCloud,
   updateMembershipRequestStatusInCloud,
   updateRoleRequestStatusInCloud,
   updateUserPreferredRoleByAdmin,
+  upsertRoleAssignmentToCloud,
 } from './lib/firestoreSync';
+import {
+  buildRoleAssignmentId,
+  normalizeModerationStatus,
+} from './utils/roleDirectory';
 import {
   appendAuditLogEntry,
   createAuditLogEntry,
@@ -6115,12 +6121,39 @@ export default function App() {
       }
     }
     if (status === 'valide' && user && isAdmin && user.emailVerified && result.targetUserId) {
-      void updateUserPreferredRoleByAdmin(user, result.targetUserId, 'club').catch(() => {
+      void updateUserPreferredRoleByAdmin(user, result.targetUserId, 'club', {
+        displayName: result.targetName,
+        linkedEntityId: result.targetClubId,
+        clubId: result.targetClubId,
+      }).catch(() => {
         pushToast(
           'Rôle Club validé localement, mais la mise à jour Cloud du compte a échoué.',
           'info'
         );
       });
+    }
+    if (user && isPrimaryAdmin && user.emailVerified && result.targetUserId) {
+      const normalizedClubStatus = normalizeModerationStatus(status, 'en_attente');
+      void upsertRoleAssignmentToCloud(user, {
+        id: buildRoleAssignmentId(result.targetUserId, 'club'),
+        userId: result.targetUserId,
+        displayName: result.targetName || targetReq?.applicantName || 'Club',
+        role: 'club',
+        status: normalizedClubStatus,
+        isActive: normalizedClubStatus === 'valide',
+        isPublic: normalizedClubStatus === 'valide' && Boolean(result.targetClubId),
+        profileComplete: Boolean(targetReq?.verificationDossier?.isComplete),
+        clubId: result.targetClubId || targetReq?.clubId || '',
+        clubIds: result.targetClubId ? [result.targetClubId] : targetReq?.clubId ? [targetReq.clubId] : [],
+        entityCollection: result.targetClubId ? 'clubs' : '',
+        entityId: result.targetClubId || '',
+        source: 'club_role_request',
+        sourceId: requestId,
+        reviewedBy: user.email || user.uid,
+        reviewedAt: nowIso,
+        moderationReason: reason,
+        updatedAt: nowIso,
+      }).catch(() => {});
     }
     if (
       status === 'valide' &&
@@ -6632,12 +6665,75 @@ export default function App() {
       user.emailVerified &&
       result.targetUserId
     ) {
-      void updateUserPreferredRoleByAdmin(user, result.targetUserId, grantedRole).catch(() => {
+      void updateUserPreferredRoleByAdmin(user, result.targetUserId, grantedRole, {
+        displayName: targetReq?.applicantName || result.targetName,
+        linkedEntityId:
+          grantedRole === 'coach'
+            ? result.linkedCoachId
+            : grantedRole === 'club'
+            ? result.targetClubId
+            : grantedRole === 'client'
+            ? result.linkedMemberId
+            : undefined,
+        clubId: result.targetClubId || targetReq?.clubId,
+      }).catch(() => {
         pushToast(
           `Rôle ${grantedRole} validé localement, mais la mise à jour Cloud du compte a échoué.`,
           'info'
         );
       });
+    }
+    if (
+      targetReq &&
+      targetReq.requestedRole !== 'visiteur' &&
+      targetReq.requestedRole !== 'admin' &&
+      user &&
+      isAdmin &&
+      user.emailVerified &&
+      (result.targetUserId || targetReq.userId)
+    ) {
+      const targetUid = result.targetUserId || targetReq.userId!;
+      const normStatus = normalizeModerationStatus(status, 'en_attente');
+      const targetClub =
+        result.targetClubId ||
+        targetReq.clubId ||
+        (targetReq.targetType === 'club' ? targetReq.targetId : '') ||
+        '';
+      const entityId =
+        targetReq.requestedRole === 'coach'
+          ? result.linkedCoachId || ''
+          : targetReq.requestedRole === 'club'
+          ? result.targetClubId || ''
+          : targetReq.requestedRole === 'client'
+          ? result.linkedMemberId || ''
+          : '';
+      void upsertRoleAssignmentToCloud(user, {
+        id: buildRoleAssignmentId(targetUid, targetReq.requestedRole),
+        userId: targetUid,
+        displayName: targetReq.applicantName || result.targetName || targetReq.requestedRole,
+        role: targetReq.requestedRole,
+        status: normStatus,
+        isActive: normStatus === 'valide',
+        isPublic: normStatus === 'valide' && (targetReq.requestedRole === 'coach' || targetReq.requestedRole === 'club'),
+        profileComplete: Boolean(targetReq.message && targetReq.discipline),
+        clubId: targetClub,
+        clubIds: targetClub ? [targetClub] : [],
+        entityCollection:
+          targetReq.requestedRole === 'coach'
+            ? 'coaches'
+            : targetReq.requestedRole === 'club'
+            ? 'clubs'
+            : targetReq.requestedRole === 'client'
+            ? 'members'
+            : '',
+        entityId,
+        source: 'role_request',
+        sourceId: targetReq.id,
+        reviewedBy: user.email || user.uid,
+        reviewedAt: nowIso,
+        moderationReason: reason,
+        updatedAt: nowIso,
+      }).catch(() => {});
     }
     if (
       status === 'valide' &&
@@ -9465,6 +9561,17 @@ export default function App() {
                         onUpdateThresholdDays: (days) =>
                           handleUpdateSettings({ monthlyWarningDaysThreshold: days }),
                         onSaveFeatureVisibility: handleSaveFeatureVisibility,
+                        onSyncRoleAssignments:
+                          isPrimaryAdmin && user?.emailVerified
+                            ? async () => {
+                                const stats = await syncRoleAssignmentsBackfill(user, viewDb);
+                                pushToast(
+                                  `Index des rôles synchronisé : ${stats.syncedAssignments} rôle(s), ${stats.normalizedCoaches} coach(s), ${stats.normalizedClubs} club(s), ${stats.normalizedMembers} adhérent(s).`,
+                                  stats.failed > 0 ? 'info' : 'success'
+                                );
+                                return stats;
+                              }
+                            : undefined,
                       }}
                     />
                   )}

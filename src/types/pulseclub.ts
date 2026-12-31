@@ -1176,6 +1176,8 @@ export interface UserCloudProfile {
   displayName: string;
   photoURL?: string;
   preferredRole: AppRole;
+  roles?: AppRole[];
+  emailLower?: string;
   bio?: string;
   city?: string;
   clubId?: string;
@@ -1190,6 +1192,38 @@ export interface UserCloudProfile {
 
 export type AppRole = 'admin' | 'club' | 'coach' | 'client' | 'extra' | 'visiteur';
 export type AppMode = AppRole;
+
+export type RoleAssignmentSource =
+  | 'role_request'
+  | 'club_role_request'
+  | 'entity'
+  | 'role_profile'
+  | 'admin'
+  | 'migration';
+
+export type RoleEntityCollection = 'clubs' | 'coaches' | 'members' | 'users' | '';
+
+export interface RoleAssignment {
+  id: string;
+  userId?: string;
+  emailLower?: string;
+  displayName: string;
+  role: AppRole;
+  status: ModerationStatus;
+  isActive: boolean;
+  isPublic: boolean;
+  profileComplete: boolean;
+  clubId: string;
+  clubIds: string[];
+  entityCollection: RoleEntityCollection;
+  entityId: string;
+  source: RoleAssignmentSource;
+  sourceId: string;
+  reviewedBy?: string;
+  reviewedAt?: string;
+  moderationReason?: string;
+  updatedAt?: string;
+}
 
 export type UnifiedEntityType = 'user' | 'club' | 'coach' | 'member' | 'role_profile';
 

@@ -1907,6 +1907,31 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["userId", "applicantName", "requestKind", "status", "createdAt"]
+    },
+    "RoleAssignment": {
+      "title": "RoleAssignment",
+      "description": "Canonical, PII-free role index enabling fast filtered queries by role, isActive, isPublic, profileComplete, clubIds, and userId.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["club", "coach", "client", "extra", "visiteur"] },
+        "status": { "type": "string", "enum": ["en_attente", "valide", "pause", "suspendu", "revoque", "refusee"] },
+        "isActive": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "profileComplete": { "type": "boolean" },
+        "clubId": { "type": "string", "maxLength": 128 },
+        "clubIds": { "type": "array", "maxItems": 12 },
+        "entityCollection": { "type": "string", "enum": ["clubs", "coaches", "members", "users", ""] },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "source": { "type": "string", "enum": ["role_request", "club_role_request", "entity", "role_profile", "admin", "migration"] },
+        "sourceId": { "type": "string", "maxLength": 128 },
+        "reviewedBy": { "type": "string", "maxLength": 200 },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "moderationReason": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "role", "status", "isActive", "isPublic", "profileComplete", "clubId", "clubIds", "entityCollection", "entityId", "source", "sourceId"]
     }
   },
   "firestore": {
@@ -1921,6 +1946,10 @@
     "/users/{userId}/private/info": {
       "schema": { "$ref": "#/entities/UserPrivateInfo" },
       "description": "Isolated PII sub-document for email, phone, emergency contact, and address."
+    },
+    "/role_assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/RoleAssignment" },
+      "description": "Canonical PII-free role index collection enabling direct queries by role, status, isActive, isPublic, clubIds, and userId."
     },
     "/role_profiles/{profileId}": {
       "schema": { "$ref": "#/entities/RoleProfile" },

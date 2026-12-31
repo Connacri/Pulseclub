@@ -54,7 +54,11 @@ import type {
   ModerationStatus,
   Payment,
   PaymentMethod,
+  PulseClubDatabase,
+  RoleAssignment,
+  RoleAssignmentSource,
   RoleChangeRequest,
+  RoleEntityCollection,
   RoleProfileEntry,
   RoleProfileStatus,
   ScheduleEvent,
@@ -63,6 +67,17 @@ import type {
 } from '../types/pulseclub';
 import { AD_FORBIDDEN_REASON, canRoleCreateAds } from '../utils/adsPermissions';
 import { isPrimaryAdminEmail } from '../utils/roleAccess';
+import { isCoachProfileIncomplete } from '../utils/clubScope';
+import {
+  buildRoleAssignmentFromClub,
+  buildRoleAssignmentFromCoach,
+  buildRoleAssignmentFromMember,
+  buildRoleAssignmentId,
+  deriveRoleAssignments,
+  normalizeCoachAffiliation,
+  normalizeModerationStatus,
+  normalizeTextKey,
+} from '../utils/roleDirectory';
 import {
   auth,
   BOOTSTRAPPED_ADMIN_EMAIL,
@@ -392,27 +407,36 @@ export async function saveCoachToCloud(
 ): Promise<void> {
   const coachId = sanitizeId(coach.id);
   const path = `coaches/${coachId}`;
+  const aff = normalizeCoachAffiliation(coach);
+  const normalizedStatus = normalizeModerationStatus(coach.status, 'valide');
+  const isActive = normalizedStatus === 'valide';
+  const emailLower = normalizeTextKey(coach.email);
+  const nameLower = normalizeTextKey(coach.name);
+  const profileComplete = !isCoachProfileIncomplete(coach);
   const payload: Record<string, unknown> = {
     ownerUid: sanitizeId(coach.ownerUid || user.uid),
+    role: 'coach',
     name: clampString(coach.name, 120, 'Coach'),
-    primaryClubId: sanitizeId(coach.primaryClubId || 'independent'),
+    nameLower,
+    primaryClubId: aff.primaryClubId ? sanitizeId(aff.primaryClubId) : 'independent',
+    clubIds: aff.clubIds.slice(0, 12).map((id) => sanitizeId(id)),
+    affiliationType: aff.affiliationType,
     specialties: (coach.specialties || [])
       .slice(0, 12)
       .map((s) => clampString(s, 60))
       .filter(Boolean),
     weeklyHoursTarget: Math.max(1, Math.min(80, Math.round(coach.weeklyHoursTarget || 16))),
     worksOnHolidays: Boolean(coach.worksOnHolidays),
+    status: normalizedStatus,
+    isActive,
     isPublic: coach.isPublic !== false,
+    profileComplete,
     updatedAt: serverTimestamp(),
   };
   if (coach.email) payload.email = clampString(coach.email, 200);
+  if (emailLower) payload.emailLower = clampString(emailLower, 200);
   if (coach.phone) payload.phone = clampString(coach.phone, 40);
-  if (coach.status) payload.status = coach.status;
   if (coach.moderationReason) payload.moderationReason = clampString(coach.moderationReason, 400);
-  if (coach.affiliationType) payload.affiliationType = coach.affiliationType;
-  if (Array.isArray(coach.clubIds) && coach.clubIds.length > 0) {
-    payload.clubIds = coach.clubIds.slice(0, 12).map((id) => sanitizeId(id));
-  }
   if (coach.bio) payload.bio = clampString(coach.bio, 600);
   if (coach.city) payload.city = clampString(coach.city, 100);
   if (coach.address) payload.address = clampString(coach.address, 240);
@@ -447,6 +471,12 @@ export async function saveCoachToCloud(
         createdAt: serverTimestamp(),
       });
     }
+    // Keep canonical PII-free role index synchronized (non-blocking)
+    void upsertRoleAssignmentToCloud(user, buildRoleAssignmentFromCoach({
+      ...coach,
+      ownerUid: coach.ownerUid || user.uid,
+      status: normalizedStatus,
+    })).catch(() => {});
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, path);
   }
@@ -478,7 +508,9 @@ export async function saveClubToCloud(
   const isFounder = isPrimaryAdminEmail(user.email, BOOTSTRAPPED_ADMIN_EMAIL);
   const payload: Record<string, unknown> = {
     ownerUid: sanitizeId(isFounder && club.ownerUid ? club.ownerUid : user.uid),
+    role: 'club',
     name: clampString(club.name, 120, 'Club'),
+    nameLower: normalizeTextKey(club.name),
     city: clampString(club.city, 100, 'Alger'),
     address: clampString(club.address, 240, 'Adresse principale'),
     phone: clampString(club.phone, 40, '+213 21 00 00 00'),
@@ -494,6 +526,7 @@ export async function saveClubToCloud(
     lng: typeof club.lng === 'number' ? Math.max(-180, Math.min(180, club.lng)) : 3.0588,
     rating: Math.max(0, Math.min(5, club.rating || 4.8)),
     isPublic: derivedIsPublic,
+    isActive: derivedModerationStatus === 'valide',
     moderationStatus: derivedModerationStatus,
     isVerified: Boolean(club.isVerified || club.verificationStatus === 'verifie'),
     verificationStatus:
@@ -536,6 +569,15 @@ export async function saveClubToCloud(
         await setDoc(ref, { ...payload, createdAt: serverTimestamp() });
       }
     }
+    void upsertRoleAssignmentToCloud(
+      user,
+      buildRoleAssignmentFromClub({
+        ...club,
+        ownerUid: isFounder && club.ownerUid ? club.ownerUid : user.uid,
+        moderationStatus: derivedModerationStatus,
+        isPublic: derivedIsPublic,
+      })
+    ).catch(() => {});
   } catch (error) {
     handleFirestoreError(error, isNew ? OperationType.CREATE : OperationType.UPDATE, path);
   }
@@ -938,18 +980,41 @@ export async function saveMyUserProfile(
 export async function updateUserPreferredRoleByAdmin(
   adminUser: User,
   targetUid: string,
-  nextRole: Exclude<AppRole, 'admin'>
+  nextRole: Exclude<AppRole, 'admin'>,
+  options?: { displayName?: string; linkedEntityId?: string; clubId?: string }
 ): Promise<boolean> {
   if (!adminUser.emailVerified || !targetUid?.trim()) return false;
   const safeTargetUid = sanitizeId(targetUid);
   const userRef = doc(firestoreDb, 'users', safeTargetUid);
   try {
     const snap = await getDoc(userRef);
-    if (!snap.exists()) return false;
-    await updateDoc(userRef, {
+    const existingRoles: AppRole[] =
+      snap.exists() && Array.isArray(snap.data().roles)
+        ? (snap.data().roles as AppRole[])
+        : [];
+    const mergedRoles = Array.from(new Set([...existingRoles, nextRole]));
+    const patch: Record<string, unknown> = {
       preferredRole: nextRole,
+      roles: mergedRoles,
+      activeRoleStatus: 'valide',
       updatedAt: serverTimestamp(),
-    });
+    };
+    if (options?.clubId) patch.clubId = sanitizeId(options.clubId);
+    if (options?.linkedEntityId) {
+      if (nextRole === 'coach') patch.linkedCoachId = sanitizeId(options.linkedEntityId);
+      if (nextRole === 'club') patch.linkedClubId = sanitizeId(options.linkedEntityId);
+      if (nextRole === 'client') patch.linkedMemberId = sanitizeId(options.linkedEntityId);
+    }
+    if (!snap.exists()) {
+      await setDoc(userRef, {
+        uid: safeTargetUid,
+        displayName: clampString(options?.displayName, 100, 'Membre'),
+        ...patch,
+        createdAt: serverTimestamp(),
+      });
+    } else {
+      await updateDoc(userRef, patch);
+    }
     return true;
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, `users/${safeTargetUid}`);
@@ -1049,10 +1114,13 @@ export async function saveRoleProfileToCloud(
   const safeRole: AppRole = !isAdmin && entry.role === 'admin' ? 'client' : entry.role;
   const safePhoto = safeUrlOrUndefined(entry.photoURL);
 
+  const normalizedStatus = normalizeModerationStatus(entry.status, 'valide');
   const payload: Record<string, unknown> = {
     role: safeRole,
     displayName: clampString(entry.displayName, 120, 'Profil'),
+    displayNameLower: normalizeTextKey(entry.displayName),
     disciplines: mergeUniqueDisciplines(entry.disciplines, entry.specialties),
+    isActive: normalizedStatus === 'valide',
     isPublic: Boolean(entry.isPublic),
     updatedAt: serverTimestamp(),
   };
@@ -3620,8 +3688,11 @@ export async function saveClubRoleRequestToCloud(
   const basePayload: Record<string, unknown> = {
     applicantName,
     email,
+    emailLower: normalizeTextKey(email),
     clubName,
+    requestedRole: 'club',
     status: 'en_attente',
+    isActive: false,
     requestedAt: clampString(req.requestedAt, 40, new Date().toISOString()),
     updatedAt: serverTimestamp(),
   };
@@ -3712,6 +3783,8 @@ export async function updateClubRoleRequestStatusInCloud(
   const ref = doc(firestoreDb, 'club_role_requests', id);
   const payload: Record<string, unknown> = {
     status,
+    isActive: status === 'valide',
+    requestedRole: 'club',
     reviewedAt: patch?.reviewedAt || new Date().toISOString(),
     reviewedBy: clampString(user.email || user.uid, 200),
     reviewedByEmail: clampString(user.email || '', 200),
@@ -3898,10 +3971,12 @@ export async function saveRoleRequestToCloud(
   const basePayload: Record<string, unknown> = {
     applicantName,
     email,
+    emailLower: normalizeTextKey(email),
     currentRole: req.currentRole || 'visiteur',
     requestedRole: allowedRole,
     targetType: req.targetType || 'admin',
     status: 'en_attente',
+    isActive: false,
     requestedAt: clampString(req.requestedAt, 40, new Date().toISOString()),
     updatedAt: serverTimestamp(),
   };
@@ -3994,6 +4069,7 @@ export async function updateRoleRequestStatusInCloud(
   const path = `role_requests/${id}`;
   const payload: Record<string, unknown> = {
     status,
+    isActive: status === 'valide',
     reviewedAt: patch?.reviewedAt || new Date().toISOString(),
     reviewedBy: clampString(user.email || user.uid, 200),
     reviewedByEmail: clampString(user.email || '', 200),
@@ -4526,6 +4602,59 @@ export async function fetchAccessibleCoaches(
     // ignore if unauthenticated or restricted
   }
 
+  // Fallback on canonical PII-free `role_assignments` index so validated coaches
+  // appear immediately even before completing their full `coaches` profile doc.
+  try {
+    const raQuery =
+      user && isAdmin
+        ? query(
+            collection(firestoreDb, 'role_assignments'),
+            where('role', '==', 'coach'),
+            limit(safeMax)
+          )
+        : query(
+            collection(firestoreDb, 'role_assignments'),
+            where('role', '==', 'coach'),
+            where('isPublic', '==', true),
+            limit(safeMax)
+          );
+    const raSnap = await getDocs(raQuery);
+    raSnap.docs.forEach((d) => {
+      const data = d.data() as Record<string, unknown>;
+      const entityId = typeof data.entityId === 'string' && data.entityId ? data.entityId : d.id;
+      if (byId.has(entityId)) return;
+      const displayName = clampString(
+        typeof data.displayName === 'string' ? data.displayName : 'Coach',
+        120,
+        'Coach'
+      );
+      const alreadyNamed = Array.from(byId.values()).some(
+        (c) => c.name.trim().toLowerCase() === displayName.trim().toLowerCase()
+      );
+      if (alreadyNamed) return;
+      const clubId = typeof data.clubId === 'string' ? data.clubId : '';
+      const clubIds = Array.isArray(data.clubIds) ? (data.clubIds as string[]) : clubId ? [clubId] : [];
+      byId.set(entityId, {
+        id: entityId,
+        ownerUid: typeof data.userId === 'string' ? data.userId : undefined,
+        name: displayName,
+        email: '',
+        phone: '',
+        primaryClubId: clubId || 'independent',
+        clubIds,
+        affiliationType: clubId ? 'club' : 'independant',
+        specialties: [],
+        weeklyHoursTarget: 16,
+        worksOnHolidays: false,
+        isPublic: data.isPublic !== false,
+        status: normalizeModerationStatus(data.status, 'valide'),
+        lastUpdatedAt: toIso(data.updatedAt),
+      });
+    });
+  } catch {
+    // ignore if role_assignments rules are not deployed yet
+  }
+
   return Array.from(byId.values());
 }
 
@@ -4625,15 +4754,30 @@ export async function saveMemberToCloud(
   if (!user.emailVerified) return;
   const safeId = sanitizeId(member.id);
   const path = `members/${safeId}`;
+  const normalizedApproval = normalizeModerationStatus(
+    member.approvalStatus || member.status,
+    'valide'
+  );
+  const cleanClubIds = Array.from(
+    new Set([
+      ...(member.clubId ? [sanitizeId(member.clubId)] : []),
+      ...(Array.isArray(member.clubIds) ? member.clubIds.map((id) => sanitizeId(id)) : []),
+    ])
+  ).slice(0, 12);
   const payload: Record<string, unknown> = {
+    role: 'client',
     memberCode: clampString(member.memberCode, 40, 'MEM-001'),
     fullName: clampString(member.fullName, 120, 'Adhérent'),
+    nameLower: normalizeTextKey(member.fullName),
     email: clampString(member.email, 200, ''),
+    emailLower: normalizeTextKey(member.email),
     phone: clampString(member.phone, 40, ''),
     emergencyContact: clampString(member.emergencyContact, 120, ''),
     clubId: sanitizeId(member.clubId || 'club-centre'),
+    clubIds: cleanClubIds,
     planType: clampString(member.planType, 60, 'mensuel'),
     status: member.status,
+    isActive: normalizedApproval === 'valide',
     disciplines: (member.disciplines || []).slice(0, 12).map((d) => clampString(d, 60)).filter(Boolean),
     startDate: clampString(member.startDate, 32),
     endDate: clampString(member.endDate, 32),
@@ -4641,9 +4785,6 @@ export async function saveMemberToCloud(
     sessionsGoalPerWeek: Math.max(0, Math.min(21, Math.round(member.sessionsGoalPerWeek || 2))),
     updatedAt: serverTimestamp(),
   };
-  if (Array.isArray(member.clubIds) && member.clubIds.length > 0) {
-    payload.clubIds = member.clubIds.slice(0, 12).map((id) => sanitizeId(id));
-  }
   if (member.personalCoachId) payload.personalCoachId = sanitizeId(member.personalCoachId);
   if (member.prepaidCardId) payload.prepaidCardId = sanitizeId(member.prepaidCardId);
   if (member.approvalStatus) payload.approvalStatus = member.approvalStatus;
@@ -4677,9 +4818,213 @@ export async function saveMemberToCloud(
         });
       }
     }
+    void upsertRoleAssignmentToCloud(user, buildRoleAssignmentFromMember(member)).catch(() => {});
   } catch (error) {
     handleFirestoreError(error, isNew ? OperationType.CREATE : OperationType.UPDATE, path);
   }
+}
+
+// ─── Canonical Role Assignments Index (PII-free, fast role queries) ──────────
+
+function toRoleAssignmentDocPayload(assignment: RoleAssignment): Record<string, unknown> {
+  // Never store email/emailLower in public-eligible role_assignments documents (PII isolation).
+  const safeRole = assignment.role === 'admin' ? 'visiteur' : assignment.role;
+  const safeStatus = normalizeModerationStatus(assignment.status, 'en_attente');
+  const payload: Record<string, unknown> = {
+    displayName: clampString(assignment.displayName, 120, 'Profil'),
+    role: safeRole,
+    status: safeStatus,
+    isActive: safeStatus === 'valide',
+    isPublic: Boolean(assignment.isPublic) && safeStatus === 'valide' && (safeRole === 'coach' || safeRole === 'club'),
+    profileComplete: Boolean(assignment.profileComplete),
+    clubId: assignment.clubId ? sanitizeId(assignment.clubId) : '',
+    clubIds: Array.from(new Set((assignment.clubIds || []).filter(Boolean).map(sanitizeId))).slice(0, 12),
+    entityCollection: assignment.entityCollection || '',
+    entityId: assignment.entityId ? sanitizeId(assignment.entityId) : '',
+    source: assignment.source,
+    sourceId: assignment.sourceId ? sanitizeId(assignment.sourceId) : '',
+    updatedAt: serverTimestamp(),
+  };
+  if (assignment.userId) payload.userId = sanitizeId(assignment.userId);
+  if (assignment.reviewedBy) payload.reviewedBy = clampString(assignment.reviewedBy, 200);
+  if (assignment.reviewedAt) payload.reviewedAt = clampString(assignment.reviewedAt, 40);
+  if (assignment.moderationReason) payload.moderationReason = clampString(assignment.moderationReason, 400);
+  return payload;
+}
+
+export async function upsertRoleAssignmentToCloud(
+  user: User,
+  assignment: RoleAssignment
+): Promise<void> {
+  if (!user.emailVerified || assignment.role === 'admin' || assignment.role === 'visiteur') return;
+  const safeId = sanitizeId(
+    assignment.id || buildRoleAssignmentId(assignment.userId || assignment.sourceId || user.uid, assignment.role)
+  );
+  const path = `role_assignments/${safeId}`;
+  const payload = toRoleAssignmentDocPayload(assignment);
+  try {
+    await setDoc(doc(firestoreDb, 'role_assignments', safeId), payload, { merge: true });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+export async function fetchRoleAssignments(
+  user: User | null,
+  isAdmin: boolean,
+  options?: {
+    role?: AppRole;
+    onlyActive?: boolean;
+    onlyPublic?: boolean;
+    clubId?: string;
+    userId?: string;
+    maxCount?: number;
+  }
+): Promise<RoleAssignment[]> {
+  const safeMax = Math.max(1, Math.min(200, Math.round(options?.maxCount ?? 120)));
+  const constraints = [];
+  if (options?.role) constraints.push(where('role', '==', options.role));
+  if (options?.onlyActive) constraints.push(where('isActive', '==', true));
+  if (options?.clubId) constraints.push(where('clubIds', 'array-contains', sanitizeId(options.clubId)));
+  if (options?.userId) constraints.push(where('userId', '==', sanitizeId(options.userId)));
+  if (options?.onlyPublic || !(user && isAdmin)) {
+    if (!options?.userId || !user || options.userId !== user.uid) {
+      constraints.push(where('isPublic', '==', true));
+    }
+  }
+  constraints.push(limit(safeMax));
+
+  try {
+    const snap = await getDocs(query(collection(firestoreDb, 'role_assignments'), ...constraints));
+    return snap.docs.map((d) => {
+      const data = d.data() as Record<string, unknown>;
+      const status = normalizeModerationStatus(data.status, 'en_attente');
+      const role = (typeof data.role === 'string' ? data.role : 'visiteur') as AppRole;
+      const clubId = typeof data.clubId === 'string' ? data.clubId : '';
+      const updatedAtRaw = data.updatedAt as { toDate?: () => Date } | undefined;
+      return {
+        id: d.id,
+        userId: typeof data.userId === 'string' ? data.userId : undefined,
+        displayName: String(data.displayName || 'Profil'),
+        role,
+        status,
+        isActive: data.isActive === true || status === 'valide',
+        isPublic: data.isPublic === true,
+        profileComplete: data.profileComplete === true,
+        clubId,
+        clubIds: Array.isArray(data.clubIds) ? (data.clubIds as string[]) : clubId ? [clubId] : [],
+        entityCollection: (typeof data.entityCollection === 'string'
+          ? data.entityCollection
+          : '') as RoleEntityCollection,
+        entityId: typeof data.entityId === 'string' ? data.entityId : '',
+        source: (typeof data.source === 'string' ? data.source : 'entity') as RoleAssignmentSource,
+        sourceId: typeof data.sourceId === 'string' ? data.sourceId : d.id,
+        reviewedBy: typeof data.reviewedBy === 'string' ? data.reviewedBy : undefined,
+        reviewedAt: typeof data.reviewedAt === 'string' ? data.reviewedAt : undefined,
+        moderationReason: typeof data.moderationReason === 'string' ? data.moderationReason : undefined,
+        updatedAt:
+          typeof updatedAtRaw?.toDate === 'function'
+            ? updatedAtRaw.toDate().toISOString()
+            : undefined,
+      };
+    });
+  } catch {
+    return [];
+  }
+}
+
+export interface RoleBackfillResult {
+  total: number;
+  syncedAssignments: number;
+  normalizedCoaches: number;
+  normalizedClubs: number;
+  normalizedMembers: number;
+  failed: number;
+}
+
+/**
+ * Founder-only safe migration that populates `role_assignments` from existing
+ * collections AND backfills canonical fields (`role`, `isActive`, `clubIds`,
+ * `nameLower`, `emailLower`, `profileComplete`) on coaches, clubs, and members.
+ */
+export async function syncRoleAssignmentsBackfill(
+  user: User,
+  db: Partial<PulseClubDatabase>
+): Promise<RoleBackfillResult> {
+  if (!user.emailVerified) {
+    throw new Error('Compte non vérifié.');
+  }
+  const assignments = deriveRoleAssignments(db).filter(
+    (a) => a.role !== 'admin' && a.role !== 'visiteur'
+  );
+  let syncedAssignments = 0;
+  let normalizedCoaches = 0;
+  let normalizedClubs = 0;
+  let normalizedMembers = 0;
+  let failed = 0;
+
+  // Bounded Firestore batch writes (max 400 ops per batch, we do chunks of 200)
+  for (let i = 0; i < assignments.length; i += 200) {
+    const chunk = assignments.slice(i, i + 200);
+    const batch = writeBatch(firestoreDb);
+    for (const a of chunk) {
+      const safeId = sanitizeId(a.id);
+      batch.set(
+        doc(firestoreDb, 'role_assignments', safeId),
+        { ...toRoleAssignmentDocPayload(a), source: 'migration' },
+        { merge: true }
+      );
+    }
+    try {
+      await batch.commit();
+      syncedAssignments += chunk.length;
+    } catch {
+      for (const a of chunk) {
+        try {
+          await upsertRoleAssignmentToCloud(user, { ...a, source: 'migration' });
+          syncedAssignments += 1;
+        } catch {
+          failed += 1;
+        }
+      }
+    }
+  }
+
+  for (const coach of (db.coaches || []).slice(0, 100)) {
+    try {
+      await saveCoachToCloud(user, coach);
+      normalizedCoaches += 1;
+    } catch {
+      failed += 1;
+    }
+  }
+
+  for (const club of (db.clubs || []).slice(0, 50)) {
+    try {
+      await saveClubToCloud(user, club, false);
+      normalizedClubs += 1;
+    } catch {
+      failed += 1;
+    }
+  }
+
+  for (const member of (db.members || []).slice(0, 100)) {
+    try {
+      await saveMemberToCloud(user, member, false);
+      normalizedMembers += 1;
+    } catch {
+      failed += 1;
+    }
+  }
+
+  return {
+    total: assignments.length,
+    syncedAssignments,
+    normalizedCoaches,
+    normalizedClubs,
+    normalizedMembers,
+    failed,
+  };
 }
 
 export async function deleteMemberFromCloud(memberId: string): Promise<void> {

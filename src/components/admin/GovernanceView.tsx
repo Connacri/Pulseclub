@@ -11,6 +11,7 @@ import {
   PauseCircle,
   Pencil,
   PlayCircle,
+  RefreshCw,
   ShieldAlert,
   ShieldCheck,
   SlidersHorizontal,
@@ -47,6 +48,10 @@ import { FreshnessBadge, ModerationStatusPill, ClubVerificationBadge } from '../
 import { EntityProfileModal, type ProfileModalTarget } from '../shared/EntityProfileModal';
 import { isClubDossierComplete } from '../../utils/roleRequestLogic';
 import { isCoachProfileIncomplete } from '../../utils/clubScope';
+import {
+  buildRoleSummaryCounts,
+  deriveRoleAssignments,
+} from '../../utils/roleDirectory';
 import { Modal } from '../shared/UiPrimitives';
 import {
   DocumentPreviewModal,
@@ -104,6 +109,14 @@ export interface GovernanceActions {
   ) => void;
   onUpdateThresholdDays: (days: number) => void;
   onSaveFeatureVisibility?: (next: FeatureVisibilityConfig) => void;
+  onSyncRoleAssignments?: () => Promise<{
+    total: number;
+    syncedAssignments: number;
+    normalizedCoaches: number;
+    normalizedClubs: number;
+    normalizedMembers: number;
+    failed: number;
+  }>;
 }
 
 export type GovernanceTab = 'validations' | 'freshness' | 'people' | 'content' | 'visibility';
@@ -164,10 +177,24 @@ export function GovernanceView({
   const [editTarget, setEditTarget] = useState<EditTarget | null>(null);
   const [profileModalTarget, setProfileModalTarget] = useState<ProfileModalTarget>(null);
   const [coachStatusFilter, setCoachStatusFilter] = useState<'all' | 'active' | 'inactive'>('all');
+  const [reindexingRoles, setReindexingRoles] = useState(false);
 
   const { clubs: mergedClubs } = useMergedClubs(db.clubs);
   const { coaches } = useMergedCoaches(db.coaches || []);
   const { members } = useMergedMembers(db.members || []);
+
+  const roleSummary = useMemo(
+    () =>
+      buildRoleSummaryCounts(
+        deriveRoleAssignments({
+          ...db,
+          clubs: mergedClubs,
+          coaches,
+          members,
+        })
+      ),
+    [db, mergedClubs, coaches, members]
+  );
 
   const clubMap = useMemo(
     () => Object.fromEntries(mergedClubs.map((c) => [c.id, c.name])),
@@ -448,6 +475,54 @@ export function GovernanceView({
           <p>
             Connecté en tant que <strong>{actorEmail || 'administrateur délégué'}</strong>. Les demandes de <strong>rôles clubs</strong>, de <strong>nouveaux clubs</strong> et de <strong>publicités en attente</strong> sont visibles uniquement par le Fondateur (<strong className="font-mono">{PRIMARY_ADMIN_EMAIL}</strong>).
           </p>
+        </div>
+      )}
+
+      {isPrimaryAdmin && (
+        <div className="rounded-2xl border border-petrol-200 bg-white px-4 py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p className="text-xs font-extrabold text-petrol-950">
+              Index canonique des rôles ({roleSummary.total})
+            </p>
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-petrol-700">
+              <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-emerald-800">
+                Coachs : {roleSummary.activeByRole.coach}/{roleSummary.byRole.coach}
+              </span>
+              <span className="rounded-full bg-sky-50 border border-sky-200 px-2.5 py-0.5 text-sky-800">
+                Clubs : {roleSummary.activeByRole.club}/{roleSummary.byRole.club}
+              </span>
+              <span className="rounded-full bg-petrol-50 border border-petrol-200 px-2.5 py-0.5">
+                Adhérents : {roleSummary.activeByRole.client}/{roleSummary.byRole.client}
+              </span>
+              <span className="rounded-full bg-violet-50 border border-violet-200 px-2.5 py-0.5 text-violet-800">
+                Extras : {roleSummary.byRole.extra}
+              </span>
+              {roleSummary.incompleteCoaches > 0 && (
+                <span className="rounded-full bg-amber-50 border border-amber-300 px-2.5 py-0.5 text-amber-900">
+                  Coachs à compléter : {roleSummary.incompleteCoaches}
+                </span>
+              )}
+            </div>
+          </div>
+          {actions.onSyncRoleAssignments && (
+            <button
+              type="button"
+              disabled={reindexingRoles}
+              onClick={async () => {
+                if (!actions.onSyncRoleAssignments) return;
+                setReindexingRoles(true);
+                try {
+                  await actions.onSyncRoleAssignments();
+                } finally {
+                  setReindexingRoles(false);
+                }
+              }}
+              className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-2 rounded-full bg-petrol-900 px-4 text-xs font-bold text-white hover:bg-petrol-800 disabled:opacity-55 cursor-pointer"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${reindexingRoles ? 'animate-spin' : ''}`} />
+              <span>{reindexingRoles ? 'Synchronisation…' : 'Réindexer les rôles Cloud'}</span>
+            </button>
+          )}
         </div>
       )}
 

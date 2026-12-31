@@ -68,9 +68,9 @@ service cloud.firestore {
     match /users/{userId} {
       allow get: if isOwner(userId) || isAdmin();
       allow list: if isAdmin();
-      allow create: if isVerified() && isOwner(userId)
+      allow create: if isAdmin() || (isVerified() && isOwner(userId)
         && request.resource.data.uid == request.auth.uid
-        && (isAdmin() || request.resource.data.preferredRole == 'visiteur');
+        && request.resource.data.preferredRole == 'visiteur');
       allow update: if isAdmin() || (
         isVerified() && isOwner(userId)
         && request.resource.data.uid == resource.data.uid
@@ -472,6 +472,74 @@ service cloud.firestore {
       allow create: if setsSelf('ownerUid') && (isAdmin() || request.resource.data.role != 'admin');
       allow update: if isAdmin() || (isVerified() && isDocOwner('ownerUid') && request.resource.data.role != 'admin');
       allow delete: if isAdmin() || (isVerified() && isDocOwner('ownerUid'));
+    }
+
+    match /role_assignments/{id} {
+      // Index canonique des rôles (sans e-mail / PII) : filtrage rapide par role, isActive, isPublic, clubIds, userId.
+      allow get, list: if resource.data.isPublic == true
+        || isAdmin()
+        || isDocOwner('userId')
+        || (
+          isVerified()
+          && ('clubId' in resource.data)
+          && resource.data.clubId is string
+          && resource.data.clubId.size() > 0
+          && isClubOwner(resource.data.clubId)
+        );
+      allow create: if isValidId(id)
+        && !('email' in request.resource.data)
+        && !('emailLower' in request.resource.data)
+        && request.resource.data.role in ['club', 'coach', 'client', 'extra', 'visiteur']
+        && request.resource.data.status in ['en_attente', 'valide', 'pause', 'suspendu', 'revoque', 'refusee']
+        && (
+          isPrimaryAdmin()
+          || (isAdmin() && request.resource.data.role != 'club')
+          || (
+            setsSelf('userId')
+            && request.resource.data.role in ['coach', 'client', 'extra']
+            && request.resource.data.status == 'en_attente'
+            && request.resource.data.isActive == false
+            && request.resource.data.isPublic == false
+          )
+          || (
+            isVerified()
+            && request.resource.data.role in ['coach', 'client']
+            && ('clubId' in request.resource.data)
+            && request.resource.data.clubId is string
+            && request.resource.data.clubId.size() > 0
+            && isClubOwner(request.resource.data.clubId)
+          )
+        );
+      allow update: if isValidId(id)
+        && !('email' in request.resource.data)
+        && !('emailLower' in request.resource.data)
+        && request.resource.data.role in ['club', 'coach', 'client', 'extra', 'visiteur']
+        && request.resource.data.status in ['en_attente', 'valide', 'pause', 'suspendu', 'revoque', 'refusee']
+        && (
+          isPrimaryAdmin()
+          || (isAdmin() && request.resource.data.role != 'club')
+          || (
+            isVerified()
+            && isDocOwner('userId')
+            && request.resource.data.role == resource.data.role
+            && request.resource.data.status == resource.data.status
+            && request.resource.data.isActive == resource.data.isActive
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'displayName', 'profileComplete', 'isPublic', 'clubId', 'clubIds', 'entityCollection', 'entityId', 'updatedAt'
+            ])
+          )
+          || (
+            isVerified()
+            && resource.data.role in ['coach', 'client']
+            && request.resource.data.role == resource.data.role
+            && ('clubId' in resource.data)
+            && resource.data.clubId is string
+            && resource.data.clubId.size() > 0
+            && isClubOwner(resource.data.clubId)
+            && request.resource.data.clubId == resource.data.clubId
+          )
+        );
+      allow delete: if isPrimaryAdmin() || (isValidId(id) && isAdmin());
     }
 
     match /coaches/{id} {

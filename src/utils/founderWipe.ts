@@ -29,6 +29,7 @@ export const ALL_DATA_COLLECTIONS: readonly string[] = [
   'mood_checkins',
   'moonshot_votes',
   'payments',
+  'role_assignments',
   'role_profiles',
   'schedule_events',
   'skill_barter',
