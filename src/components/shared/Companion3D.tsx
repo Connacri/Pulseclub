@@ -529,7 +529,7 @@ export function Companion3D({
   if (!visible) return null;
 
   return (
-    <div className="no-print fixed bottom-24 right-3 md:bottom-4 md:right-4 z-40 flex flex-col items-end gap-2">
+    <div className="no-print fixed bottom-[calc(6.25rem+env(safe-area-inset-bottom))] right-3 md:bottom-4 md:right-4 z-20 flex flex-col items-end gap-2">
       <AnimatePresence>
         {expanded && (
           <motion.div

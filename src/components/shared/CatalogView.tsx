@@ -177,7 +177,7 @@ function isSafeImageUrl(url: string): boolean {
   const t = url.trim();
   if (!t) return true;
   if (t.length > 500) return false;
-  return t.startsWith('https://') || t.startsWith('http://') || t.startsWith('/');
+  return t.startsWith('https://') || t.startsWith('/');
 }
 
 export interface CatalogOrderPayload {
@@ -500,7 +500,7 @@ export function CatalogView({
       return;
     }
     if (imageUrl.trim() && !isSafeImageUrl(imageUrl)) {
-      setFormError('L’URL d’image doit commencer par https://, http:// ou / (pas de base64).');
+      setFormError('L’URL d’image doit commencer par https:// ou / (pas de http:// ni de base64).');
       return;
     }
 

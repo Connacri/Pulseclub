@@ -29,6 +29,12 @@ import {
   requestBrowserNotificationPermission,
 } from '../../utils/smartReminders';
 import { AlgerianLawsSection } from '../shared/AlgerianLawsSection';
+import {
+  clearPreRestoreSnapshot,
+  getPreRestoreSnapshotMeta,
+  loadPreRestoreSnapshot,
+  savePreRestoreSnapshot,
+} from '../../utils/backupGuard';
 import { Modal, PWAInstallButton } from '../shared/UiPrimitives';
 import { ClubVerificationBadge, ModerationStatusPill } from '../shared/FreshnessBadge';
 
@@ -415,6 +421,9 @@ export function SettingsView({
   const fileRef = useRef<HTMLInputElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [confirmClearAll, setConfirmClearAll] = useState(false);
+  const [snapshotMeta, setSnapshotMeta] = useState(() => getPreRestoreSnapshotMeta());
+
+  const refreshSnapshot = () => setSnapshotMeta(getPreRestoreSnapshotMeta());
 
   const handleExportBackup = () => {
     const payload = JSON.stringify(
@@ -434,20 +443,40 @@ export function SettingsView({
   const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      onNotify('Fichier trop volumineux (limite : 5 Mo).', 'error');
+      e.target.value = '';
+      return;
+    }
     try {
       const text = await file.text();
       const parsed = JSON.parse(text);
       if (!validateImportedDatabase(parsed)) {
-        onNotify('Fichier de sauvegarde invalide.', 'error');
+        onNotify('Fichier de sauvegarde invalide ou corrompu.', 'error');
         return;
       }
+      savePreRestoreSnapshot(db, 'Avant import JSON');
+      refreshSnapshot();
       onImportDatabase(parsed);
-      onNotify('Base de données restaurée avec succès.', 'success');
+      onNotify('Base restaurée. Un point de retour arrière a été sauvegardé.', 'success');
     } catch {
       onNotify('Impossible de lire le fichier JSON.', 'error');
     } finally {
       e.target.value = '';
     }
+  };
+
+  const handleRollback = () => {
+    const previous = loadPreRestoreSnapshot();
+    if (!previous) {
+      onNotify('Aucun point de restauration disponible.', 'error');
+      refreshSnapshot();
+      return;
+    }
+    onImportDatabase(previous);
+    clearPreRestoreSnapshot();
+    refreshSnapshot();
+    onNotify('État précédent restauré avec succès.', 'success');
   };
 
   return (
@@ -644,6 +673,25 @@ export function SettingsView({
           </button>
         </div>
 
+        {snapshotMeta && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 px-4 py-3 text-xs text-emerald-950">
+            <div className="space-y-0.5">
+              <p className="font-bold">Point de retour arrière disponible</p>
+              <p className="text-[11px] text-emerald-800">
+                {snapshotMeta.reason} · {formatDateTime(snapshotMeta.savedAt)}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleRollback}
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-emerald-700 px-4 text-xs font-bold text-white hover:bg-emerald-800 cursor-pointer"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Restaurer l’état précédent
+            </button>
+          </div>
+        )}
+
         <div className="rounded-2xl bg-[#F4EAD7] p-4 text-xs leading-relaxed text-petrol-900 space-y-4">
           <div>
             <p className="font-bold">Protection des données &amp; confidentialité (Loi 18-07)</p>
@@ -675,6 +723,8 @@ export function SettingsView({
           <button
             type="button"
             onClick={() => {
+              savePreRestoreSnapshot(db, 'Avant suppression totale');
+              refreshSnapshot();
               onClearDatabase?.();
               setConfirmClearAll(false);
             }}
@@ -703,6 +753,8 @@ export function SettingsView({
           <button
             type="button"
             onClick={() => {
+              savePreRestoreSnapshot(db, 'Avant restauration démo');
+              refreshSnapshot();
               onResetDatabase();
               setConfirmReset(false);
             }}

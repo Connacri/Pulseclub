@@ -251,7 +251,7 @@ export function CommandPalette({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[75] flex items-start justify-center bg-slate-950/60 px-4 pt-[10vh] backdrop-blur-sm"
+      className="fixed inset-0 z-[105] flex items-start justify-center bg-slate-950/60 px-4 pt-[10vh] pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Recherche rapide et actions"

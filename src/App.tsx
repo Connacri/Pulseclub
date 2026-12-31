@@ -174,6 +174,7 @@ import {
   resolveClubReviewStatus,
 } from './utils/membershipRequests';
 import { PRIVACY_CLAUSES, buildDefaultEnrollments } from './data/privacyClauses';
+import { PrivacyPolicyAddendum } from './components/shared/PrivacyPolicyAddendum';
 import { AlgerianLawsSection } from './components/shared/AlgerianLawsSection';
 import { AD_FORBIDDEN_REASON, buildDefaultAds, canRoleCreateAds } from './data/adsConfig';
 import { recordMatchResult } from './utils/tournaments';
@@ -1218,6 +1219,53 @@ export default function App() {
       active = false;
     };
   }, [dbHydrated, authReady, user?.uid, isAdmin, adminResolved]);
+
+  // Hydrate public coaches for unauthenticated visitors so every role sees persisted coaches
+  useEffect(() => {
+    if (!dbHydrated || !authReady || user) return;
+    let active = true;
+    void fetchAccessibleCoaches(null, false, 100)
+      .then((remoteCoaches) => {
+        if (!active || remoteCoaches.length === 0) return;
+        setDb((prev) => {
+          if (!prev) return prev;
+          const byId = new Map((prev.coaches || []).map((c) => [c.id, c]));
+          const seenNames = new Set((prev.coaches || []).map((c) => c.name.trim().toLowerCase()));
+          let changed = false;
+          for (const rc of remoteCoaches) {
+            const existing = byId.get(rc.id);
+            if (existing) {
+              byId.set(rc.id, {
+                ...existing,
+                ...rc,
+                email: existing.email || rc.email,
+                phone: existing.phone || rc.phone,
+                avatarUrl: existing.avatarUrl || rc.avatarUrl,
+                specialties: rc.specialties.length > 0 ? rc.specialties : existing.specialties,
+              });
+              changed = true;
+            } else if (!seenNames.has(rc.name.trim().toLowerCase())) {
+              byId.set(rc.id, rc);
+              seenNames.add(rc.name.trim().toLowerCase());
+              changed = true;
+            }
+          }
+          if (!changed) return prev;
+          const next: PulseClubDatabase = {
+            ...prev,
+            coaches: Array.from(byId.values()),
+          };
+          void saveLocalDatabase(next);
+          return next;
+        });
+      })
+      .catch(() => {
+        // Offline / restricted fallback keeps local coaches
+      });
+    return () => {
+      active = false;
+    };
+  }, [dbHydrated, authReady, user]);
 
   // Real-time Firestore listener for public tournaments (read-only, bounded limit)
   useEffect(() => {
@@ -3031,6 +3079,11 @@ export default function App() {
           pushToast('Fiche enregistrée localement (synchronisation Cloud réservée au propriétaire/admin).', 'info');
         }
       });
+    } else if (user && !user.emailVerified && (isAdmin || mode === 'coach')) {
+      pushToast(
+        'Fiche enregistrée localement. Vérifiez votre adresse e-mail pour la publier aux autres utilisateurs.',
+        'info'
+      );
     }
     pushToast(
       normalized.affiliationType === 'independant'
@@ -3096,6 +3149,83 @@ export default function App() {
       mode === 'club'
         ? db.clubs.find((c) => c.id === activeClubId)?.managerName || 'Direction Club'
         : user?.email || 'Admin';
+    let cloudCoachToSave: CoachProfile | null = null;
+    if (status === 'acceptee') {
+      const existingList = db.coaches || [];
+      const existingMatch = existingList.find(
+        (c) =>
+          (target.email && c.email && c.email.toLowerCase() === target.email.toLowerCase()) ||
+          c.name.toLowerCase() === target.coachName.toLowerCase()
+      );
+      if (existingMatch) {
+        cloudCoachToSave = {
+          ...existingMatch,
+          ownerUid: existingMatch.ownerUid || user?.uid,
+          affiliationType: 'club',
+          primaryClubId: target.clubId,
+          specialties: Array.from(
+            new Set([...existingMatch.specialties, ...target.proposedDisciplines])
+          ),
+          certifications: Array.from(
+            new Set([...(existingMatch.certifications || []), ...(target.certifications || [])])
+          ),
+          experienceYears: target.experienceYears ?? existingMatch.experienceYears,
+          hourlyRateDzd: target.hourlyRateDzd ?? existingMatch.hourlyRateDzd,
+          city: target.city || existingMatch.city,
+          availabilitySummary: target.availabilitySummary || existingMatch.availabilitySummary,
+          status: 'valide',
+          isPublic: existingMatch.isPublic ?? true,
+          validatedByClubId: target.clubId,
+          validatedBy: mode === 'club' ? 'Direction Club' : user?.email || 'Admin',
+          validatedAt: nowIso,
+          lastUpdatedAt: nowIso,
+        };
+      } else {
+        const initialServices = target.servicesProposed?.trim()
+          ? [
+              {
+                id: `svc-${Date.now()}`,
+                title: `Accompagnement ${target.proposedDisciplines[0] || 'Sportif'}`,
+                discipline: target.proposedDisciplines[0],
+                format: 'club' as const,
+                durationMinutes: 60,
+                priceDzd: target.hourlyRateDzd || 2500,
+                description: target.servicesProposed.trim(),
+              },
+            ]
+          : undefined;
+        cloudCoachToSave = {
+          id: `coach-${Date.now()}`,
+          ownerUid: user?.uid,
+          name: target.coachName,
+          email:
+            target.email ||
+            `${target.coachName.toLowerCase().replace(/\s+/g, '.')}@pulseclub.dz`,
+          phone: target.phone,
+          primaryClubId: target.clubId,
+          clubIds: target.clubId ? [target.clubId] : [],
+          affiliationType: 'club',
+          specialties: target.proposedDisciplines,
+          weeklyHoursTarget: 16,
+          bio: target.message || 'Coach intégré via candidature PulseClub.',
+          city: target.city,
+          experienceYears: target.experienceYears,
+          hourlyRateDzd: target.hourlyRateDzd,
+          certifications: target.certifications,
+          availabilitySummary: target.availabilitySummary,
+          acceptsNewClients: true,
+          services: initialServices,
+          worksOnHolidays: false,
+          status: 'valide',
+          isPublic: true,
+          validatedByClubId: target.clubId,
+          validatedBy: mode === 'club' ? 'Direction Club' : user?.email || 'Admin',
+          validatedAt: nowIso,
+          lastUpdatedAt: nowIso,
+          scheduleUpdatedAt: nowIso,
+        };
+      }
+    }
     updateDb((prev) => {
       const nextApps = (prev.coachApplications || []).map((a) =>
         a.id === appId ? { ...a, status, reviewedAt: nowIso, reviewNote } : a
@@ -3111,83 +3241,18 @@ export default function App() {
             )
           : prev.roleRequests || [];
       let nextCoaches = prev.coaches || [];
-      if (status === 'acceptee') {
+      if (status === 'acceptee' && cloudCoachToSave) {
+        const saved = cloudCoachToSave;
         const matchIdx = nextCoaches.findIndex(
           (c) =>
+            c.id === saved.id ||
             (target.email && c.email && c.email.toLowerCase() === target.email.toLowerCase()) ||
             c.name.toLowerCase() === target.coachName.toLowerCase()
         );
         if (matchIdx >= 0) {
-          const existing = nextCoaches[matchIdx];
-          const mergedSpecialties = Array.from(
-            new Set([...existing.specialties, ...target.proposedDisciplines])
-          );
-          const mergedCerts = Array.from(
-            new Set([...(existing.certifications || []), ...(target.certifications || [])])
-          );
-          const updatedCoach: CoachProfile = {
-            ...existing,
-            affiliationType: 'club',
-            primaryClubId: target.clubId,
-            specialties: mergedSpecialties,
-            certifications: mergedCerts.length > 0 ? mergedCerts : existing.certifications,
-            experienceYears: target.experienceYears ?? existing.experienceYears,
-            hourlyRateDzd: target.hourlyRateDzd ?? existing.hourlyRateDzd,
-            city: target.city || existing.city,
-            availabilitySummary: target.availabilitySummary || existing.availabilitySummary,
-            status: 'valide',
-            isPublic: existing.isPublic ?? true,
-            validatedByClubId: target.clubId,
-            validatedBy: mode === 'club' ? 'Direction Club' : user?.email || 'Admin',
-            validatedAt: nowIso,
-            lastUpdatedAt: nowIso,
-          };
-          nextCoaches = nextCoaches.map((c, idx) => (idx === matchIdx ? updatedCoach : c));
+          nextCoaches = nextCoaches.map((c, idx) => (idx === matchIdx ? saved : c));
         } else {
-          const initialServices = target.servicesProposed?.trim()
-            ? [
-                {
-                  id: `svc-${Date.now()}`,
-                  title: `Accompagnement ${target.proposedDisciplines[0] || 'Sportif'}`,
-                  discipline: target.proposedDisciplines[0],
-                  format: 'club' as const,
-                  durationMinutes: 60,
-                  priceDzd: target.hourlyRateDzd || 2500,
-                  description: target.servicesProposed.trim(),
-                },
-              ]
-            : undefined;
-          nextCoaches = [
-            ...nextCoaches,
-            {
-              id: `coach-${Date.now()}`,
-              name: target.coachName,
-              email:
-                target.email ||
-                `${target.coachName.toLowerCase().replace(/\s+/g, '.')}@pulseclub.dz`,
-              phone: target.phone,
-              primaryClubId: target.clubId,
-              affiliationType: 'club',
-              specialties: target.proposedDisciplines,
-              weeklyHoursTarget: 16,
-              bio: target.message || 'Coach intégré via candidature PulseClub.',
-              city: target.city,
-              experienceYears: target.experienceYears,
-              hourlyRateDzd: target.hourlyRateDzd,
-              certifications: target.certifications,
-              availabilitySummary: target.availabilitySummary,
-              acceptsNewClients: true,
-              services: initialServices,
-              worksOnHolidays: false,
-              status: 'valide',
-              isPublic: true,
-              validatedByClubId: target.clubId,
-              validatedBy: mode === 'club' ? 'Direction Club' : user?.email || 'Admin',
-              validatedAt: nowIso,
-              lastUpdatedAt: nowIso,
-              scheduleUpdatedAt: nowIso,
-            },
-          ];
+          nextCoaches = [...nextCoaches, saved];
         }
       }
       return {
@@ -3219,6 +3284,11 @@ export default function App() {
         ],
       };
     });
+    if (cloudCoachToSave && user && user.emailVerified && (isAdmin || mode === 'club')) {
+      void saveCoachToCloud(user, cloudCoachToSave).catch(() => {
+        pushToast('Coach accepté localement, mais sa publication Cloud a échoué.', 'info');
+      });
+    }
     pushToast(
       status === 'acceptee'
         ? `${target.coachName} est maintenant intégré(e) à ${clubName}.`
@@ -6496,6 +6566,28 @@ export default function App() {
     }
     if (
       status === 'valide' &&
+      grantedRole === 'coach' &&
+      user &&
+      user.emailVerified &&
+      (isAdmin || mode === 'club') &&
+      result.linkedCoachId
+    ) {
+      const approvedCoach = (result.next.coaches || []).find(
+        (c) => c.id === result.linkedCoachId
+      );
+      if (approvedCoach) {
+        void saveCoachToCloud(user, {
+          ...approvedCoach,
+          ownerUid: approvedCoach.ownerUid || result.targetUserId || user.uid,
+          isPublic: true,
+          status: 'valide',
+        }).catch(() => {
+          pushToast('Coach validé localement, mais sa publication Cloud a échoué.', 'error');
+        });
+      }
+    }
+    if (
+      status === 'valide' &&
       grantedRole &&
       user &&
       isAdmin &&
@@ -8545,7 +8637,7 @@ export default function App() {
         {/* Main Column */}
         <div className="relative z-10 flex-1 flex flex-col min-w-0">
           {/* Clean Top Bar (Single Row, uncluttered on mobile) */}
-          <header className="sticky top-0 z-30 h-16 border-b border-petrol-900/8 bg-[#FFFDF9]/92 backdrop-blur-xl px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 min-w-0 max-w-full">
+          <header className="sticky top-0 z-30 min-h-16 pt-[env(safe-area-inset-top)] border-b border-petrol-900/8 bg-[#FFFDF9]/92 backdrop-blur-xl px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 min-w-0 max-w-full">
             <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
               {mode !== 'client' && (
                 <button
@@ -8938,7 +9030,7 @@ export default function App() {
           </header>
 
           {/* Main Content Viewport */}
-          <main className="flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-[calc(8rem+env(safe-area-inset-bottom))] md:pb-12 min-w-0 overflow-x-clip">
+          <main className="flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-[calc(8.5rem+env(safe-area-inset-bottom))] md:pb-12 min-w-0 overflow-x-clip">
             {mode === 'visiteur' && (() => {
               const normalizedEmail = (user?.email || '').trim().toLowerCase();
               const pendingCount = (db.roleRequests || []).filter((r) => {
@@ -10288,6 +10380,8 @@ export default function App() {
                 </div>
               ))}
             </div>
+
+            <PrivacyPolicyAddendum />
 
             <div className="border-t border-petrol-900/10 pt-4">
               <AlgerianLawsSection />

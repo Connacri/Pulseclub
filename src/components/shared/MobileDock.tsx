@@ -44,7 +44,7 @@ export function MobileDock({
   return (
     <nav
       aria-label={ariaLabel}
-      className="md:hidden fixed inset-x-0 bottom-0 z-40 px-[max(0.75rem,env(safe-area-inset-left))] pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))] pointer-events-none"
+      className="md:hidden fixed inset-x-0 bottom-0 z-30 px-[max(0.75rem,env(safe-area-inset-left))] pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))] pointer-events-none"
     >
       <motion.div
         initial={{ y: 28, opacity: 0 }}

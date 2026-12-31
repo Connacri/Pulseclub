@@ -703,7 +703,7 @@ export function AdsView({
       return;
     }
     if (!isSafeTargetUrlInput(targetUrl)) {
-      setFormError('Le lien de destination doit commencer par https:// ou http:// (ou rester vide).');
+      setFormError('Le lien de destination doit commencer par https:// (ou rester vide).');
       return;
     }
     if (!sizeOk) {
@@ -835,7 +835,7 @@ export function AdsView({
       return;
     }
     if (!isSafeTargetUrlInput(editTargetUrl)) {
-      setEditError('Le lien externe doit commencer par https:// ou http://.');
+      setEditError('Le lien externe doit commencer par https://.');
       return;
     }
     const editSpec = getAdPlacementSpec(editPlacement);

@@ -111,8 +111,13 @@ export function CashRegisterView({
       ]);
     });
 
+    const escapeCell = (cell: unknown) => {
+      const raw = String(cell ?? '');
+      const safe = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+      return `"${safe.replace(/"/g, '""')}"`;
+    };
     const csv = [header, ...rows]
-      .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(';'))
+      .map((row) => row.map(escapeCell).join(';'))
       .join('\n');
 
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });

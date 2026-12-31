@@ -79,10 +79,10 @@ function safeUrlOrUndefined(url?: string): string | undefined {
   if (!url) return undefined;
   const trimmed = url.trim();
   if (!trimmed || trimmed.length > 500) return undefined;
-  if (trimmed.startsWith('https://') || trimmed.startsWith('http://') || trimmed.startsWith('/')) {
+  if (trimmed.startsWith('https://') || (trimmed.startsWith('/') && !trimmed.startsWith('//'))) {
     return trimmed;
   }
-  // Never store base64 data: or javascript: URLs in Firestore documents
+  // Never store insecure http://, base64 data:, or javascript: URLs in Firestore documents
   return undefined;
 }
 
@@ -4505,6 +4505,15 @@ export async function fetchAccessibleCoaches(
               typeof data.weeklyHoursTarget === 'number' ? data.weeklyHoursTarget : 16,
             worksOnHolidays: false,
             isPublic: data.isPublic !== false,
+            status:
+              data.status === 'suspendu'
+                ? 'suspendu'
+                : data.status === 'en_attente'
+                ? 'en_attente'
+                : 'valide',
+            avatarUrl: safeUrlOrUndefined(
+              typeof data.photoURL === 'string' ? data.photoURL : undefined
+            ),
             bio: typeof data.bio === 'string' ? data.bio : undefined,
             city: typeof data.city === 'string' ? data.city : undefined,
           });

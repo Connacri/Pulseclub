@@ -52,7 +52,7 @@ export function ToastHost({
 }) {
   return (
     <div
-      className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] inset-x-3 z-[130] flex flex-col gap-2 sm:inset-x-auto sm:end-5 sm:bottom-20 sm:w-full sm:max-w-sm pointer-events-none"
+      className="fixed bottom-[calc(6.5rem+env(safe-area-inset-bottom))] inset-x-3 z-[140] flex flex-col gap-2 sm:inset-x-auto sm:end-5 sm:bottom-20 sm:w-full sm:max-w-sm pointer-events-none"
       aria-live="polite"
       role="region"
       aria-label="Notifications"
@@ -150,7 +150,7 @@ export function Modal({
     <AnimatePresence>
       {open && (
         <div
-          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center px-0 pt-[max(0.75rem,env(safe-area-inset-top))] sm:p-4"
+          className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center px-0 pt-[max(0.75rem,env(safe-area-inset-top))] sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
@@ -192,7 +192,7 @@ export function Modal({
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="relative z-0 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-contain px-4 sm:px-6 py-4 sm:py-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] flex-1">{children}</div>
+            <div className="relative z-0 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-contain px-4 sm:px-6 py-4 sm:py-5 pb-[max(1.75rem,calc(env(safe-area-inset-bottom)+1rem))] flex-1">{children}</div>
           </motion.div>
         </div>
       )}
@@ -247,7 +247,7 @@ export function SlideOver({
     <AnimatePresence>
       {open && (
         <div
-          className="fixed inset-0 z-[60] flex justify-end"
+          className="fixed inset-0 z-[100] flex justify-end"
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
@@ -290,7 +290,7 @@ export function SlideOver({
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="overflow-y-auto overscroll-contain px-4 sm:px-6 py-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] flex-1">{children}</div>
+            <div className="overflow-y-auto overscroll-contain px-4 sm:px-6 py-5 pb-[max(1.75rem,calc(env(safe-area-inset-bottom)+1rem))] flex-1">{children}</div>
           </motion.div>
         </div>
       )}
@@ -453,7 +453,7 @@ export function OfflineBanner() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] inset-x-3 md:inset-x-auto md:bottom-4 md:start-4 z-50 flex items-center gap-2 rounded-2xl bg-amber-700 px-4 py-2.5 text-xs font-semibold text-white shadow-lg"
+      className="fixed bottom-[calc(6.25rem+env(safe-area-inset-bottom))] inset-x-3 md:inset-x-auto md:bottom-4 md:start-4 z-[45] flex items-center gap-2 rounded-2xl bg-amber-700 px-4 py-2.5 text-xs font-semibold text-white shadow-lg"
     >
       <WifiOff className="h-4 w-4 shrink-0" />
       <span>Mode hors-ligne actif — données locales enregistrées en sécurité</span>

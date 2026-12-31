@@ -811,7 +811,7 @@ export function StyledEntityProfileCard({
           <div className="space-y-3">
             <div className="h-14 w-14 overflow-hidden rounded-full ring-2 ring-[#E6D5B7] bg-[#F4EAD7] shrink-0">
               {avatarUrl ? (
-                <img src={avatarUrl} alt={name} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+                <img src={avatarUrl} alt={name} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
               ) : (
                 <span className="flex h-full w-full items-center justify-center font-display text-base font-extrabold text-[#073E46]">{initials}</span>
               )}
@@ -840,7 +840,7 @@ export function StyledEntityProfileCard({
 
         <div className="col-span-5 relative min-h-[220px]">
           {heroSrc ? (
-            <img src={heroSrc} alt={name} referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={heroSrc} alt={name} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
           ) : (
             <div className="absolute inset-0 bg-gradient-to-br from-[#073E46] via-[#0B7F8C] to-[#F88324]" />
           )}
@@ -863,7 +863,7 @@ export function StyledEntityProfileCard({
       <article className={`bento-surface overflow-hidden rounded-[28px] p-3 flex flex-col gap-3.5 ${className}`}>
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-[#073E46]">
           {heroSrc ? (
-            <img src={heroSrc} alt={name} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+            <img src={heroSrc} alt={name} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
           ) : (
             <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#073E46] to-[#0B7F8C] font-display text-3xl font-extrabold text-[#E6D5B7]">
               {initials}
@@ -904,7 +904,7 @@ export function StyledEntityProfileCard({
     return (
       <article className={`relative overflow-hidden rounded-[28px] min-h-[290px] flex flex-col justify-end border border-[#E6D5B7]/18 shadow-lg ${className}`}>
         {heroSrc ? (
-          <img src={heroSrc} alt={name} referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={heroSrc} alt={name} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
         ) : (
           <div className="absolute inset-0 bg-gradient-to-br from-[#073E46] via-[#095863] to-[#F88324]" />
         )}
@@ -944,7 +944,7 @@ export function StyledEntityProfileCard({
     <article className={`bento-surface overflow-hidden rounded-[28px] flex flex-col ${className}`}>
       <div className="relative h-32 w-full bg-[#073E46]">
         {heroSrc ? (
-          <img src={heroSrc} alt={name} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+          <img src={heroSrc} alt={name} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
         ) : (
           <div className="h-full w-full bg-gradient-to-r from-[#073E46] via-[#0B7F8C] to-[#F88324]/80" />
         )}
@@ -954,7 +954,7 @@ export function StyledEntityProfileCard({
       <div className="relative px-5 pb-5 -mt-8 space-y-3">
         <div className="h-14 w-14 overflow-hidden rounded-full ring-4 ring-[#FFFDF9] bg-[#F4EAD7] shadow-sm">
           {avatarUrl ? (
-            <img src={avatarUrl} alt={name} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+            <img src={avatarUrl} alt={name} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
           ) : (
             <span className="flex h-full w-full items-center justify-center font-display text-base font-extrabold text-[#073E46]">
               {initials}
@@ -1037,7 +1037,7 @@ export function StyledAdCard({
     return (
       <article className="relative overflow-hidden rounded-[28px] min-h-[180px] flex flex-col justify-end border border-[#E6D5B7]/16 shadow-md">
         {imageUrl ? (
-          <img src={imageUrl} alt={title} referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={imageUrl} alt={title} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
         ) : (
           <div className="absolute inset-0 bg-gradient-to-br from-[#073E46] to-[#F88324]" />
         )}
@@ -1069,6 +1069,8 @@ export function StyledAdCard({
             <img
               src={imageUrl}
               alt={title}
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="h-20 w-20 shrink-0 rounded-2xl object-cover ring-2 ring-[#0D0F11]/15"
             />
@@ -1125,7 +1127,7 @@ export function StyledAdCard({
           className="md:col-span-5 relative min-h-[140px] md:min-h-0 cursor-pointer bg-[#073E46]"
           aria-label={title}
         >
-          <img src={imageUrl} alt={title} referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={imageUrl} alt={title} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
         </button>
       )}
     </article>

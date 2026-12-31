@@ -28,6 +28,11 @@ import { ROLE_LABELS } from '../../utils/roleAccess';
 import { MediaImagePicker } from './MediaImagePicker';
 import { Modal } from './UiPrimitives';
 import { trackProOnboardingEvent, type ProTrack } from '../../utils/proOnboarding';
+import {
+  checkClientRateLimit,
+  isHoneypotTriggered,
+  resetClientRateLimit,
+} from '../../utils/abuseGuard';
 
 type AuthTab = 'signin' | 'signup' | 'forgot';
 
@@ -77,6 +82,7 @@ export function AuthModal({
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [websiteTrap, setWebsiteTrap] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<{
@@ -120,22 +126,34 @@ export function AuthModal({
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     setLocalError(null);
+    if (isHoneypotTriggered(websiteTrap)) {
+      setLocalError('Soumission bloquée par la protection anti-robot.');
+      return;
+    }
     const nextErrors: typeof fieldErrors = {};
     if (!email.trim()) {
       nextErrors.email = 'Veuillez saisir votre adresse e-mail.';
-    } else if (!emailRegex.test(email.trim())) {
+    } else if (email.trim().length > 200 || !emailRegex.test(email.trim())) {
       nextErrors.email = 'Veuillez saisir une adresse e-mail valide.';
     }
     if (!password) {
       nextErrors.password = 'Veuillez saisir votre mot de passe.';
+    } else if (password.length > 128) {
+      nextErrors.password = 'Mot de passe trop long (max. 128 caractères).';
     }
     setFieldErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       setLocalError('Veuillez corriger les champs indiqués ci-dessous.');
       return;
     }
-    const signed = await signInWithEmail(email, password, 'visiteur');
+    const rl = checkClientRateLimit('auth-signin', 5, 60_000);
+    if (!rl.allowed) {
+      setLocalError(`Trop de tentatives. Réessayez dans ${rl.retryAfterSec} seconde(s).`);
+      return;
+    }
+    const signed = await signInWithEmail(email.trim(), password, 'visiteur');
     if (signed) {
+      resetClientRateLimit('auth-signin');
       onClose();
       onToast(`Connecté en tant que ${signed.displayName || signed.email}.`, 'success');
       setPassword('');
@@ -145,17 +163,26 @@ export function AuthModal({
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     setLocalError(null);
+    if (isHoneypotTriggered(websiteTrap)) {
+      setLocalError('Soumission bloquée par la protection anti-robot.');
+      return;
+    }
     const nextErrors: typeof fieldErrors = {};
-    if (fullName.trim().length < 2) {
+    const trimmedName = fullName.trim();
+    if (trimmedName.length < 2) {
       nextErrors.fullName = 'Veuillez indiquer votre nom complet (minimum 2 caractères).';
+    } else if (trimmedName.length > 120) {
+      nextErrors.fullName = 'Le nom complet ne peut pas dépasser 120 caractères.';
     }
     if (!email.trim()) {
       nextErrors.email = 'Veuillez saisir votre adresse e-mail.';
-    } else if (!emailRegex.test(email.trim())) {
+    } else if (email.trim().length > 200 || !emailRegex.test(email.trim())) {
       nextErrors.email = 'Veuillez indiquer une adresse e-mail valide.';
     }
-    if (password.length < 6) {
-      nextErrors.password = 'Le mot de passe doit contenir au moins 6 caractères.';
+    if (password.length < 8) {
+      nextErrors.password = 'Le mot de passe doit contenir au moins 8 caractères.';
+    } else if (password.length > 128) {
+      nextErrors.password = 'Le mot de passe ne peut pas dépasser 128 caractères.';
     }
     if (!confirmPassword) {
       nextErrors.confirmPassword = 'Veuillez confirmer votre mot de passe.';
@@ -167,8 +194,14 @@ export function AuthModal({
       setLocalError('Veuillez corriger les champs indiqués ci-dessous.');
       return;
     }
-    const created = await signUpWithEmail(fullName, email, password, 'visiteur');
+    const rl = checkClientRateLimit('auth-signup', 4, 60_000);
+    if (!rl.allowed) {
+      setLocalError(`Trop de tentatives d’inscription. Réessayez dans ${rl.retryAfterSec} seconde(s).`);
+      return;
+    }
+    const created = await signUpWithEmail(trimmedName, email.trim(), password, 'visiteur');
     if (created) {
+      resetClientRateLimit('auth-signup');
       if (pendingProTrack) {
         trackProOnboardingEvent('account_created', { track: pendingProTrack });
         onToast(
@@ -194,10 +227,14 @@ export function AuthModal({
   const handleForgot = async (e: React.FormEvent) => {
     e.preventDefault();
     setLocalError(null);
+    if (isHoneypotTriggered(websiteTrap)) {
+      setLocalError('Soumission bloquée par la protection anti-robot.');
+      return;
+    }
     const nextErrors: typeof fieldErrors = {};
     if (!email.trim()) {
       nextErrors.email = 'Veuillez indiquer votre adresse e-mail pour recevoir le lien.';
-    } else if (!emailRegex.test(email.trim())) {
+    } else if (email.trim().length > 200 || !emailRegex.test(email.trim())) {
       nextErrors.email = 'Veuillez saisir une adresse e-mail valide.';
     }
     setFieldErrors(nextErrors);
@@ -205,7 +242,12 @@ export function AuthModal({
       setLocalError(nextErrors.email || 'Veuillez indiquer une adresse e-mail valide.');
       return;
     }
-    const ok = await sendPasswordReset(email);
+    const rl = checkClientRateLimit('auth-forgot', 3, 120_000);
+    if (!rl.allowed) {
+      setLocalError(`Trop de demandes. Réessayez dans ${rl.retryAfterSec} seconde(s).`);
+      return;
+    }
+    const ok = await sendPasswordReset(email.trim());
     if (ok) {
       setResetSent(true);
       onToast('E-mail de réinitialisation envoyé.', 'success');
@@ -579,6 +621,16 @@ export function AuthModal({
 
           {tab === 'signin' && (
             <form onSubmit={handleSignIn} noValidate className="space-y-3">
+              <input
+                type="text"
+                name="company_website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={websiteTrap}
+                onChange={(e) => setWebsiteTrap(e.target.value)}
+                className="sr-only"
+              />
               <div>
                 <label className="field-label" htmlFor="auth-signin-email">
                   Adresse e-mail
@@ -588,6 +640,7 @@ export function AuthModal({
                   type="email"
                   inputMode="email"
                   autoComplete="email"
+                  maxLength={200}
                   aria-invalid={Boolean(fieldErrors.email)}
                   aria-describedby={fieldErrors.email ? 'auth-signin-email-error' : undefined}
                   className={`field-input ${fieldErrors.email ? 'border-rose-500 focus:border-rose-500' : ''}`}
@@ -622,6 +675,7 @@ export function AuthModal({
                     id="auth-signin-password"
                     type={showPassword ? 'text' : 'password'}
                     autoComplete="current-password"
+                    maxLength={128}
                     aria-invalid={Boolean(fieldErrors.password)}
                     aria-describedby={fieldErrors.password ? 'auth-signin-password-error' : undefined}
                     className={`field-input pe-11 ${fieldErrors.password ? 'border-rose-500 focus:border-rose-500' : ''}`}
@@ -661,6 +715,16 @@ export function AuthModal({
 
           {tab === 'signup' && (
             <form onSubmit={handleSignUp} noValidate className="space-y-3">
+              <input
+                type="text"
+                name="company_website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={websiteTrap}
+                onChange={(e) => setWebsiteTrap(e.target.value)}
+                className="sr-only"
+              />
               <div>
                 <label className="field-label" htmlFor="auth-signup-name">
                   Nom complet
@@ -669,6 +733,7 @@ export function AuthModal({
                   id="auth-signup-name"
                   type="text"
                   autoComplete="name"
+                  maxLength={120}
                   aria-invalid={Boolean(fieldErrors.fullName)}
                   aria-describedby={fieldErrors.fullName ? 'auth-signup-name-error' : undefined}
                   className={`field-input ${fieldErrors.fullName ? 'border-rose-500 focus:border-rose-500' : ''}`}
@@ -694,6 +759,7 @@ export function AuthModal({
                   type="email"
                   inputMode="email"
                   autoComplete="email"
+                  maxLength={200}
                   aria-invalid={Boolean(fieldErrors.email)}
                   aria-describedby={fieldErrors.email ? 'auth-signup-email-error' : undefined}
                   className={`field-input ${fieldErrors.email ? 'border-rose-500 focus:border-rose-500' : ''}`}
@@ -740,10 +806,11 @@ export function AuthModal({
                     id="auth-signup-password"
                     type={showPassword ? 'text' : 'password'}
                     autoComplete="new-password"
+                    maxLength={128}
                     aria-invalid={Boolean(fieldErrors.password)}
                     aria-describedby={fieldErrors.password ? 'auth-signup-password-error' : undefined}
                     className={`field-input ${fieldErrors.password ? 'border-rose-500 focus:border-rose-500' : ''}`}
-                    placeholder="Min. 6 caractères"
+                    placeholder="Min. 8 caractères"
                     value={password}
                     onChange={(e) => {
                       setPassword(e.target.value);
@@ -764,6 +831,7 @@ export function AuthModal({
                     id="auth-signup-confirm"
                     type={showPassword ? 'text' : 'password'}
                     autoComplete="new-password"
+                    maxLength={128}
                     aria-invalid={Boolean(fieldErrors.confirmPassword)}
                     aria-describedby={fieldErrors.confirmPassword ? 'auth-signup-confirm-error' : undefined}
                     className={`field-input ${fieldErrors.confirmPassword ? 'border-rose-500 focus:border-rose-500' : ''}`}
@@ -826,6 +894,7 @@ export function AuthModal({
                       type="email"
                       inputMode="email"
                       autoComplete="email"
+                      maxLength={200}
                       aria-invalid={Boolean(fieldErrors.email)}
                       aria-describedby={fieldErrors.email ? 'auth-forgot-email-error' : undefined}
                       className={`field-input ${fieldErrors.email ? 'border-rose-500 focus:border-rose-500' : ''}`}

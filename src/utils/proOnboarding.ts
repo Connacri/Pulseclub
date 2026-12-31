@@ -1,5 +1,6 @@
 import type { CoachServiceFormat } from '../types/pulseclub';
 import type { RoleRequestPayload } from '../components/shared/RoleAssistantModal';
+import { hasAnalyticsConsent } from './consent';
 
 export type ProTrack = 'adherent' | 'club' | 'coach';
 
@@ -1201,7 +1202,7 @@ export function trackProOnboardingEvent(
     device: autoDevice,
     ...sanitizeAnalyticsMeta(meta),
   };
-  if (storage) {
+  if (storage && hasAnalyticsConsent(storage)) {
     try {
       const existingRaw = storage.getItem(PRO_ANALYTICS_STORAGE_KEY);
       const parsed = existingRaw ? (JSON.parse(existingRaw) as ProOnboardingEvent[]) : [];

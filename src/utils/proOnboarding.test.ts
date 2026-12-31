@@ -30,6 +30,7 @@ import {
   validateClubOnboardingStep,
   validateCoachOnboardingStep,
 } from './proOnboarding';
+import { setAnalyticsConsent } from './consent';
 
 function createMemoryStorage() {
   const map = new Map<string, string>();
@@ -218,6 +219,15 @@ test('Privacy-safe analytics strips PII, passwords, docs, and coordinates', () =
   });
   assert.deepEqual(clean, { track: 'coach', step: 2, disciplinesCount: 3 });
 
+  // Before consent is granted, no analytics event should be persisted.
+  trackProOnboardingEvent('professional_profile_saved', { track: 'club', step: 1 }, storage);
+  assert.equal(getProAnalyticsLog(storage).length, 0);
+
+  setAnalyticsConsent('denied', storage);
+  trackProOnboardingEvent('professional_profile_saved', { track: 'club', step: 1 }, storage);
+  assert.equal(getProAnalyticsLog(storage).length, 0);
+
+  setAnalyticsConsent('granted', storage);
   trackProOnboardingEvent(
     'professional_profile_saved',
     { track: 'club', step: 1, email: 'hidden@test.com', hasDraft: true },

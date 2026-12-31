@@ -88,7 +88,7 @@ export function FullscreenQrModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-slate-950/92 px-3 py-4 sm:p-5 backdrop-blur-sm [padding-top:max(1rem,env(safe-area-inset-top))] [padding-bottom:max(1rem,env(safe-area-inset-bottom))]"
+      className="fixed inset-0 z-[115] flex items-center justify-center overflow-y-auto bg-slate-950/92 px-3 py-4 sm:p-5 backdrop-blur-sm [padding-top:max(1rem,env(safe-area-inset-top))] [padding-bottom:max(1rem,env(safe-area-inset-bottom))]"
       role="dialog"
       aria-modal="true"
       aria-label="Pass QR tourniquet plein écran"

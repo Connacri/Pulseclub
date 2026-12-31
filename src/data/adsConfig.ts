@@ -130,21 +130,7 @@ export function getAdPrice(placementId: AdPlacementId, durationDays: 7 | 14 | 30
   return spec.price7Days;
 }
 
-/**
- * Strictly validates that an external URL uses http:// or https:// protocol only.
- * Rejects javascript:, data:, empty strings, and internal placeholder anchors (#...).
- */
-export function isValidExternalUrl(url?: string): boolean {
-  if (!url) return false;
-  const trimmed = url.trim();
-  if (!trimmed || trimmed.startsWith('#')) return false;
-  try {
-    const parsed = new URL(trimmed);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-  } catch {
-    return false;
-  }
-}
+export { isValidExternalUrl } from '../utils/urlSafety';
 
 /**
  * Builds a shareable deep-link URL that opens the dedicated page for an ad.

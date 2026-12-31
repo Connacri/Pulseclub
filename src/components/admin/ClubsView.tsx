@@ -6,6 +6,7 @@ import {
   Check,
   ChevronRight,
   Clock,
+  Eye,
   Flag,
   LayoutGrid,
   Map as MapIcon,
@@ -35,6 +36,7 @@ import { FreshnessBadge, ModerationStatusPill, ClubVerificationBadge } from '../
 import { EASE_SMOOTH, Modal } from '../shared/UiPrimitives';
 import { AutoImageCarousel } from '../shared/AutoImageCarousel';
 import { ClubProfileWizard, DisciplineIcon } from './ClubProfileWizard';
+import { EntityProfileModal } from '../shared/EntityProfileModal';
 import stepIdentityImg from '../../assets/images/club_step_identity_1798065538783.webp';
 import stepReadyImg from '../../assets/images/club_step_ready_1798065539587.webp';
 import { useI18n } from '../../i18n/I18nContext';
@@ -85,6 +87,7 @@ export function ClubsView({
   const [wizardStep, setWizardStep] = useState<ClubWizardStepId>('identity');
   const [editingClub, setEditingClub] = useState<Club | null>(null);
   const [deletingClub, setDeletingClub] = useState<Club | null>(null);
+  const [viewingClubId, setViewingClubId] = useState<string | null>(null);
   const [pendingCoords, setPendingCoords] = useState<LatLngPoint | null>(null);
   const [pendingPlaceId, setPendingPlaceId] = useState<string | undefined>(undefined);
 
@@ -506,6 +509,14 @@ export function ClubsView({
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setViewingClubId(club.id)}
+                          className="max-w-full min-w-0 min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-4 text-xs font-bold text-white shadow-xs hover:brightness-105 cursor-pointer"
+                        >
+                          <Eye className="h-3.5 w-3.5 shrink-0" />
+                          <span className="truncate">Voir profil</span>
+                        </button>
                         {onUpdateClub && (
                           <button
                             type="button"
@@ -693,6 +704,18 @@ export function ClubsView({
           </div>
         </div>
       </Modal>
+
+      <EntityProfileModal
+        db={db}
+        target={viewingClubId ? { kind: 'club', clubId: viewingClubId } : null}
+        onClose={() => setViewingClubId(null)}
+        canViewContactDetails
+        canEditClub={(c) => Boolean(onUpdateClub && (!isClubRole || !scopedClubId || c.id === scopedClubId))}
+        onEditClub={(c) => {
+          setViewingClubId(null);
+          openEditWizard(c, 'identity');
+        }}
+      />
     </div>
   );
 }

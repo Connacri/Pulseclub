@@ -476,8 +476,8 @@ service cloud.firestore {
 
     match /coaches/{id} {
       allow read: if resource.data.isPublic == true || isAdmin() || isDocOwner('ownerUid');
-      allow create: if setsSelf('ownerUid');
-      allow update, delete: if isAdmin() || (isVerified() && isDocOwner('ownerUid'));
+      allow create: if isValidId(id) && (isAdmin() || setsSelf('ownerUid'));
+      allow update, delete: if isValidId(id) && (isAdmin() || (isVerified() && isDocOwner('ownerUid')));
     }
 
     match /catalog_items/{id} {

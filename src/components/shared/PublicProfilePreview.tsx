@@ -4,20 +4,15 @@ import {
   ArrowRight,
   Award,
   Building2,
-  CalendarDays,
-  Clock,
   Eye,
   EyeOff,
-  Flag,
   MapPin,
   Megaphone,
   Monitor,
-  Phone,
   ShieldCheck,
   ShoppingBag,
   Smartphone,
   Sparkles,
-  Star,
   Trophy,
   Users,
 } from 'lucide-react';
@@ -27,11 +22,10 @@ import type {
   PulseClubDatabase,
 } from '../../types/pulseclub';
 import { DEFAULT_COACHES } from '../../data/seedData';
-import { formatCurrency, formatDateShort } from '../../utils/logic';
+import { formatCurrency } from '../../utils/logic';
 import { getDisciplineColor } from '../../utils/disciplineColors';
 import { getClubLogo, getCoachAvatar } from '../../utils/seasons';
 import { getActiveAdsForProfile } from '../../data/adsConfig';
-import { getHolidayForDate, getClubHolidayStatus } from '../../utils/holidays';
 import { ROLE_LABELS } from '../../utils/roleAccess';
 import {
   getCoachAffiliationLabel,
@@ -39,10 +33,11 @@ import {
   isCoachIndependant,
 } from '../../utils/coachProfile';
 import { CoachPublicProfilePage } from './CoachPublicProfilePage';
-import { FreshnessBadge, ModerationStatusPill } from './FreshnessBadge';
+import { ClubPublicProfilePage } from './ClubPublicProfilePage';
 import { PulseClubLogo } from './PulseClubLogo';
 import { ProfileBanner, resolveProfileBannerTone } from './ProfileBanner';
 import { isMemberInClub } from '../../utils/affiliations';
+import { useMergedCoaches } from '../../hooks/useSyncClubId';
 
 interface PublicProfilePreviewProps {
   db: PulseClubDatabase;
@@ -77,23 +72,33 @@ export function PublicProfilePreview({
 }: PublicProfilePreviewProps) {
   const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
   const [selectedCoachId, setSelectedCoachId] = useState<string | null>(initialCoachId);
-  const today = new Date().toISOString().slice(0, 10);
+  const [selectedClubId, setSelectedClubId] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialCoachId) {
       setSelectedCoachId(initialCoachId);
+      setSelectedClubId(null);
       onConsumeInitialCoach?.();
     }
   }, [initialCoachId, onConsumeInitialCoach]);
 
-  const coaches: CoachProfile[] = db.settings.isClearedEmpty
+  const baseCoaches: CoachProfile[] = db.settings.isClearedEmpty
     ? db.coaches || []
     : Array.isArray(db.coaches)
     ? db.coaches
     : DEFAULT_COACHES;
 
+  const { coaches } = useMergedCoaches(baseCoaches);
+  const mergedDb = useMemo<PulseClubDatabase>(
+    () => ({ ...db, coaches }),
+    [db, coaches]
+  );
+
   const publicCoaches = useMemo(
-    () => coaches.filter((c) => c.isPublic !== false),
+    () =>
+      coaches.filter(
+        (c) => c.isPublic !== false && c.status !== 'revoque' && c.status !== 'suspendu'
+      ),
     [coaches]
   );
 
@@ -114,6 +119,9 @@ export function PublicProfilePreview({
   const selectedCoach = selectedCoachId
     ? coaches.find((c) => c.id === selectedCoachId)
     : undefined;
+  const selectedClub = selectedClubId
+    ? db.clubs.find((c) => c.id === selectedClubId)
+    : undefined;
   const activeMember = resolvedMemberId
     ? db.members.find((m) => m.id === resolvedMemberId)
     : role === 'admin'
@@ -133,14 +141,6 @@ export function PublicProfilePreview({
         ? `Coach indépendant · ${activeMemberPersonalCoach.name}`
         : 'PulseClub';
 
-  const publicClubEvents = useMemo(
-    () =>
-      db.events
-        .filter((e) => (activeClub ? e.clubId === activeClub.id : true))
-        .slice(0, 6),
-    [db.events, activeClub]
-  );
-
   const activeAds = useMemo(
     () => getActiveAdsForProfile(db.ads || [], 'all').slice(0, 4),
     [db.ads]
@@ -149,12 +149,6 @@ export function PublicProfilePreview({
   const publicCatalog = useMemo(
     () => (db.catalog || []).filter((it) => it.isPublic && it.isAvailable).slice(0, 4),
     [db.catalog]
-  );
-
-  const todayHoliday = getHolidayForDate(
-    db.holidays || [],
-    today,
-    role === 'club' ? activeClub?.id : undefined
   );
 
   const memberGroups = useMemo(
@@ -252,154 +246,68 @@ export function PublicProfilePreview({
             </span>
           </div>
 
-          {/* 0. SELECTED COACH DETAILED PUBLIC SERVICES SHEET */}
+          {/* 0. SELECTED COACH OR CLUB DETAILED GLASS PROFILE */}
           {selectedCoach ? (
             <CoachPublicProfilePage
-              db={db}
+              db={mergedDb}
               coach={selectedCoach}
               device={device}
               canEdit={role === 'coach' && selectedCoach.id === activeCoach?.id}
+              canViewContactDetails={role !== 'visiteur'}
               onBack={() => setSelectedCoachId(null)}
               onEdit={onOpenCoachHub}
               onRequestCoach={onRequestCoach}
+              onOpenClubProfile={(clubId) => {
+                setSelectedCoachId(null);
+                setSelectedClubId(clubId);
+              }}
+              onNotify={onNotify}
+            />
+          ) : selectedClub ? (
+            <ClubPublicProfilePage
+              db={mergedDb}
+              club={selectedClub}
+              device={device}
+              canEdit={role === 'admin' || (role === 'club' && selectedClub.id === activeClub?.id)}
+              canViewContactDetails={role !== 'visiteur'}
+              onBack={() => setSelectedClubId(null)}
+              onOpenCoachProfile={(coachId) => {
+                setSelectedClubId(null);
+                setSelectedCoachId(coachId);
+              }}
               onNotify={onNotify}
             />
           ) : (
             <>
-              {/* 1. CLUB PUBLIC PREVIEW */}
+              {/* 1. CLUB PUBLIC PREVIEW (EXACT GLASS DESIGN) */}
               {role === 'club' && activeClub && (
-            <div className="space-y-5">
-              <div className="overflow-hidden rounded-3xl border border-slate-200">
-                <ProfileBanner
-                  tone="club"
-                  label="Club sportif"
-                  affiliation={`${activeClub.name} · ${activeClub.city}`}
-                  visibility="public"
-                  size="hero"
+                <ClubPublicProfilePage
+                  db={mergedDb}
+                  club={activeClub}
+                  device={device}
+                  canEdit
+                  canViewContactDetails
+                  onOpenCoachProfile={(coachId) => {
+                    setSelectedClubId(null);
+                    setSelectedCoachId(coachId);
+                  }}
+                  onNotify={onNotify}
                 />
-                <div className="p-4 sm:p-5 flex flex-col sm:flex-row gap-4 items-start">
-                <img
-                  referrerPolicy="no-referrer"
-                  src={getClubLogo(activeClub)}
-                  alt={activeClub.name}
-                  className="h-20 w-20 rounded-3xl object-cover ring-4 ring-apricot-100 bg-white shrink-0"
-                />
-                <div className="min-w-0 flex-1 space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="font-display text-2xl font-extrabold text-petrol-900">
-                      {activeClub.name}
-                    </h2>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">
-                      <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
-                      {activeClub.rating.toFixed(1)}
-                    </span>
-                    <ModerationStatusPill status={activeClub.moderationStatus || 'valide'} />
-                  </div>
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <FreshnessBadge
-                      label="Données"
-                      dateIso={activeClub.lastUpdatedAt}
-                      thresholdDays={db.settings.monthlyWarningDaysThreshold || 30}
-                    />
-                    <FreshnessBadge
-                      label="Planning"
-                      dateIso={activeClub.scheduleUpdatedAt || activeClub.lastUpdatedAt}
-                      thresholdDays={db.settings.monthlyWarningDaysThreshold || 30}
-                    />
-                  </div>
-                  <p className="flex items-center gap-1.5 text-sm text-slate-600">
-                    <MapPin className="h-4 w-4 text-apricot-500 shrink-0" />
-                    <span>{activeClub.address}, {activeClub.city}</span>
-                  </p>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="h-3.5 w-3.5" />
-                      {activeClub.openingHours}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Phone className="h-3.5 w-3.5" />
-                      {activeClub.phone}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Flag className="h-3.5 w-3.5 text-emerald-600" />
-                      {activeClub.worksOnHolidays
-                        ? `Ouvert jours fériés (${activeClub.holidayHours || 'horaires réduits'})`
-                        : 'Fermé jours fériés Algérie'}
-                    </span>
-                  </div>
-                  {todayHoliday && (
-                    <p className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900">
-                      <Flag className="h-3.5 w-3.5" />
-                      Aujourd’hui : {todayHoliday.title} · {getClubHolidayStatus(activeClub, todayHoliday).label}
-                    </p>
-                  )}
-                </div>
-              </div>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5">
-                {activeClub.disciplines.map((disc) => {
-                  const theme = getDisciplineColor(disc);
-                  return (
-                    <span
-                      key={disc}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${theme.badgeClass}`}
-                    >
-                      <span className={`h-2 w-2 rounded-full ${theme.dotClass}`} />
-                      {disc}
-                    </span>
-                  );
-                })}
-              </div>
-
-              <div className="space-y-2.5">
-                <h3 className="font-display text-sm font-bold text-petrol-900 flex items-center gap-1.5">
-                  <CalendarDays className="h-4 w-4 text-apricot-500" />
-                  Séances publiques ouvertes ({publicClubEvents.length})
-                </h3>
-                <div className={`grid gap-2.5 ${device === 'mobile' ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>
-                  {publicClubEvents.map((ev) => {
-                    const theme = getDisciplineColor(ev.discipline);
-                    const seatsLeft = Math.max(0, ev.capacity - ev.registeredMemberIds.length);
-                    return (
-                      <div
-                        key={ev.id}
-                        style={theme.borderLeftStyle}
-                        className="rounded-2xl border border-l-4 border-slate-200 p-3"
-                      >
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0">
-                            <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${theme.badgeClass}`}>
-                              {ev.discipline}
-                            </span>
-                            <p className="mt-1 text-sm font-bold text-slate-900 truncate">
-                              {ev.title}
-                            </p>
-                            <p className="text-xs text-slate-500">
-                              {formatDateShort(ev.date)} · {ev.startTime}–{ev.endTime} · Coach {ev.coach}
-                            </p>
-                          </div>
-                          <span className="text-xs font-mono font-bold text-emerald-700 whitespace-nowrap">
-                            {seatsLeft} pl.
-                          </span>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          )}
+              )}
 
           {/* 2. COACH PUBLIC PREVIEW */}
           {role === 'coach' && activeCoach && (
             <CoachPublicProfilePage
-              db={db}
+              db={mergedDb}
               coach={activeCoach}
               device={device}
               canEdit
               onEdit={onOpenCoachHub}
               onRequestCoach={onRequestCoach}
+              onOpenClubProfile={(clubId) => {
+                setSelectedCoachId(null);
+                setSelectedClubId(clubId);
+              }}
               onNotify={onNotify}
             />
           )}
@@ -630,7 +538,15 @@ export function PublicProfilePreview({
               {db.clubs.length > 0 && (
               <div className={`grid gap-3 ${device === 'mobile' ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-3'}`}>
                 {db.clubs.map((club) => (
-                  <div key={club.id} className="overflow-hidden rounded-2xl border border-slate-200 flex flex-col">
+                  <button
+                    key={club.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCoachId(null);
+                      setSelectedClubId(club.id);
+                    }}
+                    className="overflow-hidden rounded-2xl border border-slate-200 flex flex-col text-left bg-white hover:border-indigo-300 hover:shadow-md transition cursor-pointer"
+                  >
                     <ProfileBanner
                       tone="club"
                       label="Club"
@@ -639,39 +555,109 @@ export function PublicProfilePreview({
                       visibilityLabel="Public"
                       size="compact"
                     />
-                    <div className="p-3.5 space-y-2">
-                    <div className="flex items-center gap-2.5">
-                      <img
-                        referrerPolicy="no-referrer"
-                        src={getClubLogo(club)}
-                        alt={club.name}
-                        className="h-10 w-10 rounded-full object-cover bg-white shrink-0"
-                      />
-                      <div className="min-w-0">
-                        <p className="text-sm font-bold text-slate-900 truncate">{club.name}</p>
-                        <p className="text-[11px] text-slate-500 flex items-center gap-1">
-                          <Building2 className="h-3 w-3" />
-                          {club.city}
-                        </p>
+                    <div className="p-3.5 space-y-2 flex-1 flex flex-col justify-between w-full">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2.5">
+                          <img
+                            referrerPolicy="no-referrer"
+                            src={getClubLogo(club)}
+                            alt={club.name}
+                            className="h-10 w-10 rounded-full object-cover bg-white shrink-0"
+                          />
+                          <div className="min-w-0">
+                            <p className="text-sm font-bold text-slate-900 truncate">{club.name}</p>
+                            <p className="text-[11px] text-slate-500 flex items-center gap-1">
+                              <Building2 className="h-3 w-3" />
+                              {club.city}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap gap-1">
+                          {club.disciplines.slice(0, 3).map((d) => (
+                            <span key={d} className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${getDisciplineColor(d).badgeClass}`}>
+                              {d}
+                            </span>
+                          ))}
+                        </div>
                       </div>
+                      <span className="mt-2 inline-flex min-h-[34px] w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-3 text-[11px] font-bold text-white">
+                        <span>Voir le profil</span>
+                        <ArrowRight className="h-3 w-3" />
+                      </span>
                     </div>
-                    <div className="flex flex-wrap gap-1">
-                      {club.disciplines.slice(0, 3).map((d) => (
-                        <span key={d} className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${getDisciplineColor(d).badgeClass}`}>
-                          {d}
-                        </span>
-                      ))}
-                    </div>
-                    </div>
-                  </div>
+                  </button>
                 ))}
               </div>
               )}
             </div>
           )}
 
-          {/* 6. PUBLIC COACHES & SERVICES DIRECTORY (for all non-coach previews) */}
-          {role !== 'coach' && publicCoaches.length > 0 && (
+          {/* 5b. PUBLIC CLUBS DIRECTORY (accessible to ALL roles except admin/visiteur who already see it above) */}
+          {role !== 'admin' && role !== 'visiteur' && db.clubs.length > 0 && (
+            <div className="space-y-3 border-t border-slate-100 pt-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-display text-base font-extrabold text-petrol-900 flex items-center gap-2">
+                  <Building2 className="h-4 w-4 text-indigo-500" />
+                  <span>Clubs du réseau ({db.clubs.length})</span>
+                </h3>
+                <span className="text-[11px] text-slate-500">
+                  Consultable par tous les profils
+                </span>
+              </div>
+              <div className={`grid gap-3 ${device === 'mobile' ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'}`}>
+                {db.clubs.map((club) => (
+                  <button
+                    key={club.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCoachId(null);
+                      setSelectedClubId(club.id);
+                    }}
+                    className="overflow-hidden rounded-2xl border border-slate-200 flex flex-col text-left bg-white hover:border-indigo-300 hover:shadow-md transition cursor-pointer"
+                  >
+                    <ProfileBanner
+                      tone="club"
+                      label="Club"
+                      affiliation={club.city}
+                      visibility="public"
+                      visibilityLabel="Public"
+                      size="compact"
+                    />
+                    <div className="p-3.5 space-y-2 flex-1 flex flex-col justify-between w-full">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2.5">
+                          <img
+                            referrerPolicy="no-referrer"
+                            src={getClubLogo(club)}
+                            alt={club.name}
+                            className="h-10 w-10 rounded-full object-cover bg-white shrink-0"
+                          />
+                          <div className="min-w-0">
+                            <p className="text-sm font-bold text-slate-900 truncate">{club.name}</p>
+                            <p className="text-[11px] text-slate-500 truncate">{club.city}</p>
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap gap-1">
+                          {club.disciplines.slice(0, 3).map((d) => (
+                            <span key={d} className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${getDisciplineColor(d).badgeClass}`}>
+                              {d}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      <span className="mt-2 inline-flex min-h-[34px] w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-3 text-[11px] font-bold text-white">
+                        <span>Voir le profil</span>
+                        <ArrowRight className="h-3 w-3" />
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 6. PUBLIC COACHES & SERVICES DIRECTORY (for ALL roles) */}
+          {publicCoaches.length > 0 && (
             <div className="space-y-3 border-t border-slate-100 pt-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-display text-base font-extrabold text-petrol-900 flex items-center gap-2">

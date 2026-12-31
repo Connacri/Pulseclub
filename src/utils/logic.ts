@@ -351,7 +351,11 @@ export function computeDashboardMetrics(
 
 export function buildMembersCsv(members: Member[], clubNames: Record<string, string>): string {
   const header = ['Code', 'Nom complet', 'Email', 'Téléphone', 'Club', 'Formule', 'Fin abonnement', 'Statut', 'Score Perf.', 'Disciplines'];
-  const escape = (val: string | number) => `"${String(val).replace(/"/g, '""')}"`;
+  const escape = (val: string | number) => {
+    const raw = String(val ?? '');
+    const neutralized = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+    return `"${neutralized.replace(/"/g, '""')}"`;
+  };
   const rows = members.map((m) =>
     [
       m.memberCode,
@@ -371,17 +375,24 @@ export function buildMembersCsv(members: Member[], clubNames: Record<string, str
   return [header.join(';'), ...rows].join('\n');
 }
 
+const MAX_IMPORT_ARRAY_LENGTH = 50_000;
+
 export function validateImportedDatabase(raw: unknown): raw is PulseClubDatabase {
-  if (!raw || typeof raw !== 'object') return false;
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return false;
   const obj = raw as Record<string, unknown>;
+  const isBoundedObjectArray = (val: unknown) =>
+    Array.isArray(val) &&
+    val.length <= MAX_IMPORT_ARRAY_LENGTH &&
+    val.every((item) => item !== null && typeof item === 'object' && !Array.isArray(item));
   return (
-    Array.isArray(obj.clubs) &&
-    Array.isArray(obj.members) &&
-    Array.isArray(obj.payments) &&
-    Array.isArray(obj.events) &&
-    Array.isArray(obj.prepaidCards) &&
+    isBoundedObjectArray(obj.clubs) &&
+    isBoundedObjectArray(obj.members) &&
+    isBoundedObjectArray(obj.payments) &&
+    isBoundedObjectArray(obj.events) &&
+    isBoundedObjectArray(obj.prepaidCards) &&
     typeof obj.settings === 'object' &&
-    obj.settings !== null
+    obj.settings !== null &&
+    !Array.isArray(obj.settings)
   );
 }
 

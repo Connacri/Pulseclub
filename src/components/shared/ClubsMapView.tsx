@@ -7,6 +7,7 @@ import {
   Clock,
   Crosshair,
   ExternalLink,
+  Eye,
   Flag,
   Footprints,
   MapPin,
@@ -37,9 +38,11 @@ import { computeClubOccupancy } from '../../utils/clubInsights';
 import { getTodayIsoLocal } from '../../utils/smartReminders';
 import { getClubLogo, getCoachAvatar } from '../../utils/seasons';
 import { useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
+import { useMergedCoaches } from '../../hooks/useSyncClubId';
 import { InteractiveOsmMap, type OsmMapMarker, type OsmMarkerKind } from './InteractiveOsmMap';
 import { PlaceSearchInput, type SelectedPlaceResult } from './PlaceSearchInput';
 import { ProfileBanner } from './ProfileBanner';
+import { EntityProfileModal, type ProfileModalTarget } from './EntityProfileModal';
 
 interface ClubsMapViewProps {
   db: PulseClubDatabase;
@@ -98,11 +101,16 @@ export function ClubsMapView({
     seq: 1,
   });
   const [relocateDraft, setRelocateDraft] = useState<RelocateDraft | null>(null);
+  const [profileModalTarget, setProfileModalTarget] = useState<ProfileModalTarget>(null);
   const autoLocateCanceledRef = useRef(false);
 
   const referencePoint = userPoint || DEFAULT_MAP_CENTER;
   const clubs = db.clubs || [];
-  const coaches = db.coaches || [];
+  const { coaches } = useMergedCoaches(db.coaches || []);
+  const mergedDb = useMemo<PulseClubDatabase>(
+    () => ({ ...db, coaches }),
+    [db, coaches]
+  );
 
   const bumpFocus = (pt: LatLngPoint, zoom = 14) => {
     setFocusState((prev) => ({ pt, zoom, seq: prev.seq + 1 }));
@@ -907,6 +915,14 @@ export function ClubsMapView({
                               <ArrowRight className="h-3.5 w-3.5" />
                             </button>
                           )}
+                          <button
+                            type="button"
+                            onClick={() => setProfileModalTarget({ kind: 'club', clubId: club.id })}
+                            className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-3.5 text-xs font-bold text-white shadow-xs hover:brightness-105 cursor-pointer whitespace-nowrap"
+                          >
+                            <Eye className="h-3.5 w-3.5" />
+                            <span>Voir profil</span>
+                          </button>
                           <a
                             href={directionsUrl}
                             target="_blank"
@@ -1027,6 +1043,14 @@ export function ClubsMapView({
                               <span>Déplacer le pointeur</span>
                             </button>
                           )}
+                          <button
+                            type="button"
+                            onClick={() => setProfileModalTarget({ kind: 'coach', coachId: coach.id })}
+                            className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-3.5 text-xs font-bold text-white shadow-xs hover:brightness-105 cursor-pointer whitespace-nowrap"
+                          >
+                            <Eye className="h-3.5 w-3.5" />
+                            <span>Voir profil</span>
+                          </button>
                           <a
                             href={directionsUrl}
                             target="_blank"
@@ -1046,6 +1070,22 @@ export function ClubsMapView({
           )}
         </div>
       </div>
+
+      <EntityProfileModal
+        db={mergedDb}
+        target={profileModalTarget}
+        onClose={() => setProfileModalTarget(null)}
+        canViewContactDetails={role !== 'visiteur'}
+        joinClubLabel={onSelectClubToJoin ? primaryActionLabel : undefined}
+        onJoinClub={
+          onSelectClubToJoin
+            ? (club) => {
+                setProfileModalTarget(null);
+                onSelectClubToJoin(club);
+              }
+            : undefined
+        }
+      />
     </div>
   );
 }

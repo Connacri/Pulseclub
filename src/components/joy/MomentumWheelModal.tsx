@@ -64,7 +64,7 @@ export function MomentumWheelModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-petrol-950/70 p-4 backdrop-blur-sm [padding-bottom:max(1rem,env(safe-area-inset-bottom))]"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-petrol-950/70 p-4 backdrop-blur-sm [padding-top:max(1rem,env(safe-area-inset-top))] [padding-bottom:max(1.25rem,env(safe-area-inset-bottom))]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="momentum-wheel-title"

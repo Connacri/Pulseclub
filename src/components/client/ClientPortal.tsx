@@ -531,7 +531,7 @@ export function ClientPortal({
   if (!member) {
     if (activeView === 'profile') {
       return (
-        <div className="space-y-4 sm:space-y-5 pb-28 md:pb-8 w-full min-w-0">
+        <div className="space-y-4 sm:space-y-5 pb-[calc(8.5rem+env(safe-area-inset-bottom))] md:pb-10 w-full min-w-0">
           <ProfileManagerView
             currentRole="client"
             clubs={db.clubs}
@@ -565,7 +565,7 @@ export function ClientPortal({
   }
 
   return (
-    <div className="space-y-4 sm:space-y-5 pb-28 md:pb-8 w-full min-w-0">
+    <div className="space-y-4 sm:space-y-5 pb-[calc(8.5rem+env(safe-area-inset-bottom))] md:pb-10 w-full min-w-0">
       {/* Calm 4-hub navigation with progressive disclosure */}
       <div className="flex flex-col gap-3 min-w-0">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between min-w-0">

@@ -6,6 +6,7 @@ import {
   Building2,
   CalendarClock,
   CheckCircle2,
+  Eye,
   Megaphone,
   PauseCircle,
   Pencil,
@@ -42,6 +43,7 @@ import {
 } from '../../utils/governance';
 import { formatDateShort } from '../../utils/logic';
 import { FreshnessBadge, ModerationStatusPill, ClubVerificationBadge } from '../shared/FreshnessBadge';
+import { EntityProfileModal, type ProfileModalTarget } from '../shared/EntityProfileModal';
 import { isClubDossierComplete } from '../../utils/roleRequestLogic';
 import { Modal } from '../shared/UiPrimitives';
 import {
@@ -158,6 +160,7 @@ export function GovernanceView({
   const [docViewer, setDocViewer] = useState<{ items: DocumentPreviewItem[]; index: number } | null>(null);
   const [actionReason, setActionReason] = useState('');
   const [editTarget, setEditTarget] = useState<EditTarget | null>(null);
+  const [profileModalTarget, setProfileModalTarget] = useState<ProfileModalTarget>(null);
 
   const { clubs: mergedClubs } = useMergedClubs(db.clubs);
   const { coaches } = useMergedCoaches(db.coaches || []);
@@ -1044,22 +1047,32 @@ export function GovernanceView({
                       );
                     })()}
                   </div>
-                  {renderModerationButtons('club', club.id, club.name, club.moderationStatus || 'valide', {
-                    requirePrimaryForApprove: true,
-                    onApprove: () => actions.onModerateClub(club.id, 'valide'),
-                    onEdit: () =>
-                      setEditTarget({
-                        kind: 'club',
-                        id: club.id,
-                        title: `Modifier le club ${club.name}`,
-                        field1Label: 'Nom du club',
-                        field1Value: club.name,
-                        field2Label: 'Horaires d’ouverture',
-                        field2Value: club.openingHours,
-                        field3Label: 'Téléphone',
-                        field3Value: club.phone,
-                      }),
-                  })}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setProfileModalTarget({ kind: 'club', clubId: club.id })}
+                      className="inline-flex min-h-[34px] items-center gap-1 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-3 text-[11px] font-bold text-white shadow-xs hover:brightness-105 cursor-pointer"
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                      <span>Voir profil</span>
+                    </button>
+                    {renderModerationButtons('club', club.id, club.name, club.moderationStatus || 'valide', {
+                      requirePrimaryForApprove: true,
+                      onApprove: () => actions.onModerateClub(club.id, 'valide'),
+                      onEdit: () =>
+                        setEditTarget({
+                          kind: 'club',
+                          id: club.id,
+                          title: `Modifier le club ${club.name}`,
+                          field1Label: 'Nom du club',
+                          field1Value: club.name,
+                          field2Label: 'Horaires d’ouverture',
+                          field2Value: club.openingHours,
+                          field3Label: 'Téléphone',
+                          field3Value: club.phone,
+                        }),
+                    })}
+                  </div>
                 </div>
               ))}
             </div>
@@ -1312,21 +1325,31 @@ export function GovernanceView({
                       </p>
                     )}
                   </div>
-                  {renderModerationButtons('coach', coach.id, coach.name, coach.status || 'valide', {
-                    onApprove: () => actions.onModerateCoach(coach.id, 'valide'),
-                    onEdit: () =>
-                      setEditTarget({
-                        kind: 'coach',
-                        id: coach.id,
-                        title: `Modifier le coach ${coach.name}`,
-                        field1Label: 'Nom complet',
-                        field1Value: coach.name,
-                        field2Label: 'Téléphone',
-                        field2Value: coach.phone,
-                        field3Label: 'Biographie',
-                        field3Value: coach.bio || '',
-                      }),
-                  })}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setProfileModalTarget({ kind: 'coach', coachId: coach.id })}
+                      className="inline-flex min-h-[34px] items-center gap-1 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-3 text-[11px] font-bold text-white shadow-xs hover:brightness-105 cursor-pointer"
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                      <span>Voir profil</span>
+                    </button>
+                    {renderModerationButtons('coach', coach.id, coach.name, coach.status || 'valide', {
+                      onApprove: () => actions.onModerateCoach(coach.id, 'valide'),
+                      onEdit: () =>
+                        setEditTarget({
+                          kind: 'coach',
+                          id: coach.id,
+                          title: `Modifier le coach ${coach.name}`,
+                          field1Label: 'Nom complet',
+                          field1Value: coach.name,
+                          field2Label: 'Téléphone',
+                          field2Value: coach.phone,
+                          field3Label: 'Biographie',
+                          field3Value: coach.bio || '',
+                        }),
+                    })}
+                  </div>
                 </div>
               ))}
             </div>
@@ -1696,6 +1719,13 @@ export function GovernanceView({
         items={docViewer?.items || []}
         initialIndex={docViewer?.index || 0}
         onClose={() => setDocViewer(null)}
+      />
+
+      <EntityProfileModal
+        db={{ ...db, clubs: mergedClubs, coaches }}
+        target={profileModalTarget}
+        onClose={() => setProfileModalTarget(null)}
+        canViewContactDetails
       />
     </div>
   );

@@ -439,7 +439,7 @@ export function TimeSlotField({
           <AnimatePresence>
             {open && (
               <div
-                className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-4"
+                className="fixed inset-0 z-[110] flex items-center justify-center p-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-4"
                 role="dialog"
                 aria-modal="true"
                 aria-label={label || 'Sélecteur d’heure'}

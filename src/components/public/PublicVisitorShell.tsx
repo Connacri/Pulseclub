@@ -36,13 +36,16 @@ import type {
 } from '../../types/pulseclub';
 import { formatCurrency } from '../../utils/logic';
 import { buildAdShareUrl, getActiveAdsForProfile, getAdDaysRemaining, getAdPlacementSpec } from '../../data/adsConfig';
-import { getClubLogo } from '../../utils/seasons';
+import { getClubLogo, getCoachAvatar } from '../../utils/seasons';
+import { getCoachAffiliationLabel, getCoachStartingPrice } from '../../utils/coachProfile';
 import { ProfileBanner } from '../shared/ProfileBanner';
+import { EntityProfileModal, type ProfileModalTarget } from '../shared/EntityProfileModal';
 import { isClubPubliclyVisible, isEventPubliclyVisible } from '../../utils/governance';
 import { EASE_SMOOTH, EmptyState, Modal, SafeImage } from '../shared/UiPrimitives';
 import { LanguageSwitcher } from '../shared/LanguageSwitcher';
 import { useI18n } from '../../i18n/I18nContext';
 import { ClubsMapView } from '../shared/ClubsMapView';
+import { useMergedCoaches } from '../../hooks/useSyncClubId';
 import { CatalogView } from '../shared/CatalogView';
 import { AdDetailPage } from '../shared/AdDetailPage';
 import { GhibliBackdrop } from '../shared/GhibliBackdrop';
@@ -54,7 +57,9 @@ import { CoCreationBanner } from '../shared/CoCreationBanner';
 import { EditorialTicketCard, StyledEntityProfileCard } from '../shared/EditorialWidgets';
 import { SportsGalleryCarousel } from './SportsGalleryCarousel';
 import { AlgerianLawsSection } from '../shared/AlgerianLawsSection';
+import { PrivacyPolicyAddendum } from '../shared/PrivacyPolicyAddendum';
 import { PRIVACY_CLAUSES } from '../../data/privacyClauses';
+import { requestOpenConsentBanner } from '../../utils/consent';
 import { FORSLOG_INFO, useForslogGithubStats } from '../../data/forslogInfo';
 import { useAppearance } from '../../contexts/AppearanceContext';
 import { isFeatureVisibleForRole } from '../../utils/featureVisibility';
@@ -142,6 +147,7 @@ export function PublicVisitorShell({
   const [scheduleClubFilter, setScheduleClubFilter] = useState<string>('all');
   const [scheduleDiscFilter, setScheduleDiscFilter] = useState<string>('all');
   const [shareTicket, setShareTicket] = useState<ShareTicketPayload | null>(null);
+  const [profileModalTarget, setProfileModalTarget] = useState<ProfileModalTarget>(null);
 
   const visibleVisitorTabs = useMemo(
     () =>
@@ -257,9 +263,23 @@ export function PublicVisitorShell({
     };
   }, [mobileMenuOpen]);
 
+  const { coaches: mergedCoaches } = useMergedCoaches(db.coaches || []);
+  const mergedDb = useMemo<PulseClubDatabase>(
+    () => ({ ...db, coaches: mergedCoaches }),
+    [db, mergedCoaches]
+  );
+
   const publicClubs = useMemo(
     () => db.clubs.filter((c) => isClubPubliclyVisible(c)),
     [db.clubs]
+  );
+
+  const publicCoaches = useMemo(
+    () =>
+      mergedCoaches.filter(
+        (c) => c.isPublic !== false && c.status !== 'revoque' && c.status !== 'suspendu'
+      ),
+    [mergedCoaches]
   );
 
   const clubMap = useMemo(() => {
@@ -430,7 +450,7 @@ export function PublicVisitorShell({
       <GhibliBackdrop enabled />
 
       {/* Clean Public Visitor Header (NO role selector, NO internal tools) */}
-      <header className="sticky top-0 z-30 h-16 border-b border-petrol-900/10 bg-[#FFFDF9]/92 backdrop-blur-xl px-3 sm:px-6">
+      <header className="sticky top-0 z-30 min-h-16 pt-[env(safe-area-inset-top)] border-b border-petrol-900/10 bg-[#FFFDF9]/92 backdrop-blur-xl px-3 sm:px-6">
         <div className="max-w-[1440px] mx-auto h-full flex items-center justify-between gap-2 sm:gap-4 min-w-0">
           <button
             type="button"
@@ -639,7 +659,7 @@ export function PublicVisitorShell({
       </AnimatePresence>
 
       {/* Main Public Content */}
-      <main className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-12 lg:pb-14 min-w-0">
+      <main className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-14 min-w-0">
         <AnimatePresence mode="wait">
           {selectedAd ? (
             <AdDetailPage
@@ -967,10 +987,59 @@ export function PublicVisitorShell({
                           { label: 'Note', value: club.rating.toFixed(1) },
                           { label: 'Capacité', value: String(club.capacity) },
                         ]}
-                        ctaLabel="Explorer"
-                        onCta={() => openTab('clubs')}
+                        ctaLabel="Voir le profil"
+                        onCta={() => setProfileModalTarget({ kind: 'club', clubId: club.id })}
                       />
                     ))}
+                  </div>
+                </section>
+              )}
+
+              {/* Featured Public Coaches (clickable glass profiles for visitors) */}
+              {publicCoaches.length > 0 && (
+                <section className="space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="font-display text-xl sm:text-2xl font-extrabold text-petrol-950">
+                      Nos coachs &amp; experts
+                    </h2>
+                    <button
+                      type="button"
+                      data-keep-label="true"
+                      onClick={() => openTab('clubs')}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-petrol-800 hover:text-apricot-700 cursor-pointer whitespace-nowrap"
+                    >
+                      <span>Voir sur la carte</span>
+                      <ArrowRight className={`h-3.5 w-3.5 ${isRtl ? 'rotate-180' : ''}`} />
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                    {publicCoaches.slice(0, 6).map((coach) => {
+                      const startingPrice = getCoachStartingPrice(coach);
+                      return (
+                        <StyledEntityProfileCard
+                          key={coach.id}
+                          name={`Coach ${coach.name}`}
+                          subtitle={coach.specialties.slice(0, 3).join(' · ') || 'Coaching personnalisé'}
+                          metaLine={`${getCoachAffiliationLabel(coach, db.clubs)}${coach.city ? ` · ${coach.city}` : ''}`}
+                          avatarUrl={getCoachAvatar(coach)}
+                          avatarFallback={coach.name.slice(0, 2)}
+                          verified={coach.status === 'valide'}
+                          stats={[
+                            {
+                              label: 'Exp.',
+                              value: coach.experienceYears ? `${coach.experienceYears} ans` : 'Certifié',
+                            },
+                            {
+                              label: 'Tarif',
+                              value: startingPrice ? formatCurrency(startingPrice, currency) : 'Sur devis',
+                            },
+                          ]}
+                          ctaLabel="Voir le profil"
+                          onCta={() => setProfileModalTarget({ kind: 'coach', coachId: coach.id })}
+                        />
+                      );
+                    })}
                   </div>
                 </section>
               )}
@@ -1143,9 +1212,10 @@ export function PublicVisitorShell({
               transition={{ duration: 0.22, ease: EASE_SMOOTH }}
             >
               <ClubsMapView
-                db={db}
+                db={mergedDb}
+                role="visiteur"
                 heading="Clubs & Carte interactive"
-                subtitle="Trouvez la salle la plus proche, consultez les horaires et connectez-vous pour finaliser votre adhésion."
+                subtitle="Trouvez la salle la plus proche, consultez les profils clubs & coachs et connectez-vous pour adhérer."
                 primaryActionLabel="Se connecter pour adhérer"
                 onSelectClubToJoin={() => onRequestAuth()}
               />
@@ -1425,7 +1495,7 @@ export function PublicVisitorShell({
       </main>
 
       {/* Signature Public Footer — editorial horizon illustration + Lottie glow */}
-      <footer className="relative z-10 mt-auto overflow-hidden border-t border-white/10 bg-[#05292F] text-white">
+      <footer className="relative z-10 mt-auto overflow-hidden border-t border-white/10 bg-[#05292F] text-white pb-[env(safe-area-inset-bottom)]">
         <BackdropMedia
           imageSrc={THEME_ASSETS.illusHeroHorizon}
           opacityClass="opacity-42"
@@ -1593,6 +1663,16 @@ export function PublicVisitorShell({
                 <li>
                   <button
                     type="button"
+                    onClick={requestOpenConsentBanner}
+                    className="inline-flex min-h-[28px] items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-white cursor-pointer"
+                  >
+                    <Info className="h-3.5 w-3.5 text-apricot-400 shrink-0" />
+                    <span>Préférences cookies</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
                     onClick={() => setAboutOpen(true)}
                     className="inline-flex min-h-[28px] items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-white cursor-pointer"
                   >
@@ -1677,6 +1757,8 @@ export function PublicVisitorShell({
             ))}
           </div>
 
+          <PrivacyPolicyAddendum />
+
           <div className="border-t border-petrol-900/10 pt-4">
             <AlgerianLawsSection />
           </div>
@@ -1699,7 +1781,24 @@ export function PublicVisitorShell({
         onToast={onToast}
       />
 
-      {!selectedAd && !aboutOpen && !privacyOpen && (
+      <EntityProfileModal
+        db={mergedDb}
+        target={profileModalTarget}
+        onClose={() => setProfileModalTarget(null)}
+        canViewContactDetails={false}
+        joinClubLabel="Se connecter pour adhérer"
+        onJoinClub={() => {
+          setProfileModalTarget(null);
+          onRequestAuth();
+        }}
+        onRequestCoach={() => {
+          setProfileModalTarget(null);
+          onRequestAuth();
+        }}
+        onNotify={onToast}
+      />
+
+      {!selectedAd && !aboutOpen && !privacyOpen && !profileModalTarget && (
         <TimedAdOverlay
           ads={db.ads}
           audience="visiteur"

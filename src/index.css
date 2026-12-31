@@ -39,6 +39,8 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    scroll-padding-top: calc(5rem + env(safe-area-inset-top));
+    scroll-padding-bottom: calc(8rem + env(safe-area-inset-bottom));
     color-scheme: light;
     background-color: #f7f3eb;
     color: #073e46;

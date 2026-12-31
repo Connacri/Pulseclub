@@ -697,6 +697,7 @@ export function applyRoleRequestModeration(
           c.id === existingCoach.id
             ? {
                 ...c,
+                ownerUid: c.ownerUid || identity.userId || undefined,
                 status: 'valide',
                 isPublic: true,
                 primaryClubId: isClubCoach ? resolvedClubId || c.primaryClubId : c.primaryClubId,
@@ -711,6 +712,7 @@ export function applyRoleRequestModeration(
                 validatedBy: reviewerLabel,
                 validatedAt: nowIso,
                 moderationReason: undefined,
+                lastUpdatedAt: nowIso,
               }
             : c
         );
@@ -719,6 +721,7 @@ export function applyRoleRequestModeration(
         linkedCoachId = newCoachId;
         const createdCoach: CoachProfile = {
           id: newCoachId,
+          ownerUid: identity.userId || undefined,
           name: applicantName,
           email: applicantEmail,
           phone: applicantPhone,
