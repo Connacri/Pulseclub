@@ -248,7 +248,7 @@ export function ClubPublicProfilePage({
       )}
 
       {/* REFERENCE IMAGE 2: Frosted Glass Profile Showcase Card */}
-      <section className="relative mx-auto overflow-hidden rounded-[36px] border border-white/90 bg-gradient-to-b from-[#FFFFFF] via-[#F7F9FF] to-[#D9E2FF] p-5 sm:p-7 shadow-[0_28px_60px_-24px_rgba(79,70,229,0.28),0_8px_22px_-12px_rgba(15,23,42,0.1)]">
+      <section className="relative mx-auto overflow-hidden rounded-[36px] border border-white/90 bg-gradient-to-b from-[#FFFFFF] via-[#F7F9FF] to-[#D9E2FF] p-4 sm:p-7 shadow-[0_28px_60px_-24px_rgba(79,70,229,0.28),0_8px_22px_-12px_rgba(15,23,42,0.1)]">
         {/* Soft luminous ambient bottom glow */}
         <div
           aria-hidden="true"
@@ -297,7 +297,7 @@ export function ClubPublicProfilePage({
         </div>
 
         {/* Main elevated frosted glass summary card */}
-        <div className="relative z-10 mt-5 rounded-[30px] border border-white/95 bg-white/75 p-5 sm:p-6 backdrop-blur-xl shadow-[0_20px_42px_-18px_rgba(79,70,229,0.22),inset_0_1px_0_rgba(255,255,255,0.95)]">
+        <div className="relative z-10 mt-5 rounded-[28px] border border-white/95 bg-white/75 p-4 sm:p-6 backdrop-blur-xl shadow-[0_20px_42px_-18px_rgba(79,70,229,0.22),inset_0_1px_0_rgba(255,255,255,0.95)]">
           <div
             className={`flex gap-6 ${
               device === 'mobile'
@@ -350,8 +350,8 @@ export function ClubPublicProfilePage({
             />
           </div>
 
-          {/* Centered frosted pill micro-widgets with mini radial arcs */}
-          <div className="mt-6 flex flex-wrap justify-center gap-2.5 pb-1">
+          {/* Centered frosted pill micro-widgets in strict 2x2 grid */}
+          <div className="mt-6 grid grid-cols-2 gap-2 sm:gap-3 pb-1 w-full">
             <GlassArcMicroWidget
               title={`${club.disciplines.length} Sport${club.disciplines.length > 1 ? 's' : ''}`}
               subtitle={club.disciplines[0] || 'Multisport'}

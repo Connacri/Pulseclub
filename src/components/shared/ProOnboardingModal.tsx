@@ -849,21 +849,21 @@ export function ProOnboardingModal({
           </div>
         </div>
       ) : (
-        <div className="space-y-5">
+        <div className="w-full min-w-0 space-y-4 sm:space-y-5">
           {/* Progress header + autosave badge */}
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2">
+              <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
                 <span className="font-extrabold text-petrol-900">
                   Étape {step + 1} sur {steps.length} · {currentMeta.shortLabel}
                 </span>
                 {currentMeta.optional && (
-                  <span className="rounded-full bg-petrol-100 px-2 py-0.5 text-[10px] font-bold text-petrol-700">
+                  <span className="rounded-full bg-petrol-100 px-2 py-0.5 text-[10px] font-bold text-petrol-700 whitespace-nowrap">
                     Facultatif
                   </span>
                 )}
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
                 {savedNotice && (
                   <span
                     role="status"
@@ -897,7 +897,13 @@ export function ProOnboardingModal({
                 style={{ width:`${progressPercent}%`}}
               />
             </div>
-            <div className="flex gap-1.5 overflow-x-auto pb-1">
+            <div
+              className={
+                steps.length === 4
+                  ? 'grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap'
+                  : 'flex flex-wrap gap-1.5'
+              }
+            >
               {steps.map((s, idx) => (
                 <button
                   key={s.id}
@@ -908,7 +914,9 @@ export function ProOnboardingModal({
                       setStep(idx);
                     }
                   }}
-                  className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                  className={`min-w-0 truncate rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
+                    steps.length === 4 ? 'w-full sm:w-auto text-center' : 'shrink-0'
+                  } ${
                     idx === step
                       ?'bg-petrol-900 text-white'
                       : idx < step
@@ -1041,7 +1049,7 @@ export function ProOnboardingModal({
                         if (errors.city) setErrors((prev) => ({ ...prev, city:''}));
                       }}
                     />
-                    <div className="mt-2 flex flex-wrap gap-1.5">
+                    <div className="mt-2 grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap">
                       {CITY_PRESETS.slice(0, 6).map((preset) => {
                         const cityLabel = preset.label.replace(/\s*\(\d+\)\s*$/,'');
                         return (
@@ -1052,7 +1060,7 @@ export function ProOnboardingModal({
                               setAdherentDraft((prev) => ({ ...prev, city: cityLabel}));
                               if (errors.city) setErrors((prev) => ({ ...prev, city:''}));
                             }}
-                            className={`rounded-full px-3 py-1 text-[11px] font-bold transition cursor-pointer ${
+                            className={`min-h-[38px] min-w-0 truncate rounded-full px-2.5 sm:px-3 py-1 text-[11px] font-bold transition cursor-pointer ${
                               adherentDraft.city === cityLabel
                                 ?'bg-petrol-900 text-white'
                                 :'bg-petrol-50 text-petrol-800 hover:bg-petrol-100'
@@ -1128,7 +1136,7 @@ export function ProOnboardingModal({
 
                   <div>
                     <p className="field-label">Vos objectifs (facultatif)</p>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                       {ADHERENT_GOAL_OPTIONS.map((goal) => {
                         const selected = adherentDraft.goals.includes(goal);
                         return (
@@ -1141,7 +1149,7 @@ export function ProOnboardingModal({
                                 goals: toggleInList(prev.goals, goal),
                               }))
                             }
-                            className={`min-h-[38px] rounded-full px-3.5 text-xs font-bold transition cursor-pointer ${
+                            className={`min-h-[40px] w-full sm:w-auto min-w-0 rounded-full px-2.5 sm:px-3.5 py-1.5 text-center text-[11px] sm:text-xs font-bold leading-tight transition cursor-pointer ${
                               selected
                                 ?'bg-apricot-500 text-petrol-950'
                                 :'bg-petrol-50 text-petrol-800 hover:bg-petrol-100'
@@ -1246,7 +1254,7 @@ export function ProOnboardingModal({
 
                   <div>
                     <p className="field-label">Jours préférés (facultatif)</p>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="grid grid-cols-4 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
                       {INDICATIVE_DAYS.map((day) => {
                         const selected = adherentDraft.preferredDays.includes(day);
                         return (
@@ -1259,7 +1267,7 @@ export function ProOnboardingModal({
                                 preferredDays: toggleInList(prev.preferredDays, day),
                               }))
                             }
-                            className={`min-h-[40px] min-w-[48px] rounded-full px-3 text-xs font-bold transition cursor-pointer ${
+                            className={`min-h-[40px] w-full sm:w-auto min-w-0 sm:min-w-[48px] rounded-full px-2 sm:px-3 text-xs font-bold transition cursor-pointer ${
                               selected
                                 ?'bg-petrol-900 text-white'
                                 :'bg-petrol-50 text-petrol-800 hover:bg-petrol-100'
@@ -1313,30 +1321,32 @@ export function ProOnboardingModal({
 
               {step === 3 && (
                 <div className="space-y-4">
-                  <div className="rounded-3xl border border-petrol-200/80 bg-white p-5 shadow-sm space-y-3">
-                    <div className="flex items-start justify-between gap-3">
+                  <div className="rounded-3xl border border-petrol-200/80 bg-white p-4 sm:p-5 shadow-sm space-y-3 overflow-hidden">
+                    <div className="flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-2.5">
                       <div className="flex items-center gap-3 min-w-0">
                         {adherentPreview.photoUrl ? (
                           <img
                             src={adherentPreview.photoUrl}
                             alt=""
-                            className="h-14 w-14 rounded-full object-cover border-2 border-apricot-400 shrink-0"
+                            className="h-12 w-12 sm:h-14 sm:w-14 rounded-full object-cover border-2 border-apricot-400 shrink-0"
                           />
                         ) : (
-                          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-apricot-500 text-petrol-950 font-display text-lg font-extrabold">
+                          <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-full bg-apricot-500 text-petrol-950 font-display text-base sm:text-lg font-extrabold">
                             {adherentPreview.initials}
                           </div>
                         )}
-                        <div className="min-w-0">
-                          <h3 className="font-display text-lg font-extrabold text-petrol-950  truncate">
+                        <div className="min-w-0 flex-1">
+                          <h3 className="font-display text-base sm:text-lg font-extrabold text-petrol-950 truncate">
                             {adherentPreview.fullName}
                           </h3>
-                          <p className="text-xs font-semibold text-petrol-700">
+                          <p className="text-xs font-semibold text-petrol-700 break-words">
                             {adherentPreview.levelLabel} · {adherentPreview.city} · {adherentPreview.affiliationLabel}
                           </p>
                         </div>
                       </div>
-                      <StatusPill status={adherentPreview.status} />
+                      <div className="shrink-0 self-start">
+                        <StatusPill status={adherentPreview.status} />
+                      </div>
                     </div>
 
                     <div className="flex flex-wrap gap-1.5">
@@ -2312,30 +2322,32 @@ export function ProOnboardingModal({
                   </div>
 
                   {/* Coach public preview card */}
-                  <div className="rounded-3xl border border-petrol-200/80 bg-white p-5 shadow-sm space-y-3">
-                    <div className="flex items-start justify-between gap-3">
+                  <div className="rounded-3xl border border-petrol-200/80 bg-white p-4 sm:p-5 shadow-sm space-y-3 overflow-hidden">
+                    <div className="flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-2.5">
                       <div className="flex items-center gap-3 min-w-0">
                         {coachPreview.photoUrl ? (
                           <img
                             src={coachPreview.photoUrl}
                             alt=""
-                            className="h-14 w-14 rounded-full object-cover border-2 border-apricot-400 shrink-0"
+                            className="h-12 w-12 sm:h-14 sm:w-14 rounded-full object-cover border-2 border-apricot-400 shrink-0"
                           />
                         ) : (
-                          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-petrol-900 text-apricot-400 font-display text-lg font-extrabold">
+                          <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-full bg-petrol-900 text-apricot-400 font-display text-base sm:text-lg font-extrabold">
                             {coachPreview.initials}
                           </div>
                         )}
-                        <div className="min-w-0">
-                          <h3 className="font-display text-lg font-extrabold text-petrol-950  truncate">
+                        <div className="min-w-0 flex-1">
+                          <h3 className="font-display text-base sm:text-lg font-extrabold text-petrol-950 truncate">
                             {coachPreview.fullName}
                           </h3>
-                          <p className="text-xs font-semibold text-petrol-700">
+                          <p className="text-xs font-semibold text-petrol-700 break-words">
                             {coachPreview.affiliationLabel} · {coachPreview.city}
                           </p>
                         </div>
                       </div>
-                      <StatusPill status={coachPreview.status} />
+                      <div className="shrink-0 self-start">
+                        <StatusPill status={coachPreview.status} />
+                      </div>
                     </div>
 
                     {coachPreview.shortBio && (
@@ -2420,24 +2432,27 @@ export function ProOnboardingModal({
           )}
 
           {/* Sticky mobile-friendly footer */}
-          <div className="sticky -bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-20 -mx-4 sm:-mx-6 -mb-[max(1.5rem,env(safe-area-inset-bottom))] mt-2 border-t border-petrol-900/10 bg-[#FFFDF9]/95 backdrop-blur-md px-4 sm:px-6 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-10px_24px_-14px_rgba(7,62,70,0.2)]">
-            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5">
-              <div className="flex flex-wrap items-center gap-2">
+          <div className="sticky -bottom-[max(1rem,env(safe-area-inset-bottom))] z-20 -mx-4 sm:-mx-6 -mb-[max(1.75rem,calc(env(safe-area-inset-bottom)+1rem))] mt-3 border-t border-petrol-900/10 bg-[#FFFDF9]/95 backdrop-blur-md px-4 sm:px-6 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-10px_24px_-14px_rgba(7,62,70,0.2)]">
+            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2 w-full min-w-0">
+              <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:w-auto sm:items-center min-w-0">
                 <button
                   type="button"
                   onClick={handleBack}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-petrol-900/12 bg-white px-4 text-xs font-bold text-petrol-900 hover:bg-petrol-50 transition cursor-pointer whitespace-nowrap"
+                  className="inline-flex min-h-[44px] w-full sm:w-auto min-w-0 items-center justify-center gap-1.5 rounded-xl border border-petrol-900/12 bg-white px-3 sm:px-4 text-xs font-bold text-petrol-900 hover:bg-petrol-50 transition cursor-pointer"
                 >
                   <ArrowLeft className="h-4 w-4 shrink-0 rtl:rotate-180" />
-                  <span>Retour</span>
+                  <span className="truncate">Retour</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleSaveAndExit}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-petrol-900/10 bg-petrol-50/90 px-4 text-xs font-bold text-petrol-900 hover:bg-petrol-100 transition cursor-pointer whitespace-nowrap"
+                  title="Enregistrer le brouillon"
+                  aria-label="Enregistrer le brouillon"
+                  className="inline-flex min-h-[44px] w-full sm:w-auto min-w-0 items-center justify-center gap-1.5 rounded-xl border border-petrol-900/10 bg-petrol-50/90 px-3 sm:px-4 text-xs font-bold text-petrol-900 hover:bg-petrol-100 transition cursor-pointer"
                 >
                   <Save className="h-3.5 w-3.5 shrink-0" />
-                  <span>Enregistrer le brouillon</span>
+                  <span className="sm:hidden truncate">Brouillon</span>
+                  <span className="hidden sm:inline whitespace-nowrap">Enregistrer le brouillon</span>
                 </button>
               </div>
 
@@ -2446,16 +2461,16 @@ export function ProOnboardingModal({
                   type="button"
                   disabled={logoUploading || coverUploading}
                   onClick={handleNext}
-                  className="btn-amber inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-apricot-500 px-6 text-sm font-extrabold text-petrol-950 hover:bg-apricot-400 disabled:opacity-60 cursor-pointer whitespace-nowrap shrink-0"
+                  className="btn-amber inline-flex min-h-[46px] w-full sm:w-auto min-w-0 items-center justify-center gap-2 rounded-xl bg-apricot-500 px-4 sm:px-6 text-sm font-extrabold text-petrol-950 hover:bg-apricot-400 disabled:opacity-60 cursor-pointer text-center leading-snug"
                 >
-                  <span>{currentMeta.optional ?'Continuer / Passer' :'Continuer'}</span>
+                  <span className="truncate">{currentMeta.optional ?'Continuer / Passer' :'Continuer'}</span>
                   <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" />
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={handleSubmit}
-                  className="btn-amber inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-apricot-500 px-6 text-sm font-extrabold text-petrol-950 hover:bg-apricot-400 cursor-pointer whitespace-nowrap shrink-0"
+                  className="btn-amber inline-flex min-h-[46px] w-full sm:w-auto min-w-0 items-center justify-center gap-2 rounded-xl bg-apricot-500 px-4 sm:px-6 text-sm font-extrabold text-petrol-950 hover:bg-apricot-400 cursor-pointer text-center leading-snug"
                 >
                   {user ? (
                     <>

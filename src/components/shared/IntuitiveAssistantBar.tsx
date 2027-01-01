@@ -133,6 +133,9 @@ export function IntuitiveAssistantBar({
     else if (!isClient && target.adminTarget) onNavigateAdmin(target.adminTarget);
   };
 
+  const isVisitor = role === 'visiteur' || role === 'extra';
+  if (isVisitor) return null;
+
   return (
     <div className="mb-5 space-y-2.5 print:hidden">
       {/* Contextual "Now / To Do" Strip */}

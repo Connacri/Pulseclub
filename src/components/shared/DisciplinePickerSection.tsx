@@ -144,9 +144,9 @@ export function DisciplinePickerSection({
           {selected.map((disc) => (
             <span
               key={normalizeDisciplineKey(disc)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-petrol-900 px-3 py-1 text-xs font-semibold text-white"
+              className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-petrol-900 px-3 py-1 text-xs font-semibold text-white"
             >
-              <span>{disc}</span>
+              <span className="truncate">{disc}</span>
               <button
                 type="button"
                 onClick={() => {
@@ -164,7 +164,7 @@ export function DisciplinePickerSection({
       )}
 
       <div className="relative mt-2.5">
-        <div className="flex gap-2">
+        <div className="flex w-full min-w-0 gap-2">
           <div className="relative flex-1 min-w-0">
             <Search className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-petrol-500/70" />
             <input
@@ -204,7 +204,7 @@ export function DisciplinePickerSection({
             type="button"
             onClick={() => commitDiscipline(trimmedQuery)}
             disabled={!trimmedQuery}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1 rounded-2xl border border-petrol-200 bg-white px-4 text-xs font-bold text-petrol-900 hover:border-apricot-500 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1 rounded-2xl border border-petrol-200 bg-white px-3 sm:px-4 text-xs font-bold text-petrol-900 hover:border-apricot-500 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span data-no-translate="true">{t('Ajouter')}</span>

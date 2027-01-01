@@ -1,4 +1,4 @@
-import type { AdminView, AppRole } from '../types/pulseclub';
+import type { AdminView, AppRole, ClientView } from '../types/pulseclub';
 
 /**
  * Publicly selectable roles across switchers, signup, and profile preferences.
@@ -168,9 +168,9 @@ export const ROLE_ALLOWED_WORKSPACE_VIEWS: Record<
     'schedule',
     'catalog',
     'tournaments',
+    'challenges',
     'ads',
     'feedback',
-    'public_preview',
     'tutorial',
     'about',
     'profile',
@@ -570,4 +570,243 @@ export function getWorkspaceMobileDockConfig(
   };
 }
 
+export type QuickActionIconId =
+  | 'qr'
+  | 'kiosk'
+  | 'governance'
+  | 'cash_register'
+  | 'members'
+  | 'organizer'
+  | 'schedule'
+  | 'tracking'
+  | 'training'
+  | 'groups'
+  | 'catalog'
+  | 'tournaments'
+  | 'challenges'
+  | 'feedback'
+  | 'ads';
 
+export interface RoleQuickActionSpec {
+  id: string;
+  label: string;
+  subtitle: string;
+  icon: QuickActionIconId;
+  target:
+    | { kind: 'qr' }
+    | { kind: 'workspace'; view: WorkspaceView }
+    | { kind: 'client'; view: ClientView };
+}
+
+/**
+ * Essential quick actions strictly curated per role.
+ * Drives both the mobile header "Actions rapides" menu (below Recherche)
+ * and the CommandPalette "Actions rapides" group with zero bloat or duplicates.
+ */
+export function getRoleQuickActions(
+  role: AppRole,
+  options?: { isVisible?: (viewId: WorkspaceView) => boolean }
+): RoleQuickActionSpec[] {
+  const isVisible = options?.isVisible;
+  let base: RoleQuickActionSpec[];
+
+  if (role === 'admin') {
+    base = [
+      {
+        id: 'qa-kiosk',
+        label: 'Kiosque QR',
+        subtitle: 'Badgeage caméra / QR à l’accueil',
+        icon: 'kiosk',
+        target: { kind: 'workspace', view: 'kiosk' },
+      },
+      {
+        id: 'qa-governance',
+        label: 'Gouvernance',
+        subtitle: 'Demandes de rôles, validations & audit',
+        icon: 'governance',
+        target: { kind: 'workspace', view: 'governance' },
+      },
+      {
+        id: 'qa-cash',
+        label: 'Caisse & Z',
+        subtitle: 'Encaissements du jour & clôture CSV',
+        icon: 'cash_register',
+        target: { kind: 'workspace', view: 'cash_register' },
+      },
+      {
+        id: 'qa-members',
+        label: 'Adhérents',
+        subtitle: 'Fiches membres, statuts & renouvellements',
+        icon: 'members',
+        target: { kind: 'workspace', view: 'members' },
+      },
+    ];
+  } else if (role === 'club') {
+    base = [
+      {
+        id: 'qa-kiosk',
+        label: 'Kiosque QR',
+        subtitle: 'Scan QR / caméra à l’accueil du club',
+        icon: 'kiosk',
+        target: { kind: 'workspace', view: 'kiosk' },
+      },
+      {
+        id: 'qa-members',
+        label: 'Adhérents',
+        subtitle: 'Gérer les membres & abonnements du club',
+        icon: 'members',
+        target: { kind: 'workspace', view: 'members' },
+      },
+      {
+        id: 'qa-organizer',
+        label: 'Horaires',
+        subtitle: 'Planning, créneaux & séances du club',
+        icon: 'organizer',
+        target: { kind: 'workspace', view: 'organizer' },
+      },
+      {
+        id: 'qa-cash',
+        label: 'Caisse & Z',
+        subtitle: 'Encaissements & clôture journalière',
+        icon: 'cash_register',
+        target: { kind: 'workspace', view: 'cash_register' },
+      },
+    ];
+  } else if (role === 'coach') {
+    base = [
+      {
+        id: 'qa-organizer',
+        label: 'Horaires',
+        subtitle: 'Vos créneaux & séances à animer',
+        icon: 'organizer',
+        target: { kind: 'workspace', view: 'organizer' },
+      },
+      {
+        id: 'qa-tracking',
+        label: 'Suivi',
+        subtitle: 'Présences, absences & assiduité',
+        icon: 'tracking',
+        target: { kind: 'workspace', view: 'tracking' },
+      },
+      {
+        id: 'qa-training',
+        label: 'Carnet',
+        subtitle: 'Programmes, séances & records personnels',
+        icon: 'training',
+        target: { kind: 'workspace', view: 'training' },
+      },
+      {
+        id: 'qa-groups',
+        label: 'Groupes',
+        subtitle: 'Vos groupes & participants',
+        icon: 'groups',
+        target: { kind: 'workspace', view: 'groups' },
+      },
+    ];
+  } else if (role === 'client') {
+    base = [
+      {
+        id: 'qa-qr',
+        label: 'Pass QR',
+        subtitle: 'Pass tourniquet dynamique plein écran',
+        icon: 'qr',
+        target: { kind: 'qr' },
+      },
+      {
+        id: 'qa-schedule',
+        label: 'Planning',
+        subtitle: 'Réserver une séance ou liste d’attente',
+        icon: 'schedule',
+        target: { kind: 'client', view: 'schedule' },
+      },
+      {
+        id: 'qa-training',
+        label: 'Carnet',
+        subtitle: 'Séances, objectifs & records personnels',
+        icon: 'training',
+        target: { kind: 'client', view: 'training' },
+      },
+      {
+        id: 'qa-catalog',
+        label: 'Catalogue',
+        subtitle: 'Packs, coaching & commandes',
+        icon: 'catalog',
+        target: { kind: 'client', view: 'catalog' },
+      },
+    ];
+  } else if (role === 'extra') {
+    base = [
+      {
+        id: 'qa-ads',
+        label: 'Annonces',
+        subtitle: 'Offres & campagnes partenaires',
+        icon: 'ads',
+        target: { kind: 'workspace', view: 'ads' },
+      },
+      {
+        id: 'qa-tournaments',
+        label: 'Tournois',
+        subtitle: 'Compétitions ouvertes & classements',
+        icon: 'tournaments',
+        target: { kind: 'workspace', view: 'tournaments' },
+      },
+      {
+        id: 'qa-catalog',
+        label: 'Catalogue',
+        subtitle: 'Offres, abonnements & équipements',
+        icon: 'catalog',
+        target: { kind: 'workspace', view: 'catalog' },
+      },
+      {
+        id: 'qa-feedback',
+        label: 'Votes & Feedbacks',
+        subtitle: 'Voter ou partager un avis',
+        icon: 'feedback',
+        target: { kind: 'workspace', view: 'feedback' },
+      },
+    ];
+  } else {
+    base = [
+      {
+        id: 'qa-tournaments',
+        label: 'Tournois',
+        subtitle: 'Compétitions ouvertes & classements',
+        icon: 'tournaments',
+        target: { kind: 'workspace', view: 'tournaments' },
+      },
+      {
+        id: 'qa-catalog',
+        label: 'Catalogue',
+        subtitle: 'Offres, abonnements & équipements',
+        icon: 'catalog',
+        target: { kind: 'workspace', view: 'catalog' },
+      },
+      {
+        id: 'qa-challenges',
+        label: 'Défis',
+        subtitle: 'Challenges & récompenses du réseau',
+        icon: 'challenges',
+        target: { kind: 'workspace', view: 'challenges' },
+      },
+      {
+        id: 'qa-feedback',
+        label: 'Votes & Feedbacks',
+        subtitle: 'Voter ou partager un avis',
+        icon: 'feedback',
+        target: { kind: 'workspace', view: 'feedback' },
+      },
+    ];
+  }
+
+  return base.filter((item) => {
+    if (item.target.kind === 'workspace') {
+      if (role !== 'client' && !isWorkspaceViewAllowed(role, item.target.view)) {
+        return false;
+      }
+      if (isVisible && !isVisible(item.target.view)) {
+        return false;
+      }
+    }
+    return true;
+  });
+}

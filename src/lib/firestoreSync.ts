@@ -4476,7 +4476,12 @@ export async function fetchAccessibleCoaches(
     name: clampString(typeof data.name === 'string' ? data.name : 'Coach', 120, 'Coach'),
     email: typeof data.email === 'string' ? data.email : '',
     phone: typeof data.phone === 'string' ? data.phone : '',
-    primaryClubId: typeof data.primaryClubId === 'string' ? data.primaryClubId : 'independent',
+    primaryClubId:
+      typeof data.primaryClubId === 'string' && data.primaryClubId.trim()
+        ? data.primaryClubId.trim()
+        : typeof data.clubId === 'string' && data.clubId.trim()
+        ? data.clubId.trim()
+        : '',
     clubIds: Array.isArray(data.clubIds) ? (data.clubIds as string[]) : undefined,
     affiliationType:
       data.affiliationType === 'club' || data.affiliationType === 'mixte'
@@ -4496,7 +4501,13 @@ export async function fetchAccessibleCoaches(
     status: typeof data.status === 'string' ? (data.status as ModerationStatus) : undefined,
     moderationReason: typeof data.moderationReason === 'string' ? data.moderationReason : undefined,
     bio: typeof data.bio === 'string' ? data.bio : undefined,
-    avatarUrl: safeUrlOrUndefined(typeof data.avatarUrl === 'string' ? data.avatarUrl : undefined),
+    avatarUrl: safeUrlOrUndefined(
+      typeof data.avatarUrl === 'string' && data.avatarUrl
+        ? data.avatarUrl
+        : typeof data.photoURL === 'string' && data.photoURL
+        ? data.photoURL
+        : undefined
+    ),
     city: typeof data.city === 'string' ? data.city : undefined,
     address: typeof data.address === 'string' ? data.address : undefined,
     serviceZone: typeof data.serviceZone === 'string' ? data.serviceZone : undefined,
@@ -4559,43 +4570,80 @@ export async function fetchAccessibleCoaches(
     rpSnap.docs.forEach((d) => {
       const data = d.data() as Record<string, unknown>;
       if (data.role !== 'coach') return;
-      if (!byId.has(d.id)) {
-        const displayName = clampString(
-          typeof data.displayName === 'string' ? data.displayName : 'Coach',
-          120,
-          'Coach'
-        );
-        const alreadyNamed = Array.from(byId.values()).some(
-          (c) => c.name.trim().toLowerCase() === displayName.trim().toLowerCase()
-        );
-        if (!alreadyNamed) {
-          byId.set(d.id, {
-            id: d.id,
-            ownerUid: typeof data.ownerUid === 'string' ? data.ownerUid : undefined,
-            name: displayName,
-            email: '',
-            phone: '',
-            primaryClubId: typeof data.clubId === 'string' ? data.clubId : 'independent',
-            specialties: mergeUniqueDisciplines(data.disciplines, data.specialties),
-            weeklyHoursTarget:
-              typeof data.weeklyHoursTarget === 'number' ? data.weeklyHoursTarget : 16,
-            worksOnHolidays: false,
-            isPublic: data.isPublic !== false,
-            status:
-              data.status === 'suspendu' ||
-              data.status === 'en_attente' ||
-              data.status === 'pause' ||
-              data.status === 'revoque' ||
-              data.status === 'refusee'
-                ? (data.status as ModerationStatus)
-                : 'valide',
-            avatarUrl: safeUrlOrUndefined(
-              typeof data.photoURL === 'string' ? data.photoURL : undefined
-            ),
-            bio: typeof data.bio === 'string' ? data.bio : undefined,
-            city: typeof data.city === 'string' ? data.city : undefined,
-          });
-        }
+      const rpAvatar = safeUrlOrUndefined(
+        typeof data.photoURL === 'string' && data.photoURL
+          ? data.photoURL
+          : typeof data.avatarUrl === 'string' && data.avatarUrl
+          ? data.avatarUrl
+          : undefined
+      );
+      const rpClubId = typeof data.clubId === 'string' && data.clubId.trim() ? data.clubId.trim() : '';
+      const rpClubIds = Array.isArray(data.clubIds)
+        ? (data.clubIds as string[]).filter((id) => typeof id === 'string' && id.trim())
+        : rpClubId
+        ? [rpClubId]
+        : [];
+      const rpSpecs = mergeUniqueDisciplines(data.disciplines, data.specialties);
+      const displayName = clampString(
+        typeof data.displayName === 'string' ? data.displayName : 'Coach',
+        120,
+        'Coach'
+      );
+
+      const existingById = byId.get(d.id);
+      const existingByName = !existingById
+        ? Array.from(byId.values()).find(
+            (c) => c.name.trim().toLowerCase() === displayName.trim().toLowerCase()
+          )
+        : undefined;
+      const existing = existingById || existingByName;
+
+      if (existing) {
+        const mergedClubIds = Array.from(new Set([...(existing.clubIds || []), ...rpClubIds]));
+        const hasRealClub =
+          mergedClubIds.some((id) => id && id !== 'independent') ||
+          Boolean(existing.primaryClubId && existing.primaryClubId !== 'independent');
+        byId.set(existing.id, {
+          ...existing,
+          avatarUrl: existing.avatarUrl || rpAvatar,
+          bio: existing.bio || (typeof data.bio === 'string' ? data.bio : undefined),
+          city: existing.city || (typeof data.city === 'string' ? data.city : undefined),
+          specialties: existing.specialties.length > 0 ? existing.specialties : rpSpecs,
+          clubIds: mergedClubIds.length > 0 ? mergedClubIds : existing.clubIds,
+          primaryClubId:
+            existing.primaryClubId && existing.primaryClubId !== 'independent'
+              ? existing.primaryClubId
+              : rpClubId || existing.primaryClubId,
+          affiliationType:
+            existing.affiliationType || (hasRealClub ? 'club' : undefined),
+        });
+      } else {
+        byId.set(d.id, {
+          id: d.id,
+          ownerUid: typeof data.ownerUid === 'string' ? data.ownerUid : undefined,
+          name: displayName,
+          email: '',
+          phone: '',
+          primaryClubId: rpClubId || '',
+          clubIds: rpClubIds,
+          affiliationType: rpClubId ? 'club' : undefined,
+          specialties: rpSpecs,
+          weeklyHoursTarget:
+            typeof data.weeklyHoursTarget === 'number' ? data.weeklyHoursTarget : 16,
+          worksOnHolidays: false,
+          isPublic: data.isPublic !== false,
+          status:
+            data.status === 'suspendu' ||
+            data.status === 'en_attente' ||
+            data.status === 'pause' ||
+            data.status === 'revoque' ||
+            data.status === 'refusee'
+              ? (data.status as ModerationStatus)
+              : 'valide',
+          avatarUrl: rpAvatar,
+          bio: typeof data.bio === 'string' ? data.bio : undefined,
+          city: typeof data.city === 'string' ? data.city : undefined,
+        });
       }
     });
   } catch {
@@ -4622,27 +4670,56 @@ export async function fetchAccessibleCoaches(
     raSnap.docs.forEach((d) => {
       const data = d.data() as Record<string, unknown>;
       const entityId = typeof data.entityId === 'string' && data.entityId ? data.entityId : d.id;
-      if (byId.has(entityId)) return;
+      const raAvatar = safeUrlOrUndefined(
+        typeof data.photoURL === 'string' && data.photoURL
+          ? data.photoURL
+          : typeof data.avatarUrl === 'string' && data.avatarUrl
+          ? data.avatarUrl
+          : undefined
+      );
+      const clubId = typeof data.clubId === 'string' ? data.clubId.trim() : '';
+      const clubIds = Array.isArray(data.clubIds)
+        ? (data.clubIds as string[]).filter((id) => typeof id === 'string' && id.trim())
+        : clubId
+        ? [clubId]
+        : [];
       const displayName = clampString(
         typeof data.displayName === 'string' ? data.displayName : 'Coach',
         120,
         'Coach'
       );
-      const alreadyNamed = Array.from(byId.values()).some(
-        (c) => c.name.trim().toLowerCase() === displayName.trim().toLowerCase()
-      );
-      if (alreadyNamed) return;
-      const clubId = typeof data.clubId === 'string' ? data.clubId : '';
-      const clubIds = Array.isArray(data.clubIds) ? (data.clubIds as string[]) : clubId ? [clubId] : [];
+
+      const existing =
+        byId.get(entityId) ||
+        Array.from(byId.values()).find(
+          (c) => c.name.trim().toLowerCase() === displayName.trim().toLowerCase()
+        );
+      if (existing) {
+        const mergedClubIds = Array.from(new Set([...(existing.clubIds || []), ...clubIds]));
+        byId.set(existing.id, {
+          ...existing,
+          avatarUrl: existing.avatarUrl || raAvatar,
+          clubIds: mergedClubIds.length > 0 ? mergedClubIds : existing.clubIds,
+          primaryClubId:
+            existing.primaryClubId && existing.primaryClubId !== 'independent'
+              ? existing.primaryClubId
+              : clubId || existing.primaryClubId,
+          affiliationType:
+            existing.affiliationType || (clubId || mergedClubIds.length > 0 ? 'club' : undefined),
+        });
+        return;
+      }
+
       byId.set(entityId, {
         id: entityId,
         ownerUid: typeof data.userId === 'string' ? data.userId : undefined,
         name: displayName,
         email: '',
         phone: '',
-        primaryClubId: clubId || 'independent',
+        primaryClubId: clubId || '',
         clubIds,
-        affiliationType: clubId ? 'club' : 'independant',
+        affiliationType: clubId || clubIds.length > 0 ? 'club' : undefined,
+        avatarUrl: raAvatar,
         specialties: [],
         weeklyHoursTarget: 16,
         worksOnHolidays: false,

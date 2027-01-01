@@ -178,7 +178,8 @@ export function PublicProfilePreview({
 
   return (
     <div className="space-y-5">
-      {/* Control Banner */}
+      {/* Control Banner (hidden in visitor mode — visitors are already viewing publicly) */}
+      {role !== 'visiteur' && (
       <div className="rounded-3xl border border-petrol-200/80 bg-gradient-to-r from-petrol-900 via-petrol-800 to-petrol-700 p-4 sm:p-5 text-white shadow-sm">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3 min-w-0">
@@ -239,6 +240,7 @@ export function PublicProfilePreview({
           </div>
         </div>
       </div>
+      )}
 
       {/* Simulated Public Frame */}
       <div

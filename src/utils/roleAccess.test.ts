@@ -7,6 +7,7 @@ import {
   canSwitchToRole,
   filterNotificationsForRole,
   getCreatableDirectoryRoles,
+  getRoleQuickActions,
   getSafeWorkspaceView,
   getVisibleDirectoryRoles,
   getWorkspaceMobileDockConfig,
@@ -267,5 +268,58 @@ describe('roleAccess — hidden admin & role panel curation', () => {
       ['organizer', 'coach_hub', '__menu__']
     );
     assert.equal(filteredClub.centerActionView, undefined);
+  });
+
+  it('returns only role-essential allowed quick actions and respects visibility overrides', () => {
+    const workspaceRoles = ['admin', 'club', 'coach', 'visiteur', 'extra'] as const;
+    for (const role of workspaceRoles) {
+      const actions = getRoleQuickActions(role);
+      assert.equal(actions.length, 4, `${role} should expose 4 essential quick actions`);
+      for (const act of actions) {
+        assert.equal(act.target.kind, 'workspace', `${role} action ${act.id} should target a workspace view`);
+        if (act.target.kind === 'workspace') {
+          assert.equal(
+            isWorkspaceViewAllowed(role, act.target.view),
+            true,
+            `${role} quick action "${act.target.view}" must be allowed`
+          );
+        }
+      }
+    }
+
+    // Specific essential actions per role
+    assert.deepEqual(
+      getRoleQuickActions('admin').map((a) => (a.target.kind === 'workspace' ? a.target.view : a.target.kind)),
+      ['kiosk', 'governance', 'cash_register', 'members']
+    );
+    assert.deepEqual(
+      getRoleQuickActions('club').map((a) => (a.target.kind === 'workspace' ? a.target.view : a.target.kind)),
+      ['kiosk', 'members', 'organizer', 'cash_register']
+    );
+    assert.deepEqual(
+      getRoleQuickActions('coach').map((a) => (a.target.kind === 'workspace' ? a.target.view : a.target.kind)),
+      ['organizer', 'tracking', 'training', 'groups']
+    );
+    assert.deepEqual(
+      getRoleQuickActions('client').map((a) => (a.target.kind === 'client' ? a.target.view : a.target.kind)),
+      ['qr', 'schedule', 'training', 'catalog']
+    );
+    assert.deepEqual(
+      getRoleQuickActions('visiteur').map((a) => (a.target.kind === 'workspace' ? a.target.view : a.target.kind)),
+      ['tournaments', 'catalog', 'challenges', 'feedback']
+    );
+    assert.deepEqual(
+      getRoleQuickActions('extra').map((a) => (a.target.kind === 'workspace' ? a.target.view : a.target.kind)),
+      ['ads', 'tournaments', 'catalog', 'feedback']
+    );
+
+    // Respects feature-visibility filter
+    const filtered = getRoleQuickActions('admin', {
+      isVisible: (view) => view !== 'cash_register' && view !== 'kiosk',
+    });
+    assert.deepEqual(
+      filtered.map((a) => (a.target.kind === 'workspace' ? a.target.view : a.target.kind)),
+      ['governance', 'members']
+    );
   });
 });

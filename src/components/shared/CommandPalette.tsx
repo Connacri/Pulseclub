@@ -1,17 +1,23 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
+  Activity,
   ArrowRight,
   Banknote,
   Building2,
+  CalendarClock,
   CalendarDays,
   Dumbbell,
   Flame,
+  Megaphone,
+  MessageSquarePlus,
   QrCode,
   Search,
+  ShieldCheck,
   ShoppingBag,
-  Sparkles,
+  Trophy,
   Users,
+  UsersRound,
   X,
 } from 'lucide-react';
 import type {
@@ -21,7 +27,29 @@ import type {
 } from '../../types/pulseclub';
 import { formatCurrency } from '../../utils/logic';
 import { createFuzzySearchEngine } from '../../utils/fuzzySearch';
-import type { WorkspaceView } from '../../utils/roleAccess';
+import {
+  getRoleQuickActions,
+  type QuickActionIconId,
+  type WorkspaceView,
+} from '../../utils/roleAccess';
+
+const QUICK_ACTION_ICONS: Record<QuickActionIconId, React.ComponentType<{ className?: string }>> = {
+  qr: QrCode,
+  kiosk: QrCode,
+  governance: ShieldCheck,
+  cash_register: Banknote,
+  members: Users,
+  organizer: CalendarClock,
+  schedule: CalendarDays,
+  tracking: Activity,
+  training: Dumbbell,
+  groups: UsersRound,
+  catalog: ShoppingBag,
+  tournaments: Trophy,
+  challenges: Flame,
+  feedback: MessageSquarePlus,
+  ads: Megaphone,
+};
 
 interface CommandItem {
   id: string;
@@ -37,6 +65,7 @@ interface CommandPaletteProps {
   onClose: () => void;
   db: PulseClubDatabase;
   role: AppRole;
+  isViewVisible?: (viewId: WorkspaceView) => boolean;
   onNavigateAdmin: (view: WorkspaceView) => void;
   onNavigateClient: (view: ClientView) => void;
   onOpenFullscreenQr: () => void;
@@ -47,6 +76,7 @@ export function CommandPalette({
   onClose,
   db,
   role,
+  isViewVisible,
   onNavigateAdmin,
   onNavigateClient,
   onOpenFullscreenQr,
@@ -74,85 +104,27 @@ export function CommandPalette({
   };
 
   const allItems = useMemo<CommandItem[]>(() => {
-    const items: CommandItem[] = [
-      {
-        id: 'act-qr',
+    const items: CommandItem[] = getRoleQuickActions(role, { isVisible: isViewVisible }).map(
+      (action) => ({
+        id: action.id,
         group: 'Actions rapides',
-        title: 'Afficher mon Pass QR plein écran',
-        subtitle: 'Format tourniquet haute visibilité (code dynamique 60s)',
-        icon: QrCode,
+        title: action.label,
+        subtitle: action.subtitle,
+        icon: QUICK_ACTION_ICONS[action.icon],
         onSelect: () => {
-          onClose();
-          onOpenFullscreenQr();
+          if (action.target.kind === 'qr') {
+            onClose();
+            onOpenFullscreenQr();
+          } else if (action.target.kind === 'client') {
+            onNavigateClient(action.target.view);
+            onClose();
+          } else {
+            onNavigateAdmin(action.target.view);
+            onClose();
+          }
         },
-      },
-      {
-        id: 'act-catalog',
-        group: 'Actions rapides',
-        title: 'Catalogue & Commandes',
-        subtitle: 'Consulter les offres, commander ou encaisser une remise',
-        icon: ShoppingBag,
-        onSelect: () => goView('catalog', 'catalog'),
-      },
-      {
-        id: 'act-schedule',
-        group: 'Actions rapides',
-        title: 'Planning & Liste d’attente',
-        subtitle: 'Voir les séances disponibles et places restantes',
-        icon: CalendarDays,
-        onSelect: () =>
-          goView(role === 'club' || role === 'coach' ? 'organizer' : 'schedule', 'schedule'),
-      },
-      {
-        id: 'act-training',
-        group: 'Actions rapides',
-        title: 'Carnet d’entraînement & PR',
-        subtitle: 'Checklist séances, records personnels et fil coach',
-        icon: Dumbbell,
-        onSelect: () => goView('training', 'training'),
-      },
-      {
-        id: 'act-challenges',
-        group: 'Actions rapides',
-        title: 'Défis inter-clubs',
-        subtitle: 'Classement mensuel et récompenses fidélité',
-        icon: Flame,
-        onSelect: () => goView('challenges', 'challenges'),
-      },
-      ...(role === 'admin' || role === 'client'
-        ? [
-            {
-              id: 'act-innovation',
-              group: 'Actions rapides',
-              title: 'Labo Innovation (16 expériences)',
-              subtitle: 'Éco-Watts, pactes, chimie duo, récupération, capsules, audio 3D, flash…',
-              icon: Sparkles,
-              onSelect: () => goView('innovation', 'innovation'),
-            },
-          ]
-        : []),
-    ];
-
-    if (role === 'admin' || role === 'club') {
-      items.push(
-        {
-          id: 'act-kiosk',
-          group: 'Actions rapides',
-          title: 'Ouvrir le Mode Kiosque tablette',
-          subtitle: 'Scan QR / caméra pour l’accueil des membres',
-          icon: QrCode,
-          onSelect: () => goView('kiosk'),
-        },
-        {
-          id: 'act-cash',
-          group: 'Actions rapides',
-          title: 'Caisse journalière & Z de caisse',
-          subtitle: 'Ventilation espèces / prépayé et export CSV',
-          icon: Banknote,
-          onSelect: () => goView('cash_register'),
-        }
-      );
-    }
+      })
+    );
 
     if (role === 'admin' || role === 'club') {
       db.clubs.forEach((c) => {
@@ -215,7 +187,7 @@ export function CommandPalette({
     });
 
     return items;
-  }, [db, role]);
+  }, [db, role, isViewVisible]);
 
   const searchEngine = useMemo(
     () =>

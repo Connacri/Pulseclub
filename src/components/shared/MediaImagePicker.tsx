@@ -247,7 +247,7 @@ export function MediaImagePicker({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+        <div className="flex w-full sm:w-auto min-w-0 flex-wrap items-center gap-1.5">
           <input
             ref={inputRef}
             id={inputId}
@@ -353,7 +353,7 @@ export function MediaImagePicker({
                 }
               }}
               placeholder={urlPlaceholder}
-              className="field-input flex-1 text-xs py-2"
+              className="field-input flex-1 min-w-0 text-xs py-2"
             />
             <button
               type="button"

@@ -117,16 +117,53 @@ export function useMergedCoaches(
     cloudCoaches.forEach((c) => {
       const existing = byId.get(c.id);
       if (existing) {
+        const mergedClubIds = Array.from(
+          new Set([...(existing.clubIds || []), ...(c.clubIds || [])])
+        ).filter((id) => id && id !== 'independent');
         byId.set(c.id, {
           ...existing,
           ...c,
+          avatarUrl: c.avatarUrl || existing.avatarUrl,
+          bio: c.bio || existing.bio,
+          city: c.city || existing.city,
           email: existing.email || c.email,
           phone: existing.phone || c.phone,
+          clubIds: mergedClubIds.length > 0 ? mergedClubIds : existing.clubIds || c.clubIds,
+          primaryClubId:
+            c.primaryClubId && c.primaryClubId !== 'independent'
+              ? c.primaryClubId
+              : existing.primaryClubId || c.primaryClubId,
+          affiliationType: c.affiliationType || existing.affiliationType,
           specialties: c.specialties.length > 0 ? c.specialties : existing.specialties,
         });
       } else if (!seenNames.has(c.name.trim().toLowerCase())) {
         byId.set(c.id, c);
         seenNames.add(c.name.trim().toLowerCase());
+      } else {
+        const match = Array.from(byId.values()).find(
+          (item) => item.name.trim().toLowerCase() === c.name.trim().toLowerCase()
+        );
+        if (match) {
+          const mergedClubIds = Array.from(
+            new Set([...(match.clubIds || []), ...(c.clubIds || [])])
+          ).filter((id) => id && id !== 'independent');
+          byId.set(match.id, {
+            ...match,
+            avatarUrl: match.avatarUrl || c.avatarUrl,
+            bio: match.bio || c.bio,
+            city: match.city || c.city,
+            clubIds: mergedClubIds.length > 0 ? mergedClubIds : match.clubIds || c.clubIds,
+            primaryClubId:
+              match.primaryClubId && match.primaryClubId !== 'independent'
+                ? match.primaryClubId
+                : c.primaryClubId || match.primaryClubId,
+            affiliationType:
+              match.affiliationType ||
+              c.affiliationType ||
+              (mergedClubIds.length > 0 ? 'club' : undefined),
+            specialties: match.specialties.length > 0 ? match.specialties : c.specialties,
+          });
+        }
       }
     });
     return Array.from(byId.values());

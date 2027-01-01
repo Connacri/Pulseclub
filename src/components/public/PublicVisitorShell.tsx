@@ -56,6 +56,7 @@ import { ShareTicketModal, type ShareTicketPayload } from '../shared/ShareTicket
 import { TimedAdOverlay } from '../shared/TimedAdOverlay';
 import { CoCreationBanner } from '../shared/CoCreationBanner';
 import { EditorialTicketCard, StyledEntityProfileCard } from '../shared/EditorialWidgets';
+import { CoachArcCarousel } from '../shared/CoachArcCarousel';
 import { SportsGalleryCarousel } from './SportsGalleryCarousel';
 import { AlgerianLawsSection } from '../shared/AlgerianLawsSection';
 import { PrivacyPolicyAddendum } from '../shared/PrivacyPolicyAddendum';
@@ -1014,34 +1015,17 @@ export function PublicVisitorShell({
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                    {publicCoaches.slice(0, 6).map((coach) => {
-                      const startingPrice = getCoachStartingPrice(coach);
-                      return (
-                        <StyledEntityProfileCard
-                          key={coach.id}
-                          name={`Coach ${coach.name}`}
-                          subtitle={coach.specialties.slice(0, 3).join(' · ') || 'Coaching personnalisé'}
-                          metaLine={`${getCoachAffiliationLabel(coach, db.clubs)}${coach.city ? ` · ${coach.city}` : ''}`}
-                          avatarUrl={getCoachAvatar(coach)}
-                          avatarFallback={coach.name.slice(0, 2)}
-                          verified={coach.status === 'valide'}
-                          stats={[
-                            {
-                              label: 'Exp.',
-                              value: coach.experienceYears ? `${coach.experienceYears} ans` : 'Certifié',
-                            },
-                            {
-                              label: 'Tarif',
-                              value: startingPrice ? formatCurrency(startingPrice, currency) : 'Sur devis',
-                            },
-                          ]}
-                          ctaLabel="Voir le profil"
-                          onCta={() => setProfileModalTarget({ kind: 'coach', coachId: coach.id })}
-                        />
-                      );
-                    })}
-                  </div>
+                  <CoachArcCarousel
+                    coaches={publicCoaches}
+                    clubs={db.clubs || []}
+                    currency={currency}
+                    onOpenFullProfile={(coach) =>
+                      setProfileModalTarget({ kind: 'coach', coachId: coach.id })
+                    }
+                    onRequestCoach={(coach) =>
+                      setProfileModalTarget({ kind: 'coach', coachId: coach.id })
+                    }
+                  />
                 </section>
               )}
 

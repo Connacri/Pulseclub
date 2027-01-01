@@ -167,12 +167,12 @@ export function GlassArcMicroWidget({
 
   const content = (
     <>
-      <div className="relative flex h-[42px] w-[42px] shrink-0 items-center justify-center">
+      <div className="relative flex h-[38px] w-[38px] sm:h-[42px] sm:w-[42px] shrink-0 items-center justify-center">
         <svg
           width={ringSize}
           height={ringSize}
           viewBox={`0 0 ${ringSize} ${ringSize}`}
-          className="absolute inset-0 -rotate-90"
+          className="absolute inset-0 h-full w-full -rotate-90"
         >
           <circle
             cx={ringSize / 2}
@@ -196,7 +196,7 @@ export function GlassArcMicroWidget({
         </svg>
         <div
           className={cn(
-            'flex h-7 w-7 items-center justify-center rounded-full',
+            'flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full',
             palette.bg,
             palette.text
           )}
@@ -204,7 +204,7 @@ export function GlassArcMicroWidget({
           {icon}
         </div>
       </div>
-      <div className="min-w-0 text-left">
+      <div className="min-w-0 flex-1 text-left">
         <p className="truncate text-[12px] sm:text-[13px] font-bold text-slate-900 leading-tight">{title}</p>
         <p className="truncate text-[10px] sm:text-[11px] font-medium text-slate-500 leading-tight mt-0.5">
           {subtitle}
@@ -214,7 +214,7 @@ export function GlassArcMicroWidget({
   );
 
   const baseClass =
-    'flex w-[calc(50%-0.32rem)] min-w-[140px] max-w-[240px] sm:w-auto sm:min-w-[162px] items-center justify-center sm:justify-start gap-2 sm:gap-2.5 rounded-full border border-white/95 bg-white/85 px-2.5 sm:px-3 py-2 sm:pr-4 backdrop-blur-md shadow-[0_8px_22px_-12px_rgba(79,70,229,0.28)] transition-all';
+    'flex w-full min-w-0 items-center justify-start gap-2 sm:gap-2.5 rounded-full border border-white/95 bg-white/85 px-2.5 sm:px-3.5 py-2 backdrop-blur-md shadow-[0_8px_22px_-12px_rgba(79,70,229,0.28)] transition-all';
 
   if (onClick) {
     return (

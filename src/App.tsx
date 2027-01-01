@@ -36,7 +36,6 @@ import {
   Palette,
   Printer,
   QrCode,
-  RefreshCw,
   Search,
   Settings,
   ShieldCheck,
@@ -49,8 +48,6 @@ import {
   UserPlus,
   Users,
   UsersRound,
-  Wifi,
-  WifiOff,
   X,
 } from 'lucide-react';
 import type {
@@ -266,6 +263,7 @@ import { CommandPalette } from './components/shared/CommandPalette';
 import { AppearanceStudioModal } from './components/shared/AppearanceSelector';
 import { FullscreenQrModal } from './components/shared/FullscreenQrModal';
 import { IntuitiveAssistantBar } from './components/shared/IntuitiveAssistantBar';
+import { VisitorHomeView } from './components/shared/VisitorHomeView';
 import { computeMemberLoyaltyBalance } from './components/shared/LoyaltyPanel';
 import { generateSmartReminders, sendBrowserNotification } from './utils/smartReminders';
 import { createSyncTask, flushSyncQueue } from './utils/offlineQueue';
@@ -293,13 +291,33 @@ import {
   canManageScheduleAndTournaments,
   canSwitchToRole,
   filterNotificationsForRole,
+  getRoleQuickActions,
   getSafeWorkspaceView,
   getWorkspaceMobileDockConfig,
   isWorkspaceViewAllowed,
   normalizeActiveRole,
   resolveEffectiveRole,
+  type QuickActionIconId,
   type WorkspaceView,
 } from './utils/roleAccess';
+
+const QUICK_ACTION_ICON_MAP: Record<QuickActionIconId, typeof QrCode> = {
+  qr: QrCode,
+  kiosk: QrCode,
+  governance: ShieldCheck,
+  cash_register: Banknote,
+  members: Users,
+  organizer: CalendarClock,
+  schedule: CalendarDays,
+  tracking: Activity,
+  training: Dumbbell,
+  groups: UsersRound,
+  catalog: ShoppingBag,
+  tournaments: Trophy,
+  challenges: Flame,
+  feedback: MessageSquarePlus,
+  ads: Megaphone,
+};
 import {
   canSyncClubRecordToCloud,
   checkClubOwnership,
@@ -531,7 +549,6 @@ export default function App() {
   const mobileHeaderMenuRef = useRef<HTMLDivElement | null>(null);
   const [showNewMemberModal, setShowNewMemberModal] = useState(false);
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
-  const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [appearanceModalOpen, setAppearanceModalOpen] = useState(false);
   const [fullscreenQrOpen, setFullscreenQrOpen] = useState(false);
@@ -8536,6 +8553,7 @@ export default function App() {
             </div>
 
             <div className="px-3 pt-3 pb-1 space-y-2 shrink-0">
+              {mode !== 'visiteur' && mode !== 'extra' && (
               <button
                 type="button"
                 role="switch"
@@ -8570,6 +8588,7 @@ export default function App() {
                   />
                 </span>
               </button>
+              )}
               {renderFounderRolePreviewCard()}
               <button
                 type="button"
@@ -8622,6 +8641,26 @@ export default function App() {
               <LanguageSwitcher placement="top" />
               <button
                 type="button"
+                onClick={() => openRoleRequests()}
+                className="w-full flex min-h-[40px] items-center justify-between gap-2 rounded-xl bg-petrol-800 px-3 text-xs font-bold text-white hover:bg-petrol-700 cursor-pointer transition-colors"
+              >
+                <span className="truncate">Statut : {roleLabel}</span>
+                <span className="rounded-full bg-apricot-500 px-2 py-0.5 text-[10px] font-extrabold text-petrol-950 shrink-0">
+                  Changer
+                </span>
+              </button>
+              {isAdmin && mode !== 'admin' && (
+                <button
+                  type="button"
+                  onClick={() => handleRoleSwitch('admin')}
+                  className="w-full flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 text-xs font-bold text-amber-900 hover:bg-amber-100 cursor-pointer"
+                >
+                  <LayoutDashboard className="h-3.5 w-3.5 shrink-0" />
+                  <span>Retour tableau de bord</span>
+                </button>
+              )}
+              <button
+                type="button"
                 onClick={() => setPrivacyModalOpen(true)}
                 className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-petrol-50 px-2.5 py-1.5 text-[11px] font-semibold text-petrol-800 hover:bg-petrol-100 cursor-pointer transition-colors"
               >
@@ -8664,6 +8703,7 @@ export default function App() {
                   </button>
                 </div>
                 <div className="px-3 pt-3 pb-1 shrink-0 space-y-2">
+                  {mode !== 'visiteur' && mode !== 'extra' && (
                   <button
                     type="button"
                     role="switch"
@@ -8698,6 +8738,7 @@ export default function App() {
                       />
                     </span>
                   </button>
+                  )}
                   {renderFounderRolePreviewCard(true)}
                   <button
                     type="button"
@@ -8755,12 +8796,12 @@ export default function App() {
                     type="button"
                     onClick={() => {
                       setMobileMenuOpen(false);
-                      setSyncModalOpen(true);
+                      setPrivacyModalOpen(true);
                     }}
-                    className="w-full flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-petrol-50 px-2.5 py-2 text-[11px] font-semibold text-petrol-800 hover:bg-petrol-100 cursor-pointer transition-colors"
                   >
-                    {isOnline ? <Wifi className="h-3.5 w-3.5 text-emerald-600" /> : <WifiOff className="h-3.5 w-3.5 text-amber-600" />}
-                    <span>{isOnline ? 'En ligne' : 'Hors-ligne'}</span>
+                    <Lock className="h-3 w-3 shrink-0" />
+                    <span>Confidentialité (18-07 / RGPD)</span>
                   </button>
                 </div>
               </motion.aside>
@@ -8822,28 +8863,6 @@ export default function App() {
                 </button>
               )}
 
-              <button
-                type="button"
-                onClick={() => {
-                  closeAdDetail();
-                  if (mode === 'client') {
-                    setClientView('public_preview');
-                  } else {
-                    setAdminView('public_preview');
-                  }
-                }}
-                aria-label="Comme le public me voit"
-                title="Comme le public me voit"
-                className="hidden md:flex h-10 w-10 xl:w-auto xl:px-3 items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
-              >
-                <Eye className="h-4 w-4 shrink-0" />
-                <span className="hidden xl:inline text-[11px] font-bold">Vue publique</span>
-              </button>
-
-              <div className="hidden md:block shrink-0">
-                <LanguageSwitcher compact />
-              </div>
-
               {isHome && (mode === 'admin' || mode === 'club' || mode === 'client') && (
                 <button
                   type="button"
@@ -8874,46 +8893,6 @@ export default function App() {
 
               <button
                 type="button"
-                onClick={() => setSyncModalOpen(true)}
-                aria-label={
-                  isOnline
-                    ? (db.syncQueue?.length || 0) > 0
-                      ? `En ligne — ${db.syncQueue?.length} action(s) en attente`
-                      : 'En ligne — file de synchronisation'
-                    : 'Hors-ligne — actions mises en file d’attente'
-                }
-                title={
-                  isOnline
-                    ? (db.syncQueue?.length || 0) > 0
-                      ? `En ligne — ${db.syncQueue?.length} en attente`
-                      : 'En ligne'
-                    : 'Hors-ligne'
-                }
-                className="hidden lg:flex h-10 w-10 items-center justify-center rounded-xl hover:bg-petrol-50 transition-colors cursor-pointer shrink-0"
-              >
-                <span
-                  className={`h-2.5 w-2.5 rounded-full ${
-                    !isOnline
-                      ? 'bg-amber-500'
-                      : (db.syncQueue?.length || 0) > 0
-                      ? 'bg-sky-500 animate-pulse'
-                      : 'bg-emerald-500'
-                  }`}
-                />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setPrivacyModalOpen(true)}
-                aria-label="Clauses de confidentialité"
-                title="Confidentialité · Loi 18-07 & RGPD"
-                className="hidden lg:flex h-10 w-10 items-center justify-center rounded-xl border border-petrol-900/12 bg-white/85 text-petrol-800 hover:bg-petrol-50 transition-colors cursor-pointer shrink-0"
-              >
-                <Lock className="h-4 w-4" />
-              </button>
-
-              <button
-                type="button"
                 onClick={() => {
                   setMobileHeaderMenuOpen(false);
                   setAccountModalOpen(true);
@@ -8936,30 +8915,7 @@ export default function App() {
                 </span>
               </button>
 
-              {isAdmin && mode !== 'admin' && (
-                <button
-                  type="button"
-                  onClick={() => handleRoleSwitch('admin')}
-                  title="Revenir au tableau de bord principal"
-                  aria-label="Revenir au tableau de bord principal"
-                  className="hidden md:flex h-10 w-10 xl:w-auto xl:px-3 items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 text-[11px] font-bold text-amber-900 hover:bg-amber-100 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
-                >
-                  <LayoutDashboard className="h-3.5 w-3.5 shrink-0" />
-                  <span className="hidden xl:inline">Tableau de bord</span>
-                </button>
-              )}
-
-              <button
-                type="button"
-                onClick={() => openRoleRequests()}
-                aria-label="Assistant de statut et changement de rôle"
-                className="hidden md:inline-flex h-10 items-center gap-1.5 rounded-xl bg-petrol-800 px-3.5 text-xs font-bold text-white hover:bg-petrol-700 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
-              >
-                <UserCog className="h-3.5 w-3.5 text-apricot-400 shrink-0" />
-                <span className="max-w-[96px] xl:max-w-[130px] truncate">{roleLabel}</span>
-              </button>
-
-              {/* Mobile / Narrow-Tablet Overflow Actions Menu */}
+              {/* Mobile / Narrow-Tablet Overflow Actions Menu (no duplicates with Drawer) */}
               <div ref={mobileHeaderMenuRef} className="relative md:hidden shrink-0">
                 <button
                   type="button"
@@ -8986,44 +8942,9 @@ export default function App() {
                       transition={{ duration: 0.14, ease: EASE_SMOOTH }}
                       role="menu"
                       aria-label="Actions rapides"
-                      className="fixed inset-x-3 top-[68px] z-50 rounded-2xl border border-petrol-900/12 bg-[#FFFDF9] p-3.5 shadow-[0_22px_48px_-16px_rgba(7,62,70,0.34)] space-y-3 max-w-[380px] ms-auto"
+                      className="fixed inset-x-3 top-[68px] z-50 rounded-2xl border border-petrol-900/12 bg-[#FFFDF9] p-3.5 shadow-[0_22px_48px_-16px_rgba(7,62,70,0.34)] space-y-2.5 max-w-[340px] ms-auto"
                     >
-                      <div className="flex items-center justify-between gap-2 border-b border-petrol-900/8 pb-2.5">
-                        <div className="min-w-0">
-                          <p className="text-[11px] font-semibold uppercase tracking-wider text-petrol-800/70">
-                            Actions rapides
-                          </p>
-                          <p className="text-sm font-extrabold text-petrol-950 truncate">
-                            {roleLabel}
-                          </p>
-                        </div>
-                        <span
-                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold shrink-0 ${
-                            !isOnline
-                              ? 'bg-amber-100 text-amber-900'
-                              : (db.syncQueue?.length || 0) > 0
-                              ? 'bg-sky-100 text-sky-900'
-                              : 'bg-emerald-100 text-emerald-900'
-                          }`}
-                        >
-                          <span
-                            className={`h-2 w-2 rounded-full ${
-                              !isOnline
-                                ? 'bg-amber-500'
-                                : (db.syncQueue?.length || 0) > 0
-                                ? 'bg-sky-500 animate-pulse'
-                                : 'bg-emerald-500'
-                            }`}
-                          />
-                          {!isOnline
-                            ? 'Hors-ligne'
-                            : (db.syncQueue?.length || 0) > 0
-                            ? `${db.syncQueue?.length} en att.`
-                            : 'En ligne'}
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-2">
+                      <div className="grid grid-cols-1 gap-2">
                         <button
                           type="button"
                           role="menuitem"
@@ -9031,130 +8952,45 @@ export default function App() {
                             setMobileHeaderMenuOpen(false);
                             setCommandPaletteOpen(true);
                           }}
-                          className="flex min-h-[44px] items-center gap-2 rounded-xl border border-petrol-900/12 bg-petrol-50/60 px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-100 cursor-pointer"
+                          className="flex min-h-[44px] items-center gap-2.5 rounded-xl border border-petrol-900/12 bg-petrol-50/60 px-3.5 text-xs font-bold text-petrol-900 hover:bg-petrol-100 cursor-pointer"
                         >
                           <Search className="h-4 w-4 shrink-0 text-petrol-700" />
-                          <span className="truncate">Recherche</span>
+                          <span className="truncate">Recherche rapide</span>
                         </button>
 
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={() => {
-                            setMobileHeaderMenuOpen(false);
-                            closeAdDetail();
-                            if (mode === 'client') {
-                              setClientView('public_preview');
-                            } else {
-                              setAdminView('public_preview');
-                            }
-                          }}
-                          className="flex min-h-[44px] items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 text-xs font-bold text-emerald-900 hover:bg-emerald-100 cursor-pointer"
-                        >
-                          <Eye className="h-4 w-4 shrink-0" />
-                          <span className="truncate">Vue publique</span>
-                        </button>
-
-                        {isHome && (mode === 'admin' || mode === 'club' || mode === 'client') && (
-                          <button
-                            type="button"
-                            role="menuitem"
-                            onClick={() => {
-                              setMobileHeaderMenuOpen(false);
-                              setFullscreenQrOpen(true);
-                            }}
-                            className="flex min-h-[44px] items-center gap-2 rounded-xl border border-petrol-900/12 bg-petrol-50/75 px-3 text-xs font-bold text-petrol-900 hover:border-apricot-500 cursor-pointer"
-                          >
-                            <QrCode className="h-4 w-4 shrink-0" />
-                            <span className="truncate">Pass QR</span>
-                          </button>
-                        )}
-
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={() => {
-                            setMobileHeaderMenuOpen(false);
-                            setSyncModalOpen(true);
-                          }}
-                          className="flex min-h-[44px] items-center gap-2 rounded-xl border border-petrol-900/12 bg-white px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-50 cursor-pointer"
-                        >
-                          {isOnline ? (
-                            <Wifi className="h-4 w-4 shrink-0 text-emerald-600" />
-                          ) : (
-                            <WifiOff className="h-4 w-4 shrink-0 text-amber-600" />
-                          )}
-                          <span className="truncate">Synchronisation</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={() => {
-                            setMobileHeaderMenuOpen(false);
-                            setPrivacyModalOpen(true);
-                          }}
-                          className="flex min-h-[44px] items-center gap-2 rounded-xl border border-petrol-900/12 bg-white px-3 text-xs font-bold text-petrol-900 hover:bg-petrol-50 cursor-pointer"
-                        >
-                          <Lock className="h-4 w-4 shrink-0" />
-                          <span className="truncate">Confidentialité</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={() => {
-                            setMobileHeaderMenuOpen(false);
-                            openRoleRequests();
-                          }}
-                          className="flex min-h-[44px] items-center gap-2 rounded-xl bg-petrol-800 px-3 text-xs font-bold text-white hover:bg-petrol-700 cursor-pointer"
-                        >
-                          <UserCog className="h-4 w-4 shrink-0 text-apricot-400" />
-                          <span className="truncate">Rôle</span>
-                        </button>
-                      </div>
-
-                      {isAdmin && mode !== 'admin' && (
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={() => {
-                            setMobileHeaderMenuOpen(false);
-                            handleRoleSwitch('admin');
-                          }}
-                          className="w-full flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 text-xs font-bold text-amber-900 hover:bg-amber-100 cursor-pointer"
-                        >
-                          <LayoutDashboard className="h-4 w-4 shrink-0" />
-                          <span>Revenir au tableau de bord</span>
-                        </button>
-                      )}
-
-                      <div
-                        role="group"
-                        aria-label="Langue"
-                        data-no-translate="true"
-                        className="grid grid-cols-5 gap-1 rounded-xl bg-petrol-50 p-1"
-                      >
-                        {LOCALES.map((loc) => {
-                          const active = locale === loc.code;
-                          return (
-                            <button
-                              key={loc.code}
-                              type="button"
-                              onClick={() => {
-                                setLocale(loc.code);
-                                setMobileHeaderMenuOpen(false);
-                              }}
-                              className={`min-h-[40px] rounded-lg text-[11px] font-extrabold transition-colors cursor-pointer ${
-                                active
-                                  ? 'bg-petrol-900 text-white'
-                                  : 'text-petrol-900 hover:bg-white'
-                              }`}
-                            >
-                              {loc.shortLabel}
-                            </button>
-                          );
-                        })}
+                        <div className="grid grid-cols-2 gap-2 pt-0.5">
+                          {getRoleQuickActions(mode, {
+                            isVisible: (viewId) =>
+                              isFeatureVisibleForRole(db.settings.featureVisibility, mode, viewId, {
+                                isPrimaryAdmin,
+                              }),
+                          }).map((action) => {
+                            const ActionIcon = QUICK_ACTION_ICON_MAP[action.icon];
+                            return (
+                              <button
+                                key={action.id}
+                                type="button"
+                                role="menuitem"
+                                onClick={() => {
+                                  setMobileHeaderMenuOpen(false);
+                                  closeAdDetail();
+                                  if (action.target.kind === 'qr') {
+                                    setFullscreenQrOpen(true);
+                                  } else if (action.target.kind === 'client') {
+                                    setClientView(action.target.view);
+                                  } else {
+                                    setAdminView(action.target.view);
+                                  }
+                                }}
+                                title={action.subtitle}
+                                className="flex min-h-[44px] items-center gap-2 rounded-xl border border-petrol-900/12 bg-white px-2.5 text-left text-xs font-bold text-petrol-900 hover:border-apricot-500 hover:bg-apricot-50/60 transition-colors cursor-pointer min-w-0"
+                              >
+                                <ActionIcon className="h-4 w-4 shrink-0 text-petrol-700" />
+                                <span className="truncate">{action.label}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
                     </motion.div>
                   )}
@@ -9173,45 +9009,70 @@ export default function App() {
                 if (user?.uid && r.userId === user.uid) return true;
                 return Boolean(normalizedEmail && r.email.trim().toLowerCase() === normalizedEmail);
               }).length;
-              return (
-                <div className="mb-4 rounded-2xl border border-petrol-200/80 bg-white/90 px-4 py-3 text-xs sm:text-sm text-petrol-900 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="space-y-0.5 min-w-0">
-                    <p className="font-display font-bold flex flex-wrap items-center gap-2">
-                      <span>Statut actuel : Visiteur</span>
-                      {pendingCount > 0 && (
-                        <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
-                          {pendingCount} demande{pendingCount > 1 ? 's' : ''} en attente
-                        </span>
-                      )}
-                    </p>
-                    <p className="text-xs text-slate-600">
-                      En tant que visiteur, vous pouvez consulter les informations publiques, voter (si un vote est ouvert) et envoyer un feedback. Vous pouvez demander un autre rôle à tout moment.
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+
+              // Subpages: ultra-compact icon-only strip (no duplicate role button — handled in drawer)
+              if (!isHome) {
+                return (
+                  <div className="mb-2.5 flex items-center justify-end gap-1.5">
+                    {pendingCount > 0 && (
+                      <span
+                        title={`${pendingCount} demande(s) en attente`}
+                        className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900 tabular-nums"
+                      >
+                        {pendingCount}
+                      </span>
+                    )}
                     <button
                       type="button"
                       onClick={() => setAdminView('feedback')}
-                      className="min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-full border border-petrol-200 bg-petrol-50 px-3.5 text-xs font-bold text-petrol-900 hover:bg-petrol-100 cursor-pointer"
+                      aria-label="Votes et Feedbacks"
+                      title="Votes & Feedbacks"
+                      className="flex h-8 w-8 min-h-0 items-center justify-center rounded-full border border-petrol-200 bg-white text-apricot-600 shadow-xs hover:bg-petrol-50 cursor-pointer"
                     >
-                      <MessageSquarePlus className="h-3.5 w-3.5 shrink-0 text-apricot-600" />
-                      <span>Votes &amp; Feedbacks</span>
+                      <MessageSquarePlus className="h-3.5 w-3.5" />
                     </button>
                     <button
                       type="button"
                       onClick={() => setMembershipModalOpen(true)}
-                      className="min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-full border border-apricot-300 bg-apricot-50 px-3.5 text-xs font-bold text-petrol-950 hover:bg-apricot-100 cursor-pointer"
+                      aria-label="Adhésion et Coach"
+                      title="Adhésion & Coach"
+                      className="flex h-8 w-8 min-h-0 items-center justify-center rounded-full border border-apricot-200 bg-apricot-50 text-apricot-700 shadow-xs hover:bg-apricot-100 cursor-pointer"
                     >
-                      <Sparkles className="h-3.5 w-3.5 shrink-0 text-apricot-600" />
-                      <span>Adhésion &amp; Coach</span>
+                      <Sparkles className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                );
+              }
+
+              // Homepage: sleek, single-row compact pill strip (role switching lives strictly in drawer)
+              return (
+                <div className="mb-3 rounded-full border border-petrol-200/75 bg-white/90 px-3 py-1.5 text-xs text-petrol-900 shadow-xs flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="font-display font-extrabold whitespace-nowrap">Visiteur</span>
+                    {pendingCount > 0 && (
+                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900 whitespace-nowrap">
+                        {pendingCount} en attente
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setAdminView('feedback')}
+                      title="Votes & Feedbacks"
+                      className="h-8 min-h-0 inline-flex items-center justify-center gap-1 rounded-full border border-petrol-200 bg-petrol-50 px-2.5 text-[11px] font-bold text-petrol-900 hover:bg-petrol-100 cursor-pointer whitespace-nowrap"
+                    >
+                      <MessageSquarePlus className="h-3.5 w-3.5 shrink-0 text-apricot-600" />
+                      <span>Votes</span>
                     </button>
                     <button
                       type="button"
-                      onClick={() => openRoleRequests()}
-                      className="btn-amber min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-full bg-apricot-500 px-4 text-xs font-bold text-petrol-950 hover:bg-apricot-400 cursor-pointer"
+                      onClick={() => setMembershipModalOpen(true)}
+                      title="Adhésion & Coach"
+                      className="h-8 min-h-0 inline-flex items-center justify-center gap-1 rounded-full bg-apricot-500 px-3 text-[11px] font-bold text-petrol-950 hover:bg-apricot-400 cursor-pointer whitespace-nowrap"
                     >
-                      <UserCog className="h-3.5 w-3.5 shrink-0" />
-                      <span>Demander un rôle</span>
+                      <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                      <span>Adhérer</span>
                     </button>
                   </div>
                 </div>
@@ -9293,7 +9154,7 @@ export default function App() {
                   />
                 </div>
               )}
-            {isHome && (
+            {isHome && mode !== 'visiteur' && mode !== 'extra' && (
               <IntuitiveAssistantBar
                 db={viewDb}
                 role={mode}
@@ -9692,36 +9553,33 @@ export default function App() {
                   {adminView === 'schedule' && (
                     <div className="space-y-6">
                       {mode === 'visiteur' && (
-                        <>
-                          <ProOnboardingCardsSection
-                            headingId="visitor-pro-space-title"
-                            onOpenProSpace={(track) => openProOnboarding(track)}
-                            resumableProTrack={resumableProTrack}
-                          />
-                          <ProfileHomeAds
-                            ads={db.ads}
-                            audience="visiteur"
-                            heading="Annonces & Offres du moment"
-                            onClickAd={handleClickAd}
-                            onOpenAdDetail={openAdDetail}
-                            onOpenAdsSpace={() => setAdminView('ads')}
-                          />
-                        </>
+                        <VisitorHomeView
+                          db={viewDb}
+                          resumableProTrack={resumableProTrack}
+                          onNavigate={(v) => setAdminView(v)}
+                          onOpenProOnboarding={(track) => openProOnboarding(track)}
+                          onOpenMembershipModal={() => setMembershipModalOpen(true)}
+                          onClickAd={handleClickAd}
+                          onOpenAdDetail={openAdDetail}
+                          onNotify={pushToast}
+                        />
                       )}
-                      <ScheduleView
-                        db={viewDb}
-                        readOnly={!canManageScheduleAndTournaments(mode)}
-                        scopedClubId={
-                          mode === 'club'
-                            ? safeManagedClubId
-                            : undefined
-                        }
-                        canSelectAllClubs={mode !== 'club'}
-                        onCreateEvent={
-                          canManageScheduleAndTournaments(mode) ? handleCreateEvent : undefined
-                        }
-                        onToggleRegister={mode === 'visiteur' ? undefined : handleToggleRegister}
-                      />
+                      <div id="visitor-full-schedule" className="scroll-mt-24">
+                        <ScheduleView
+                          db={viewDb}
+                          readOnly={!canManageScheduleAndTournaments(mode)}
+                          scopedClubId={
+                            mode === 'club'
+                              ? safeManagedClubId
+                              : undefined
+                          }
+                          canSelectAllClubs={mode !== 'club'}
+                          onCreateEvent={
+                            canManageScheduleAndTournaments(mode) ? handleCreateEvent : undefined
+                          }
+                          onToggleRegister={mode === 'visiteur' ? undefined : handleToggleRegister}
+                        />
+                      </div>
                     </div>
                   )}
                   {adminView === 'tracking' && (
@@ -10368,6 +10226,11 @@ export default function App() {
           onClose={() => setCommandPaletteOpen(false)}
           db={viewDb}
           role={mode}
+          isViewVisible={(viewId) =>
+            isFeatureVisibleForRole(db.settings.featureVisibility, mode, viewId, {
+              isPrimaryAdmin,
+            })
+          }
           onNavigateAdmin={(v) => {
             closeAdDetail();
             setAdminView(v);
@@ -10411,77 +10274,6 @@ export default function App() {
             />
           );
         })()}
-
-        <Modal
-          open={syncModalOpen}
-          onClose={() => setSyncModalOpen(false)}
-          title={isOnline ? 'Statut réseau & Synchronisation' : 'Mode hors-ligne actif'}
-          subtitle="File d’attente résiliente pour les check-in kiosque, statuts commandes et clôtures Z."
-          maxWidth="max-w-md"
-        >
-          <div className="space-y-4">
-            <div className="flex items-center justify-between rounded-2xl bg-petrol-50 p-3.5 text-sm">
-              <span className="font-semibold text-petrol-900">
-                {isOnline ? 'Connecté à Internet' : 'Aucune connexion réseau'}
-              </span>
-              <span
-                className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                  isOnline
-                    ? 'bg-emerald-100 text-emerald-800'
-                    : 'bg-amber-100 text-amber-800'
-                }`}
-              >
-                {isOnline ? 'En ligne' : 'Hors-ligne'}
-              </span>
-            </div>
-
-            <div className="space-y-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                Actions en attente ({db.syncQueue?.length || 0})
-              </p>
-              {(db.syncQueue?.length || 0) === 0 ? (
-                <p className="rounded-2xl border border-dashed border-slate-200 px-4 py-5 text-center text-xs text-slate-500">
-                  Toutes vos données locales sont à jour.
-                </p>
-              ) : (
-                <ul className="max-h-52 space-y-2 overflow-y-auto">
-                  {(db.syncQueue || []).map((task) => (
-                    <li
-                      key={task.id}
-                      className="flex items-center justify-between rounded-xl border border-slate-200 px-3 py-2 text-xs"
-                    >
-                      <span className="font-medium text-petrol-900 truncate">
-                        {task.label}
-                      </span>
-                      <span className="ml-2 shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800">
-                        {task.status === 'echec' ? 'À réessayer' : 'En file'}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            <div className="flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setSyncModalOpen(false)}
-                className="min-h-[40px] rounded-full border border-petrol-200 px-4 text-xs font-bold text-petrol-800 cursor-pointer"
-              >
-                Fermer
-              </button>
-              <button
-                type="button"
-                disabled={!isOnline || syncingQueue || (db.syncQueue?.length || 0) === 0}
-                onClick={() => void runSyncFlush()}
-                className="btn-amber min-h-[40px] inline-flex items-center gap-1.5 rounded-full bg-apricot-500 px-5 text-xs font-bold text-petrol-950 disabled:opacity-50 cursor-pointer"
-              >
-                <RefreshCw className={`h-3.5 w-3.5 ${syncingQueue ? 'animate-spin' : ''}`} />
-                <span>{syncingQueue ? 'Synchronisation…' : 'Synchroniser'}</span>
-              </button>
-            </div>
-          </div>
-        </Modal>
 
         <Companion3D
           visible={companionOn && adminView !== 'kiosk'}
@@ -10545,7 +10337,6 @@ export default function App() {
             setRoleAssistantOpen(false);
             setMembershipModalOpen(false);
             setPrivacyModalOpen(false);
-            setSyncModalOpen(false);
             setCoCreationOpen(false);
             closeAdDetail();
             if (mode === 'client') {
@@ -10624,6 +10415,7 @@ export default function App() {
             setPendingRequestCoachId(null);
             setPendingPublicCoachId(coachId);
             if (mode === 'client') setClientView('public_preview');
+            else if (mode === 'visiteur') setAdminView('schedule');
             else setAdminView('public_preview');
           }}
           onSubmit={handleSubmitMembershipCoachingRequest}
