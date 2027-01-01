@@ -10,6 +10,7 @@ import {
   RGPD_ARTICLES,
 } from '../data/privacyClauses';
 import { getWorkspaceMobileDockConfig } from '../utils/roleAccess';
+import { TUTORIAL_ROLE_ALIGNED_DICT } from './tutorialRoleAlignedDict';
 
 test('all supported locales expose consistent language metadata', () => {
   assert.deepEqual(LOCALES.map(({ code }) => code), ['fr', 'ar', 'en', 'es', 'zh']);
@@ -228,4 +229,18 @@ test('split-JSX counters, ad banner copy, and visitor onboarding cards translate
       }
     }
   }
+});
+
+test('all role-aligned tutorial and help phrases translate cleanly in ar, en, es, zh', () => {
+  const targetLocales = ['ar', 'en', 'es', 'zh'] as const;
+  const untranslated: string[] = [];
+  for (const phrase of Object.keys(TUTORIAL_ROLE_ALIGNED_DICT)) {
+    for (const loc of targetLocales) {
+      const translated = translateText(phrase, loc);
+      if (!translated || translated === phrase) {
+        untranslated.push(`[${loc}] ${phrase}`);
+      }
+    }
+  }
+  assert.deepEqual(untranslated, []);
 });

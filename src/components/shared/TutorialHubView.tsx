@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { fuzzyFilterByFields } from '../../utils/fuzzySearch';
 import {
   Activity,
@@ -56,9 +57,19 @@ import {
   Wind,
 } from 'lucide-react';
 import type { AdminView, AppRole, ClientView } from '../../types/pulseclub';
-import { ROLE_LABELS as CANONICAL_ROLE_LABELS } from '../../utils/roleAccess';
+import {
+  ROLE_LABELS as CANONICAL_ROLE_LABELS,
+  isWorkspaceViewAllowed,
+  normalizeActiveRole,
+} from '../../utils/roleAccess';
+import { useI18n } from '../../i18n/I18nContext';
 import { Modal } from './UiPrimitives';
-import { THEME_ASSETS } from '../../data/themeAssets';
+import tutoHeroFigurines from '../../assets/images/tuto_hero_figurines_1798807378850.jpg';
+import tutoCatOperations from '../../assets/images/tuto_cat_operations_1798807380479.jpg';
+import tutoCatPlanning from '../../assets/images/tuto_cat_planning_1798807379194.jpg';
+import tutoCatCommunity from '../../assets/images/tuto_cat_community_1798807381721.jpg';
+import tutoCatFinance from '../../assets/images/tuto_cat_finance_1798807381604.jpg';
+import tutoCatInnovation from '../../assets/images/tuto_cat_innovation_1798807380855.jpg';
 
 type TutorialCategory =
   | 'all'
@@ -93,6 +104,30 @@ const CATEGORY_LABELS: Record<TutorialCategory, string> = {
   finance: 'Finance & Boutique',
   innovation: 'Labo Innovation & Futur',
 };
+
+const CATEGORY_ILLUSTRATIONS: Record<Exclude<TutorialCategory, 'all'>, string> = {
+  operations: tutoCatOperations,
+  planning: tutoCatPlanning,
+  community: tutoCatCommunity,
+  finance: tutoCatFinance,
+  innovation: tutoCatInnovation,
+};
+
+const CATEGORY_ACCENT: Record<
+  Exclude<TutorialCategory, 'all'>,
+  { ring: string; surface: string; bar: string }
+> = {
+  operations: { ring: 'ring-[#073E46]/25', surface: 'bg-[#FAF5EB]', bar: 'bg-[#073E46]' },
+  planning: { ring: 'ring-[#1398A3]/30', surface: 'bg-[#FAF5EB]', bar: 'bg-[#1398A3]' },
+  community: { ring: 'ring-[#F88324]/35', surface: 'bg-[#FAF5EB]', bar: 'bg-[#F88324]' },
+  finance: { ring: 'ring-amber-500/30', surface: 'bg-[#FAF5EB]', bar: 'bg-amber-600' },
+  innovation: { ring: 'ring-teal-500/30', surface: 'bg-[#FAF5EB]', bar: 'bg-teal-600' },
+};
+
+function getTourStepIllustration(step: GuidedTourStep): string {
+  if (step.illustration === 'hero') return tutoHeroFigurines;
+  return CATEGORY_ILLUSTRATIONS[step.illustration];
+}
 
 const ROLE_LABELS: Record<'all' | AppRole, string> = {
   all: 'Tous les rôles',
@@ -167,7 +202,7 @@ const TUTORIALS: TutorialEntry[] = [
     steps: [
       'Cliquez sur « Nouvel adhérent » et renseignez identité, club et formule.',
       'Sur chaque fiche, vérifiez le statut automatique (Actif, Bientôt expiré, Expiré).',
-      'Ouvrez le bouton « Pass » en haut à droite pour afficher le QR plein écran.',
+      'Ouvrez votre Pass QR plein écran depuis « Actions rapides » (espace adhérent) ou le bouton « Pass » sur ordinateur.',
       'Renouvelez ou ajoutez des points fidélité directement depuis la fiche.',
     ],
     proTip: 'Le code QR se rafraîchit dynamiquement pour empêcher les captures d’écran partagées.',
@@ -308,7 +343,7 @@ const TUTORIALS: TutorialEntry[] = [
     title: 'Défis Inter-Clubs',
     shortDesc: 'Mettez en compétition les différentes salles du réseau sur des objectifs collectifs.',
     category: 'community',
-    roles: ['admin', 'club', 'coach', 'client'],
+    roles: ['admin', 'club', 'coach', 'client', 'visiteur'],
     durationMin: 2,
     icon: Flame,
     adminTarget: 'challenges',
@@ -536,9 +571,43 @@ const TUTORIALS: TutorialEntry[] = [
     pitfall: 'Les modifications de coordonnées privées restent isolées et invisibles du public.',
   },
   {
+    id: 'coach_hub',
+    title: 'Recrutement, Stages & Masterclasses',
+    shortDesc: 'Publiez ou rejoignez des offres de coaching, stages et collaborations clubs–coachs.',
+    category: 'planning',
+    roles: ['admin', 'club', 'coach'],
+    durationMin: 2,
+    icon: UsersRound,
+    adminTarget: 'coach_hub',
+    steps: [
+      'Les clubs publient leurs besoins en coachs ou leurs stages à venir.',
+      'Les coachs consultent les offres et postulent en précisant leurs disciplines.',
+      'Suivez l’avancement des candidatures et validations directement depuis le hub.',
+    ],
+    proTip: 'Un profil coach avec photo réelle et disciplines claires accélère l’acceptation.',
+    pitfall: 'Évitez de postuler sans renseigner vos disponibilités ou votre zone géographique.',
+  },
+  {
+    id: 'governance',
+    title: 'Gouvernance, Rôles & Validations',
+    shortDesc: 'Validez les demandes de rôles (Adhérent, Coach, Club), auditez les accès et pilotez les permissions.',
+    category: 'operations',
+    roles: ['admin'],
+    durationMin: 2,
+    icon: ShieldCheck,
+    adminTarget: 'governance',
+    steps: [
+      'Consultez les demandes en attente dans l’onglet Gouvernance ou via la cloche d’en-tête.',
+      'Vérifiez l’identité, le club rattaché et les pièces justificatives avant d’approuver.',
+      'Attribuez ou révoquez un rôle ; le changement est reflété immédiatement pour l’utilisateur.',
+    ],
+    proTip: 'Utilisez le journal d’audit fondateur pour tracer chaque décision sensible.',
+    pitfall: 'Ne validez jamais une demande Club sans vérifier que l’e-mail correspond bien au gérant.',
+  },
+  {
     id: 'settings',
-    title: 'Paramètres, Hors-Ligne & Sauvegardes',
-    shortDesc: 'Configurez l’organisation, le thème, la file hors-ligne et l’import/export JSON.',
+    title: 'Paramètres, Sync Auto & Sauvegardes',
+    shortDesc: 'Configurez l’organisation, la synchronisation silencieuse en arrière-plan et l’import/export JSON.',
     category: 'operations',
     roles: ['admin'],
     durationMin: 2,
@@ -548,7 +617,7 @@ const TUTORIALS: TutorialEntry[] = [
       'Personnalisez le nom de l’organisation, la devise et les options visuelles.',
       'Exportez régulièrement une sauvegarde JSON complète de la base locale.',
       'Restaurez une sauvegarde ou réinitialisez les données démo si besoin.',
-      'Vérifiez le bouton Wifi/File de synchro en haut à droite quand le réseau coupe.',
+      'Les actions réalisées sans réseau sont sauvegardées et synchronisées automatiquement au retour de la connexion.',
     ],
     proTip: 'PulseClub est une PWA installable qui continue de tourner même sans Internet.',
     pitfall: 'Une réinitialisation efface vos saisies locales : exportez d’abord une sauvegarde.',
@@ -823,57 +892,193 @@ const TUTORIALS: TutorialEntry[] = [
   },
   {
     id: 'shortcuts_kibo',
-    title: 'Raccourcis, Palette Ctrl+K & Kibo 3D',
-    shortDesc: 'Maîtrisez les outils de productivité : recherche instantanée, dock mobile et compagnon.',
-    category: 'innovation',
+    title: 'Raccourcis, Recherche & Actions rapides',
+    shortDesc: 'Utilisez la recherche rapide (Ctrl+K), le menu Actions rapides adapté à votre rôle et le changement de rôle depuis le tiroir.',
+    category: 'operations',
     roles: ['admin', 'club', 'coach', 'client', 'visiteur'],
     durationMin: 1,
     icon: Lightbulb,
-    adminTarget: 'dashboard',
+    adminTarget: 'profile',
     clientTarget: 'home',
     steps: [
       'Appuyez sur Ctrl+K (ou Cmd+K sur Mac) pour ouvrir la palette de commandes.',
-      'Personnalisez le style des cartes et les animations depuis vos paramètres d’apparence.',
-      'Sur mobile, utilisez la barre dock flottante en bas pour accéder aux vues clés.',
-      'Interagissez avec l’assistant intuitif en haut de page pour des actions contextuelles.',
+      'Sur mobile, ouvrez le menu « ⋮ » (Actions rapides) : il regroupe Recherche rapide et les 4 raccourcis essentiels de votre rôle.',
+      'Pour changer de rôle ou demander un accès, utilisez uniquement « Statut : … · Changer » dans le menu latéral ou votre profil.',
+      'Sur mobile, utilisez la barre flottante en bas pour naviguer rapidement entre vos vues clés.',
     ],
-    proTip: 'En tapant « tuto » ou « labo » dans la palette, vous y accédez sans toucher la souris.',
+    proTip: 'La barre d’en-tête reste épurée : tout ce qui concerne le rôle et l’aide se trouve dans le menu latéral.',
     pitfall: 'Certains raccourcis clavier nécessitent de ne pas avoir le curseur actif dans un champ texte.',
   },
 ];
 
-const GUIDED_TOUR_STEPS = [
-  {
-    title: 'Bienvenue dans PulseClub',
-    desc: 'Votre plateforme tout-en-un pour gérer clubs, coachs, adhérents, tournois, boutiques et innovations uniques au monde — même hors-ligne.',
-    badge: 'Étape 1 / 5',
-    target: 'dashboard' as const,
-  },
-  {
-    title: 'Pilotez planning, membres & entrées',
-    desc: 'Horaires & Coachs gère les conflits automatiquement, le Mode Kiosque scanne les entrées en 1 seconde et les dossiers suivent les assurances.',
-    badge: 'Étape 2 / 5',
-    target: 'organizer' as const,
-  },
-  {
-    title: 'Encaissez sans erreur (Cash & Prépayé)',
-    desc: 'Le module Paiements calcule le rendu monnaie, les cartes prépayées suivent chaque crédit et le Rapport Z clôture votre caisse chaque soir.',
-    badge: 'Étape 3 / 5',
-    target: 'cash_register' as const,
-  },
-  {
-    title: 'Explorez 20+ inventions mondiales',
-    desc: 'Dans le Labo Innovation, découvrez la Bourse du Temps, la Météo Biométrique, le Troc triangulaire A→B→C, le Relais Fantôme et les 16 autres outils futuristes.',
-    badge: 'Étape 4 / 5',
-    target: 'innovation' as const,
-  },
-  {
-    title: 'Gardez ce centre de tutoriels sous la main',
-    desc: 'Cochez chaque étape au fil de votre progression, filtrez par rôle (Admin, Club, Coach, Adhérent, Extra) et ouvrez chaque écran directement depuis sa fiche.',
-    badge: 'Étape 5 / 5',
-    target: 'profile' as const,
-  },
-];
+interface GuidedTourStep {
+  title: string;
+  desc: string;
+  badge: string;
+  illustration: 'hero' | Exclude<TutorialCategory, 'all'>;
+  adminTarget?: AdminView | 'organizer';
+  clientTarget?: ClientView;
+}
+
+const GUIDED_TOUR_BY_ROLE: Record<Exclude<AppRole, 'extra'>, GuidedTourStep[]> = {
+  visiteur: [
+    {
+      title: 'Bienvenue sur PulseClub',
+      desc: 'Explorez les clubs actifs, les coachs, les annonces partenaires, les séances ouvertes, les tournois et les défis publics.',
+      badge: 'Étape 1 / 4',
+      illustration: 'hero',
+      adminTarget: 'schedule',
+    },
+    {
+      title: 'Recherche & Actions rapides visiteur',
+      desc: 'Utilisez « Actions rapides » pour ouvrir instantanément la recherche, les tournois, le catalogue, les défis ou les votes.',
+      badge: 'Étape 2 / 4',
+      illustration: 'operations',
+      adminTarget: 'tournaments',
+    },
+    {
+      title: 'Votes, feedbacks & catalogue',
+      desc: 'Parcourez les offres du catalogue, votez pour les prochaines améliorations et envoyez votre avis en quelques secondes.',
+      badge: 'Étape 3 / 4',
+      illustration: 'finance',
+      adminTarget: 'catalog',
+    },
+    {
+      title: 'Demander un statut (Adhérent, Coach, Club)',
+      desc: 'Ouvrez le menu latéral et cliquez sur « Statut : Mode Visiteur · Changer » pour créer un profil Adhérent, Coach ou Club.',
+      badge: 'Étape 4 / 4',
+      illustration: 'community',
+      adminTarget: 'profile',
+    },
+  ],
+  client: [
+    {
+      title: 'Votre espace Adhérent & Pass QR',
+      desc: 'Accédez à votre Pass QR tourniquet dynamique en un clic depuis « Actions rapides » ou le bouton « Pass » sur ordinateur.',
+      badge: 'Étape 1 / 4',
+      illustration: 'operations',
+      clientTarget: 'home',
+    },
+    {
+      title: 'Réservez vos séances',
+      desc: 'Consultez les créneaux disponibles, inscrivez-vous en liste d’attente et suivez vos présences en direct.',
+      badge: 'Étape 2 / 4',
+      illustration: 'planning',
+      clientTarget: 'schedule',
+    },
+    {
+      title: 'Progressez avec Carnet, Badges & Défis',
+      desc: 'Enregistrez vos records personnels (PR), débloquez vos badges XP et participez aux défis inter-clubs.',
+      badge: 'Étape 3 / 4',
+      illustration: 'community',
+      clientTarget: 'training',
+    },
+    {
+      title: 'Profil, dossier & changement de statut',
+      desc: 'Retrouvez votre dossier médical/assurance, vos préférences et la bascule de rôle depuis votre profil ou votre compte Cloud.',
+      badge: 'Étape 4 / 4',
+      illustration: 'hero',
+      clientTarget: 'profile',
+    },
+  ],
+  coach: [
+    {
+      title: 'Vos horaires & séances à animer',
+      desc: 'Consultez vos créneaux, évitez les chevauchements et ajustez la capacité de chaque séance.',
+      badge: 'Étape 1 / 4',
+      illustration: 'planning',
+      adminTarget: 'organizer',
+    },
+    {
+      title: 'Suivi des présences & carnet',
+      desc: 'Pointez les présents/absents en un clic, notez les progrès et suivez les records (PR) de vos sportifs.',
+      badge: 'Étape 2 / 4',
+      illustration: 'community',
+      adminTarget: 'tracking',
+    },
+    {
+      title: 'Groupes, tournois & stages',
+      desc: 'Animez vos groupes par niveau, saisissez les scores de tournois et postulez aux offres clubs depuis le Hub.',
+      badge: 'Étape 3 / 4',
+      illustration: 'hero',
+      adminTarget: 'groups',
+    },
+    {
+      title: 'Actions rapides & changement de rôle',
+      desc: 'Utilisez « Actions rapides » pour accéder à Horaires, Suivi, Carnet et Groupes, et changez de rôle dans le menu latéral.',
+      badge: 'Étape 4 / 4',
+      illustration: 'operations',
+      adminTarget: 'profile',
+    },
+  ],
+  club: [
+    {
+      title: 'Pilotez votre salle & vos coachs',
+      desc: 'Organisez les horaires hebdomadaires, affectez vos coachs et évitez les conflits de salle automatiquement.',
+      badge: 'Étape 1 / 4',
+      illustration: 'planning',
+      adminTarget: 'organizer',
+    },
+    {
+      title: 'Accueil Kiosque QR & adhérents',
+      desc: 'Lancez le Mode Kiosque pour scanner les entrées en 1 seconde et suivez les abonnements depuis Adhérents.',
+      badge: 'Étape 2 / 4',
+      illustration: 'operations',
+      adminTarget: 'kiosk',
+    },
+    {
+      title: 'Caisse & Rapport Z du jour',
+      desc: 'Encaissez les extras, vérifiez le tiroir et archivez votre clôture Z datée chaque soir.',
+      badge: 'Étape 3 / 4',
+      illustration: 'finance',
+      adminTarget: 'cash_register',
+    },
+    {
+      title: 'Actions rapides & changement de rôle',
+      desc: 'Utilisez « Actions rapides » pour Kiosque QR, Adhérents, Horaires et Caisse & Z, et changez de rôle depuis le menu latéral.',
+      badge: 'Étape 4 / 4',
+      illustration: 'hero',
+      adminTarget: 'profile',
+    },
+  ],
+  admin: [
+    {
+      title: 'Pilotage multi-clubs & KPI',
+      desc: 'Visualisez la santé globale du réseau, les alertes prioritaires et les performances de chaque club.',
+      badge: 'Étape 1 / 5',
+      illustration: 'hero',
+      adminTarget: 'dashboard',
+    },
+    {
+      title: 'Gouvernance, Rôles & Validations',
+      desc: 'Approuvez les demandes Adhérent, Coach et Club, gérez les permissions et tracez chaque action sensible.',
+      badge: 'Étape 2 / 5',
+      illustration: 'operations',
+      adminTarget: 'governance',
+    },
+    {
+      title: 'Horaires, Kiosque & Adhérents',
+      desc: 'Supervisez la planification des clubs, le scan d’entrée Kiosque QR et les dossiers d’inscription.',
+      badge: 'Étape 3 / 5',
+      illustration: 'planning',
+      adminTarget: 'organizer',
+    },
+    {
+      title: 'Paiements, Caisse & Rapport Z',
+      desc: 'Contrôlez les encaissements espèces et cartes prépayées, puis validez les clôtures journalières.',
+      badge: 'Étape 4 / 5',
+      illustration: 'finance',
+      adminTarget: 'cash_register',
+    },
+    {
+      title: 'Labo Innovation & Tutoriels par rôle',
+      desc: 'Explorez les modules expérimentaux et utilisez le filtre de rôle pour vérifier le guide vu par chaque profil.',
+      badge: 'Étape 5 / 5',
+      illustration: 'innovation',
+      adminTarget: 'innovation',
+    },
+  ],
+};
 
 interface TutorialProgress {
   completedSteps: Record<string, number[]>;
@@ -911,18 +1116,55 @@ export function TutorialHubView({
   onNavigateAdmin,
   onNavigateClient,
 }: TutorialHubViewProps) {
+  const { t } = useI18n();
+  const activeRole = normalizeActiveRole(role);
+  const roleTourSteps = GUIDED_TOUR_BY_ROLE[activeRole];
+
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<TutorialCategory>('all');
-  const [roleFilter, setRoleFilter] = useState<'all' | AppRole>('all');
-  const [expandedId, setExpandedId] = useState<string>('gear_life_tuto');
+  const [roleFilter, setRoleFilter] = useState<'all' | AppRole>(activeRole);
+  const [expandedId, setExpandedId] = useState<string>(
+    () => TUTORIALS.find((entry) => entry.roles.includes(activeRole))?.id || TUTORIALS[0].id
+  );
   const [progress, setProgress] = useState<TutorialProgress>(() => loadProgress());
   const [tourOpen, setTourOpen] = useState(false);
   const [tourIndex, setTourIndex] = useState(0);
 
+  // Re-align default role filter, expanded card, and tour index when the active role changes.
+  useEffect(() => {
+    setRoleFilter(activeRole);
+    setCategory('all');
+    setTourIndex(0);
+    setExpandedId(
+      TUTORIALS.find((entry) => entry.roles.includes(activeRole))?.id || TUTORIALS[0].id
+    );
+  }, [activeRole]);
+
+  const roleTutorials = useMemo(
+    () => TUTORIALS.filter((entry) => entry.roles.includes(activeRole)),
+    [activeRole]
+  );
+
+  const visibleCategories = useMemo(() => {
+    const scope =
+      roleFilter === 'all'
+        ? activeRole === 'admin'
+          ? TUTORIALS
+          : TUTORIALS.filter((entry) => entry.roles.includes(activeRole) || !entry.roles.every((r) => r === 'admin'))
+        : TUTORIALS.filter((entry) => entry.roles.includes(roleFilter));
+    const cats = new Set<TutorialCategory>(['all']);
+    scope.forEach((entry) => cats.add(entry.category));
+    return (Object.keys(CATEGORY_LABELS) as TutorialCategory[]).filter((cat) => cats.has(cat));
+  }, [roleFilter, activeRole]);
+
   const filtered = useMemo(() => {
-    const base = TUTORIALS.filter((t) => {
-      if (category !== 'all' && t.category !== category) return false;
-      if (roleFilter !== 'all' && !t.roles.includes(roleFilter)) return false;
+    const base = TUTORIALS.filter((entry) => {
+      if (category !== 'all' && entry.category !== category) return false;
+      if (roleFilter === 'all') {
+        if (activeRole !== 'admin' && entry.roles.every((r) => r === 'admin')) return false;
+      } else if (!entry.roles.includes(roleFilter)) {
+        return false;
+      }
       return true;
     });
 
@@ -931,24 +1173,26 @@ export function TutorialHubView({
     return fuzzyFilterByFields(
       base,
       query,
-      (t) => ({
-        title: t.title || '',
-        shortDesc: t.shortDesc || '',
-        steps: t.steps.join(' '),
-        proTip: t.proTip || '',
+      (entry) => ({
+        title: `${entry.title} ${t(entry.title)}`,
+        shortDesc: `${entry.shortDesc} ${t(entry.shortDesc)}`,
+        steps: entry.steps.map((s) => `${s} ${t(s)}`).join(' '),
+        proTip: `${entry.proTip} ${t(entry.proTip)}`,
       }),
       { boost: { title: 4, shortDesc: 2, proTip: 1.5, steps: 1 } }
     );
-  }, [query, category, roleFilter]);
+  }, [query, category, roleFilter, activeRole, t]);
 
   const masteredCount = useMemo(() => {
-    return TUTORIALS.filter((t) => {
-      const done = progress.completedSteps[t.id] || [];
-      return done.length >= t.steps.length;
+    return roleTutorials.filter((entry) => {
+      const done = progress.completedSteps[entry.id] || [];
+      return done.length >= entry.steps.length;
     }).length;
-  }, [progress]);
+  }, [progress, roleTutorials]);
 
-  const totalPct = Math.round((masteredCount / TUTORIALS.length) * 100);
+  const totalPct = roleTutorials.length
+    ? Math.round((masteredCount / roleTutorials.length) * 100)
+    : 0;
 
   const toggleStep = (tutorialId: string, stepIdx: number) => {
     setProgress((prev) => {
@@ -963,12 +1207,12 @@ export function TutorialHubView({
     });
   };
 
-  const markAllDone = (t: TutorialEntry) => {
+  const markAllDone = (entry: TutorialEntry) => {
     setProgress((prev) => {
       const next: TutorialProgress = {
         completedSteps: {
           ...prev.completedSteps,
-          [t.id]: t.steps.map((_, i) => i),
+          [entry.id]: entry.steps.map((_, i) => i),
         },
       };
       saveProgress(next);
@@ -982,353 +1226,575 @@ export function TutorialHubView({
     saveProgress(empty);
   };
 
-  const openFeature = (t: TutorialEntry) => {
-    if (role === 'client') {
-      if (t.clientTarget && onNavigateClient) {
-        onNavigateClient(t.clientTarget);
+  const canOpenDirectly = (entry: TutorialEntry) => {
+    if (activeRole === 'client') return Boolean(entry.clientTarget && onNavigateClient);
+    return Boolean(
+      entry.adminTarget &&
+        onNavigateAdmin &&
+        isWorkspaceViewAllowed(activeRole, entry.adminTarget)
+    );
+  };
+
+  const openFeature = (entry: TutorialEntry) => {
+    if (activeRole === 'client') {
+      if (entry.clientTarget && onNavigateClient) {
+        onNavigateClient(entry.clientTarget);
       }
       return;
     }
-    if (t.adminTarget && onNavigateAdmin) {
-      onNavigateAdmin(t.adminTarget);
-    } else if (t.clientTarget && onNavigateClient) {
-      onNavigateClient(t.clientTarget);
+    if (
+      entry.adminTarget &&
+      onNavigateAdmin &&
+      isWorkspaceViewAllowed(activeRole, entry.adminTarget)
+    ) {
+      onNavigateAdmin(entry.adminTarget);
     }
   };
 
-  const canOpenDirectly = (t: TutorialEntry) => {
-    if (role === 'client') return Boolean(t.clientTarget && onNavigateClient);
-    return Boolean(t.adminTarget && onNavigateAdmin);
+  const activeTourStep = roleTourSteps[Math.min(tourIndex, roleTourSteps.length - 1)];
+  const canOpenTourStep =
+    activeRole === 'client'
+      ? Boolean(activeTourStep.clientTarget && onNavigateClient)
+      : Boolean(
+          activeTourStep.adminTarget &&
+            onNavigateAdmin &&
+            isWorkspaceViewAllowed(activeRole, activeTourStep.adminTarget)
+        );
+
+  const openTourStep = () => {
+    if (activeRole === 'client') {
+      if (activeTourStep.clientTarget && onNavigateClient) {
+        onNavigateClient(activeTourStep.clientTarget);
+        setTourOpen(false);
+      }
+      return;
+    }
+    if (
+      activeTourStep.adminTarget &&
+      onNavigateAdmin &&
+      isWorkspaceViewAllowed(activeRole, activeTourStep.adminTarget)
+    ) {
+      onNavigateAdmin(activeTourStep.adminTarget);
+      setTourOpen(false);
+    }
   };
+
+  const selectableRoleFilterOptions: ('all' | AppRole)[] =
+    activeRole === 'admin'
+      ? ['admin', 'club', 'coach', 'client', 'visiteur', 'all']
+      : [activeRole, 'all', ...(['visiteur', 'client', 'coach', 'club'] as AppRole[]).filter((r) => r !== activeRole)];
+
+  const categoryCounts = useMemo(() => {
+    const scope =
+      roleFilter === 'all'
+        ? activeRole === 'admin'
+          ? TUTORIALS
+          : TUTORIALS.filter(
+              (entry) => entry.roles.includes(activeRole) || !entry.roles.every((r) => r === 'admin')
+            )
+        : TUTORIALS.filter((entry) => entry.roles.includes(roleFilter));
+    const counts: Record<TutorialCategory, number> = {
+      all: scope.length,
+      operations: 0,
+      planning: 0,
+      community: 0,
+      finance: 0,
+      innovation: 0,
+    };
+    scope.forEach((entry) => {
+      counts[entry.category] += 1;
+    });
+    return counts;
+  }, [roleFilter, activeRole]);
+
+  const ringRadius = 32;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringOffset = ringCircumference * (1 - totalPct / 100);
 
   return (
     <div className="space-y-6">
-      {/* Hero header */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#073E46] via-[#184D5D] to-[#1398A3] p-6 text-white shadow-lg">
-        <img
-          src={THEME_ASSETS.tutorialHub}
-          alt="Académie et guide PulseClub"
-          referrerPolicy="no-referrer"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0D0F11]/92 via-[#073E46]/80 to-[#073E46]/40" />
-        <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-2 max-w-2xl">
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#F88324]">
-              <GraduationCap className="h-4 w-4" />
-              Académie PulseClub · Guide complet
+      {/* Illustrated Hero Academy Banner with Animated Figurines & Progress Ring */}
+      <motion.section
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="relative overflow-hidden rounded-3xl border border-[#073E46]/10 bg-gradient-to-br from-[#073E46] via-[#0B5A65] to-[#1398A3] p-5 sm:p-7 text-white shadow-lg"
+      >
+        <div className="relative grid gap-6 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-3 lg:col-span-7 min-w-0">
+            <p className="inline-flex items-center gap-2 text-xs font-bold text-[#FFD5B0]">
+              <GraduationCap className="h-4 w-4 text-[#F88324] shrink-0" />
+              <span>{t('Académie PulseClub · Guide par rôle')}</span>
+              <span aria-hidden="true">·</span>
+              <span className="text-white">{t(ROLE_LABELS[activeRole])}</span>
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold">
-              Tutoriel interactif de toutes les fonctionnalités
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold leading-tight text-balance">
+              {t('Tutoriel interactif adapté à votre rôle')}
             </h2>
-            <p className="text-sm text-white/80">
-              {TUTORIALS.length} fiches détaillées couvrant 100% de la plateforme : opérations,
-              planning, tournois, caisse, boutiques, mode hors-ligne et toutes les innovations
-              mondiales du Labo Futur.
+            <p className="text-sm leading-relaxed text-white/85 max-w-xl">
+              {t(
+                'Fiches pratiques alignées sur l’interface actuelle : raccourcis Actions rapides, changement de rôle dans le menu latéral et synchronisation silencieuse en arrière-plan.'
+              )}
             </p>
-            <div className="flex flex-wrap items-center gap-2.5 pt-2">
-              <button
+
+            {/* Progress Ring + Action Row */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
                 type="button"
                 onClick={() => {
                   setTourIndex(0);
                   setTourOpen(true);
                 }}
-                className="inline-flex items-center gap-2 rounded-2xl bg-[#F88324] px-4 py-2.5 text-xs sm:text-sm font-extrabold text-[#073E46] hover:bg-[#FA9D52] cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl bg-[#F88324] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-[#073E46] shadow-md hover:bg-[#FA9D52] transition-colors cursor-pointer"
               >
-                <Play className="h-4 w-4" />
-                Lancer le tour guidé express
-              </button>
+                <Play className="h-4 w-4 shrink-0" />
+                <span>{t('Lancer le tour guidé de mon rôle')}</span>
+              </motion.button>
+
               <button
                 type="button"
                 onClick={resetProgress}
-                className="inline-flex items-center gap-1.5 rounded-2xl bg-white/10 px-3.5 py-2.5 text-xs font-bold text-white hover:bg-white/20 cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/20 transition-colors cursor-pointer"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
-                Réinitialiser ma progression
+                <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+                <span>{t('Réinitialiser ma progression')}</span>
               </button>
             </div>
           </div>
 
-          <div className="rounded-3xl bg-white/10 p-4 backdrop-blur-sm min-w-[230px] space-y-2">
-            <div className="flex items-center justify-between text-xs font-bold">
-              <span className="text-white/80">Progression globale</span>
-              <span className="text-[#F88324] tabular-nums">{totalPct}%</span>
+          {/* Right side: Animated Figurine Centerpiece + Live SVG Progress Ring */}
+          <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-center gap-4 min-w-0">
+            <motion.div
+              animate={{ y: [0, -5, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+              className="relative w-full max-w-[340px] aspect-[16/10] overflow-hidden rounded-2xl bg-[#FAF5EB] border border-white/25 shadow-xl"
+            >
+              <img
+                src={tutoHeroFigurines}
+                alt={t('Académie PulseClub · Guide par rôle')}
+                className="h-full w-full object-cover object-center scale-[1.09]"
+              />
+            </motion.div>
+
+            <div className="flex w-full max-w-[340px] items-center gap-3.5 rounded-2xl bg-white/12 border border-white/15 px-4 py-3 backdrop-blur-sm">
+              <div className="relative h-16 w-16 shrink-0">
+                <svg className="h-16 w-16 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+                  <circle
+                    cx="40"
+                    cy="40"
+                    r={ringRadius}
+                    fill="none"
+                    stroke="rgba(255,255,255,0.2)"
+                    strokeWidth="7"
+                  />
+                  <motion.circle
+                    cx="40"
+                    cy="40"
+                    r={ringRadius}
+                    fill="none"
+                    stroke="#F88324"
+                    strokeWidth="7"
+                    strokeLinecap="round"
+                    strokeDasharray={ringCircumference}
+                    initial={{ strokeDashoffset: ringCircumference }}
+                    animate={{ strokeDashoffset: ringOffset }}
+                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                </svg>
+                <span className="absolute inset-0 flex items-center justify-center text-sm font-extrabold text-white tabular-nums">
+                  {totalPct}%
+                </span>
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-white/80 truncate">
+                  {t('Progression de votre rôle')}
+                </p>
+                <p className="text-lg font-extrabold text-white tabular-nums leading-snug">
+                  {masteredCount} / {roleTutorials.length}
+                </p>
+                <p className="text-[11px] text-[#FFD5B0] font-semibold truncate">
+                  {t(ROLE_LABELS[activeRole])}
+                </p>
+              </div>
             </div>
-            <div className="h-2.5 rounded-full bg-white/15 overflow-hidden">
-              <div
-                className="h-full rounded-full bg-[#F88324] transition-all duration-300"
-                style={{ width: `${totalPct}%` }}
+          </div>
+        </div>
+      </motion.section>
+
+      {/* Search + Role Selector + Illustrated Figurine Category Widgets */}
+      <div className="space-y-4">
+        <div className="rounded-2xl border border-[#073E46]/10 bg-white p-3.5 shadow-sm">
+          <div className="grid gap-2.5 md:grid-cols-3">
+            <div className="relative md:col-span-2">
+              <Search className="h-4 w-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                aria-label={t('Rechercher dans le centre d’aide')}
+                placeholder={t('Rechercher un tutoriel (ex: planning, QR, tournoi, caisse…)')}
+                className="field-input ps-10 min-h-[44px] text-sm"
               />
             </div>
-            <p className="text-xs text-white/85 tabular-nums">
-              <strong>{masteredCount}</strong> / {TUTORIALS.length} modules maîtrisés
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Filters */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
-        <div className="grid gap-3 md:grid-cols-3">
-          <div className="relative md:col-span-2">
-            <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Rechercher un tutoriel (ex: caisse, QR, troc, fantôme, tournoi…)"
-              className="field-input pl-10 text-sm"
-            />
-          </div>
-          <select
-            value={roleFilter}
-            onChange={(e) => setRoleFilter(e.target.value as 'all' | AppRole)}
-            className="field-select text-sm"
-          >
-            {(Object.keys(ROLE_LABELS) as ('all' | AppRole)[])
-              .filter((r) => r !== 'admin' && r !== 'extra')
-              .map((r) => (
+            <select
+              value={roleFilter}
+              aria-label={t('Filtrer les tutoriels par rôle')}
+              onChange={(e) => {
+                const next = e.target.value as 'all' | AppRole;
+                setRoleFilter(next);
+                setCategory('all');
+              }}
+              className="field-select min-h-[44px] text-sm"
+            >
+              {selectableRoleFilterOptions.map((r) => (
                 <option key={r} value={r}>
-                  {ROLE_LABELS[r]}
+                  {t(ROLE_LABELS[r])}
+                  {r === activeRole ? ` (${t('Mon rôle')})` : ''}
                 </option>
               ))}
-          </select>
+            </select>
+          </div>
         </div>
 
-        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
-          {(Object.keys(CATEGORY_LABELS) as TutorialCategory[]).map((cat) => {
-            const active = category === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setCategory(cat)}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition whitespace-nowrap cursor-pointer ${
-                  active
-                    ? 'bg-[#073E46] text-white'
-                    : 'bg-slate-100 text-[#073E46] hover:bg-slate-200'
-                }`}
-              >
-                {CATEGORY_LABELS[cat]}
-              </button>
-            );
-          })}
+        {/* Illustrated Category Figurine Tiles */}
+        <div className="flex items-center justify-between gap-2 px-1">
+          <button
+            type="button"
+            onClick={() => setCategory('all')}
+            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl px-3 text-xs font-bold transition-colors cursor-pointer ${
+              category === 'all'
+                ? 'bg-[#073E46] text-white'
+                : 'text-[#073E46] hover:bg-[#F4EAD7]/70'
+            }`}
+          >
+            <span>{t('Toutes catégories')}</span>
+            <span className="opacity-75 tabular-nums">· {categoryCounts.all}</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          {visibleCategories
+            .filter((cat): cat is Exclude<TutorialCategory, 'all'> => cat !== 'all')
+            .map((cat, idx) => {
+              const active = category === cat;
+              const accent = CATEGORY_ACCENT[cat];
+              return (
+                <motion.button
+                  key={cat}
+                  type="button"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25, delay: idx * 0.04 }}
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() => setCategory(active ? 'all' : cat)}
+                  className={`group overflow-hidden rounded-2xl border text-start transition-all cursor-pointer bg-white ${
+                    active
+                      ? `border-[#F88324] ring-2 ${accent.ring} shadow-md`
+                      : 'border-[#073E46]/10 hover:border-[#073E46]/30 shadow-sm'
+                  }`}
+                >
+                  <div className={`relative aspect-[4/3] w-full overflow-hidden ${accent.surface}`}>
+                    <img
+                      src={CATEGORY_ILLUSTRATIONS[cat]}
+                      alt={t(CATEGORY_LABELS[cat])}
+                      className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-2.5 space-y-0.5">
+                    <p className="text-xs font-extrabold text-[#073E46] leading-snug line-clamp-1">
+                      {t(CATEGORY_LABELS[cat])}
+                    </p>
+                    <p className="text-[11px] font-semibold text-slate-500 tabular-nums">
+                      {categoryCounts[cat]}
+                    </p>
+                  </div>
+                </motion.button>
+              );
+            })}
         </div>
       </div>
 
-      {/* Tutorial Cards */}
-      <div className="grid gap-3.5 md:grid-cols-2">
-        {filtered.map((t) => {
-          const Icon = t.icon;
-          const expanded = expandedId === t.id;
-          const doneList = progress.completedSteps[t.id] || [];
-          const isMastered = doneList.length >= t.steps.length;
+      {/* Animated Illustrated Tutorial Cards */}
+      <div className="grid gap-4 md:grid-cols-2">
+        {filtered.map((entry, idx) => {
+          const Icon = entry.icon;
+          const expanded = expandedId === entry.id;
+          const doneList = progress.completedSteps[entry.id] || [];
+          const stepPct = entry.steps.length
+            ? Math.round((doneList.length / entry.steps.length) * 100)
+            : 0;
+          const isMastered = doneList.length >= entry.steps.length;
+          const catAccent = CATEGORY_ACCENT[entry.category];
 
           return (
-            <div
-              key={t.id}
-              className={`rounded-3xl border bg-white shadow-sm transition ${
+            <motion.div
+              key={entry.id}
+              layout
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, delay: Math.min(idx * 0.03, 0.24) }}
+              className={`overflow-hidden rounded-3xl border bg-white shadow-sm transition-colors ${
                 isMastered
                   ? 'border-emerald-300'
                   : expanded
-                  ? 'border-[#073E46]/50'
-                  : 'border-slate-200'
+                  ? 'border-[#073E46]/45'
+                  : 'border-[#073E46]/10'
               }`}
             >
               <button
                 type="button"
-                onClick={() => setExpandedId(expanded ? '' : t.id)}
-                className="w-full p-5 text-left flex items-start gap-3.5 cursor-pointer"
+                onClick={() => setExpandedId(expanded ? '' : entry.id)}
+                className="w-full p-4 sm:p-5 text-start flex items-start gap-3.5 cursor-pointer group"
               >
+                {/* Illustrated Figurine Mini-Widget + Icon Overlay */}
                 <div
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${
-                    isMastered
-                      ? 'bg-emerald-500/15 text-emerald-700'
-                      : 'bg-[#F4EAD7] text-[#073E46]'
-                  }`}
+                  className={`relative h-16 w-16 sm:h-[72px] sm:w-[72px] shrink-0 overflow-hidden rounded-2xl border border-[#073E46]/10 ${catAccent.surface}`}
                 >
-                  {isMastered ? <CheckCircle2 className="h-5 w-5" /> : <Icon className="h-5 w-5" />}
+                  <img
+                    src={CATEGORY_ILLUSTRATIONS[entry.category]}
+                    alt=""
+                    aria-hidden="true"
+                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-110"
+                  />
+                  <span
+                    className={`absolute bottom-1 end-1 flex h-6 w-6 items-center justify-center rounded-lg shadow-sm ${
+                      isMastered
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-[#073E46] text-[#F88324]'
+                    }`}
+                  >
+                    {isMastered ? (
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                    ) : (
+                      <Icon className="h-3.5 w-3.5" />
+                    )}
+                  </span>
                 </div>
-                <div className="flex-1 min-w-0 space-y-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600">
-                      {CATEGORY_LABELS[t.category]}
-                    </span>
-                    <span className="text-[11px] font-semibold text-slate-500">
-                      {t.durationMin} min · {doneList.length}/{t.steps.length} étapes
+
+                <div className="flex-1 min-w-0 space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-semibold text-slate-500">
+                    <span className="text-[#073E46]/80">{t(CATEGORY_LABELS[entry.category])}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="tabular-nums">{entry.durationMin} min</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="tabular-nums">
+                      {doneList.length}/{entry.steps.length}
                     </span>
                   </div>
-                  <h3 className="font-display text-base font-extrabold text-[#073E46]">
-                    {t.title}
+                  <h3 className="font-display text-base font-extrabold text-[#073E46] leading-snug">
+                    {t(entry.title)}
                   </h3>
-                  <p className="text-xs text-slate-600">{t.shortDesc}</p>
+                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
+                    {t(entry.shortDesc)}
+                  </p>
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 pt-0">
+                    <motion.div
+                      initial={false}
+                      animate={{ width: `${stepPct}%` }}
+                      transition={{ duration: 0.3 }}
+                      className={`h-full rounded-full ${isMastered ? 'bg-emerald-500' : catAccent.bar}`}
+                    />
+                  </div>
                 </div>
+
                 <span className="text-slate-400 mt-1 shrink-0">
                   {expanded ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
                 </span>
               </button>
 
-              {expanded && (
-                <div className="border-t border-slate-100 px-5 pb-5 pt-4 space-y-4">
-                  {/* Steps checklist */}
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#073E46]">
-                        <BookOpen className="h-3.5 w-3.5" />
-                        Étapes pas-à-pas
-                      </p>
-                      {!isMastered && (
-                        <button
-                          type="button"
-                          onClick={() => markAllDone(t)}
-                          className="text-[11px] font-bold text-apricot-700 hover:underline cursor-pointer"
-                        >
-                          Tout cocher
-                        </button>
-                      )}
-                    </div>
-                    {t.steps.map((step, idx) => {
-                      const checked = doneList.includes(idx);
-                      return (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() => toggleStep(t.id, idx)}
-                          className={`w-full text-left flex items-start gap-2.5 rounded-2xl border p-2.5 text-xs transition cursor-pointer ${
-                            checked
-                              ? 'border-emerald-200 bg-emerald-50/70 text-emerald-900'
-                              : 'border-slate-200/80 bg-slate-50/60 text-slate-700 hover:bg-slate-100'
-                          }`}
-                        >
-                          {checked ? (
-                            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
-                          ) : (
-                            <Circle className="h-4 w-4 shrink-0 text-slate-400 mt-0.5" />
+              <AnimatePresence initial={false}>
+                {expanded && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="border-t border-slate-100 px-4 sm:px-5 pb-5 pt-4 space-y-4">
+                      {/* Interactive Steps checklist */}
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <p className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#073E46]">
+                            <BookOpen className="h-3.5 w-3.5 text-[#F88324]" />
+                            {t('Étapes pas-à-pas')}
+                          </p>
+                          {!isMastered && (
+                            <button
+                              type="button"
+                              onClick={() => markAllDone(entry)}
+                              className="text-xs font-bold text-[#B04F07] hover:underline cursor-pointer"
+                            >
+                              {t('Tout cocher')}
+                            </button>
                           )}
-                          <span className={checked ? 'line-through opacity-85' : ''}>
-                            <strong>{idx + 1}.</strong> {step}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                        </div>
+                        {entry.steps.map((step, stepIdx) => {
+                          const checked = doneList.includes(stepIdx);
+                          return (
+                            <motion.button
+                              key={stepIdx}
+                              type="button"
+                              whileTap={{ scale: 0.99 }}
+                              onClick={() => toggleStep(entry.id, stepIdx)}
+                              className={`w-full text-start flex items-start gap-2.5 rounded-2xl border p-3 text-xs transition cursor-pointer ${
+                                checked
+                                  ? 'border-emerald-200 bg-emerald-50/75 text-emerald-900'
+                                  : 'border-slate-200/80 bg-[#FAF5EB]/55 text-slate-700 hover:bg-[#FAF5EB]'
+                              }`}
+                            >
+                              {checked ? (
+                                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
+                              ) : (
+                                <Circle className="h-4 w-4 shrink-0 text-slate-400 mt-0.5" />
+                              )}
+                              <span className={checked ? 'line-through opacity-85' : ''}>
+                                <strong className="tabular-nums">{stepIdx + 1}.</strong> {t(step)}
+                              </span>
+                            </motion.button>
+                          );
+                        })}
+                      </div>
 
-                  {/* Tip & Pitfall */}
-                  <div className="grid gap-2.5 sm:grid-cols-2">
-                    <div className="rounded-2xl bg-[#FAF5EB] border border-[#F88324]/30 p-3 text-xs text-[#073E46]">
-                      <p className="inline-flex items-center gap-1 font-extrabold mb-1">
-                        <Lightbulb className="h-3.5 w-3.5 text-[#F88324]" />
-                        Astuce pro
-                      </p>
-                      <p className="leading-relaxed">{t.proTip}</p>
-                    </div>
-                    <div className="rounded-2xl bg-rose-50/70 border border-rose-200/70 p-3 text-xs text-rose-900">
-                      <p className="inline-flex items-center gap-1 font-extrabold mb-1">
-                        <AlertTriangle className="h-3.5 w-3.5 text-rose-500" />
-                        À éviter
-                      </p>
-                      <p className="leading-relaxed">{t.pitfall}</p>
-                    </div>
-                  </div>
+                      {/* Tip & Pitfall */}
+                      <div className="grid gap-2.5 sm:grid-cols-2">
+                        <div className="rounded-2xl bg-[#FAF5EB] border border-[#F88324]/30 p-3 text-xs text-[#073E46]">
+                          <p className="inline-flex items-center gap-1.5 font-extrabold mb-1">
+                            <Lightbulb className="h-3.5 w-3.5 text-[#F88324]" />
+                            {t('Astuce pro')}
+                          </p>
+                          <p className="leading-relaxed">{t(entry.proTip)}</p>
+                        </div>
+                        <div className="rounded-2xl bg-rose-50/70 border border-rose-200/70 p-3 text-xs text-rose-900">
+                          <p className="inline-flex items-center gap-1.5 font-extrabold mb-1">
+                            <AlertTriangle className="h-3.5 w-3.5 text-rose-500" />
+                            {t('À éviter')}
+                          </p>
+                          <p className="leading-relaxed">{t(entry.pitfall)}</p>
+                        </div>
+                      </div>
 
-                  {/* Footer: Roles + open action */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <div className="flex flex-wrap gap-1">
-                      {t.roles.map((r) => (
-                        <span
-                          key={r}
-                          className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600"
-                        >
-                          {ROLE_LABELS[r]}
-                        </span>
-                      ))}
+                      {/* Footer: Clean unboxed role text + Open CTA */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <p className="text-[11px] font-semibold text-slate-500">
+                          {entry.roles.map((r) => t(ROLE_LABELS[r])).join(' · ')}
+                        </p>
+                        {canOpenDirectly(entry) && (
+                          <button
+                            type="button"
+                            onClick={() => openFeature(entry)}
+                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#073E46] px-4 py-2 text-xs font-bold text-white hover:bg-[#0B7F8C] transition-colors cursor-pointer"
+                          >
+                            <ExternalLink className="h-3.5 w-3.5 text-[#F88324]" />
+                            {t('Ouvrir ce module')}
+                          </button>
+                        )}
+                      </div>
                     </div>
-                    {canOpenDirectly(t) && (
-                      <button
-                        type="button"
-                        onClick={() => openFeature(t)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#073E46] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#0B7F8C] cursor-pointer"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5 text-[#F88324]" />
-                        Ouvrir ce module
-                      </button>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
           );
         })}
       </div>
 
       {filtered.length === 0 && (
-        <div className="rounded-3xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">
-          Aucun tutoriel ne correspond à cette recherche. Essayez un autre mot-clé.
+        <div className="rounded-3xl border border-dashed border-slate-300 bg-white/80 p-10 text-center space-y-3">
+          <img
+            src={tutoHeroFigurines}
+            alt=""
+            aria-hidden="true"
+            className="mx-auto h-24 w-36 rounded-2xl object-cover object-center opacity-80"
+          />
+          <p className="text-sm text-slate-600">
+            {t('Aucun tutoriel ne correspond à cette recherche. Essayez un autre mot-clé.')}
+          </p>
         </div>
       )}
 
-      {/* Express Guided Tour Modal */}
+      {/* Role-Specific Illustrated Express Guided Tour Modal */}
       <Modal
         open={tourOpen}
         onClose={() => setTourOpen(false)}
-        title={GUIDED_TOUR_STEPS[tourIndex].title}
-        subtitle={GUIDED_TOUR_STEPS[tourIndex].badge}
+        title={t(activeTourStep.title)}
+        subtitle={t(activeTourStep.badge)}
         maxWidth="max-w-lg"
       >
         <div className="space-y-5">
-          <p className="text-sm leading-relaxed text-slate-600">
-            {GUIDED_TOUR_STEPS[tourIndex].desc}
-          </p>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${activeRole}-${tourIndex}`}
+              initial={{ opacity: 0, x: 14 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -14 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-4"
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#073E46]/10 bg-[#FAF5EB]">
+                <motion.img
+                  src={getTourStepIllustration(activeTourStep)}
+                  alt={t(activeTourStep.title)}
+                  animate={{ scale: [1.04, 1.08, 1.04] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+              <p className="text-sm leading-relaxed text-slate-700">
+                {t(activeTourStep.desc)}
+              </p>
+            </motion.div>
+          </AnimatePresence>
 
-          {/* Progress dots */}
+          {/* Animated Progress Dots */}
           <div className="flex items-center gap-1.5">
-            {GUIDED_TOUR_STEPS.map((_, idx) => (
+            {roleTourSteps.map((_, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => setTourIndex(idx)}
-                aria-label={`Aller à l’étape ${idx + 1}`}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
-                  idx === tourIndex ? 'w-8 bg-[#F88324]' : 'w-2 bg-slate-200'
+                aria-label={`${idx + 1} / ${roleTourSteps.length}`}
+                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === tourIndex ? 'w-8 bg-[#F88324]' : 'w-2 bg-slate-200 hover:bg-slate-300'
                 }`}
               />
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <button
               type="button"
               disabled={tourIndex === 0}
               onClick={() => setTourIndex((i) => Math.max(0, i - 1))}
               className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-slate-200 px-3.5 text-xs font-bold text-slate-700 disabled:opacity-40 hover:bg-slate-50 cursor-pointer"
             >
-              <ChevronLeft className="h-4 w-4" />
-              Précédent
+              <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
+              {t('Précédent')}
             </button>
 
             <div className="flex items-center gap-2">
-              {role !== 'client' && onNavigateAdmin && (
+              {canOpenTourStep && (
                 <button
                   type="button"
-                  onClick={() => {
-                    onNavigateAdmin(GUIDED_TOUR_STEPS[tourIndex].target);
-                    setTourOpen(false);
-                  }}
+                  onClick={openTourStep}
                   className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-[#F4EAD7] px-3.5 text-xs font-bold text-[#073E46] hover:bg-[#E6D5B7] cursor-pointer"
                 >
-                  Voir l’écran
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  {t('Voir l’écran')}
+                  <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                 </button>
               )}
 
-              {tourIndex < GUIDED_TOUR_STEPS.length - 1 ? (
+              {tourIndex < roleTourSteps.length - 1 ? (
                 <button
                   type="button"
                   onClick={() => setTourIndex((i) => i + 1)}
                   className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-[#073E46] px-4 text-xs font-bold text-white hover:bg-[#0B7F8C] cursor-pointer"
                 >
-                  Suivant
-                  <ChevronRight className="h-4 w-4 text-[#F88324]" />
+                  {t('Suivant')}
+                  <ChevronRight className="h-4 w-4 text-[#F88324] rtl:rotate-180" />
                 </button>
               ) : (
                 <button
@@ -1336,7 +1802,7 @@ export function TutorialHubView({
                   onClick={() => setTourOpen(false)}
                   className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white hover:bg-emerald-700 cursor-pointer"
                 >
-                  Terminer
+                  {t('Terminer')}
                   <CheckCircle2 className="h-4 w-4" />
                 </button>
               )}

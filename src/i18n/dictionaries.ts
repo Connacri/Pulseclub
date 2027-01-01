@@ -24,6 +24,7 @@ import { COMPLETE_ALL_TAIL_DICT } from './completeAllTailDict';
 import { AUDIT_CORE_AND_APP_DICT } from './auditCoreAndAppDict';
 import { AUDIT_FLOWS_AND_VIEWS_DICT } from './auditFlowsAndViewsDict';
 import { AUDIT_DEEP_COMPLETION_DICT } from './auditDeepCompletionDict';
+import { TUTORIAL_ROLE_ALIGNED_DICT } from './tutorialRoleAlignedDict';
 
 /**
  * Exhaustive exact phrase dictionary mapping PulseClub French source copy
@@ -1560,6 +1561,7 @@ function ensureNormalizedCaches() {
   if (normalizedDictCache && normalizedZhCache) return;
   normalizedDictCache = new Map<string, TranslationTriplet>();
   for (const dict of [
+    TUTORIAL_ROLE_ALIGNED_DICT,
     AUDIT_DEEP_COMPLETION_DICT,
     AUDIT_CORE_AND_APP_DICT,
     AUDIT_FLOWS_AND_VIEWS_DICT,
@@ -1606,6 +1608,7 @@ function lookupExact(text: string, locale: Locale): string | null {
     if (zh) return zh;
   }
   const hit =
+    TUTORIAL_ROLE_ALIGNED_DICT[text] ||
     AUDIT_DEEP_COMPLETION_DICT[text] ||
     AUDIT_CORE_AND_APP_DICT[text] ||
     AUDIT_FLOWS_AND_VIEWS_DICT[text] ||
