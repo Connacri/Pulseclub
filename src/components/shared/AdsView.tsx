@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import { fuzzyFilterByFields } from '../../utils/fuzzySearch';
 import {
   AlertCircle,
   ArrowUpRight,
@@ -544,8 +545,7 @@ export function AdsView({
   const ratioOk = ratioDiff <= 0.2;
 
   const filteredAds = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return ads.filter((ad) => {
+    const base = ads.filter((ad) => {
       if (statusFilter !== 'all' && ad.status !== statusFilter) return false;
       if (placementFilter !== 'all' && ad.placement !== placementFilter) return false;
       if (
@@ -555,12 +555,22 @@ export function AdsView({
       ) {
         return false;
       }
-      if (q) {
-        const hay = `${ad.title} ${ad.subtitle} ${ad.advertiserName} ${ad.referenceCode} ${ad.promoCode || ''}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
       return true;
     });
+
+    if (!searchQuery.trim()) return base;
+
+    return fuzzyFilterByFields(
+      base,
+      searchQuery,
+      (ad) => ({
+        title: ad.title || '',
+        advertiser: ad.advertiserName || '',
+        subtitle: ad.subtitle || '',
+        code: `${ad.referenceCode || ''} ${ad.promoCode || ''}`,
+      }),
+      { boost: { title: 4, code: 3, advertiser: 2, subtitle: 1 } }
+    );
   }, [ads, searchQuery, statusFilter, audienceFilter, placementFilter]);
 
   const handleImagePick = (

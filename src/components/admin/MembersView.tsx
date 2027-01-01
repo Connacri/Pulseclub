@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { THEME_ASSETS } from '../../data/themeAssets';
 import { DEFAULT_PLANS } from '../../data/seedData';
+import { fuzzyFilterByFields } from '../../utils/fuzzySearch';
 import { motion } from 'framer-motion';
 import {
   Camera,
@@ -169,21 +170,26 @@ export function MembersView({
   const activeCards = db.prepaidCards.filter((c) => c.status === 'active');
 
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return visibleMembers.filter((m) => {
+    const base = visibleMembers.filter((m) => {
       if (!scopedClubId && clubFilter !== 'all' && !isMemberInClub(m, clubFilter)) return false;
       if (statusFilter !== 'all' && m.status !== statusFilter) return false;
-      if (
-        q &&
-        !m.fullName.toLowerCase().includes(q) &&
-        !m.memberCode.toLowerCase().includes(q) &&
-        !m.email.toLowerCase().includes(q) &&
-        !m.phone.toLowerCase().includes(q)
-      ) {
-        return false;
-      }
       return true;
     });
+
+    if (!search.trim()) return base;
+
+    return fuzzyFilterByFields(
+      base,
+      search,
+      (m) => ({
+        fullName: m.fullName || '',
+        memberCode: m.memberCode || '',
+        phone: m.phone || '',
+        email: m.email || '',
+        disciplines: (m.disciplines || []).join(' '),
+      }),
+      { boost: { fullName: 4, memberCode: 4, phone: 3, email: 2, disciplines: 1.5 } }
+    );
   }, [visibleMembers, scopedClubId, search, clubFilter, statusFilter]);
 
   const handleCreateSubmit = (e: React.FormEvent) => {

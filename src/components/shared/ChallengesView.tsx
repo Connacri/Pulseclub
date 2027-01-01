@@ -8,6 +8,7 @@ import {
   LiveScoreboardCard,
   type ScoreboardPreviousMatch,
 } from './LiveScoreboardCard';
+import { BroadcastLiveTickerPill } from '../sports-ui/GlowGaugeWidgets';
 
 interface ChallengesViewProps {
   db: PulseClubDatabase;
@@ -293,7 +294,34 @@ export function ChallengesView({
       {/* Featured Apple-Sports Live Scoreboard Duel + Challenges Grid */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12 items-start">
         {hasDuel && (
-          <div className="xl:col-span-5 2xl:col-span-4 min-w-0 max-w-lg mx-auto w-full xl:max-w-none">
+          <div className="xl:col-span-5 2xl:col-span-4 min-w-0 max-w-lg mx-auto w-full xl:max-w-none space-y-3">
+            {duelMode === 'clubs' && topClubA && topClubB ? (
+              <BroadcastLiveTickerPill
+                teamACode={topClubA.shortName.slice(0, 6).toUpperCase()}
+                teamBCode={topClubB.shortName.slice(0, 6).toUpperCase()}
+                scoreA={topClubA.score}
+                scoreB={topClubB.score}
+                teamALogo={topClubA.logo}
+                teamBLogo={topClubB.logo}
+                elapsedSeconds={(topClubA.attendanceCount + topClubB.attendanceCount) * 60}
+                isLive={false}
+                badgeLabel="DUEL"
+                onClick={() => setDuelMode('members')}
+              />
+            ) : topMemA && topMemB ? (
+              <BroadcastLiveTickerPill
+                teamACode={topMemA.name.split(' ')[0].slice(0, 6).toUpperCase()}
+                teamBCode={topMemB.name.split(' ')[0].slice(0, 6).toUpperCase()}
+                scoreA={topMemA.points}
+                scoreB={topMemB.points}
+                teamALogo={topMemA.avatarUrl}
+                teamBLogo={topMemB.avatarUrl}
+                elapsedSeconds={(topMemA.attendance + topMemB.attendance) * 60}
+                isLive={false}
+                badgeLabel="TOP"
+                onClick={() => setDuelMode('clubs')}
+              />
+            ) : null}
             {duelMode === 'clubs' && topClubA && topClubB ? (
               <LiveScoreboardCard
                 discipline={activeDiscipline}

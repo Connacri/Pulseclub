@@ -36,6 +36,7 @@ import {
   type ScoreboardCompetitor,
   type ScoreboardPreviousMatch,
 } from '../shared/LiveScoreboardCard';
+import { BroadcastLiveTickerPill } from '../sports-ui/GlowGaugeWidgets';
 import { EASE_SMOOTH, EmptyState, Modal, SafeImage } from '../shared/UiPrimitives';
 import { CreateTournamentModal } from './CreateTournamentModal';
 
@@ -530,7 +531,19 @@ referrerPolicy="no-referrer"                         src={getClubLogo(availableC
               {/* Live Apple-Sports Scoreboard Card + Knockout Bracket Side-by-Side */}
               <div className="grid grid-cols-1 gap-6 xl:grid-cols-12 items-start">
                 {featuredMatch && featuredMatch.slotA && featuredMatch.slotB && (
-                  <div className="xl:col-span-5 2xl:col-span-4 min-w-0 max-w-lg mx-auto w-full xl:max-w-none">
+                  <div className="xl:col-span-5 2xl:col-span-4 min-w-0 max-w-lg mx-auto w-full xl:max-w-none space-y-3">
+                    <BroadcastLiveTickerPill
+                      teamACode={featuredMatch.slotA.name.slice(0, 6).toUpperCase()}
+                      teamBCode={featuredMatch.slotB.name.slice(0, 6).toUpperCase()}
+                      scoreA={featuredMatch.scoreA ?? '–'}
+                      scoreB={featuredMatch.scoreB ?? '–'}
+                      teamALogo={mapParticipantToCompetitor(featuredMatch.slotA, '#EA580C', 1).avatarUrl}
+                      teamBLogo={mapParticipantToCompetitor(featuredMatch.slotB, '#2563EB', 2).avatarUrl}
+                      elapsedSeconds={featuredMatch.status === 'termine' ? 90 * 60 : featuredMatch.status === 'pret' ? 0 : 12 * 60}
+                      isLive={featuredMatch.status === 'pret'}
+                      badgeLabel={featuredMatch.status === 'termine' ? 'FIN' : featuredMatch.status === 'pret' ? 'PRÊT' : 'TOUR'}
+                      onClick={playableMatches.length > 1 ? handleCycleFeaturedMatch : undefined}
+                    />
                     <LiveScoreboardCard
                       discipline={activeTournament.discipline}
                       eyebrow={`${activeTournament.title} · ${activeTournament.venueName || activeSurface.label} · ${featuredMatch.roundLabel}`}

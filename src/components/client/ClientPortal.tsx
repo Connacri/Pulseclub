@@ -152,6 +152,12 @@ import {
   saveAthleteThemeId,
   type AthleteThemeId,
 } from '../../utils/athleteTheme';
+import {
+  CircularBookingCalendarCard,
+  EditorialClubPosterCard,
+} from '../sports-ui/EditorialSportsPosters';
+import { TrainingDetailSheet } from '../sports-ui/TrainingDetailSheet';
+import type { ScheduleEvent as ClientScheduleEvent } from '../../types/pulseclub';
 
 export function ClientPortal({
   db,
@@ -341,6 +347,8 @@ export function ClientPortal({
   const [dailyGoalMinutes, setDailyGoalMinutes] = useState<number>(() =>
     loadAthleteDailyGoalMinutes()
   );
+  const [posterClubIdx, setPosterClubIdx] = useState(0);
+  const [scheduleDetailEvent, setScheduleDetailEvent] = useState<ClientScheduleEvent | null>(null);
   const athleteTheme = ATHLETE_THEMES[athleteThemeId] || ATHLETE_THEMES.obsidian;
   const handleSelectAthleteTheme = (nextId: AthleteThemeId) => {
     setAthleteThemeId(nextId);
@@ -932,6 +940,48 @@ export function ClientPortal({
                 </div>
               </div>
 
+              {/* Editorial Sports Posters (Image 3 Left + Center: Club Highlight & Interlocking Circular Booking Calendar) */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+                {db.clubs.length > 0 && (() => {
+                  const safeClubIdx = posterClubIdx % db.clubs.length;
+                  const featuredClub = db.clubs[safeClubIdx];
+                  const clubEventsCount = db.events.filter((e) => e.clubId === featuredClub.id).length;
+                  return (
+                    <EditorialClubPosterCard
+                      titleDark="Vie"
+                      titleLight="du club"
+                      subtitle="Réseau PulseClub"
+                      statValue={db.clubs.length}
+                      statLabel="Clubs & espaces"
+                      discipline={featuredClub.disciplines?.[0] || member.disciplines?.[0] || 'Basket-ball'}
+                      featuredClubName={featuredClub.name.replace(/^PulseClub\s+/i, '')}
+                      featuredClubMeta={`${featuredClub.city} · ${(featuredClub.disciplines || []).slice(0, 2).join(', ') || 'Multi-sports'}`}
+                      featuredClubLogo={getClubLogo(featuredClub)}
+                      onPrevClub={
+                        db.clubs.length > 1
+                          ? () => setPosterClubIdx((i) => (i - 1 + db.clubs.length) % db.clubs.length)
+                          : undefined
+                      }
+                      onNextClub={
+                        db.clubs.length > 1
+                          ? () => setPosterClubIdx((i) => (i + 1) % db.clubs.length)
+                          : undefined
+                      }
+                      bottomNumber={clubEventsCount}
+                      bottomKicker="séances disponibles"
+                      ctaLabel="Clubs"
+                      onCta={() => onChangeView('clubs_map')}
+                    />
+                  );
+                })()}
+                <CircularBookingCalendarCard
+                  events={db.events}
+                  memberId={member.id}
+                  onInspectEvent={(ev) => setScheduleDetailEvent(ev)}
+                  onToggleRegister={onToggleRegister}
+                />
+              </div>
+
               <HorizontalPillCalendar
                 selectedDate={selectedDay}
                 onSelectDate={setSelectedDay}
@@ -1063,6 +1113,17 @@ export function ClientPortal({
                   onAction={(ev) => onToggleRegister(ev.id, member.id)}
                 />
               )}
+
+              <TrainingDetailSheet
+                open={Boolean(scheduleDetailEvent)}
+                event={scheduleDetailEvent}
+                clubName={scheduleDetailEvent ? clubMap[scheduleDetailEvent.clubId] : undefined}
+                isBooked={Boolean(
+                  scheduleDetailEvent && scheduleDetailEvent.registeredMemberIds.includes(member.id)
+                )}
+                onClose={() => setScheduleDetailEvent(null)}
+                onToggleRegister={(ev) => onToggleRegister(ev.id, member.id)}
+              />
             </div>
           )}
 

@@ -42,6 +42,14 @@ import { useI18n } from '../../i18n/I18nContext';
 import { LOCALE_MAP } from '../../i18n/types';
 import { FittedPhrase, FittedText } from '../shared/FittedText';
 import { EASE_SMOOTH, Modal } from '../shared/UiPrimitives';
+import { computeDaysUntil } from '../../utils/sportsWidgets';
+import {
+  AmberRadialDialWidget,
+  EmeraldCapsuleCountdownGauge,
+} from '../sports-ui/GlowGaugeWidgets';
+import { EditorialSeasonStatsCard } from '../sports-ui/EditorialSportsPosters';
+import { ProAthleteAnalyticsCard } from '../sports-ui/ProAthleteAnalyticsCard';
+import { TrainingDetailSheet } from '../sports-ui/TrainingDetailSheet';
 
 type ProgressTab = 'suivi' | 'records' | 'succes' | 'objectif';
 
@@ -98,6 +106,10 @@ export function AthleteProgressHome({
   const [quickSessionMinutes, setQuickSessionMinutes] = useState(30);
   const [prExercise, setPrExercise] = useState('');
   const [prValue, setPrValue] = useState('');
+  const [detailEvent, setDetailEvent] = useState<ScheduleEvent | null>(null);
+  const [dialSessionsGoal, setDialSessionsGoal] = useState<number>(() =>
+    Math.max(1, Math.min(7, member.sessionsGoalPerWeek || 3))
+  );
   const [prUnit, setPrUnit] = useState('kg');
 
   const activeDayRef = useRef<HTMLButtonElement | null>(null);
@@ -730,7 +742,8 @@ export function AthleteProgressHome({
                     <div
                       key={ev.id}
                       style={{ backgroundColor: theme.surfaceElevated }}
-                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl p-3.5"
+                      onClick={() => setDetailEvent(ev)}
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl p-3.5 cursor-pointer hover:opacity-95 transition"
                     >
                       <div className="min-w-0">
                         <p className="font-display text-sm font-bold truncate">{ev.title}</p>
@@ -738,14 +751,30 @@ export function AthleteProgressHome({
                           {ev.startTime}–{ev.endTime} · {ev.discipline} · {(clubMap[ev.clubId] || '').replace('PulseClub ', '')}
                         </p>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => onToggleRegister(ev.id, member.id)}
-                        style={{ borderColor: theme.border, color: theme.text }}
-                        className="self-start sm:self-center min-h-[36px] rounded-full border px-3.5 text-xs font-bold cursor-pointer hover:opacity-80 whitespace-nowrap"
-                      >
-                        Annuler
-                      </button>
+                      <div className="flex items-center gap-2 self-start sm:self-center">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setDetailEvent(ev);
+                          }}
+                          style={{ backgroundColor: theme.primaryAccent, color: theme.primaryAccentText }}
+                          className="min-h-[36px] rounded-full px-3.5 text-xs font-bold cursor-pointer hover:opacity-90 whitespace-nowrap"
+                        >
+                          Détails
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onToggleRegister(ev.id, member.id);
+                          }}
+                          style={{ borderColor: theme.border, color: theme.text }}
+                          className="min-h-[36px] rounded-full border px-3.5 text-xs font-bold cursor-pointer hover:opacity-80 whitespace-nowrap"
+                        >
+                          Annuler
+                        </button>
+                      </div>
                     </div>
                   ))}
                   {localQuickLogs
@@ -805,6 +834,41 @@ export function AthleteProgressHome({
                   </button>
                 )}
               </div>
+
+              {/* Signature Glowing Gauges Row (Image 1 Emerald Capsule + Image 2 Amber Radial Dial) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 items-center">
+                <div
+                  style={{ backgroundColor: theme.surfaceElevated }}
+                  className="rounded-3xl p-4 flex flex-col items-center justify-center gap-2"
+                >
+                  <EmeraldCapsuleCountdownGauge
+                    kicker="ABONNEMENT"
+                    primaryValue={computeDaysUntil(member.endDate)}
+                    primaryUnit="JOURS"
+                    targetLabel="NIV"
+                    targetNumber={stats.level}
+                    targetUnit={`${stats.levelProgressPct}% XP`}
+                    percent={stats.levelProgressPct}
+                    onClick={() => onChangeView('enrollment')}
+                  />
+                </div>
+                <div
+                  style={{ backgroundColor: theme.surfaceElevated }}
+                  className="rounded-3xl p-4 flex flex-col items-center justify-center gap-2"
+                >
+                  <AmberRadialDialWidget
+                    label="SÉANCES / SEMAINE"
+                    value={dialSessionsGoal}
+                    min={1}
+                    max={7}
+                    unit="séances"
+                    onChange={(next) => {
+                      setDialSessionsGoal(next);
+                      onNotify?.(`Objectif affiché ajusté à ${next} séances/semaine.`, 'info');
+                    }}
+                  />
+                </div>
+              </div>
             </motion.div>
           )}
 
@@ -832,6 +896,17 @@ export function AthleteProgressHome({
                   Détails
                 </button>
               </div>
+
+              {/* Image 4: Deep Ocean Pro Athlete Analytics Sheet */}
+              <ProAthleteAnalyticsCard
+                db={db}
+                member={member}
+                attendanceRate={attendanceRate}
+                totalSessions={stats.presentCount + myEvents.length}
+                totalMinutes={totalDayMinutes}
+                loyaltyPoints={db.loyaltyPoints?.[member.id] || 0}
+                streakCount={stats.streakDays}
+              />
 
               {onAddPr && (
                 <form onSubmit={handleAddPrSubmit} className="grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -1043,10 +1118,36 @@ export function AthleteProgressHome({
                   </FittedText>
                 </div>
               </div>
+
+              {/* Image 3 Right: Editorial Cream Season Stats Poster */}
+              <div className="max-w-sm mx-auto pt-2">
+                <EditorialSeasonStatsCard
+                  titleLight="Saison"
+                  titleDark="athlète"
+                  subtitle="chiffres clés"
+                  discipline={member.disciplines?.[0] || 'Basket-ball'}
+                  rows={[
+                    { labelTop: 'OBJECTIF', labelMain: 'Séances / sem.', value: `${myEvents.length}/${member.sessionsGoalPerWeek}` },
+                    { labelTop: 'ASSIDUITÉ', labelMain: 'Présence', value: `${attendanceRate}%` },
+                    { labelTop: 'SÉRIE', labelMain: 'Jours actifs', value: stats.streakDays },
+                    { labelTop: 'FORME', labelMain: 'Score global', value: Math.round(member.performanceScore || 0) },
+                  ]}
+                />
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
+
+      {/* Image 5: Dark Action Session Detail Sheet */}
+      <TrainingDetailSheet
+        open={Boolean(detailEvent)}
+        event={detailEvent}
+        clubName={detailEvent ? clubMap[detailEvent.clubId] : undefined}
+        isBooked={Boolean(detailEvent && detailEvent.registeredMemberIds.includes(member.id))}
+        onClose={() => setDetailEvent(null)}
+        onToggleRegister={(ev) => onToggleRegister(ev.id, member.id)}
+      />
 
       {/* Theme & Daily Goal Customizer Modal */}
       <Modal

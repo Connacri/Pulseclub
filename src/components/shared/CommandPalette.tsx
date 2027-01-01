@@ -20,6 +20,7 @@ import type {
   PulseClubDatabase,
 } from '../../types/pulseclub';
 import { formatCurrency } from '../../utils/logic';
+import { createFuzzySearchEngine } from '../../utils/fuzzySearch';
 import type { WorkspaceView } from '../../utils/roleAccess';
 
 interface CommandItem {
@@ -178,7 +179,7 @@ export function CommandPalette({
     }
 
     if (role === 'admin' || role === 'club') {
-      db.members.slice(0, 12).forEach((m) => {
+      db.members.forEach((m) => {
         items.push({
           id: `mem-${m.id}`,
           group: 'Adhérents',
@@ -190,7 +191,7 @@ export function CommandPalette({
       });
     }
 
-    (db.catalog || []).slice(0, 10).forEach((cat) => {
+    (db.catalog || []).forEach((cat) => {
       items.push({
         id: `cat-${cat.id}`,
         group: 'Catalogue',
@@ -201,7 +202,7 @@ export function CommandPalette({
       });
     });
 
-    db.events.slice(0, 8).forEach((ev) => {
+    db.events.forEach((ev) => {
       items.push({
         id: `ev-${ev.id}`,
         group: 'Séances',
@@ -216,13 +217,20 @@ export function CommandPalette({
     return items;
   }, [db, role]);
 
+  const searchEngine = useMemo(
+    () =>
+      createFuzzySearchEngine(allItems, {
+        fields: ['title', 'subtitle', 'group'],
+        boost: { title: 4, group: 1.5, subtitle: 1 },
+        limit: 16,
+      }),
+    [allItems]
+  );
+
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return allItems.slice(0, 14);
-    return allItems
-      .filter((it) => `${it.title} ${it.subtitle} ${it.group}`.toLowerCase().includes(q))
-      .slice(0, 16);
-  }, [allItems, query]);
+    if (!query.trim()) return allItems.slice(0, 14);
+    return searchEngine.search(query, 16);
+  }, [allItems, searchEngine, query]);
 
   useEffect(() => {
     if (!open) return;

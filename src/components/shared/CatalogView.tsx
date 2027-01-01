@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { THEME_ASSETS } from '../../data/themeAssets';
+import { fuzzyFilterByFields } from '../../utils/fuzzySearch';
 import {
   Building2,
   CheckCircle2,
@@ -427,22 +428,32 @@ export function CatalogView({
   }, [db.clubs]);
 
   const filteredItems = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return mergedItems
-      .filter((item) => {
-        if (!item.isPublic && !canManageItem(item)) return false;
-        if (categoryFilter !== 'all' && item.category !== categoryFilter) return false;
-        if (clubFilter !== 'all' && item.clubId !== clubFilter) return false;
-        if (onlyMine && !canManageItem(item)) return false;
-        if (q) {
-          const hay = `${item.title} ${item.description} ${item.creatorName} ${
-            clubMap.get(item.clubId) || ''
-          }`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      })
-      .sort((a, b) => Number(b.isAvailable) - Number(a.isAvailable));
+    const base = mergedItems.filter((item) => {
+      if (!item.isPublic && !canManageItem(item)) return false;
+      if (categoryFilter !== 'all' && item.category !== categoryFilter) return false;
+      if (clubFilter !== 'all' && item.clubId !== clubFilter) return false;
+      if (onlyMine && !canManageItem(item)) return false;
+      return true;
+    });
+
+    const searched = searchQuery.trim()
+      ? fuzzyFilterByFields(
+          base,
+          searchQuery,
+          (item) => ({
+            title: item.title || '',
+            category: item.category || '',
+            club: clubMap.get(item.clubId) || '',
+            creator: item.creatorName || '',
+            description: item.description || '',
+          }),
+          { boost: { title: 4, category: 2, club: 2, creator: 1.5, description: 1 } }
+        )
+      : base;
+
+    return searchQuery.trim()
+      ? searched
+      : searched.sort((a, b) => Number(b.isAvailable) - Number(a.isAvailable));
   }, [mergedItems, categoryFilter, clubFilter, onlyMine, searchQuery, canManageItem, clubMap]);
 
   const myCount = useMemo(

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { fuzzyFilterByFields } from '../../utils/fuzzySearch';
 import {
   Activity,
   AlertTriangle,
@@ -919,18 +920,25 @@ export function TutorialHubView({
   const [tourIndex, setTourIndex] = useState(0);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return TUTORIALS.filter((t) => {
+    const base = TUTORIALS.filter((t) => {
       if (category !== 'all' && t.category !== category) return false;
       if (roleFilter !== 'all' && !t.roles.includes(roleFilter)) return false;
-      if (!q) return true;
-      return (
-        t.title.toLowerCase().includes(q) ||
-        t.shortDesc.toLowerCase().includes(q) ||
-        t.steps.some((s) => s.toLowerCase().includes(q)) ||
-        t.proTip.toLowerCase().includes(q)
-      );
+      return true;
     });
+
+    if (!query.trim()) return base;
+
+    return fuzzyFilterByFields(
+      base,
+      query,
+      (t) => ({
+        title: t.title || '',
+        shortDesc: t.shortDesc || '',
+        steps: t.steps.join(' '),
+        proTip: t.proTip || '',
+      }),
+      { boost: { title: 4, shortDesc: 2, proTip: 1.5, steps: 1 } }
+    );
   }, [query, category, roleFilter]);
 
   const masteredCount = useMemo(() => {

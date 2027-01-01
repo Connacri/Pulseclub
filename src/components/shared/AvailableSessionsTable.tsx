@@ -20,6 +20,7 @@ import { EASE_SMOOTH } from './UiPrimitives';
 
 import { useDisciplineCatalog } from '../../hooks/useDisciplineCatalog';
 import { useMergedClubs } from '../../hooks/useSyncClubId';
+import { fuzzyFilterByFields } from '../../utils/fuzzySearch';
 interface AvailableSessionsTableProps {
   db: PulseClubDatabase;
   mode: 'admin' | 'client' | 'readonly';
@@ -49,8 +50,7 @@ export function AvailableSessionsTable({
   );
 
   const rows = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return db.events
+    const base = db.events
       .map((ev) => {
         const booked = ev.registeredMemberIds.length;
         const remaining = Math.max(0, ev.capacity - booked);
@@ -69,20 +69,28 @@ export function AvailableSessionsTable({
         if (onlyAvailable && isFull) return false;
         if (clubFilter !== 'all' && ev.clubId !== clubFilter) return false;
         if (discFilter !== 'all' && ev.discipline !== discFilter) return false;
-        if (q) {
-          const clubName = (clubMap[ev.clubId] || '').toLowerCase();
-          const match =
-            ev.title.toLowerCase().includes(q) ||
-            ev.discipline.toLowerCase().includes(q) ||
-            ev.coach.toLowerCase().includes(q) ||
-            ev.room.toLowerCase().includes(q) ||
-            clubName.includes(q);
-          if (!match) return false;
-        }
         return true;
-      })
-      .sort((a, b) => `${a.ev.date} ${a.ev.startTime}`.localeCompare(`${b.ev.date} ${b.ev.startTime}`));
-  }, [db.events, onlyAvailable, clubFilter, discFilter, search, activeMemberId, clubMap]);
+      });
+
+    if (search.trim()) {
+      return fuzzyFilterByFields(
+        base,
+        search,
+        ({ ev }) => ({
+          title: ev.title || '',
+          discipline: ev.discipline || '',
+          coach: ev.coach || '',
+          room: ev.room || '',
+          club: clubMap[ev.clubId] || '',
+        }),
+        { boost: { title: 4, discipline: 3, coach: 2, club: 2, room: 1 } }
+      );
+    }
+
+    return base.sort((a, b) =>
+      `${a.ev.date} ${a.ev.startTime}`.localeCompare(`${b.ev.date} ${b.ev.startTime}`)
+    );
+  }, [db.events, onlyAvailable, clubFilter, discFilter, search, activeMemberId, clubMap, mode]);
 
   const totalSeatsLeft = rows.reduce((sum, r) => sum + r.remaining, 0);
   const fullCount = rows.filter((r) => r.isFull).length;
