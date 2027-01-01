@@ -1013,13 +1013,18 @@ export function RoadmapProgressCard({
   onCta,
   items,
   axisLabels,
+  todayIndex = 2,
 }: {
   title: string;
   ctaLabel: string;
   onCta: () => void;
   items: RoadmapLaneItem[];
   axisLabels: string[];
+  todayIndex?: number;
 }) {
+  const safeTodayIdx = Math.max(0, Math.min(4, todayIndex));
+  const todayPinPct = ((safeTodayIdx + 0.5) / 5) * 100;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -1041,65 +1046,78 @@ export function RoadmapProgressCard({
         </button>
       </div>
 
-      <div className="relative space-y-3.5 py-2">
-        {/* Subtle vertical Today pin */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 start-[68%] flex flex-col items-center z-10"
-        >
-          <span className="h-2.5 w-2.5 rounded-full border-2 border-petrol-950 bg-white" />
-          <span className="w-px flex-1 bg-petrol-950/75" />
+      <div className="space-y-3 pt-1">
+        {/* Lanes area separated from the date axis so bars and pin never overlap day labels */}
+        <div className="relative space-y-3.5 pt-3 pb-1">
+          {/* Subtle vertical Today pin stopping cleanly above the day axis */}
+          <div
+            aria-hidden="true"
+            style={{ insetInlineStart: `${todayPinPct}%` }}
+            className="pointer-events-none absolute top-0 bottom-0 -translate-x-1/2 rtl:translate-x-1/2 flex flex-col items-center z-0"
+          >
+            <span className="h-2.5 w-2.5 rounded-full border-2 border-petrol-950 bg-white shrink-0" />
+            <span className="w-px flex-1 bg-petrol-950/60" />
+          </div>
+
+          {items.map((item) => {
+            const barClass =
+              item.tone === 'apricot'
+                ? 'bg-apricot-400 text-petrol-950'
+                : item.tone === 'petrol'
+                ? 'bg-petrol-700 text-white'
+                : 'bg-petrol-100 text-petrol-950';
+            const Tag = item.onClick ? 'button' : 'div';
+            const safeOffset = Math.max(0, Math.min(48, item.offsetPct));
+            const safeWidth = Math.max(52, Math.min(100 - safeOffset, item.widthPct));
+            return (
+              <div
+                key={item.id}
+                className="relative z-10 h-11 w-full rounded-full bento-hatched"
+              >
+                <Tag
+                  {...(item.onClick ? { type: 'button' as const, onClick: item.onClick } : {})}
+                  style={{
+                    insetInlineStart: `${safeOffset}%`,
+                    width: `${safeWidth}%`,
+                  }}
+                  className={`absolute inset-y-0 h-11 min-h-[44px] flex items-center justify-between gap-2 rounded-full px-3.5 text-xs font-bold shadow-xs transition-transform ${
+                    item.onClick ? 'cursor-pointer hover:scale-[1.01]' : ''
+                  } ${barClass}`}
+                >
+                  <span className="truncate">{item.label}</span>
+                  <span className="flex items-center gap-1.5 shrink-0">
+                    <span className="font-mono text-[11px] tabular-nums opacity-85 whitespace-nowrap">
+                      {item.percent}%
+                    </span>
+                    {item.avatars && item.avatars.length > 0 && (
+                      <span className="hidden sm:flex items-center -space-x-1.5 rtl:space-x-reverse">
+                        {item.avatars.slice(0, 2).map((url, idx) => (
+                          <img
+                            key={idx}
+                            src={url}
+                            alt=""
+                            referrerPolicy="no-referrer"
+                            className="h-6 w-6 rounded-full object-cover ring-2 ring-white bg-white"
+                          />
+                        ))}
+                      </span>
+                    )}
+                  </span>
+                </Tag>
+              </div>
+            );
+          })}
         </div>
 
-        {items.map((item) => {
-          const barClass =
-            item.tone === 'apricot'
-              ? 'bg-apricot-400 text-petrol-950'
-              : item.tone === 'petrol'
-              ? 'bg-petrol-700 text-white'
-              : 'bg-petrol-100 text-petrol-950';
-          const Tag = item.onClick ? 'button' : 'div';
-          return (
-            <div key={item.id} className="relative h-10 w-full rounded-full bento-hatched overflow-hidden">
-              <Tag
-                {...(item.onClick ? { type: 'button' as const, onClick: item.onClick } : {})}
-                style={{
-                  insetInlineStart: `${Math.max(0, Math.min(55, item.offsetPct))}%`,
-                  width: `${Math.max(36, Math.min(100 - item.offsetPct, item.widthPct))}%`,
-                }}
-                className={`absolute top-0 bottom-0 flex items-center justify-between gap-2 rounded-full px-3.5 text-xs font-bold shadow-xs transition-transform ${
-                  item.onClick ? 'cursor-pointer hover:scale-[1.01]' : ''
-                } ${barClass}`}
-              >
-                <span className="truncate">{item.label}</span>
-                <span className="flex items-center gap-1.5 shrink-0">
-                  <span className="font-mono text-[11px] tabular-nums opacity-85">
-                    {item.percent}%
-                  </span>
-                  {item.avatars && item.avatars.length > 0 && (
-                    <span className="hidden sm:flex items-center -space-x-1.5 rtl:space-x-reverse">
-                      {item.avatars.slice(0, 2).map((url, idx) => (
-                        <img
-                          key={idx}
-                          src={url}
-                          alt=""
-                          referrerPolicy="no-referrer"
-                          className="h-6 w-6 rounded-full object-cover ring-2 ring-white bg-white"
-                        />
-                      ))}
-                    </span>
-                  )}
-                </span>
-              </Tag>
-            </div>
-          );
-        })}
-
-        <div className="grid grid-cols-5 pt-2 text-center text-[11px] font-semibold text-slate-500 tabular-nums">
+        <div className="relative z-10 grid grid-cols-5 pt-1 text-center text-[11px] font-semibold text-slate-500 tabular-nums">
           {axisLabels.slice(0, 5).map((lbl, idx) => (
             <span
               key={lbl}
-              className={idx === 3 ? 'font-extrabold text-petrol-950' : ''}
+              className={
+                idx === safeTodayIdx
+                  ? 'font-extrabold text-petrol-950'
+                  : ''
+              }
             >
               {lbl}
             </span>
